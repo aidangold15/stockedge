@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>StockEdge · How it works</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"></head>
+<body>
+<main class="wrap prose">
+  <h1>How it works</h1>
+  <h2>The question</h2>
+  <p>Each trading morning, before the open, which 10 S&amp;P 500 stocks are most likely to beat SPY over the next 5 trading days? Every pick is then graded honestly against SPY, wins and losses alike.</p>
+  <h2>The signals</h2>
+  <ul>
+    <li><b>6-month momentum</b>: stocks that rose over the last 6 months (skipping the latest month) tend to keep rising.</li>
+    <li><b>Near 6-month high</b>: stocks trading close to their recent high tend to keep drifting up.</li>
+    <li><b>Last week's pullback</b>: over a single week, recent losers tend to bounce a little.</li>
+    <li><b>Unusual volume</b>: stocks trading far more than usual tend to do slightly better afterwards.</li>
+    <li><b>Reaction to last earnings</b>: stocks that beat the market on their last earnings report tend to keep drifting the same way.</li>
+    <li><b>Earnings coming up</b>: a small bonus if a report is due inside the 5-day window. Stocks have historically earned a bit more around earnings, with more risk.</li>
+  </ul>
+  <p>Each signal is ranked across all S&amp;P 500 stocks that day and combined using fixed weights taken from published research. The weights were <b>not</b> tuned to make the backtest look good.
+     Analyst rating changes are shown on the picks page but are not in the score, because free data has no history to test them on.</p>
+  <h2>Expected return and confidence</h2>
+  <p>Each day the model checks how scores related to actual 5-day results over the past year. That gives an expected excess return vs SPY and a chance of beating SPY for each pick.
+     Single stocks are noisy over 5 days, so honest numbers are small: roughly +0.2% to +0.5% expected, and 51–56% confidence.</p>
+  <h2>Grading</h2>
+  <p>A pick is "bought" at the open on the pick day and "sold" at the close 5 trading days later. SPY is measured over exactly the same window. A win means the stock beat SPY. The paper portfolio puts $1,000 in every pick and compares it with putting the same $1,000 into SPY.</p>
+  <h2>Why "overlap" matters</h2>
+  <p>Picks made on Monday and on Tuesday share 4 of their 5 days, so their results are not independent. Treating them as independent would exaggerate how sure we are.
+     The t-stat uses Newey-West errors to correct for this, and the verdict counts <i>independent weeks</i>, not raw picks.</p>
+  <h2>Limits</h2>
+  <ul><li>Free data gives 2 years of price history, so the backtest covers about 1.5 years once the signals have enough history to start.</li>
+      <li>Prices include splits but not dividends, for stocks and SPY alike.</li>
+      <li>Backtests are simulations. Only the live record counts.</li></ul>
+  <p><b>Not financial advice. For tracking and education only. No brokerage is connected and no trades are placed.</b></p>
+</main>
+<script src="app.js"></script><script>shell("How it works");</script>
+</body></html>

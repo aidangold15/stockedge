@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>StockEdge · Stock</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"></head>
+<body>
+<main class="wrap">
+  <h1 id="title">Loading…</h1><div class="sub" id="meta"></div>
+  <div class="kv" id="kv"></div>
+  <h2>Price chart</h2>
+  <div class="panel" style="height:440px;padding:0"><div class="tradingview-widget-container" id="chart" style="height:100%"></div></div>
+  <div class="grid2" style="margin-top:4px">
+    <div><h2>Our past picks on this stock</h2>
+      <table id="hist"><thead><tr><th>Picked</th><th class="num">Expected</th><th class="num">Stock</th><th class="num">SPY</th><th class="num">Excess</th><th>Result</th></tr></thead><tbody></tbody></table></div>
+    <div><h2>Recent news</h2><div class="panel" style="height:420px;padding:0"><div class="tradingview-widget-container" id="news" style="height:100%"></div></div></div>
+  </div>
+</main>
+<script src="app.js"></script>
+<script>
+shell("Stocks");
+function tvWidget(el, file, cfg) {   // TradingView's free embeddable widgets (their attribution stays visible)
+  const s = document.createElement("script");
+  s.src = `https://s3.tradingview.com/external-embedding/embed-widget-${file}.js`; s.async = true; s.text = JSON.stringify(cfg);
+  el.innerHTML = '<div class="tradingview-widget-container__widget" style="height:100%"></div>'; el.appendChild(s);
+}
+(async () => {
+  const t = (new URLSearchParams(location.search).get("t") || "").toUpperCase();
+  const [st, hist] = await Promise.all([load("stocks.json"), load("picks_history.json")]);
+  demoBanner(st);
+  const s = st?.stocks?.[t];
+  document.title = `StockEdge · ${t}`;
+  if (!s) { $("#title").textContent = t ? `${t} is not in our S&P 500 list` : "Pick a stock"; $("#meta").innerHTML = '<a href="stocks.html">Browse all stocks</a>'; }
+  else {
+    $("#title").innerHTML = `<span class="tk">${esc(t)}</span> · ${esc(s.name)}`;
+    $("#meta").textContent = [s.sector, s.industry].filter(Boolean).join(" · ") + ` · prices as of ${day(s.as_of)} close`;
+    const kv = [["Last close", "$" + num(s.close)], ["Market cap", s.market_cap_b ? "$" + s.market_cap_b.toLocaleString() + "B" : "—"],
+      ["Model rank today", s.rank ? `#${s.rank} of ${Object.keys(st.stocks).length}` : "—"], ["Next earnings", s.next_earnings ? day(s.next_earnings) : "—"],
+      ["1 week", pct(s.r1w)], ["1 month", pct(s.r1m)], ["3 months", pct(s.r3m)], ["6 months", pct(s.r6m)],
+      ["6-month high", "$" + num(s.hi6m)], ["6-month low", "$" + num(s.lo6m)], ["Volatility (20d, yearly)", pct(s.vol20, 0, false)],
+      ["Avg volume (20d)", s.avg_vol20 ? Math.round(s.avg_vol20).toLocaleString() : "—"]];
+    $("#kv").innerHTML = kv.map(([k, v]) => `<div><span>${k}</span><b class="${/^[+−-]/.test(v) && v.endsWith("%") ? cls(parseFloat(v)) : ""}">${v}</b></div>`).join("");
+  }
+  const ex = (s?.exchange || "").toUpperCase();
+  const sym = (ex.includes("NASDAQ") ? "NASDAQ:" : ex.includes("NEW YORK") || ex.includes("NYSE") ? "NYSE:" : "") + t;
+  if (t && !st?.synthetic) {
+    tvWidget($("#chart"), "symbol-overview", { symbols: [[sym]], chartOnly: false, width: "100%", height: "100%", colorTheme: "dark", isTransparent: true,
+      dateRanges: ["1m|1D", "3m|1D", "12m|1D", "60m|1W"], chartType: "area", lineWidth: 2 });
+    tvWidget($("#news"), "timeline", { feedMode: "symbol", symbol: sym, colorTheme: "dark", isTransparent: true, displayMode: "regular", width: "100%", height: "100%" });
+  } else { $("#chart").innerHTML = $("#news").innerHTML = '<div class="muted" style="padding:14px">Not shown for demo data.</div>'; }
+  const mine = (hist || []).filter(p => p.ticker === t).sort((a, b) => b.pick_date.localeCompare(a.pick_date));
+  $("#hist tbody").innerHTML = mine.map(p => `<tr><td class="nm">${day(p.pick_date)} <span class="muted">#${p.rank}</span></td>
+    <td class="num ${cls(p.expected_excess)}">${pct(p.expected_excess)}</td><td class="num ${cls(p.ret)}">${pct(p.ret)}</td>
+    <td class="num ${cls(p.spy_ret)}">${pct(p.spy_ret)}</td><td class="num ${cls(p.excess)}">${pct(p.excess)}</td>
+    <td>${p.status !== "graded" ? '<span class="muted">Pending</span>' : p.beat ? '<span class="pos">Beat SPY</span>' : '<span class="neg">Trailed SPY</span>'}</td></tr>`).join("")
+    || '<tr><td colspan="6" class="muted">We have not picked this stock yet.</td></tr>';
+})();
+</script>
+</body></html>

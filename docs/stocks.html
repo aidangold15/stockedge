@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>StockEdge · Stocks</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"></head>
+<body>
+<main class="wrap">
+  <h1>S&amp;P 500 stocks</h1>
+  <div class="sub">Every stock the model ranks each day. Click a column to sort; click a stock for its page.
+    <input id="f" placeholder="Filter by ticker, name or sector" style="margin-left:12px;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:5px 9px;width:280px"></div>
+  <table id="t"><thead><tr><th class="sort num">Rank</th><th class="sort">Stock</th><th class="sort">Sector</th><th class="sort num">Close</th>
+    <th class="sort num">1 week</th><th class="sort num">1 month</th><th class="sort num">6 months</th><th class="sort num">Score</th><th class="sort">Next earnings</th></tr></thead><tbody></tbody></table>
+</main>
+<script src="app.js"></script>
+<script>
+shell("Stocks");
+(async () => {
+  const st = await load("stocks.json"); demoBanner(st);
+  const rows = Object.entries(st?.stocks || {}).sort((a, b) => (a[1].rank ?? 1e9) - (b[1].rank ?? 1e9));
+  $("#t tbody").innerHTML = rows.map(([t, s]) => `<tr data-q="${esc((t + " " + s.name + " " + s.sector).toLowerCase())}">
+    <td class="num" data-v="${s.rank ?? 9999}">${s.rank ?? "—"}</td>
+    <td data-v="${esc(t)}"><a class="tk" href="stock.html?t=${esc(t)}">${esc(t)}</a> <span class="nm">${esc(s.name)}</span></td>
+    <td class="nm">${esc(s.sector)}</td><td class="num" data-v="${s.close}">$${num(s.close)}</td>
+    ${["r1w", "r1m", "r6m"].map(k => `<td class="num ${cls(s[k])}" data-v="${s[k] ?? -9}">${pct(s[k], 1)}</td>`).join("")}
+    <td class="num" data-v="${s.score ?? -9}">${num(s.score)}</td><td class="nm" data-v="${s.next_earnings || "9"}">${s.next_earnings ? day(s.next_earnings) : "—"}</td></tr>`).join("");
+  sortable($("#t"));
+  $("#f").oninput = e => { const q = e.target.value.toLowerCase(); [...$("#t tbody").rows].forEach(r => r.style.display = r.dataset.q.includes(q) ? "" : "none"); };
+})();
+</script>
+</body></html>

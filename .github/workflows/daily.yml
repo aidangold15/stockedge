@@ -1,0 +1,52 @@
+name: Daily picks and grading
+# Runs every weekday morning before the US open (10:40 UTC = 5:40 ET in winter, 6:40 ET in summer).
+# Massive's free plan releases the previous day's prices after midnight ET. Market holidays are skipped in the code.
+on:
+  schedule:
+    - cron: "40 10 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Run even if the market is closed today"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+concurrency: data-update
+
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - name: Restore downloaded data
+        uses: actions/cache/restore@v4
+        with:
+          path: data_cache
+          key: data-${{ github.run_id }}
+          restore-keys: data-
+      - name: Grade old picks and make today's picks
+        env:
+          MASSIVE_API_KEY: ${{ secrets.MASSIVE_API_KEY }}
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
+        run: python -m pipeline.daily ${{ inputs.force && '--force' || '' }}
+      - name: Save downloaded data
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data_cache
+          key: data-${{ github.run_id }}
+      - name: Publish to the site
+        if: always()
+        run: |
+          git config user.name "stockedge-bot"
+          git config user.email "stockedge-bot@users.noreply.github.com"
+          git add docs/data
+          git diff --cached --quiet || git commit -m "Daily picks $(date -u +%F)"
+          git push

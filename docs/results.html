@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>StockEdge · Results</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"></head>
+<body>
+<main class="wrap">
+  <h1>Results</h1>
+  <div class="sub">Every pick is graded automatically after 5 trading days: did it beat SPY over the same days? Nothing is deleted or re-picked.</div>
+  <div class="tabs"><button data-tab="live" class="on">Live picks</button><button data-tab="backtest">Backtest (simulated)</button></div>
+
+  <section id="live">
+    <h2>Live track record</h2><div id="liveTiles"></div>
+    <h2>Paper portfolio: $1,000 in every pick vs the same $1,000 in SPY</h2>
+    <div class="panel"><div id="liveCurve"></div></div>
+    <h2>Recently graded</h2>
+    <table id="recent"><thead><tr><th>Picked</th><th>Stock</th><th class="num">Expected</th><th class="num">Stock</th><th class="num">SPY</th><th class="num">Excess</th><th>Result</th></tr></thead><tbody></tbody></table>
+    <p class="note" id="rules"></p>
+  </section>
+
+  <section id="backtest" style="display:none">
+    <h2>Backtest: the same model replayed day by day on past data <span class="muted" id="btPeriod"></span></h2>
+    <div class="note">Simulated, using only data available each day. After 0.10% trading cost per pick. Dividends not included for stocks or SPY.</div>
+    <div id="btTiles"></div>
+    <div class="grid2" style="margin-top:16px">
+      <div class="panel" id="btChecks"></div>
+      <div class="panel" id="btHalves"></div>
+    </div>
+    <h2>Paper portfolio (simulated)</h2><div class="panel"><div id="btCurve"></div></div>
+    <h2>Which signals worked on their own</h2>
+    <table id="factors"><thead><tr><th>Signal</th><th class="num">Weight</th><th class="num">Top-10 avg excess / 5 days</th><th class="num">t-stat</th><th>Read</th></tr></thead><tbody></tbody></table>
+    <p class="note">Each signal tested alone: every day, buy the 10 S&amp;P stocks ranked highest on that signal only. Before trading costs.</p>
+    <h2>Was the confidence number honest?</h2>
+    <table id="calib"><thead><tr><th>Confidence group</th><th class="num">Avg confidence</th><th class="num">Actual win rate</th><th class="num">Avg expected</th><th class="num">Avg actual excess</th><th class="num">Picks</th></tr></thead><tbody></tbody></table>
+  </section>
+</main>
+<script src="app.js"></script>
+<script>
+shell("Results");
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b));
+  ["live", "backtest"].forEach(id => $("#" + id).style.display = id === b.dataset.tab ? "" : "none");
+  location.hash = b.dataset.tab === "backtest" ? "backtest" : "";
+  if (b.dataset.tab === "backtest") drawBt();
+});
+const read = t => !isFinite(t) ? "—" : t >= 2 ? '<span class="pos">Clear edge</span>' : t >= 1 ? '<span style="color:var(--warn)">Weak hint</span>' : t <= -2 ? '<span class="neg">Clearly hurt</span>' : '<span class="muted">No real effect</span>';
+let BT;
+function drawBt() {
+  if (!BT) return;
+  lineChart($("#btCurve"), [{ name: "Model picks", color: "#3ccf8e", points: BT.curve.map(c => ({ x: c.date, y: c.picks })) },
+                            { name: "SPY (same money, same days)", color: "#8b94a3", points: BT.curve.map(c => ({ x: c.date, y: c.spy })) }]);
+}
+(async () => {
+  const [r, bt] = await Promise.all([load("results.json"), load("backtest.json")]);
+  demoBanner(r, bt);
+  $("#rules").innerHTML = `<b>Verdict rules:</b> "Too early" until there are 12 independent weeks (about 600 picks).
+    Then "Working" if picks beat SPY on average with t ≥ 2 (about 95% confidence), "Promising" if t ≥ 1, otherwise "Not beating SPY".
+    Picks made on back-to-back days overlap for 4 of their 5 days, so the t-stat uses Newey-West errors that account for that overlap.`;
+  const s = r?.summary;
+  $("#liveTiles").innerHTML = tiles(s);
+  if (r?.curve?.length) lineChart($("#liveCurve"), [{ name: "Model picks", color: "#3ccf8e", points: r.curve.map(c => ({ x: c.date, y: c.picks })) },
+                                                    { name: "SPY (same money, same days)", color: "#8b94a3", points: r.curve.map(c => ({ x: c.date, y: c.spy })) }]);
+  else $("#liveCurve").innerHTML = '<div class="muted">Appears after the first picks are graded.</div>';
+  $("#recent tbody").innerHTML = (r?.recent || []).map(p => `<tr><td class="nm">${day(p.pick_date)}</td>
+    <td><a class="tk" href="stock.html?t=${esc(p.ticker)}">${esc(p.ticker)}</a> <span class="nm">${esc(p.name)}</span></td>
+    <td class="num ${cls(p.expected_excess)}">${pct(p.expected_excess)}</td><td class="num ${cls(p.ret)}">${pct(p.ret)}</td>
+    <td class="num ${cls(p.spy_ret)}">${pct(p.spy_ret)}</td><td class="num ${cls(p.excess)}">${pct(p.excess)}</td>
+    <td>${p.beat ? '<span class="pos">Beat SPY</span>' : '<span class="neg">Trailed SPY</span>'}</td></tr>`).join("") || '<tr><td colspan="7" class="muted">None yet.</td></tr>';
+
+  BT = bt;
+  if (!bt) { $("#btTiles").innerHTML = '<div class="panel muted">Backtest not run yet.</div>'; return; }
+  $("#btPeriod").textContent = `(${day(bt.period[0])} – ${day(bt.period[1])})`;
+  $("#btTiles").innerHTML = tiles(bt.summary, { net: true });
+  const eq = bt.vs_equal_weight, sl = bt.sleeve || {};
+  $("#btChecks").innerHTML = `<b>Honesty checks</b>
+    <p class="note">Before costs: avg excess ${pct(bt.summary_gross.avg_excess)} per pick (t = ${num(bt.summary_gross.t_stat)}).</p>
+    <p class="note">Edge over simply buying all S&amp;P 500 stocks equally: <span class="${cls(eq.avg_edge)}">${pct(eq.avg_edge)}</span> per 5 days (t = ${num(eq.t_stat)}).
+      The equal-weight basket itself did ${pct(eq.basket.avg_excess_vs_spy)} vs SPY. If the model's edge is mostly this, it is not skill.</p>
+    <p class="note">Rolling portfolio (always holding the last 5 days of picks, so no overlap): ${pct(sl.annualized_excess, 1)} a year vs SPY, t = ${num(sl.t_stat)},
+      worst drop vs SPY ${pct(sl.max_relative_drawdown, 1)}.</p>
+    <p class="note">Non-overlapping subsets (every 5th day): ${(bt.summary.non_overlapping || []).map(n => `${pct(n.mean_excess)} (t ${num(n.t, 1)})`).join(" · ")}</p>`;
+  $("#btHalves").innerHTML = `<b>Did it hold up over time?</b>` + (bt.halves || []).map(h =>
+    `<p class="note">${esc(h.period)}: avg excess <span class="${cls(h.avg_excess)}">${pct(h.avg_excess)}</span>, win rate ${pct(h.win_rate, 1, false)}, t = ${num(h.t_stat)}</p>`).join("");
+  $("#factors tbody").innerHTML = bt.factors.map(f => `<tr><td>${esc(f.factor)}</td><td class="num">${f.weight ?? "—"}</td>
+    <td class="num ${cls(f.avg_excess_top10)}">${pct(f.avg_excess_top10)}</td><td class="num">${num(f.t_stat)}</td><td>${read(f.t_stat)}</td></tr>`).join("");
+  $("#calib tbody").innerHTML = (bt.calibration || []).map(c => `<tr><td>${["Lowest", "Low", "High", "Highest"][c.bucket] ?? c.bucket}</td>
+    <td class="num">${pct(c.avg_conf, 1, false)}</td><td class="num">${pct(c.win_rate, 1, false)}</td><td class="num">${pct(c.avg_expected)}</td>
+    <td class="num ${cls(c.avg_excess)}">${pct(c.avg_excess)}</td><td class="num">${c.n}</td></tr>`).join("");
+  if (location.hash === "#backtest") document.querySelector('[data-tab="backtest"]').click();
+})();
+</script>
+</body></html>

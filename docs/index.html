@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>StockEdge · Today's picks</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"></head>
+<body>
+<main class="wrap">
+  <h1>Today's picks</h1>
+  <div class="sub" id="when">Loading…</div>
+  <div id="warn"></div>
+  <table id="t"><thead><tr>
+    <th class="num">#</th><th>Stock</th><th>Sector</th><th class="num">Expected vs SPY</th><th class="num">Confidence</th>
+    <th>Main reasons</th><th>Earnings</th><th>Analysts</th></tr></thead><tbody></tbody></table>
+  <p class="note"><b>Expected vs SPY</b> is the model's estimate of how much the stock beats (or trails) SPY over the 5 trading days, from the open on the pick day to the close 5 days later.
+  <b>Confidence</b> is the model's estimated chance the stock beats SPY. Both are calibrated on the last year of S&amp;P 500 results, so values near +0.3% and 52–55% are normal. Analyst trends are shown for context and are not in the score yet.</p>
+</main>
+<script src="app.js"></script>
+<script>
+shell("Picks");
+(async () => {
+  const [d, bt] = await Promise.all([load("picks_latest.json"), load("backtest.json")]);
+  demoBanner(d, bt);
+  if (!d) { $("#when").textContent = "No picks yet. The first picks appear the morning after setup."; return; }
+  $("#when").innerHTML = `For <b>${day(d.pick_date)}</b> · bought at the open, graded at the close on <b>${day(d.exit_date)}</b> · uses prices through ${day(d.signal_date)}`;
+  const v = bt?.summary?.verdict;
+  if (v && v !== "Working") $("#warn").innerHTML = `<div class="alert">Backtest verdict: <b>${esc(v)}</b>. These picks are an experiment being tracked in public, not a proven edge. <a href="results.html#backtest">See the backtest</a>.</div>`;
+  $("#t tbody").innerHTML = d.picks.map(p => {
+    const e = p.earnings && p.earnings[0] ? `${day(p.earnings[0])}${p.earnings[1] ? " · " + ({ bmo: "before open", amc: "after close" }[p.earnings[1]] || p.earnings[1]) : ""}` : "—";
+    const a = p.analysts ? `${p.analysts.buy} buy · ${p.analysts.hold} hold · ${p.analysts.sell} sell<br><span class="${cls(p.analysts.net_change)}">${p.analysts.net_change > 0 ? "+" : ""}${p.analysts.net_change} net vs last month</span>` : "—";
+    const conf = p.confidence == null ? "—" : `${(p.confidence * 100).toFixed(0)}%<span class="bar"><i style="width:${Math.max(0, Math.min(100, (p.confidence - .45) / .15 * 100))}%"></i></span>`;
+    return `<tr><td class="num">${p.rank}</td>
+      <td><a class="tk" href="stock.html?t=${esc(p.ticker)}">${esc(p.ticker)}</a><div class="nm">${esc(p.name)}</div></td>
+      <td class="nm">${esc(p.sector)}</td>
+      <td class="num ${cls(p.expected_excess)}">${pct(p.expected_excess)}</td>
+      <td class="num">${conf}</td>
+      <td>${p.reasons.map(r => `<span class="chip ${/Earnings/.test(r) ? "e" : ""}">${esc(r)}</span>`).join("<br>")}</td>
+      <td class="nm">${e}</td><td class="nm">${a}</td></tr>`;
+  }).join("");
+})();
+</script>
+</body></html>
