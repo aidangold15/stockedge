@@ -12,7 +12,11 @@ H = {"User-Agent": C.SEC_USER_AGENT, "Accept-Encoding": "gzip, deflate"}
 
 
 def refresh(tickers, log=print):
-    m = requests.get("https://www.sec.gov/files/company_tickers.json", headers=H, timeout=60).json()
+    r = requests.get("https://www.sec.gov/files/company_tickers.json", headers=H, timeout=60)
+    if r.status_code != 200:
+        log(f"edgar: SEC refused ({r.status_code}): {r.text[:200]!r}")
+        return load()
+    m = r.json()
     cik = {v["ticker"].upper().replace("-", "."): int(v["cik_str"]) for v in m.values()}
     out = json.loads(OUT.read_text()) if OUT.exists() else {}
     for i, t in enumerate(sorted(tickers)):

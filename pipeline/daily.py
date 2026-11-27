@@ -109,7 +109,10 @@ def main():
         open_, close, vol = data_massive.load_adjusted()
         earn = data_edgar.load()
         if len(earn) < 400 or today.weekday() == 0:   # refresh EDGAR weekly (Mondays)
-            earn = data_edgar.refresh(set(cur), print)
+            try:
+                earn = data_edgar.refresh(set(cur), print)
+            except Exception as e:
+                print(f"edgar failed: {e}")
         members = universe.membership_mask(close.index, close.columns)
         # today's picks use today's membership list for the latest row
         members.iloc[-1] = members.columns.isin(list(cur))

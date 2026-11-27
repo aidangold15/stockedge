@@ -24,7 +24,11 @@ def load_real(log=print):
     open_, close, vol = data_massive.load_adjusted()
     earn = data_edgar.load()
     if len(earn) < 400:
-        earn = data_edgar.refresh(tickers - {C.BENCH}, log)
+        try:
+            earn = data_edgar.refresh(tickers - {C.BENCH}, log)
+        except Exception as e:
+            log(f"edgar failed: {e}")
+    log(f"earnings dates for {len(earn)} stocks" + ("" if len(earn) >= 400 else " -- earnings signals will be blank in this run"))
     members = universe.membership_mask(close.index, close.columns)
     return open_, close, vol, members, earn
 
