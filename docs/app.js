@@ -104,8 +104,8 @@ function tiles(s, opts = {}) {
 
 // SVG line chart with hover read-out.
 // series = [{name, color, points:[{x:Date|string, y}]}]; gap:true shades between the first two series.
-function lineChart(el, series, { height = 260, yFmt = money, gap = false } = {}) {
-  const W = el.clientWidth || 1000, H = height, P = { l: 70, r: 16, t: 14, b: 26 };
+function lineChart(el, series, { height = 260, yFmt = money, gap = false, yLabel = "" } = {}) {
+  const W = el.clientWidth || 1000, H = height, P = { l: yLabel ? 86 : 70, r: 16, t: 14, b: 26 };
   const all = series.flatMap(s => s.points);
   if (!all.length) { el.innerHTML = `<div class="muted">No data yet.</div>`; return; }
   const xs = all.map(p => +new Date(p.x)), ys = all.map(p => p.y).concat([0]);
@@ -136,6 +136,7 @@ function lineChart(el, series, { height = 260, yFmt = money, gap = false } = {})
     ${ticks.map(t => `<line x1="${P.l}" x2="${W - P.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="#222831"/><text x="${P.l - 8}" y="${Y(t) + 4}" text-anchor="end">${yFmt(t)}</text>`).join("")}
     <line x1="${P.l}" x2="${W - P.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="#3a4250"/>
     ${dates.map((d, i) => `<text x="${X(d)}" y="${H - 6}" text-anchor="${i === 0 ? "start" : i === 4 ? "end" : "middle"}">${d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: x1 - x0 > 3e10 ? "2-digit" : undefined })}</text>`).join("")}
+    ${yLabel ? `<text transform="translate(12 ${(P.t + H - P.b) / 2}) rotate(-90)" text-anchor="middle" style="fill:var(--text)">${esc(yLabel)}</text>` : ""}
     ${shade}
     ${series.map((s, k) => `<polyline fill="none" stroke="${s.color}" stroke-width="2" points="${s.points.map((p, i) => f(PX[k][i]) + "," + f(Y(p.y))).join(" ")}"/>`).join("")}
     <g class="cross" style="display:none"><line y1="${P.t}" y2="${H - P.b}" stroke="#5a6472" stroke-dasharray="3 3"/>
@@ -156,7 +157,7 @@ function lineChart(el, series, { height = 260, yFmt = money, gap = false } = {})
     g.querySelector("line").setAttribute("x1", px); g.querySelector("line").setAttribute("x2", px);
     g.querySelectorAll("circle").forEach((c, k) => { if (idx[k] < 0) return; c.setAttribute("cx", PX[k][idx[k]]); c.setAttribute("cy", Y(series[k].points[idx[k]].y)); });
     const vals = series.map((s, k) => idx[k] < 0 ? null : s.points[idx[k]].y);
-    tip.innerHTML = `<b>${day(String(pt.x).slice(0, 10))}</b>` + series.map((s, k) => `<div><span><span style="color:${s.color}">■</span> ${esc(s.name.split(" (")[0])}</span><span>${yFmt(vals[k])}</span></div>`).join("")
+    tip.innerHTML = `<b>${day(String(pt.x).slice(0, 10))}</b>` + series.map((s, k) => `<div><span><span style="color:${s.color}">■</span> ${esc(s.name)}</span><span>${yFmt(vals[k])}</span></div>`).join("")
       + (gap && vals.length > 1 ? `<div class="tg">Gap<span class="${cls(vals[0] - vals[1])}">${smoney(vals[0] - vals[1])}</span></div>` : "");
     const tw = tip.offsetWidth;
     tip.style.left = (px + 14 + tw > W ? px - 14 - tw : px + 14) + "px";

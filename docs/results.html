@@ -115,8 +115,8 @@ function drawDays(graded) {
 function profitChart(el, curve, start) {
   const pts = [...curve];
   if (pts.length && start && start < pts[0].date) pts.unshift({ date: start, picks: 0, spy: 0 });
-  lineChart(el, [{ name: "Model picks profit", color: "#3ccf8e", points: pts.map(c => ({ x: c.date, y: c.picks })) },
-                 { name: "SPY profit (same money, same days)", color: "#8b94a3", points: pts.map(c => ({ x: c.date, y: c.spy })) }], { gap: true });
+  lineChart(el, [{ name: "Model picks", color: "#3ccf8e", points: pts.map(c => ({ x: c.date, y: c.picks })) },
+                 { name: "SPY (same money, same days)", color: "#8b94a3", points: pts.map(c => ({ x: c.date, y: c.spy })) }], { gap: true, yLabel: "Profit ($)" });
 }
 
 function renderBt(bt, which) {
