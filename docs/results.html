@@ -9,10 +9,13 @@
 
   <section id="live">
     <h2>Live track record</h2><div id="liveTiles"></div>
-    <h2>Paper portfolio: $1,000 in every pick vs the same $1,000 in SPY</h2>
+    <h2>Day by day <span class="muted" style="font-weight:400;font-size:13px">each square is one pick day: green if that day's 10 picks beat SPY on average, red if not · click a square to see the day</span></h2>
+    <div class="panel"><div class="strip" id="strip"></div></div>
+    <h2>Total paper profit since the first pick <span class="muted" style="font-weight:400;font-size:13px">$1,000 in every pick vs the same $1,000 in SPY on the same days · starts at $0</span></h2>
     <div class="panel"><div id="liveCurve"></div></div>
-    <h2>Recently graded</h2>
-    <table id="recent"><thead><tr><th>Picked</th><th>Stock</th><th class="num">Expected</th><th class="num">Stock</th><th class="num">SPY</th><th class="num">Excess</th><th>Result</th></tr></thead><tbody></tbody></table>
+    <h2>Graded pick days <span class="muted" style="font-weight:400;font-size:13px">click a day to see its 10 picks</span></h2>
+    <table id="days"><thead><tr><th>Picked</th><th>Sold</th><th>Beat SPY</th><th class="num">Avg stock</th><th class="num">SPY</th><th class="num">Avg excess</th><th>Best</th><th>Worst</th></tr></thead><tbody></tbody></table>
+    <div id="moreWrap"></div>
     <p class="note" id="rules"></p>
   </section>
 
@@ -25,7 +28,7 @@
       <div class="panel" id="btChecks"></div>
       <div class="panel" id="btHalves"></div>
     </div>
-    <h2>Paper portfolio (simulated)</h2><div class="panel"><div id="btCurve"></div></div>
+    <h2>Total paper profit (simulated) <span class="muted" style="font-weight:400;font-size:13px">$1,000 in every pick vs the same $1,000 in SPY on the same days · starts at $0</span></h2><div class="panel"><div id="btCurve"></div></div>
     <h2>Which signals worked on their own</h2>
     <table id="factors"><thead><tr><th>Signal</th><th class="num">Weight</th><th class="num">Top-10 avg excess / 5 days</th><th class="num">t-stat</th><th>Read</th></tr></thead><tbody></tbody></table>
     <p class="note">Each signal tested alone: every day, buy the 10 S&amp;P stocks ranked highest on that signal only. Before trading costs.</p>
@@ -46,25 +49,20 @@ const read = t => !isFinite(t) ? "—" : t >= 2 ? '<span class="pos">Clear edge<
 let BT;
 function drawBt() {
   if (!BT) return;
-  lineChart($("#btCurve"), [{ name: "Model picks", color: "#3ccf8e", points: BT.curve.map(c => ({ x: c.date, y: c.picks })) },
-                            { name: "SPY (same money, same days)", color: "#8b94a3", points: BT.curve.map(c => ({ x: c.date, y: c.spy })) }]);
+  profitChart($("#btCurve"), BT.curve, BT.period?.[0]);
 }
 (async () => {
-  const [r, bt, bt10] = await Promise.all([load("results.json"), load("backtest.json"), load("backtest_10y.json")]);
+  const [r, bt, bt10, hist] = await Promise.all([load("results.json"), load("backtest.json"), load("backtest_10y.json"), load("picks_history.json")]);
   demoBanner(r, bt);
   $("#rules").innerHTML = `<b>Verdict rules:</b> "Too early" until there are 12 independent weeks (about 600 picks).
     Then "Working" if picks beat SPY on average with t ≥ 2 (about 95% confidence), "Promising" if t ≥ 1, otherwise "Not beating SPY".
     Picks made on back-to-back days overlap for 4 of their 5 days, so the t-stat uses Newey-West errors that account for that overlap.`;
   const s = r?.summary;
   $("#liveTiles").innerHTML = tiles(s);
-  if (r?.curve?.length) lineChart($("#liveCurve"), [{ name: "Model picks", color: "#3ccf8e", points: r.curve.map(c => ({ x: c.date, y: c.picks })) },
-                                                    { name: "SPY (same money, same days)", color: "#8b94a3", points: r.curve.map(c => ({ x: c.date, y: c.spy })) }]);
+  const firstPick = (hist || []).filter(p => p.status === "graded").map(p => p.pick_date).sort()[0];
+  if (r?.curve?.length) profitChart($("#liveCurve"), r.curve, firstPick);
   else $("#liveCurve").innerHTML = '<div class="muted">Appears after the first picks are graded.</div>';
-  $("#recent tbody").innerHTML = (r?.recent || []).map(p => `<tr><td class="nm">${day(p.pick_date)}</td>
-    <td><a class="tk" href="stock.html?t=${esc(p.ticker)}">${esc(p.ticker)}</a> <span class="nm">${esc(p.name)}</span></td>
-    <td class="num ${cls(p.expected_excess)}">${pct(p.expected_excess)}</td><td class="num ${cls(p.ret)}">${pct(p.ret)}</td>
-    <td class="num ${cls(p.spy_ret)}">${pct(p.spy_ret)}</td><td class="num ${cls(p.excess)}">${pct(p.excess)}</td>
-    <td>${p.beat ? '<span class="pos">Beat SPY</span>' : '<span class="neg">Trailed SPY</span>'}</td></tr>`).join("") || '<tr><td colspan="7" class="muted">None yet.</td></tr>';
+  drawDays((hist || r?.recent || []).filter(p => p.status === "graded"));
 
   window.BTS = { short: bt, long: bt10 };
   $("#btPick").innerHTML = `<button data-v="long" class="${bt10 ? "on" : ""}">10 years</button><button data-v="short" class="${bt10 ? "" : "on"}">Last ~1.5 years</button>`;
@@ -73,6 +71,54 @@ function drawBt() {
   renderBt(bt10 || bt, bt10 ? "long" : "short");
   if (location.hash === "#backtest") document.querySelector('[data-tab="backtest"]').click();
 })();
+// ---- live results grouped by pick day ----
+function drawDays(graded) {
+  const by = {};
+  graded.forEach(p => (by[p.pick_date] ||= []).push(p));
+  const days = Object.entries(by).sort((a, b) => b[0].localeCompare(a[0])).map(([d, ps]) => {
+    ps.sort((a, b) => a.rank - b.rank);
+    const best = ps.reduce((a, b) => b.excess > a.excess ? b : a), worst = ps.reduce((a, b) => b.excess < a.excess ? b : a);
+    return { d, ps, exit: ps[0].exit_date, beat: ps.filter(p => p.beat).length, ret: avg(ps.map(p => p.ret)), spy: avg(ps.map(p => p.spy_ret)), ex: avg(ps.map(p => p.excess)), best, worst };
+  });
+  if (!days.length) {
+    $("#strip").innerHTML = '<span class="muted">Appears after the first picks are graded.</span>';
+    $("#days tbody").innerHTML = '<tr><td colspan="8" class="muted">None yet.</td></tr>'; return;
+  }
+  $("#strip").innerHTML = [...days].reverse().map(x => `<i class="${x.ex > 0 ? "w" : "l"}" data-d="${x.d}" title="${day(x.d)}: ${x.beat} of ${x.ps.length} beat SPY, avg ${pct(x.ex)} vs SPY"></i>`).join("");
+  const who = p => `<a class="tk" href="stock.html?t=${esc(p.ticker)}">${esc(p.ticker)}</a> <span class="${cls(p.excess)}">${pct(p.excess, 1)}</span>`;
+  const LIMIT = 20;
+  $("#days tbody").innerHTML = days.map((x, i) => `<tr class="dayrow" data-d="${x.d}" ${i >= LIMIT ? 'style="display:none"' : ""}>
+    <td><span class="caret">▸</span>${day(x.d)}</td><td class="nm">${day(x.exit)}</td>
+    <td><span class="dots">${x.ps.map(p => `<span class="${p.beat ? "w" : "l"}">${p.beat ? "●" : "○"}</span>`).join("")}</span> <b>${x.beat}</b><span class="muted"> of ${x.ps.length}</span></td>
+    <td class="num ${cls(x.ret)}">${pct(x.ret)}</td><td class="num ${cls(x.spy)}">${pct(x.spy)}</td><td class="num ${cls(x.ex)}">${pct(x.ex)}</td>
+    <td>${who(x.best)}</td><td>${who(x.worst)}</td></tr>
+    <tr class="sub" data-for="${x.d}" style="display:none"><td colspan="8"><table><thead><tr><th class="num">#</th><th>Stock</th><th class="num">Expected</th><th class="num">Stock</th><th class="num">SPY</th><th class="num">Excess</th><th>Result</th></tr></thead><tbody>
+    ${x.ps.map(p => `<tr><td class="num">${p.rank}</td><td><a class="tk" href="stock.html?t=${esc(p.ticker)}">${esc(p.ticker)}</a> <span class="nm">${esc(p.name)}</span></td>
+      <td class="num ${cls(p.expected_excess)}">${pct(p.expected_excess)}</td><td class="num ${cls(p.ret)}">${pct(p.ret)}</td>
+      <td class="num ${cls(p.spy_ret)}">${pct(p.spy_ret)}</td><td class="num ${cls(p.excess)}">${pct(p.excess)}</td>
+      <td>${p.beat ? '<span class="pos">Beat SPY</span>' : '<span class="neg">Trailed SPY</span>'}</td></tr>`).join("")}</tbody></table></td></tr>`).join("");
+  const showAll = () => { document.querySelectorAll("#days tr.dayrow").forEach(tr => tr.style.display = ""); $("#moreWrap").innerHTML = ""; };
+  if (days.length > LIMIT) { $("#moreWrap").innerHTML = `<button class="more">Show all ${days.length} days</button>`; $("#moreWrap button").onclick = showAll; }
+  const toggle = (tr, open) => { open ??= !tr.classList.contains("open"); tr.classList.toggle("open", open);
+    tr.querySelector(".caret").textContent = open ? "▾" : "▸"; $(`#days tr.sub[data-for="${tr.dataset.d}"]`).style.display = open ? "" : "none"; };
+  document.querySelectorAll("#days tr.dayrow").forEach(tr => tr.onclick = e => { if (!e.target.closest("a")) toggle(tr); });
+  $("#strip").onclick = e => {
+    const d = e.target.dataset?.d; if (!d) return;
+    const tr = $(`#days tr.dayrow[data-d="${d}"]`); if (tr.style.display === "none") showAll();
+    toggle(tr, true); tr.scrollIntoView({ block: "center", behavior: "smooth" });
+    tr.classList.remove("flash"); void tr.offsetWidth; tr.classList.add("flash");
+  };
+}
+
+// Running profit chart that starts at $0 on the first pick day.
+// curve = [{date, picks, spy}]: running $ profit by exit date (from the pipeline).
+function profitChart(el, curve, start) {
+  const pts = [...curve];
+  if (pts.length && start && start < pts[0].date) pts.unshift({ date: start, picks: 0, spy: 0 });
+  lineChart(el, [{ name: "Model picks profit", color: "#3ccf8e", points: pts.map(c => ({ x: c.date, y: c.picks })) },
+                 { name: "SPY profit (same money, same days)", color: "#8b94a3", points: pts.map(c => ({ x: c.date, y: c.spy })) }], { gap: true });
+}
+
 function renderBt(bt, which) {
   BT = bt;
   if (!bt) {

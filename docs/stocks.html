@@ -4,10 +4,11 @@
 <body>
 <main class="wrap">
   <h1>S&amp;P 500 stocks</h1>
-  <div class="sub">Every stock the model ranks each day. Click a column to sort; click a stock for its page.
-    <input id="f" placeholder="Filter by ticker, name or sector" style="margin-left:12px;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:5px 9px;width:280px"></div>
+  <div class="sub">Every stock the model ranks each day. Click a column to sort; click a stock for its page. A green edge marks today's 10 picks.</div>
+  <div class="toolbar"><div class="filters" id="sectors"></div><input id="f" placeholder="Filter by ticker or name" autocomplete="off"></div>
+  <div class="count" id="count"></div>
   <table id="t"><thead><tr><th class="sort num">Rank</th><th class="sort">Stock</th><th class="sort">Sector</th><th class="sort num">Close</th>
-    <th class="sort num">1 week</th><th class="sort num">1 month</th><th class="sort num">6 months</th><th class="sort num">Score</th><th class="sort">Next earnings</th></tr></thead><tbody></tbody></table>
+    <th class="sort num">1 week</th><th class="sort num">1 month</th><th class="sort num">6 months</th><th class="sort num">Model score</th><th class="sort">Next earnings</th></tr></thead><tbody></tbody></table>
 </main>
 <script src="app.js"></script>
 <script>
@@ -15,14 +16,30 @@ shell("Stocks");
 (async () => {
   const st = await load("stocks.json"); demoBanner(st);
   const rows = Object.entries(st?.stocks || {}).sort((a, b) => (a[1].rank ?? 1e9) - (b[1].rank ?? 1e9));
-  $("#t tbody").innerHTML = rows.map(([t, s]) => `<tr data-q="${esc((t + " " + s.name + " " + s.sector).toLowerCase())}">
+  const scores = rows.map(r => r[1].score).filter(x => x != null && isFinite(x));
+  const lo = Math.min(...scores), hi = Math.max(...scores);
+  $("#t tbody").innerHTML = rows.map(([t, s]) => `<tr class="${s.rank && s.rank <= 10 ? "top10" : ""}" data-s="${esc(s.sector || "Other")}" data-q="${esc((t + " " + s.name).toLowerCase())}">
     <td class="num" data-v="${s.rank ?? 9999}">${s.rank ?? "—"}</td>
     <td data-v="${esc(t)}"><a class="tk" href="stock.html?t=${esc(t)}">${esc(t)}</a> <span class="nm">${esc(s.name)}</span></td>
     <td class="nm">${esc(s.sector)}</td><td class="num" data-v="${s.close}">$${num(s.close)}</td>
     ${["r1w", "r1m", "r6m"].map(k => `<td class="num ${cls(s[k])}" data-v="${s[k] ?? -9}">${pct(s[k], 1)}</td>`).join("")}
-    <td class="num" data-v="${s.score ?? -9}">${num(s.score)}</td><td class="nm" data-v="${s.next_earnings || "9"}">${s.next_earnings ? day(s.next_earnings) : "—"}</td></tr>`).join("");
+    <td class="num" data-v="${s.score ?? -9}">${num(s.score)}${meter(s.score, lo, hi, s.rank && s.rank <= 10 ? "var(--pos)" : "var(--accent)")}</td>
+    <td class="nm" data-v="${s.next_earnings || "9"}">${s.next_earnings ? day(s.next_earnings) : "—"}</td></tr>`).join("");
   sortable($("#t"));
-  $("#f").oninput = e => { const q = e.target.value.toLowerCase(); [...$("#t tbody").rows].forEach(r => r.style.display = r.dataset.q.includes(q) ? "" : "none"); };
+  const counts = {}; rows.forEach(([, s]) => counts[s.sector || "Other"] = (counts[s.sector || "Other"] || 0) + 1);
+  const secs = Object.keys(counts).sort();
+  $("#sectors").innerHTML = `<button data-s="" class="on">All<span>${rows.length}</span></button>` + secs.map(x => `<button data-s="${esc(x)}">${esc(x)}<span>${counts[x]}</span></button>`).join("");
+  let sector = "";
+  const apply = () => {
+    const q = $("#f").value.toLowerCase(); let n = 0;
+    [...$("#t tbody").rows].forEach(r => { const ok = (!sector || r.dataset.s === sector) && r.dataset.q.includes(q); r.style.display = ok ? "" : "none"; n += ok; });
+    $("#count").textContent = `Showing ${n} of ${rows.length} stocks`;
+  };
+  $("#sectors").onclick = e => { const b = e.target.closest("button"); if (!b) return; sector = b.dataset.s;
+    $("#sectors").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); b.scrollIntoView({ block: "nearest", inline: "nearest" }); apply(); };
+  $("#f").oninput = apply; apply();
+  // The sector row scrolls sideways: let the mouse wheel move it too.
+  $("#sectors").addEventListener("wheel", e => { const el = e.currentTarget; if (el.scrollWidth > el.clientWidth && Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); el.scrollLeft += e.deltaY; } }, { passive: false });
 })();
 </script>
 </body></html>

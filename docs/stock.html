@@ -3,8 +3,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"></head>
 <body>
 <main class="wrap">
-  <h1 id="title">Loading…</h1><div class="sub" id="meta"></div>
-  <div class="kv" id="kv"></div>
+  <div class="titlerow"><h1 id="title">Loading…</h1><span id="rank"></span></div><div class="sub" id="meta"></div>
+  <div class="boxes" id="kv"></div>
   <h2>Price chart</h2>
   <div class="panel" style="height:440px;padding:0"><div class="tradingview-widget-container" id="chart" style="height:100%"></div></div>
   <div class="grid2" style="margin-top:4px">
@@ -31,12 +31,19 @@ function tvWidget(el, file, cfg) {   // TradingView's free embeddable widgets (t
   else {
     $("#title").innerHTML = `<span class="tk">${esc(t)}</span> · ${esc(s.name)}`;
     $("#meta").textContent = [s.sector, s.industry].filter(Boolean).join(" · ") + ` · prices as of ${day(s.as_of)} close`;
-    const kv = [["Last close", "$" + num(s.close)], ["Market cap", s.market_cap_b ? "$" + s.market_cap_b.toLocaleString() + "B" : "—"],
-      ["Model rank today", s.rank ? `#${s.rank} of ${Object.keys(st.stocks).length}` : "—"], ["Next earnings", s.next_earnings ? day(s.next_earnings) : "—"],
-      ["1 week", pct(s.r1w)], ["1 month", pct(s.r1m)], ["3 months", pct(s.r3m)], ["6 months", pct(s.r6m)],
-      ["6-month high", "$" + num(s.hi6m)], ["6-month low", "$" + num(s.lo6m)], ["Volatility (20d, yearly)", pct(s.vol20, 0, false)],
-      ["Avg volume (20d)", s.avg_vol20 ? Math.round(s.avg_vol20).toLocaleString() : "—"]];
-    $("#kv").innerHTML = kv.map(([k, v]) => `<div><span>${k}</span><b class="${/^[+−-]/.test(v) && v.endsWith("%") ? cls(parseFloat(v)) : ""}">${v}</b></div>`).join("");
+    const n = Object.keys(st.stocks).length;
+    $("#rank").innerHTML = !s.rank ? "" : s.rank <= 10 ? `<a class="rank r1" href="index.html">Rank #${s.rank} today · in today's picks</a>`
+      : `<span class="rank ${s.rank <= 50 ? "r2" : "r3"}" title="Out of ${n} stocks ranked today">Rank #${s.rank} of ${n} today</span>`;
+    const row = (k, v, c = "") => `<div class="row"><span class="muted">${k}</span><b class="${c}">${v}</b></div>`;
+    const ret = (k, x) => row(k, pct(x), cls(x));
+    const pos = s.hi6m > s.lo6m ? (s.close - s.lo6m) / (s.hi6m - s.lo6m) * 100 : null;
+    $("#kv").innerHTML = `
+      <div class="box"><div class="bh">Price</div>${row("Last close", "$" + num(s.close))}${row("Market cap", s.market_cap_b ? "$" + s.market_cap_b.toLocaleString() + "B" : "—")}
+        ${pos == null ? "" : `<div class="range" title="Where the last close sits in its 6-month range"><i style="left:calc(${Math.max(0, Math.min(100, pos))}% - 1px)"></i></div>
+        <div class="range-l"><span>6-mo low $${num(s.lo6m)}</span><span>high $${num(s.hi6m)}</span></div>`}</div>
+      <div class="box"><div class="bh">Returns</div>${ret("1 week", s.r1w)}${ret("1 month", s.r1m)}${ret("3 months", s.r3m)}${ret("6 months", s.r6m)}</div>
+      <div class="box"><div class="bh">Model</div>${row("Rank today", s.rank ? `#${s.rank} of ${n}` : "—")}${row("Score", num(s.score))}${row("Next earnings", s.next_earnings ? day(s.next_earnings) : "—")}</div>
+      <div class="box"><div class="bh">Trading</div>${row("Volatility (20d, yearly)", pct(s.vol20, 0, false))}${row("Avg volume (20d)", s.avg_vol20 ? Math.round(s.avg_vol20).toLocaleString() : "—")}</div>`;
   }
   const ex = (s?.exchange || "").toUpperCase();
   const sym = (ex.includes("NASDAQ") ? "NASDAQ:" : ex.includes("NEW YORK") || ex.includes("NYSE") ? "NYSE:" : "") + t;

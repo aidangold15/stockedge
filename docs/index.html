@@ -3,12 +3,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"></head>
 <body>
 <main class="wrap">
-  <h1>Today's picks</h1>
+  <div class="titlerow"><h1>Today's picks</h1><span id="badge"></span></div>
   <div class="sub" id="when">Loading…</div>
-  <div id="warn"></div>
+  <div class="tiles" id="strip" style="grid-template-columns:repeat(5,1fr);margin-bottom:16px"></div>
   <table id="t"><thead><tr>
     <th class="num">#</th><th>Stock</th><th>Sector</th><th class="num">Expected vs SPY</th><th class="num">Confidence</th>
     <th>Main reasons</th><th>Earnings</th><th>Analysts</th></tr></thead><tbody></tbody></table>
+  <div class="legend">
+    <span><span class="tag t-mom">Momentum</span>6-month rise, skipping the last month</span>
+    <span><span class="tag t-hi">6-mo high</span>close to its 6-month high</span>
+    <span><span class="tag t-rev">Bounce</span>fell last week, may bounce</span>
+    <span><span class="tag t-vol">Volume</span>trading more than usual</span>
+    <span><span class="tag t-ern">Earnings</span>last report or one coming up</span>
+    <span>Hover a tag for the full reason.</span>
+  </div>
   <p class="note"><b>Expected vs SPY</b> is the model's estimate of how much the stock beats (or trails) SPY over the 5 trading days, from the open on the pick day to the close 5 days later.
   <b>Confidence</b> is the model's estimated chance the stock beats SPY. Both are calibrated on the last year of S&amp;P 500 results, so values near +0.3% and 52–55% are normal. Analyst trends are shown for context and are not in the score yet.</p>
 </main>
@@ -16,23 +24,39 @@
 <script>
 shell("Picks");
 (async () => {
-  const [d, bt] = await Promise.all([load("picks_latest.json"), load("backtest.json")]);
+  const [d, bt, r, hist] = await Promise.all([load("picks_latest.json"), load("backtest.json"), load("results.json"), load("picks_history.json")]);
   demoBanner(d, bt);
-  if (!d) { $("#when").textContent = "No picks yet. The first picks appear the morning after setup."; return; }
-  $("#when").innerHTML = `For <b>${day(d.pick_date)}</b> · bought at the open, graded at the close on <b>${day(d.exit_date)}</b> · uses prices through ${day(d.signal_date)}`;
   const v = bt?.summary?.verdict;
-  if (v && v !== "Working") $("#warn").innerHTML = `<div class="alert">Backtest verdict: <b>${esc(v)}</b>. These picks are an experiment being tracked in public, not a proven edge. <a href="results.html#backtest">See the backtest</a>.</div>`;
+  if (v) $("#badge").innerHTML = `<a href="results.html#backtest" class="verdict v-${esc(v.split(" ")[0])}" title="Result of replaying the model on past data. Verdict: ${esc(v)}">Backtest: ${esc(v === "Promising" ? "early hint" : v)}</a>`
+    + (v !== "Working" ? ` <span class="vnote">An experiment tracked in public, not a proven edge.</span>` : "");
+  if (!d) { $("#when").textContent = "No picks yet. The first picks appear the morning after setup."; ["#strip", "#t", ".legend"].forEach(x => $(x).remove()); return; }
+  $("#when").innerHTML = `Bought at the open on <b>${day(d.pick_date)}</b>, graded at the close on <b>${day(d.exit_date)}</b> · uses prices through ${day(d.signal_date)}`;
+
+  const s = r?.summary, pending = (hist || []).filter(p => p.status !== "graded");
+  const pendDays = new Set(pending.map(p => p.pick_date)).size;
+  const tile = (k, v, sub, c = "") => `<div class="tile"><div class="k">${k}</div><div class="v ${c}">${v}</div><div class="s">${sub}</div></div>`;
+  $("#strip").innerHTML = [
+    tile("Pick day", sday(d.pick_date), `graded ${sday(d.exit_date)} at the close`),
+    s?.n_picks ? tile("Live win rate vs SPY", pct(s.win_rate, 1, false), `${s.n_picks.toLocaleString()} graded picks · 50% = coin flip`, s.win_rate > .5 ? "pos" : "neg")
+               : tile("Live win rate vs SPY", "—", "first grades 5 trading days after launch", "muted"),
+    s?.n_picks ? tile("Live avg vs SPY", pct(s.avg_excess), `per pick · verdict: ${esc(s.verdict)}`, cls(s.avg_excess))
+               : tile("Live avg vs SPY", "—", "no graded picks yet", "muted"),
+    tile("Waiting to be graded", pending.length.toLocaleString(), `picks from ${pendDays} day${pendDays === 1 ? "" : "s"}`),
+    bt?.summary ? tile("Backtest avg vs SPY", pct(bt.summary.avg_excess), `per pick after costs · t = ${num(bt.summary.t_stat)}`, cls(bt.summary.avg_excess))
+                : tile("Backtest avg vs SPY", "—", "not run yet", "muted"),
+  ].join("");
+
   $("#t tbody").innerHTML = d.picks.map(p => {
-    const e = p.earnings && p.earnings[0] ? `${day(p.earnings[0])}${p.earnings[1] ? " · " + ({ bmo: "before open", amc: "after close" }[p.earnings[1]] || p.earnings[1]) : ""}` : "—";
+    const e = p.earnings && p.earnings[0] ? `<span class="tag t-ern" style="cursor:default">${sday(p.earnings[0])}${p.earnings[1] ? " · " + ({ bmo: "before open", amc: "after close" }[p.earnings[1]] || esc(p.earnings[1])) : ""}</span>` : '<span class="muted">—</span>';
     const a = p.analysts ? `${p.analysts.buy} buy · ${p.analysts.hold} hold · ${p.analysts.sell} sell<br><span class="${cls(p.analysts.net_change)}">${p.analysts.net_change > 0 ? "+" : ""}${p.analysts.net_change} net vs last month</span>` : "—";
-    const conf = p.confidence == null ? "—" : `${(p.confidence * 100).toFixed(0)}%<span class="bar"><i style="width:${Math.max(0, Math.min(100, (p.confidence - .45) / .15 * 100))}%"></i></span>`;
-    return `<tr><td class="num">${p.rank}</td>
-      <td><a class="tk" href="stock.html?t=${esc(p.ticker)}">${esc(p.ticker)}</a><div class="nm">${esc(p.name)}</div></td>
-      <td class="nm">${esc(p.sector)}</td>
-      <td class="num ${cls(p.expected_excess)}">${pct(p.expected_excess)}</td>
-      <td class="num">${conf}</td>
-      <td>${p.reasons.map(r => `<span class="chip ${/Earnings/.test(r) ? "e" : ""}">${esc(r)}</span>`).join("<br>")}</td>
-      <td class="nm">${e}</td><td class="nm">${a}</td></tr>`;
+    const conf = p.confidence == null ? "—" : `${(p.confidence * 100).toFixed(0)}%${meter(p.confidence, .45, .60)}`;
+    return `<tr><td class="num mid">${p.rank}</td>
+      <td class="mid"><a class="tk" href="stock.html?t=${esc(p.ticker)}">${esc(p.ticker)}</a><div class="nm">${esc(p.name)}</div></td>
+      <td class="nm mid">${esc(p.sector)}</td>
+      <td class="num mid ${cls(p.expected_excess)}">${pct(p.expected_excess)}${meter(p.expected_excess, 0, .006, "var(--pos)")}</td>
+      <td class="num mid">${conf}</td>
+      <td class="mid">${p.reasons.map(reasonTag).join("")}</td>
+      <td class="nm mid">${e}</td><td class="nm mid">${a}</td></tr>`;
   }).join("");
 })();
 </script>
