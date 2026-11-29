@@ -24,6 +24,8 @@ def refresh(log=print):
         if len(cur) >= 480:
             CURRENT.write_text(json.dumps(cur))
             log(f"universe: {len(cur)} current members from Wikipedia")
+        else:
+            log(f"universe: Wikipedia parse found only {len(cur)} members; using latest snapshot")
     except Exception as e:  # fall back to the latest history snapshot
         log(f"universe: Wikipedia failed ({e}); using latest snapshot")
 
@@ -50,7 +52,7 @@ def parse_wikitext(text):
         lines = [l for l in row.strip().split("\n") if l.startswith("|") and not l.startswith("|-")]
         cells = []
         for l in lines:
-            cells += [c for c in l[1:].split("||")]
+            cells += [c for c in l.lstrip("|").split("||")]
         cells = [_plain(c.split("|", 1)[1] if re.match(r"^\s*\w+=", c) and "|" in c else c) for c in cells]
         if len(cells) < 3:
             continue
