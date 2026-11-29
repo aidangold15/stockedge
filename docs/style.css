@@ -128,3 +128,4 @@ tr.top10 td:first-child{box-shadow:inset 3px 0 0 var(--pos)}
 .range{position:relative;height:6px;background:var(--line);margin:10px 0 4px}
 .range i{position:absolute;top:-4px;width:2px;height:14px;background:var(--text)}
 .range-l{display:flex;justify-content:space-between;font:11px var(--mono);color:var(--muted)}
+.boxes:empty{display:none}
