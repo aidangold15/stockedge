@@ -8,12 +8,13 @@ on:
 
 permissions:
   contents: write
+  actions: write
 concurrency: tiingo
 
 jobs:
   download:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
       - name: Stop if the 10-year backtest is already published
@@ -51,4 +52,12 @@ jobs:
             git add docs/data/backtest_10y.json
             git commit -m "10-year backtest results $(date -u +%F)"
             git pull --rebase -q && git push
+          fi
+      - name: Keep going (re-start this workflow until the download is complete)
+        if: steps.chk.outputs.done == '0' && success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(cat data_cache/tiingo_done.txt 2>/dev/null)" != "1" ]; then
+            gh workflow run tiingo.yml -R ${{ github.repository }} --ref main
           fi
