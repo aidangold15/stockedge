@@ -23,7 +23,7 @@ def load_real(log=print):
     data_massive.update_prices(tickers, log=log)
     open_, close, vol = data_massive.load_adjusted()
     earn = data_edgar.load()
-    if len(earn) < 400:
+    if len(earn) < 400:  # SEC usually blocks GitHub's servers; the committed file (data_static/) is the main source
         try:
             earn = data_edgar.refresh(tickers - {C.BENCH}, log)
         except Exception as e:
@@ -64,20 +64,22 @@ def run(open_, close, vol, members, earn, log=print):
     date_pos = {d: i for i, d in enumerate(dates)}
     exit_of = dict(zip(close.index[:-H], close.index[H:]))
 
-    picks, cal_hist = [], []
+    picks = []
     universe_avg = []
     factor_rows = {k: [] for k in list(C.FACTORS) + ["score"]}
+    arrs = {d: (by_date[d]["score"].values, by_date[d]["excess"].values) for d in dates}
+    cal = None
     for d in dates:
         g = by_date[d].dropna(subset=["excess"])
         if len(g) < 300:
             continue
         i = date_pos[d]
-        # calibration from days whose results were known at d (signal day <= d - 5 trading days)
-        known = [x for x in dates[max(0, i - H - CAL_WINDOW):max(0, i - H + 1)]]
-        cal = None
-        if len(known) >= CAL_MIN_DAYS:
-            hist = pd.concat([by_date[x][["score", "excess"]] for x in known])
-            cal = M.fit_calibration(hist["score"], hist["excess"])
+        # calibration from days whose results were known at d (signal day <= d - 5 trading days); refit weekly
+        if i % H == 0 or cal is None:
+            known = dates[max(0, i - H - CAL_WINDOW):max(0, i - H + 1)]
+            if len(known) >= CAL_MIN_DAYS:
+                xs = np.concatenate([arrs[x][0] for x in known]); ys = np.concatenate([arrs[x][1] for x in known])
+                cal = M.fit_calibration(xs, ys)
         top = M.pick_top(g)
         exp, conf = M.apply_calibration(cal, top["score"])
         for (t, r), e, c in zip(top.iterrows(), exp, conf):
@@ -167,6 +169,25 @@ def _sleeve_daily(P, open_, close):
     return {"days": int(len(s)), "avg_daily_excess": float(s.mean()), "annualized_excess": float(s.mean() * 252),
             "t_stat": float(s.mean() / (s.std() / np.sqrt(len(s)))), "info_ratio": float(ir),
             "max_relative_drawdown": float((rel / rel.cummax() - 1).min())}
+
+
+def run_tiingo(out_path, log=print):
+    """10-year backtest on Tiingo prices (adjusted for splits and dividends)."""
+    from . import data_tiingo, data_edgar, universe
+    open_, close, vol = data_tiingo.load_adjusted()
+    close = close[close.index >= "2015-06-01"]; open_ = open_.reindex(close.index); vol = vol.reindex(close.index)
+    members = universe.membership_mask(close.index, close.columns)
+    earn = data_edgar.load()
+    log(f"10y: {close.shape[1]} stocks, {len(close)} days, earnings dates for {len(earn)} stocks")
+    out, P = run(open_, close, vol, members, earn, log)
+    out["synthetic"] = False
+    out["assumptions"]["prices"] = "Tiingo, adjusted for splits and dividends (stocks and SPY alike)"
+    out["earnings_coverage"] = len(earn)
+    out_path.write_text(json.dumps(out, indent=1, default=str))
+    s = out["summary"]
+    log(f"10Y BACKTEST {out['period'][0]} to {out['period'][1]}: {s['n_picks']} picks, win {s['win_rate']:.1%}, "
+        f"avg excess {s['avg_excess']:+.2%}, t={s['t_stat']:.2f} -> {s['verdict']}")
+    return out
 
 
 def main():

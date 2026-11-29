@@ -45,4 +45,4 @@ jobs:
           git config user.email "stockedge-bot@users.noreply.github.com"
           git add docs/data/backtest.json
           git diff --cached --quiet || git commit -m "Backtest results $(date -u +%F)"
-          git push
+          git pull --rebase -q && git push

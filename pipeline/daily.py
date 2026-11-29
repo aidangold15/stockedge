@@ -8,7 +8,7 @@ Run:  python -m pipeline.daily              (real data)
       python -m pipeline.daily --synthetic  (fake data, to test the site)
 """
 import argparse, json
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timezone, timedelta
 import numpy as np
 import pandas as pd
 from . import config as C, model as M, stats as S
@@ -107,12 +107,10 @@ def main():
         tickers = universe.all_tickers_since(start) | set(cur) | {C.BENCH}
         data_massive.update_prices(tickers)
         open_, close, vol = data_massive.load_adjusted()
+        recent = F.earnings_calendar(today - timedelta(days=30), today)
+        data_edgar.add_dates({t: [d] for t, (d, _) in recent.items()})
         earn = data_edgar.load()
-        if len(earn) < 400 or today.weekday() == 0:   # refresh EDGAR weekly (Mondays)
-            try:
-                earn = data_edgar.refresh(set(cur), print)
-            except Exception as e:
-                print(f"edgar failed: {e}")
+        print(f"earnings dates for {len(earn)} stocks")
         members = universe.membership_mask(close.index, close.columns)
         # today's picks use today's membership list for the latest row
         members.iloc[-1] = members.columns.isin(list(cur))

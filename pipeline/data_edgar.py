@@ -38,5 +38,22 @@ def refresh(tickers, log=print):
     return out
 
 
+STATIC = C.ROOT / "data_static" / "earnings_dates.json"   # public-domain SEC dates, committed to the repo
+
+
 def load():
-    return json.loads(OUT.read_text()) if OUT.exists() else {}
+    """Merge the committed SEC file with anything newer in the cache (e.g. recent dates from Finnhub)."""
+    out = {}
+    for f in (STATIC, OUT):
+        if f.exists():
+            for t, ds in json.loads(f.read_text()).items():
+                out[t] = sorted(set(out.get(t, [])) | set(ds))
+    return out
+
+
+def add_dates(new):
+    """Append recent earnings dates (from Finnhub's calendar) to the cache file."""
+    cur = json.loads(OUT.read_text()) if OUT.exists() else {}
+    for t, ds in new.items():
+        cur[t] = sorted(set(cur.get(t, [])) | set(ds))
+    OUT.write_text(json.dumps(cur))

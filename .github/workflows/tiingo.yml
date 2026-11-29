@@ -1,0 +1,54 @@
+name: 10-year download and backtest
+# Every hour: download the next ~45 stock histories from Tiingo (free plan allows 50/hour).
+# When every stock is in, runs the 10-year backtest once and publishes docs/data/backtest_10y.json.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+concurrency: tiingo
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stop if the 10-year backtest is already published
+        id: chk
+        run: test -f docs/data/backtest_10y.json && echo "done=1" >> $GITHUB_OUTPUT || echo "done=0" >> $GITHUB_OUTPUT
+      - uses: actions/setup-python@v5
+        if: steps.chk.outputs.done == '0'
+        with: { python-version: "3.12", cache: pip }
+      - if: steps.chk.outputs.done == '0'
+        run: pip install -r requirements.txt
+      - name: Restore downloaded data
+        if: steps.chk.outputs.done == '0'
+        uses: actions/cache/restore@v4
+        with:
+          path: data_cache
+          key: tiingo-${{ github.run_id }}
+          restore-keys: tiingo-
+      - name: Download next batch (and run the backtest when complete)
+        if: steps.chk.outputs.done == '0'
+        env:
+          TIINGO_API_KEY: ${{ secrets.TIINGO_API_KEY }}
+        run: set -o pipefail; python -m pipeline.tiingo_job | tee tiingo_log.txt
+      - name: Save downloaded data
+        if: always() && steps.chk.outputs.done == '0'
+        uses: actions/cache/save@v4
+        with:
+          path: data_cache
+          key: tiingo-${{ github.run_id }}
+      - name: Publish 10-year results
+        if: steps.chk.outputs.done == '0'
+        run: |
+          if [ -f docs/data/backtest_10y.json ]; then
+            git config user.name "stockedge-bot"
+            git config user.email "stockedge-bot@users.noreply.github.com"
+            git add docs/data/backtest_10y.json
+            git commit -m "10-year backtest results $(date -u +%F)"
+            git pull --rebase -q && git push
+          fi
