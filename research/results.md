@@ -2,7 +2,7 @@
 Rules: see plan.md. Derived statistics only.
 
 ## Data check
-_Run 2026-11-29 08:24 UTC_
+_Run 2026-11-29 08:25 UTC_
 
 | | Stocks |
 |---|---|
@@ -13,4 +13,4 @@ _Run 2026-11-29 08:24 UTC_
 | Tiingo has no data (could not be downloaded) | 0 (0 of them left the index) |
 | Not downloaded yet | 709 |
 
-Share of all member-days (each stock, each day it was in the S&P 500, 2016 on) that have a price: **100.0%**. Missing days usually mean a stock that left the index was not in Tiingo, or its ticker was later reused by another company.
+Share of all member-days (each stock, each day it was in the S&P 500, 2016 on) that have a price: **7.7%**. Missing days usually mean a stock that left the index was not in Tiingo, or its ticker was later reused by another company.
