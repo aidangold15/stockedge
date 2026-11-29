@@ -36,8 +36,10 @@ shell("Stocks");
     $("#count").textContent = `Showing ${n} of ${rows.length} stocks`;
   };
   $("#sectors").onclick = e => { const b = e.target.closest("button"); if (!b) return; sector = b.dataset.s;
-    $("#sectors").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); apply(); };
+    $("#sectors").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); b.scrollIntoView({ block: "nearest", inline: "nearest" }); apply(); };
   $("#f").oninput = apply; apply();
+  // The sector row scrolls sideways: let the mouse wheel move it too.
+  $("#sectors").addEventListener("wheel", e => { const el = e.currentTarget; if (el.scrollWidth > el.clientWidth && Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); el.scrollLeft += e.deltaY; } }, { passive: false });
 })();
 </script>
 </body></html>

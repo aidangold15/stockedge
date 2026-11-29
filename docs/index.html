@@ -27,7 +27,7 @@ shell("Picks");
   const [d, bt, r, hist] = await Promise.all([load("picks_latest.json"), load("backtest.json"), load("results.json"), load("picks_history.json")]);
   demoBanner(d, bt);
   const v = bt?.summary?.verdict;
-  if (v) $("#badge").innerHTML = `<a href="results.html#backtest" class="verdict v-${esc(v.split(" ")[0])}" title="Result of replaying the model on past data">Backtest: ${esc(v)}</a>`
+  if (v) $("#badge").innerHTML = `<a href="results.html#backtest" class="verdict v-${esc(v.split(" ")[0])}" title="Result of replaying the model on past data. Verdict: ${esc(v)}">Backtest: ${esc(v === "Promising" ? "early hint" : v)}</a>`
     + (v !== "Working" ? ` <span class="vnote">An experiment tracked in public, not a proven edge.</span>` : "");
   if (!d) { $("#when").textContent = "No picks yet. The first picks appear the morning after setup."; $("#strip").remove(); return; }
   $("#when").innerHTML = `Bought at the open on <b>${day(d.pick_date)}</b>, graded at the close on <b>${day(d.exit_date)}</b> · uses prices through ${day(d.signal_date)}`;
