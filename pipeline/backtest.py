@@ -88,9 +88,10 @@ def run(open_, close, vol, members, earn, log=print):
                           "ret_gross": r["ret"], "spy_ret": r["spy_ret"], "excess": r["excess"] - C.COST_ROUND_TRIP,
                           "excess_gross": r["excess"]})
         universe_avg.append({"signal_date": d, "excess": g["excess"].mean()})
+        ex_g = g["excess"].values
         for k in factor_rows:   # each factor on its own: top-10 by that factor alone
             col = "score" if k == "score" else "z_" + k
-            factor_rows[k].append(g.nlargest(C.N_PICKS, col)["excess"].mean())
+            factor_rows[k].append(_top_mean(g[col].values, ex_g, C.N_PICKS))
 
     P = pd.DataFrame(picks)
     U = pd.DataFrame(universe_avg)
@@ -142,6 +143,15 @@ def run(open_, close, vol, members, earn, log=print):
         "curve": S.paper_curve(P),
     }
     return out, P
+
+
+def _top_mean(v, ex, n):
+    """Mean of ex over the n largest v (NaNs skipped; ties keep the earlier row) -- same result as DataFrame.nlargest, much faster."""
+    ok = np.flatnonzero(~np.isnan(v))
+    if len(ok) == 0:
+        return np.nan
+    top = ok[np.argsort(-v[ok], kind="stable")[:n]]
+    return ex[top].mean()
 
 
 def _sleeve_daily(P, open_, close):

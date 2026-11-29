@@ -109,7 +109,10 @@ def fit_calibration(x, y_excess):
         p = 1 / (1 + np.exp(-X @ w))
         g = X.T @ (yb - p)
         Hm = (X * (p * (1 - p))[:, None]).T @ X + 1e-6 * np.eye(2)
-        w += np.linalg.solve(Hm, g)
+        step = np.linalg.solve(Hm, g)
+        w += step
+        if np.abs(step).max() < 1e-12:   # converged: further rounds change nothing
+            break
     return {"a": float(a), "b": float(b), "l0": float(w[0]), "l1": float(w[1]), "n": int(len(x))}
 
 

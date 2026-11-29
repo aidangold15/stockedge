@@ -5,6 +5,7 @@ Today:   Wikipedia's 'List of S&P 500 companies' via the official MediaWiki API 
 Using point-in-time membership stops the backtest from only testing today's survivors.
 """
 import io, json, re
+import numpy as np
 import pandas as pd
 import requests
 from . import config as C
@@ -81,13 +82,12 @@ def membership_mask(index, columns):
     """Boolean table date x ticker: True if the ticker was an S&P 500 member that day."""
     snaps = snapshots()
     dates = [s[0] for s in snaps]
-    mask = pd.DataFrame(False, index=index, columns=columns)
+    cols = list(columns)
     pos = pd.Index(dates).searchsorted(index, side="right") - 1
-    for i, d in enumerate(index):
-        if pos[i] >= 0:
-            members = snaps[pos[i]][1]
-            mask.loc[d, mask.columns.intersection(list(members))] = True
-    return mask
+    rows = np.zeros((len(snaps) + 1, len(cols)), dtype=bool)   # one row per snapshot (+ an all-False row)
+    for k, (_, members) in enumerate(snaps):
+        rows[k] = [c in members for c in cols]
+    return pd.DataFrame(rows[np.where(pos >= 0, pos, len(snaps))], index=index, columns=columns)
 
 
 def all_tickers_since(start):

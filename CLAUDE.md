@@ -3,31 +3,57 @@
 Owner: Aidan. He is not a programmer: explain plainly, keep updates short, and do the work rather than handing him steps.
 
 ## What this is
-A public site (GitHub Pages, `docs/` folder → aidangold15.github.io/stockedge) that makes 10 daily S&P 500 picks expected to beat SPY over 5 trading days, and grades every pick honestly against SPY.
+A public site (GitHub Pages, `docs/` folder → aidangold15.github.io/stockedge) that tracks S&P 500 stocks against SPY and grades itself honestly.
 **Paper tracking only.** Never connect to a brokerage or place trades. Keep "Not financial advice · for tracking and education only" visible on every page.
 
+## Direction (decided Nov 29, 2026)
+- **Main feature = long-term outlook (6–12 months).** Every S&P 500 stock gets a rating vs SPY: Strong (top 20%) / Positive (next 20%) / Neutral (middle 40%) / Weak (bottom 20%), with its main reasons. Updated monthly (weekly only if testing shows it helps). This becomes the home page.
+- Ratings are **relative to other S&P 500 stocks**, not a prediction that a stock goes up. Say so on the site.
+- **No buy/hold/sell wording anywhere.** Use "outlook vs SPY".
+- The 5-day picks keep running unchanged, moved to an "Experimental" tab labelled "Experimental — short-term test, not for trading".
+- News headlines stay on stock pages but are **never** in any score.
+- **Strict:** a signal goes into the long-term model only if the 10-year test proves it (rules below). If none passes, the home page shows no ratings and says "No signal has passed the test yet". The Experimental tab keeps running either way.
+- Price-only signals for now (12-month momentum skipping the last month, low volatility, closeness to 52-week high). Company financials are on hold: Aidan said skip them, and don't work around the SEC block.
+- Grading: each month's ratings are graded after 6 and 12 months vs SPY (do Strong beat SPY, do Weak trail it?). Verdict "Too early" until enough independent periods; the backtest is the main evidence until then.
+
+## Research rules (so we don't fool ourselves) — full detail in `research/plan.md`
+- Data: 10-year Tiingo prices in the Actions cache, including stocks that left the S&P 500. Report how many couldn't be downloaded.
+- Time split by when returns are earned: design ≤ 2021, validation 2022–2023, final holdout 2024 on — looked at **once**, adopted variants only (`research/holdout_done.json` locks it).
+- Max ~10 variants, fixed in `research/plan.md` before results; every run logged in `research/log.md`, failures included.
+- Adopt only if Strong beats SPY **and** the equal-weight S&P basket on validation with overlap-adjusted t ≥ 2, then holds up on the holdout. Always state the number of truly independent periods.
+- Include 0.10% cost per entry/exit of Strong; report turnover and the worst stretch behind SPY (max drawdown).
+- Momentum already looked good in the 2025–26 short backtest, which overlaps the holdout: say its holdout result is not fully independent.
+- Output is derived statistics only (`research/results.md`), never raw prices.
+
 ## How it runs (GitHub Actions)
-- `daily.yml`: weekdays 10:40 UTC. Downloads yesterday's prices (Massive), grades picks whose 5 days are up, makes today's picks, commits `docs/data/*.json`.
-- `backtest.yml`: manual. Short backtest (~1.5 years of Massive data) → `docs/data/backtest.json`.
-- `tiingo.yml`: hourly. Downloads 10 years of prices from Tiingo (free: 50 requests/hour), then runs the 10-year backtest once → `docs/data/backtest_10y.json`.
-- Secrets: `MASSIVE_API_KEY`, `FINNHUB_API_KEY`, `TIINGO_API_KEY`. Variable: `SEC_USER_AGENT`.
+- `daily.yml`: weekdays 10:40 UTC. Downloads yesterday's prices (Massive), grades 5-day picks whose 5 days are up, makes today's picks, commits `docs/data/*.json`.
+- `backtest.yml`: manual. Short 5-day backtest (~1.5 years of Massive data) → `docs/data/backtest.json`.
+- `tiingo.yml`: hourly. Downloads 10 years of prices from Tiingo (free: 50 requests/hour), then runs the 10-year 5-day backtest once → `docs/data/backtest_10y.json`.
+- `research.yml`: manual. Long-term research: `datacheck` (coverage), `research` (design + validation), `holdout` (once; type HOLDOUT to confirm) → `research/results.md`, `research/log.md`.
+- Secrets: `MASSIVE_API_KEY`, `FINNHUB_API_KEY`, `TIINGO_API_KEY` (Aidan signed up for Tiingo himself). Variable: `SEC_USER_AGENT`.
+- Manual workflows only appear in the Actions tab once their file is on `main`.
 
 ## Code map
-- `pipeline/model.py`: signals, score, calibration (expected return and confidence), reasons text.
-- `pipeline/backtest.py`: walk-forward backtest with overlap-aware stats.
-- `pipeline/daily.py`: live picks and grading. `pipeline/stats.py`: Newey-West t-stat and verdict rules.
+- `pipeline/research.py`: long-term signals, overlapping-portfolio test, reports. `python -m pipeline.research --mode research --synthetic [--edge 3]` tests it on fake prices (with `--edge` a real momentum effect is planted and should be found; without it nothing should pass).
+- `pipeline/model.py`: 5-day signals, score, calibration (expected return and confidence), reasons text.
+- `pipeline/backtest.py`: 5-day walk-forward backtest with overlap-aware stats.
+- `pipeline/daily.py`: live 5-day picks and grading. `pipeline/stats.py`: Newey-West t-stat and verdict rules.
 - `pipeline/data_*.py`: data sources. `pipeline/universe.py`: S&P membership (history: fja05680/sp500; current: Wikipedia).
-- `docs/`: plain HTML/CSS/JS site, no frameworks. Dark, flat, data-dense, desktop-first.
+- `docs/`: plain HTML/CSS/JS site, no frameworks. Dark, flat, sharp-cornered, data-dense, desktop-first.
 
 ## Rules we agreed on
 - Free data only; never sign up for or pay for anything without asking Aidan. Don't scrape sites whose terms ban it (Yahoo is out).
-- Raw price data is "personal/internal use": keep it in the Actions cache (`data_cache/`, gitignored), never commit or publish it. Publishing our own picks and % returns is fine.
-- Signal weights come from published research, not from fitting this data. Don't re-tune weights based on backtest results unless the change is re-tested on data it wasn't tuned on (e.g. the 10-year test).
-- Verdict: "Too early" under 12 independent weeks; "Working" if t ≥ 2; "Promising" if t ≥ 1; otherwise "Not beating SPY". Always use the overlap-adjusted stats.
+- Raw price data is "personal/internal use": keep it in the Actions cache (`data_cache/`, gitignored), never commit or publish it. Publishing our own ratings, picks and % returns is fine.
+- Signal weights come from published research, not from fitting this data. Don't re-tune based on backtest results unless re-tested on data it wasn't tuned on.
+- 5-day verdict: "Too early" under 12 independent weeks; "Working" if t ≥ 2; "Promising" if t ≥ 1; otherwise "Not beating SPY". Always use the overlap-adjusted stats.
 - SEC EDGAR blocks GitHub's servers, so the backtests have no earnings-date signals; live picks get earnings dates from Finnhub.
 - Test site changes locally before pushing: `python -m pipeline.demo` makes fake data (DEMO banner), then serve `docs/`. Delete the demo JSON before committing; real data comes from the workflows.
+- Don't change the live site for the long-term outlook until Aidan has seen the research results.
+- Speed changes to the backtest must give identical results (checked on fake 10-year data before pushing).
 
 ## Status (Nov 29, 2026)
-- Short backtest: "Promising" (+0.38% per pick vs SPY after costs, t = 1.41, win rate 50.5%). Only 6-month momentum clearly worked.
-- Daily picks: live from Mon Nov 30, 2026.
-- 10-year test: downloading; result expected about Nov 30 – Dec 1.
+- Short 5-day backtest: "Promising" (+0.38% per pick vs SPY after costs, t = 1.41, win rate 50.5%). Only 6-month momentum clearly worked.
+- 5-day picks: live from Mon Nov 30, 2026.
+- 10-year Tiingo download: finishing about Mon Nov 30 – Dec 1. Then: run `research.yml` → datacheck, then research; show Aidan the results before any site change.
+- Long-term research code and plan are ready and tested on fake data; no real results yet.
+- 5-day backtest code made ~3x faster (identical results).

@@ -1,0 +1,79 @@
+# Long-term outlook research plan (written before looking at any results)
+
+Written Nov 29, 2026, before the 10-year data finished downloading. Nothing below may be changed after results are seen,
+except by adding a new, logged variant (max 10 in total). Every run is recorded in `log.md`, failures included.
+
+## Question
+Can price-only signals rank S&P 500 stocks so that the top 20% ("Strong") beat SPY **and** an equal-weight S&P 500
+basket over the next 6–12 months, on data the signal was not designed on?
+
+## Data
+- Tiingo daily prices, adjusted for splits and dividends (stocks and SPY alike), from June 2015.
+- S&P 500 membership on each date from fja05680/sp500, including stocks that later left the index (no survivorship bias).
+- How many past and present members could not be downloaded is reported in `results.md` ("Data check").
+- Only derived statistics are published. Raw prices stay in the private Actions cache.
+
+## Time split (by the month the return is earned, so no return from a later period leaks into an earlier one)
+| Period | Returns earned in | Use |
+|---|---|---|
+| Design | first available month (~Jul 2016) – Dec 2021 | look at freely |
+| Validation | Jan 2022 – Dec 2023 | adoption decision |
+| Final holdout | Jan 2024 – latest | looked at **once**, only for adopted variants |
+
+Signals need 12 months of history, so the first rating date is about June 2016.
+
+## Signals (price only; company financials are out of scope for now)
+- **12-month momentum, skipping the last month**: return from 12 months ago to 1 month ago.
+- **Low volatility**: lower daily-return volatility over the last 12 months ranks higher.
+- **Closeness to 52-week high**: last close divided by the highest close of the last 12 months.
+- **Combined**: average of the three percentile ranks.
+Signals use prices up to the day **before** each rating date.
+
+## Ratings
+At each rating date, rank all current S&P 500 members on the signal:
+Strong = top 20%, Positive = next 20%, Neutral = middle 40%, Weak = bottom 20%.
+Ratings are relative to other S&P 500 stocks. They are not a prediction that a stock will go up.
+
+## How a variant is tested
+- At each rating date a new "Strong" group is formed, equal-weighted, and held for the holding period (6 or 12 months).
+  The test portfolio holds all groups still inside their holding period in equal shares (standard overlapping-portfolio method).
+  Stocks that leave the index are kept until their group's holding period ends; a stock whose prices stop
+  (acquired, delisted) is dropped from that point and its group is re-weighted.
+- Trading cost: 0.10% on every change of weight, i.e. each time a stock enters or leaves the portfolio.
+- Benchmarks: SPY, and an equal-weight basket of all S&P 500 members (rebalanced each period, no cost).
+- The same is done for "Weak" (bottom 20%) to check that Weak trails SPY.
+- Statistics are on the portfolio's return per period (month, or week for the weekly variant) minus the benchmark.
+  These returns do not overlap; t-stats still use Newey-West errors (automatic lag, floor(4·(T/100)^(2/9))) for any leftover correlation.
+  Results also state the number of fully independent holding periods (periods ÷ holding length), which is small.
+- Also reported: win rate (share of periods beating SPY), worst stretch behind SPY (max drawdown of value relative to SPY),
+  and turnover (how often stocks enter/leave Strong and how often ratings change).
+
+## Variants (fixed in advance; at most 10)
+| # | Signal | Holding | Ratings updated |
+|---|---|---|---|
+| V1 | 12-month momentum | 12 months | monthly |
+| V2 | 12-month momentum | 6 months | monthly |
+| V3 | Low volatility | 12 months | monthly |
+| V4 | Low volatility | 6 months | monthly |
+| V5 | Closeness to 52-week high | 12 months | monthly |
+| V6 | Closeness to 52-week high | 6 months | monthly |
+| V7 | Combined | 12 months | monthly |
+| V8 | Combined | 6 months | monthly |
+| V9 | 12-month momentum | 6 months (26 weeks) | weekly |
+| V10 | spare — only if a clearly justified follow-up is needed, and logged with the reason before it is run |
+
+## Adoption rule (fixed in advance)
+A variant is adopted only if, on **validation**:
+1. Strong beats SPY on average with t ≥ 2, **and**
+2. Strong beats the equal-weight S&P basket on average with t ≥ 2.
+
+Then, on the **holdout** (run once, adopted variants only), it "holds up" if Strong beats both SPY and the equal-weight
+basket on average, with t ≥ 1 vs SPY. If none holds up, the site shows no ratings: "No signal has passed the test yet".
+
+## Known caveats
+- Momentum already looked good in the 2025–26 short backtest, which overlaps the 2024–2026 holdout, so the momentum
+  holdout result is not fully independent evidence.
+- Validation is only 24 months (2 fully independent 12-month periods). Passing t ≥ 2 there needs a large, steady effect.
+- Testing up to 10 variants raises the chance that one passes by luck; the holdout is the guard against that.
+- Some stocks that left the index (often after collapses) may be missing from Tiingo, which can flatter results; the
+  data check reports how many.
