@@ -242,9 +242,10 @@ def data_check(log=print):
     missing = [t for t in stocks if t in st.get("missing", [])]
     pending = [t for t in stocks if t not in have and t not in missing]
     former = [t for t in stocks if t not in cur]
-    close, members = load_real(log)
-    m = members[members.index >= "2016-01-01"].drop(columns=[C.BENCH], errors="ignore")
-    priced = close.reindex(index=m.index, columns=m.columns).notna()
+    close, _ = load_real(log)
+    days = close.index[close.index >= "2016-01-01"]
+    m = universe.membership_mask(days, stocks)          # every past and present member, downloaded or not
+    priced = close.reindex(index=days, columns=stocks).notna()
     member_days = int(m.values.sum()); covered = int((m & priced).values.sum())
     lines = ["## Data check", f"_Run {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC_", "",
              "| | Stocks |", "|---|---|",
