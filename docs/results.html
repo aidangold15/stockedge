@@ -5,7 +5,7 @@
 <main class="wrap">
   <h1>Results</h1>
   <div class="sub">Every pick is graded automatically after 5 trading days: did it beat SPY over the same days? Nothing is deleted or re-picked.</div>
-  <div class="tabs"><button data-tab="live" class="on">Live picks</button><button data-tab="backtest">Backtest (simulated)</button></div>
+  <div class="tabs" id="mainTabs"><button data-tab="live" class="on">Live picks</button><button data-tab="backtest">Backtest (simulated)</button></div>
 
   <section id="live">
     <h2>Live track record</h2><div id="liveTiles"></div>
@@ -17,8 +17,9 @@
   </section>
 
   <section id="backtest" style="display:none">
+    <div class="tabs" id="btPick" style="margin-top:14px"></div>
     <h2>Backtest: the same model replayed day by day on past data <span class="muted" id="btPeriod"></span></h2>
-    <div class="note">Simulated, using only data available each day. After 0.10% trading cost per pick. Dividends not included for stocks or SPY.</div>
+    <div class="note">Simulated, using only data available each day. After 0.10% trading cost per pick. The 10-year test includes dividends; the short test does not.</div>
     <div id="btTiles"></div>
     <div class="grid2" style="margin-top:16px">
       <div class="panel" id="btChecks"></div>
@@ -35,8 +36,8 @@
 <script src="app.js"></script>
 <script>
 shell("Results");
-document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
-  document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b));
+document.querySelectorAll("#mainTabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#mainTabs button").forEach(x => x.classList.toggle("on", x === b));
   ["live", "backtest"].forEach(id => $("#" + id).style.display = id === b.dataset.tab ? "" : "none");
   location.hash = b.dataset.tab === "backtest" ? "backtest" : "";
   if (b.dataset.tab === "backtest") drawBt();
@@ -49,7 +50,7 @@ function drawBt() {
                             { name: "SPY (same money, same days)", color: "#8b94a3", points: BT.curve.map(c => ({ x: c.date, y: c.spy })) }]);
 }
 (async () => {
-  const [r, bt] = await Promise.all([load("results.json"), load("backtest.json")]);
+  const [r, bt, bt10] = await Promise.all([load("results.json"), load("backtest.json"), load("backtest_10y.json")]);
   demoBanner(r, bt);
   $("#rules").innerHTML = `<b>Verdict rules:</b> "Too early" until there are 12 independent weeks (about 600 picks).
     Then "Working" if picks beat SPY on average with t ≥ 2 (about 95% confidence), "Promising" if t ≥ 1, otherwise "Not beating SPY".
@@ -65,8 +66,24 @@ function drawBt() {
     <td class="num ${cls(p.spy_ret)}">${pct(p.spy_ret)}</td><td class="num ${cls(p.excess)}">${pct(p.excess)}</td>
     <td>${p.beat ? '<span class="pos">Beat SPY</span>' : '<span class="neg">Trailed SPY</span>'}</td></tr>`).join("") || '<tr><td colspan="7" class="muted">None yet.</td></tr>';
 
+  window.BTS = { short: bt, long: bt10 };
+  $("#btPick").innerHTML = `<button data-v="long" class="${bt10 ? "on" : ""}">10 years</button><button data-v="short" class="${bt10 ? "" : "on"}">Last ~1.5 years</button>`;
+  $("#btPick").querySelectorAll("button").forEach(b => b.onclick = () => {
+    $("#btPick").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); renderBt(BTS[b.dataset.v], b.dataset.v); });
+  renderBt(bt10 || bt, bt10 ? "long" : "short");
+  if (location.hash === "#backtest") document.querySelector('[data-tab="backtest"]').click();
+})();
+function renderBt(bt, which) {
   BT = bt;
-  if (!bt) { $("#btTiles").innerHTML = '<div class="panel muted">Backtest not run yet.</div>'; return; }
+  if (!bt) {
+    ["#btTiles", "#btChecks", "#btHalves", "#btCurve"].forEach(s => $(s).innerHTML = "");
+    $("#factors tbody").innerHTML = $("#calib tbody").innerHTML = "";
+    $("#btPeriod").textContent = "";
+    $("#btTiles").innerHTML = which === "long"
+      ? '<div class="panel muted">The 10-year test is still downloading prices (the free data plan allows about 45 stocks an hour, so this takes a day or two). Results appear here automatically.</div>'
+      : '<div class="panel muted">Backtest not run yet.</div>';
+    return;
+  }
   $("#btPeriod").textContent = `(${day(bt.period[0])} – ${day(bt.period[1])})`;
   $("#btTiles").innerHTML = tiles(bt.summary, { net: true });
   const eq = bt.vs_equal_weight, sl = bt.sleeve || {};
@@ -84,7 +101,7 @@ function drawBt() {
   $("#calib tbody").innerHTML = (bt.calibration || []).map(c => `<tr><td>${["Lowest", "Low", "High", "Highest"][c.bucket] ?? c.bucket}</td>
     <td class="num">${pct(c.avg_conf, 1, false)}</td><td class="num">${pct(c.win_rate, 1, false)}</td><td class="num">${pct(c.avg_expected)}</td>
     <td class="num ${cls(c.avg_excess)}">${pct(c.avg_excess)}</td><td class="num">${c.n}</td></tr>`).join("");
-  if (location.hash === "#backtest") document.querySelector('[data-tab="backtest"]').click();
-})();
+  if ($("#backtest").style.display !== "none") drawBt();
+}
 </script>
 </body></html>
