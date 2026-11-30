@@ -20,15 +20,19 @@ def main(max_batches=5):
     import time
     universe.refresh()
     tickers = wanted_tickers()
+    start_done = None
     for b in range(max_batches):
         t0 = time.time()
         done, total, reason = T.fetch_batch(tickers)
+        start_done = done if start_done is None else start_done
         print(f"10-year download: {done}/{total} stocks" + (f" -- paused: {reason}" if reason else ""), flush=True)
-        if done >= total or (reason and "month" in reason.lower()):
+        if done >= total or reason:   # any limit message (hourly, daily or monthly): stop and wait for a manual restart
             break
         if b < max_batches - 1:
             time.sleep(max(0, 3660 - (time.time() - t0)))
-    (C.CACHE / "tiingo_done.txt").write_text("1" if done >= total else "0")
+    # restart only if this run actually made progress and hit no limit; otherwise stop (no runaway loops)
+    keep_going = done < total and not reason
+    (C.CACHE / "tiingo_done.txt").write_text("0" if keep_going else "1")
     if done < total:
         return
     if OUT.exists():
