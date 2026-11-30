@@ -1,20 +1,51 @@
-"""Daily job (runs before the US open on trading days):
+"""Daily job (runs before the US open on trading days; GitHub starts it at 10:40, 11:10 and 11:40 UTC in case one start is missed):
   1. download yesterday's prices
   2. grade every pick whose 5 days are up
-  3. make today's 10 picks
+  3. make today's 10 picks -- only before 9:30am New York time, and only once per day
   4. write the JSON files the website reads
 
 Run:  python -m pipeline.daily              (real data)
       python -m pipeline.daily --synthetic  (fake data, to test the site)
 """
 import argparse, json
-from datetime import date, datetime, timezone, timedelta
+from datetime import date, datetime, time, timezone, timedelta
+from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 from . import config as C, model as M, stats as S
 from .calendar import is_trading_day, next_trading_days
 
 LEDGER = C.DOCS_DATA / "picks_history.json"   # every pick ever made (the permanent public record)
+LATEST = C.DOCS_DATA / "picks_latest.json"
+NY = ZoneInfo("America/New_York")
+CUTOFF = time(9, 30)   # US market open: picks are NEVER published at or after this (New York time)
+
+
+def ny_now():
+    return datetime.now(NY)
+
+
+def too_late(now=None):
+    """True from 9:30am New York time on: picks made then could look like hindsight, so none are published."""
+    return (now or ny_now()).time() >= CUTOFF
+
+
+def already_picked(day):
+    """True if today's picks are already published (an earlier retry of the job made them)."""
+    try:
+        return json.loads(LATEST.read_text()).get("pick_date") == str(day)
+    except (FileNotFoundError, ValueError):
+        return False
+
+
+def grade_only(open_, close, why):
+    """Grade picks whose 5 days are up and refresh results; make no new picks."""
+    print(why)
+    ledger = grade(load_ledger(), open_, close)
+    LEDGER.write_text(json.dumps(ledger, indent=1, default=str))
+    res = results(ledger); res["generated"] = datetime.now(timezone.utc).isoformat(timespec="minutes")
+    (C.DOCS_DATA / "results.json").write_text(json.dumps(res, indent=1, default=str))
+    print(f"Graded so far: {res['summary'].get('n_picks', 0)} -> {res['summary']['verdict']}")
 
 
 def load_ledger():
@@ -88,9 +119,11 @@ def main():
     ap.add_argument("--synthetic", action="store_true")
     ap.add_argument("--force", action="store_true", help="run even if today is not a trading day")
     a = ap.parse_args()
-    today = date.today()
+    today = ny_now().date()   # the US market's date, not the server's
     if not a.synthetic and not a.force and not is_trading_day(today):
         print("Market closed today; nothing to do."); return
+    if not a.synthetic and already_picked(today):
+        print(f"Picks for {today} are already published (an earlier run made them); nothing to do."); return
 
     if a.synthetic:
         from .backtest import synthetic
@@ -121,13 +154,11 @@ def main():
 
     signal_day = close.index[-1]
     entry_day = window[0]
+    if not a.synthetic and too_late():
+        return grade_only(open_, close, f"It is {ny_now():%H:%M} in New York, at or after the 9:30 open: no picks today, grading only.")
     if not a.synthetic and entry_day != today:
         # yesterday's prices aren't available yet; grading still runs, but no stale picks are made
-        print(f"Latest prices are from {signal_day.date()}, too old for picks on {today}.")
-        ledger = grade(load_ledger(), open_, close)
-        LEDGER.write_text(json.dumps(ledger, indent=1, default=str))
-        res = results(ledger); res["generated"] = datetime.now(timezone.utc).isoformat(timespec="minutes")
-        (C.DOCS_DATA / "results.json").write_text(json.dumps(res, indent=1, default=str))
+        grade_only(open_, close, f"Latest prices are from {signal_day.date()}, too old for picks on {today}.")
         raise SystemExit(1)
     upcoming = {t for t, (d, hour) in earn_cal.items() if pd.Timestamp(d).date() in window} if earn_cal else None
     feats = M.build_features(open_, close, vol, members, earn, upcoming_last=upcoming)
@@ -156,13 +187,15 @@ def main():
             "analysts": rec(t), "close_at_signal": round(float(close.at[signal_day, t]), 2), "status": "pending",
         })
 
+    if not a.synthetic and too_late():   # checked again: the download can take a while
+        return grade_only(open_, close, f"It is {ny_now():%H:%M} in New York, past the 9:30 open: picks discarded, grading only.")
     ledger = load_ledger()
     ledger = [p for p in ledger if p["pick_date"] != str(entry_day)] + picks   # re-running a day replaces it
     ledger = grade(ledger, open_, close)
     LEDGER.write_text(json.dumps(ledger, indent=1, default=str))
 
     now = datetime.now(timezone.utc).isoformat(timespec="minutes")
-    (C.DOCS_DATA / "picks_latest.json").write_text(json.dumps({
+    LATEST.write_text(json.dumps({
         "generated": now, "pick_date": str(entry_day), "signal_date": str(signal_day.date()),
         "exit_date": str(window[-1]), "calibration": cal, "picks": picks}, indent=1, default=str))
     res = results(ledger); res["generated"] = now

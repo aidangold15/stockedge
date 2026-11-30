@@ -21,14 +21,16 @@ def _state():
 
 
 def fetch_batch(tickers, max_calls=45, log=print):
-    """Download up to max_calls stocks not downloaded yet. Returns (done, total, stopped_reason)."""
+    """Download up to max_calls stocks not downloaded yet.
+    Returns (done, total, stopped_reason, new): stopped_reason is non-empty if Tiingo sent ANY limit message
+    (hourly, daily, monthly symbol cap, bandwidth...), in which case nothing more should be requested."""
     if not KEY:
         raise SystemExit("TIINGO_API_KEY is not set")
     DIR.mkdir(parents=True, exist_ok=True)
     st = _state()
     have = {p.stem for p in DIR.glob("*.csv")}
     todo = [t for t in tickers if t not in have and t not in st["missing"]]
-    reason = ""
+    reason, new = "", 0
     for t in todo[:max_calls]:
         sym = t.replace(".", "-")
         r = requests.get(f"https://api.tiingo.com/tiingo/daily/{sym}/prices",
@@ -36,16 +38,30 @@ def fetch_batch(tickers, max_calls=45, log=print):
         body = r.text
         if r.status_code == 404 or (r.status_code == 200 and "not found" in body[:200].lower()):
             st["missing"].append(t); continue
-        if r.status_code == 429 or "limit" in body[:300].lower() or "exceed" in body[:300].lower():
-            reason = f"rate limit reached ({r.status_code}): {body[:150]!r}"; break
+        if is_limit(r.status_code, body):
+            reason = f"Tiingo limit reached ({r.status_code}): {body[:200]!r}"; break
         if r.status_code != 200 or not body.startswith("date"):
             log(f"  {t}: {r.status_code} {body[:120]!r}"); continue
         (DIR / f"{t}.csv").write_text(body)
         st["fetched_on"][t] = date.today().isoformat()
+        new += 1
     STATE.write_text(json.dumps(st))
     have = {p.stem for p in DIR.glob("*.csv")}
     done = len([t for t in tickers if t in have or t in st["missing"]])
-    return done, len(tickers), reason
+    return done, len(tickers), reason, new
+
+
+LIMIT_WORDS = ("limit", "exceed", "upgrade", "run over", "too many", "quota", "throttl")
+
+
+def is_limit(status, body):
+    """Any sign that Tiingo is refusing because of a usage limit."""
+    if status in (402, 429):
+        return True
+    if status == 200 and body.startswith("date"):   # a normal price file
+        return False
+    b = body[:1000].lower()
+    return any(w in b for w in LIMIT_WORDS)
 
 
 def load_adjusted():

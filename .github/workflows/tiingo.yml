@@ -53,11 +53,13 @@ jobs:
             git commit -m "10-year backtest results $(date -u +%F)"
             git pull --rebase -q && git push
           fi
-      - name: Keep going (re-start this workflow until the download is complete)
+      - name: Keep going (re-start only if this run downloaded new stocks and hit no Tiingo limit)
         if: steps.chk.outputs.done == '0' && success()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ "$(cat data_cache/tiingo_done.txt 2>/dev/null)" != "1" ]; then
+          if [ "$(cat data_cache/tiingo_restart.txt 2>/dev/null)" = "1" ]; then
             gh workflow run tiingo.yml -R ${{ github.repository }} --ref main
+          else
+            echo "Not re-starting: download complete, a Tiingo limit was hit, or nothing new was downloaded."
           fi

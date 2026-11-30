@@ -1,9 +1,13 @@
 name: Daily picks and grading
-# Runs every weekday morning before the US open (10:40 UTC = 5:40 ET in winter, 6:40 ET in summer).
+# Runs every weekday morning before the US open (10:40 UTC = 5:40 ET in winter, 6:40 ET in summer; retries 11:10, 11:40 UTC).
 # Massive's free plan releases the previous day's prices after midnight ET. Market holidays are skipped in the code.
 on:
   schedule:
+    # Three tries, because GitHub sometimes skips a scheduled start. A try that finds today's picks already made does
+    # nothing, and the code never publishes picks at or after 9:30am New York time (it only grades then).
     - cron: "40 10 * * 1-5"
+    - cron: "10 11 * * 1-5"
+    - cron: "40 11 * * 1-5"
   workflow_dispatch:
     inputs:
       force:
