@@ -77,6 +77,8 @@ def main():
     for x in old_vs_new:
         print(x["ticker"], "| old:", "; ".join(x["old_reasons"]), "| new:", "; ".join(x["new_reasons"]) or "(no meaningful reason)")
     print("all-stock analysis size:", round((OUT / "analysis_all.json").stat().st_size / 1e6, 2), "MB")
+    print("EARNINGS CALENDAR for picks (Finnhub, now):", json.dumps({t: earn_cal.get(t) for t in pick_tickers}))
+    print("BEGIN_PICKS_JSON"); print(json.dumps(out["picks"], separators=(",", ":"), default=float)); print("END_PICKS_JSON")
 
 
 if __name__ == "__main__":
