@@ -28,7 +28,7 @@ A public site (GitHub Pages, `docs/` folder → aidangold15.github.io/stockedge)
 ## How it runs (GitHub Actions)
 - `daily.yml`: weekdays 10:40 UTC, with retries at 11:10 and 11:40 UTC (GitHub's timer sometimes doesn't fire). Downloads yesterday's prices (Massive), grades 5-day picks whose 5 days are up, makes today's picks, commits `docs/data/*.json`. A retry that finds today's picks already made does nothing. **Picks are never published at or after 9:30am New York time** (also not by manual runs): then it only grades.
 - `backtest.yml`: manual. Short 5-day backtest (~1.5 years of Massive data) → `docs/data/backtest.json`.
-- `tiingo.yml`: downloads 10 years of prices from Tiingo, then runs the 10-year 5-day backtest once → `docs/data/backtest_10y.json`. Free plan limits: 50 requests/hour, 1,000/day, **500 different stocks per month**. Up to 4 hourly batches per run; it re-starts itself only if that run downloaded new stocks and Tiingo sent no limit message of any kind. Any limit = stop. **Currently disabled** (Aidan disabled it Nov 30 after a re-start loop); leave it disabled unless he says otherwise.
+- `tiingo.yml`: downloads 10 years of prices from Tiingo, then runs the 10-year 5-day backtest once → `docs/data/backtest_10y.json`. Free plan limits: 50 requests/hour, 1,000/day, **500 different stocks per month**. Up to 4 hourly batches per run; it re-starts itself only if that run downloaded new stocks and Tiingo sent no limit message of any kind. Any limit = stop. **Enabled** (Aidan re-enabled it Dec 1 after the monthly limit reset); don't disable it unless he says so.
 - `research.yml`: manual. Long-term research: `datacheck` (coverage), `research` (design + validation), `holdout` (once; type HOLDOUT to confirm) → `research/results.md`, `research/log.md`.
 - Secrets: `MASSIVE_API_KEY`, `FINNHUB_API_KEY`, `TIINGO_API_KEY` (Aidan signed up for Tiingo himself). Variable: `SEC_USER_AGENT`.
 - Manual workflows only appear in the Actions tab once their file is on `main`.
@@ -51,9 +51,9 @@ A public site (GitHub Pages, `docs/` folder → aidangold15.github.io/stockedge)
 - Don't change the live site for the long-term outlook until Aidan has seen the research results.
 - Speed changes to the backtest must give identical results (checked on fake 10-year data before pushing).
 
-## Status (Nov 29, 2026)
+## Status (Dec 1, 2026)
 - Short 5-day backtest: "Promising" (+0.38% per pick vs SPY after costs, t = 1.41, win rate 50.5%). Only 6-month momentum clearly worked.
-- 5-day picks: GitHub's timer didn't fire on Mon Nov 30, so day one is Tue Dec 1, 2026 (retries + 9:30am cutoff added).
-- 10-year Tiingo download: stopped at 500/754 by the 500-stocks-per-month limit. Missing ≈ the 250 stocks that left the S&P 500, so the research must NOT run until they're in (survivorship bias). Then: run `research.yml` → datacheck, then research; show Aidan the results before any site change.
+- 5-day picks: day one was Tue Dec 1, 2026 (VEEV, CRWD, BF.B, KR, ULTA, WST, TECH, HRL, DG, TSN). GitHub's timer missed all 3 tries that day; Aidan started it by hand at 11:51 UTC. The timer is unreliable here: if picks are missing, a manual run before 9:30am New York time works.
+- 10-year Tiingo download: hit the 500-stocks-per-month limit Nov 30; resumed Dec 1 (644/754 at 16:40 UTC), expected to finish the evening of Dec 1. The research must NOT run until all stocks are in (survivorship bias) and Aidan says go. Then: run `research.yml` → datacheck, then research; show Aidan the results before any site change.
 - Long-term research code and plan are ready and tested on fake data; no real results yet.
 - 5-day backtest code made ~3x faster (identical results).
