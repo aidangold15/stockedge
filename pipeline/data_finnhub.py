@@ -52,3 +52,21 @@ def profiles(tickers, max_age_days=7, log=print):
                         "web": js.get("weburl"), "_at": today}
     PROFILES.write_text(json.dumps(cache))
     return cache
+
+
+def eps_surprises(ticker):
+    """Last 4 reported quarters: actual vs estimated EPS (Finnhub /stock/earnings). None if not available on our plan."""
+    js = _get("/stock/earnings", symbol=ticker)
+    if not isinstance(js, list):
+        return None
+    return [{"period": e.get("period"), "actual": e.get("actual"), "estimate": e.get("estimate"),
+             "surprise_pct": e.get("surprisePercent")} for e in js[:4]]
+
+
+def analyst_trend(ticker):
+    """Wall Street analysts' ratings, last 4 months, as positive / neutral / negative counts (Finnhub /stock/recommendation)."""
+    js = _get("/stock/recommendation", symbol=ticker)
+    if not isinstance(js, list) or not js:
+        return None
+    return [{"period": r.get("period"), "positive": r.get("strongBuy", 0) + r.get("buy", 0), "neutral": r.get("hold", 0),
+             "negative": r.get("sell", 0) + r.get("strongSell", 0)} for r in js[:4]]
