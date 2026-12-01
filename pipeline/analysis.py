@@ -57,7 +57,7 @@ def _pct(x):
     return f"{x * 100:+.1f}%"
 
 
-def signal_rows(f, day, bt_factors, sig_week):
+def signal_rows(f, day, bt_factors, sig_week, spy_r5=0.0):
     """Breakdown of every input to the score for one stock (f = its feature row, day = all stocks that day)."""
     rows = []
     for k, (w, name) in C.FACTORS.items():
@@ -72,8 +72,9 @@ def signal_rows(f, day, bt_factors, sig_week):
             val, sent = -below, ("At its 6-month high" if below < 0.005 else f"{below * 100:.1f}% below its 6-month high")
         elif k == "rev5":
             r5 = -raw
-            val = r5
-            sent = f"Moved {_pct(r5)} last week, which is {abs(r5) / sig_week:.1f}× its normal weekly move" if sig_week else f"Moved {_pct(r5)} last week"
+            val, gap = r5, r5 - spy_r5
+            sent = (f"Moved {_pct(r5)} last week while SPY moved {_pct(spy_r5)}: {abs(gap) * 100:.1f}% {'behind' if gap < 0 else 'ahead of'} SPY"
+                    + (f", {abs(gap) / sig_week:.1f}× its normal weekly gap" if sig_week else ""))
         elif k == "relvol":
             val = math.exp(raw) if raw is not None and np.isfinite(raw) else None
             sent = f"Trading volume {val:.1f}× its usual level this week" if val else "Volume data missing"
@@ -99,7 +100,7 @@ def signal_rows(f, day, bt_factors, sig_week):
     return rows
 
 
-def reasons(rows, sig_week):
+def reasons(rows, sig_week, spy_r5=0.0):
     """Signals that pushed the score up AND are meaningful in size for this stock."""
     by = {r["key"]: r for r in rows}
     out = []
@@ -113,8 +114,9 @@ def reasons(rows, sig_week):
     if h["contribution"] > 0.1 and h["value"] is not None and -h["value"] <= 0.03:
         add("hi126", "At its 6-month high" if -h["value"] < 0.005 else f"Within {-h['value'] * 100:.1f}% of its 6-month high")
     r = by["rev5"]
-    if r["contribution"] > 0.1 and r["value"] is not None and sig_week and r["value"] <= -sig_week:
-        add("rev5", f"Unusually large drop last week: {_pct(r['value'])}, {abs(r['value']) / sig_week:.1f}× its normal weekly move")
+    gap = None if r["value"] is None else r["value"] - spy_r5
+    if r["contribution"] > 0.1 and gap is not None and sig_week and gap <= -sig_week:
+        add("rev5", f"Fell behind SPY last week: {gap * 100:+.1f}% vs SPY, {abs(gap) / sig_week:.1f}× its normal weekly gap (short-term bounce candidate)")
     v = by["relvol"]
     if v["contribution"] > 0.05 and v["value"] and v["value"] >= 1.5:
         add("relvol", f"Heavy trading: volume {v['value']:.1f}× its usual level")
@@ -180,7 +182,7 @@ def earnings_moves(t, close, earn_dates, last):
     return out
 
 
-def risks(ctx, earn, sig_week, rows, vol_median, emoves):
+def risks(ctx, earn, sig_week, rows, vol_median, emoves, spy_r5=0.0):
     out = []
     if earn and earn.get("date"):
         typ = np.median([abs(m["vs_spy"]) for m in emoves]) if emoves else None
@@ -195,8 +197,8 @@ def risks(ctx, earn, sig_week, rows, vol_median, emoves):
     if r52["above_low"] is not None and r52["above_low"] <= 0.05:
         out.append({"key": "near_low", "text": f"Trading only {r52['above_low'] * 100:.1f}% above its 52-week low"})
     r5 = next((r["value"] for r in rows if r["key"] == "rev5"), None)
-    if r5 is not None and sig_week and abs(r5) >= 2 * sig_week:
-        out.append({"key": "big_move", "text": f"Big move last week: {_pct(r5)}, {abs(r5) / sig_week:.1f}× its normal weekly move"})
+    if r5 is not None and sig_week and abs(r5 - spy_r5) >= 2 * sig_week:
+        out.append({"key": "big_move", "text": f"Big move last week: {(r5 - spy_r5) * 100:+.1f}% vs SPY, {abs(r5 - spy_r5) / sig_week:.1f}× its normal weekly gap"})
     m1 = next((p["stock"] for p in ctx["performance"] if p["period"] == "1 month"), None)
     if m1 is not None and sig_week and abs(m1) >= 2 * sig_week * math.sqrt(21 / 5):
         out.append({"key": "big_month", "text": f"Big move over the last month: {_pct(m1)}"})
@@ -255,19 +257,21 @@ def analyse_all(feats, close, signal_day, sector_of, members_today, bt, cal_appl
     bt_summary = (bt or {}).get("summary")
     vol_median = float(day["vol20"].median()) if "vol20" in day else None
     exp_all, conf_all = cal_apply(day["score"].values)
+    spy = close[C.BENCH].loc[:signal_day].dropna()
+    spy_r5 = float(spy.iloc[-1] / spy.iloc[-6] - 1)
     out = {}
     for i, (t, f) in enumerate(day.iterrows()):
         if t not in close.columns:
             continue
         ctx = context(t, close, sector_of, members_today, signal_day)
-        sig_week = ctx["week_move"]["sd"] or None   # the stock's normal weekly move (raw), for judging its own moves
-        rows = signal_rows(f.to_dict(), day, bt_factors, sig_week)
+        sig_week = ctx["week_move_vs_spy"]["sd"] or None   # the stock's normal weekly gap vs SPY, for judging its moves
+        rows = signal_rows(f.to_dict(), day, bt_factors, sig_week, spy_r5)
         e = earn_cal.get(t)
         earn = {"date": e[0], "hour": e[1]} if e else None
         emoves = earnings_moves(t, close, earn_dates, signal_day)
         a = {"ticker": t, "signal_date": str(pd.Timestamp(signal_day).date()), "rank": int(f["rank"]), "of": int(len(day)),
-             "score": round(float(f["score"]), 3), "signals": rows, "reasons": reasons(rows, sig_week), "context": ctx,
-             "earnings": {"next": earn, "past_moves": emoves}, "risks": risks(ctx, earn, sig_week, rows, vol_median, emoves),
+             "score": round(float(f["score"]), 3), "signals": rows, "reasons": reasons(rows, sig_week, spy_r5), "context": ctx,
+             "earnings": {"next": earn, "past_moves": emoves}, "risks": risks(ctx, earn, sig_week, rows, vol_median, emoves, spy_r5),
              "edge": edge_box(exp_all[i], conf_all[i], ctx, bt_summary),
              "track_record": track_record(t, ledger, legacy_reason_keys),
              "backtest_used": (bt or {}).get("period")}
