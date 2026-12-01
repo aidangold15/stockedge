@@ -4,7 +4,7 @@ name: Analysis preview (temporary)
 on:
   push:
     branches: [claude/modest-pasteur-m84z5l]
-    paths: [pipeline/analysis.py, pipeline/analysis_preview.py, .github/workflows/analysis-preview.yml]
+    paths: [pipeline/analysis.py, pipeline/analysis_preview.py, pipeline/check_spy.py, .github/workflows/analysis-preview.yml]
   workflow_dispatch:
 
 permissions:
@@ -28,6 +28,8 @@ jobs:
           path: data_cache
           key: data-none
           restore-keys: data-
+      - name: Check SPY around Thanksgiving week (derived numbers only)
+        run: python -W ignore -m pipeline.check_spy
       - name: Build analysis
         env:
           FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
