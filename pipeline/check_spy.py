@@ -28,3 +28,22 @@ i = c.index.get_loc(last)
 print("5-day window used for 'last week' on", last.date(), ": from", c.index[i - 5].date(), "to", last.date())
 print("SPY 5-day %:", round((c[C.BENCH].iloc[i] / c[C.BENCH].iloc[i - 5] - 1) * 100, 2),
       "| median stock 5-day %:", round(float(((c.iloc[i] / c.iloc[i - 5] - 1).drop(C.BENCH)).median() * 100), 2))
+
+# --- independent cross-checks ---
+import json
+prof = json.loads((C.CACHE / "profiles.json").read_text()) if (C.CACHE / "profiles.json").exists() else {}
+caps = pd.Series({t: (p.get("market_cap_m") or 0) for t, p in prof.items() if t in c.columns and t != C.BENCH})
+caps = caps[caps > 0]
+rets = c[caps.index].pct_change(fill_method=None).loc["2026-11-16":"2026-11-30"]
+w = rets.notna().mul(caps, axis=1)
+capw = (rets.fillna(0).mul(caps, axis=1).sum(axis=1) / w.sum(axis=1) * 100).round(2)
+print(f"Size-weighted S&P rebuilt from {len(caps)} stocks, day %:", capw.to_dict())
+tf = C.CACHE / "tiingo" / f"{C.BENCH}.csv"
+if tf.exists():
+    t = pd.read_csv(tf, parse_dates=["date"]); t["date"] = t["date"].dt.tz_localize(None) if t["date"].dt.tz is not None else t["date"]
+    t = t.set_index("date").loc["2026-11-16":"2026-11-30"]
+    print("Tiingo SPY day % (unadjusted close):", (t["close"].pct_change() * 100).round(2).to_dict())
+    m = c[C.BENCH].reindex(t.index)
+    print("Massive vs Tiingo SPY close, % difference per day:", ((m / t["close"] - 1) * 100).round(2).to_dict())
+else:
+    print("No Tiingo SPY file in this cache")

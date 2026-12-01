@@ -28,6 +28,12 @@ jobs:
           path: data_cache
           key: data-none
           restore-keys: data-
+      - name: Restore 10-year Tiingo prices too (read only, for the SPY cross-check)
+        uses: actions/cache/restore@v4
+        with:
+          path: data_cache
+          key: tiingo-none
+          restore-keys: tiingo-
       - name: Check SPY around Thanksgiving week (derived numbers only)
         run: python -W ignore -m pipeline.check_spy
       - name: Build analysis
