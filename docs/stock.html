@@ -2,89 +2,74 @@
 <html lang="en"><head><meta charset="utf-8"><title>StockEdge · Stock</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"></head>
 <body>
-<main class="wrap">
-  <div class="titlerow"><h1 id="title"><span class="spin"></span>Loading…</h1><span id="rank"></span></div><div class="sub" id="meta"></div>
-  <div id="notice"></div>
-  <div class="boxes" id="kv"></div>
-  <h2>Price chart</h2>
-  <div class="panel" style="height:440px;padding:0"><div class="tradingview-widget-container" id="chart" style="height:100%"></div></div>
-  <div class="grid2" style="margin-top:4px">
-    <div><h2>Our past picks on this stock</h2>
-      <table id="hist"><thead><tr><th>Picked</th><th class="num">Expected <span class="h-exp"></span></th><th class="num">Stock</th><th class="num">SPY</th><th class="num">Excess <span class="h-ex"></span></th><th>Result</th></tr></thead>
-      <tbody><tr class="loading"><td colspan="6"><span class="spin"></span>Loading…</td></tr></tbody></table></div>
-    <div><h2>Recent news</h2><div class="panel" style="height:420px;padding:0"><div class="tradingview-widget-container" id="news" style="height:100%"></div></div></div>
-  </div>
+<main>
+  <div id="body"></div>
 </main>
 <script src="app.js"></script>
 <script>
-shell("Stocks");
-$(".h-exp").outerHTML = tip("expected"); $(".h-ex").outerHTML = tip("excess");
-function tvWidget(el, file, cfg) {   // TradingView's free embeddable widgets (their attribution stays visible)
-  const s = document.createElement("script");
-  s.src = `https://s3.tradingview.com/external-embedding/embed-widget-${file}.js`; s.async = true; s.text = JSON.stringify(cfg);
-  el.innerHTML = '<div class="tradingview-widget-container__widget" style="height:100%"></div>'; el.appendChild(s);
-}
+const P = new URLSearchParams(location.search), T = (P.get("t") || "").toUpperCase(), D = P.get("d");
+shell("All stocks", T || "Pick a stock", "");
+$("#body").innerHTML = loadingBox(`Loading ${esc(T)}…`);
+
 (async () => {
-  const t = (new URLSearchParams(location.search).get("t") || "").toUpperCase();
-  const [st, hist] = await Promise.all([load("stocks.json"), load("picks_history.json")]);
-  demoBanner(st);
-  const s = st?.stocks?.[t];
-  document.title = t ? `StockEdge · ${t}` : "StockEdge · Stock";
-  if (!t) {
-    $("#title").textContent = "Pick a stock";
-    $("#notice").innerHTML = emptyState("Search for any S&P 500 stock by ticker or company name.", `Use the search box at the top (press <span class="kbd">/</span>), or <a href="stocks.html">browse all stocks</a>.`);
-    document.querySelectorAll("main > h2, main > .panel, main > .grid2").forEach(e => e.style.display = "none");
+  if (!T) {
+    setTitle("Pick a stock", "");
+    $("#body").innerHTML = emptyState("Search for any S&P 500 stock by ticker or company name.", `Use the search box at the top (press <span class="kbd">/</span>), or <a href="stocks.html">browse all stocks</a>.`); return;
+  }
+  const [st, hist, latest, today, arch] = await Promise.all([load("stocks.json"), load("picks_history.json"), load("picks_latest.json"),
+    load(`analysis/${encodeURIComponent(T)}.json`), D ? load(`picks/${D}.json`) : null]);
+  demoBanner(st, latest);
+  const info = st?.stocks?.[T];
+  // A pick is shown exactly as it was frozen on its pick day; any other stock shows today's analysis.
+  const frozenDay = arch || (latest && (!D || D === latest.pick_date) ? latest : null);
+  const pickRec = frozenDay?.picks?.find(p => p.ticker === T);
+  const a = (pickRec && frozenDay.analysis?.[T]) || today;
+  const name = info?.name || pickRec?.name || a?.ticker || T;
+  setTitle(`${T} · ${name}`, [info?.sector, a ? `#${a.rank} of ${a.of} on ${day(a.signal_date)}` : ""].filter(Boolean).join(" · "));
+  const sym = tvSymbol(T, info?.exchange);
+
+  if (!a) {
+    $("#body").innerHTML = (st && !info ? emptyState(`${esc(T)} isn't in our S&P 500 list.`, `We only analyse S&P 500 stocks. <a href="stocks.html">Browse all stocks</a>.`)
+      : emptyState(`No analysis for ${esc(T)} yet.`, `It's written each weekday morning with the picks (next: ${nextRun().label}). The chart and news below already work.`))
+      + `<div class="panel chartbox" style="margin-top:16px" id="chart"></div>`;
+    tvWidget($("#chart"), "symbol-overview", { symbols: [[name, sym + "|12M"]], chartOnly: false, width: "100%", height: "100%", colorTheme: "dark", isTransparent: true, chartType: "area", dateRanges: ["1m|1D", "3m|1D", "12m|1D", "60m|1W"] }, sym);
     return;
   }
-  if (!st) {   // our stock list doesn't exist yet (before the first daily run): still show the chart and news
-    $("#title").innerHTML = `<span class="tk">${esc(t)}</span>`;
-    $("#notice").innerHTML = emptyState(`Our numbers for ${esc(t)} arrive with the first daily run, ${nextRun().label}.`, "The price chart and news below already work.");
-  } else if (!s) {
-    const all = Object.entries(st.stocks);
-    const near = all.filter(([k, v]) => k.startsWith(t.slice(0, 2)) || (v.name || "").toLowerCase().includes(t.toLowerCase())).slice(0, 8);
-    $("#title").textContent = `${t} isn't in our S&P 500 list`;
-    $("#notice").innerHTML = emptyState("We only track stocks in the S&P 500.",
-      (near.length ? `Did you mean: ${near.map(([k, v]) => `<a href="stock.html?t=${esc(k)}" data-tip="${esc(v.name)}">${esc(k)}</a>`).join(" · ")}? ` : "") +
-      `Or <a href="stocks.html">browse all stocks</a>.`);
-  }
-  if (s) {
-    $("#title").innerHTML = `<span class="tk">${esc(t)}</span> · ${esc(s.name)}`;
-    $("#meta").textContent = [s.sector, s.industry].filter(Boolean).join(" · ") + ` · prices as of ${day(s.as_of)} close`;
-    const n = Object.keys(st.stocks).length;
-    $("#rank").innerHTML = !s.rank ? "" : s.rank <= 10 ? `<a class="rank r1" href="index.html" data-tip="This stock is one of today's 10 picks. Click to see them.">Rank #${s.rank} today · in today's picks</a>`
-      : `<span class="rank ${s.rank <= 50 ? "r2" : "r3"}" tabindex="0" data-tip="${esc(TIPS.rank)}">Rank #${s.rank} of ${n} today</span>`;
-    const row = (k, v, c = "") => `<div class="row"><span class="muted">${k}</span><b class="${c}">${v}</b></div>`;
-    const ret = (k, x) => row(k, pct(x), cls(x));
-    const pos = s.hi6m > s.lo6m ? (s.close - s.lo6m) / (s.hi6m - s.lo6m) * 100 : null;
-    $("#kv").innerHTML = `
-      <div class="box"><div class="bh">Price</div>${row("Last close", "$" + num(s.close))}${row("Market cap", s.market_cap_b ? "$" + s.market_cap_b.toLocaleString() + "B" : "—")}
-        ${pos == null ? "" : `<div class="range" data-tip="Where the last close sits between its 6-month low (left) and high (right)."><i style="left:calc(${Math.max(0, Math.min(100, pos))}% - 1px)"></i></div>
-        <div class="range-l"><span>6-mo low $${num(s.lo6m)}</span><span>high $${num(s.hi6m)}</span></div>`}</div>
-      <div class="box"><div class="bh">Returns</div>${ret("1 week", s.r1w)}${ret("1 month", s.r1m)}${ret("3 months", s.r3m)}${ret("6 months", s.r6m)}</div>
-      <div class="box"><div class="bh">Model</div>${row(`Rank today ${tip("rank")}`, s.rank ? `#${s.rank} of ${n}` : "—")}${row(`Score ${tip("score")}`, num(s.score))}${row("Next earnings", s.next_earnings ? day(s.next_earnings) : "—")}</div>
-      <div class="box"><div class="bh">Trading</div>${row(`Volatility (20d, yearly) ${tip("vol")}`, pct(s.vol20, 0, false))}${row("Avg volume (20d)", s.avg_vol20 ? Math.round(s.avg_vol20).toLocaleString() : "—")}</div>`;
-  }
-  const ex = (s?.exchange || "").toUpperCase();
-  const sym = (ex.includes("NASDAQ") ? "NASDAQ:" : ex.includes("NEW YORK") || ex.includes("NYSE") ? "NYSE:" : "") + t;
-  if (t && !st?.synthetic) {
-    tvWidget($("#chart"), "symbol-overview", { symbols: [[sym]], chartOnly: false, width: "100%", height: "100%", colorTheme: "dark", isTransparent: true,
-      dateRanges: ["1m|1D", "3m|1D", "12m|1D", "60m|1W"], chartType: "area", lineWidth: 2 });
-    tvWidget($("#news"), "timeline", { feedMode: "symbol", symbol: sym, colorTheme: "dark", isTransparent: true, displayMode: "regular", width: "100%", height: "100%" });
-  } else { $("#chart").innerHTML = $("#news").innerHTML = '<div class="muted" style="padding:14px">Not shown for demo data.</div>'; }
-  if (t && !st?.synthetic) ["#chart", "#news"].forEach(x => {   // "Loading…" until TradingView's frame has loaded
-    const el = $(x); el.insertAdjacentHTML("afterbegin", '<div class="widget-loading"><span class="spin"></span>Loading from TradingView…</div>');
-    let ok = false;
-    const done = () => { ok = true; el.querySelector(".widget-loading")?.remove(); };
-    new MutationObserver((m, obs) => { const f = el.querySelector("iframe"); if (f) { obs.disconnect(); f.addEventListener("load", done); } }).observe(el, { childList: true, subtree: true });
-    setTimeout(() => { const w = el.querySelector(".widget-loading"); if (!ok && w) w.textContent = "Couldn't reach TradingView right now — try refreshing the page."; }, 15000);
-  });
-  const mine = (hist || []).filter(p => p.ticker === t).sort((a, b) => b.pick_date.localeCompare(a.pick_date));
-  $("#hist tbody").innerHTML = mine.map(p => `<tr><td class="nm">${day(p.pick_date)} <span class="muted">#${p.rank}</span></td>
-    <td class="num ${cls(p.expected_excess)}">${pct(p.expected_excess)}</td><td class="num ${cls(p.ret)}">${pct(p.ret)}</td>
-    <td class="num ${cls(p.spy_ret)}">${pct(p.spy_ret)}</td><td class="num ${cls(p.excess)}">${pct(p.excess)}</td>
-    <td>${p.status !== "graded" ? '<span class="muted">Pending</span>' : p.beat ? '<span class="pos">Beat SPY</span>' : '<span class="neg">Trailed SPY</span>'}</td></tr>`).join("")
-    || `<tr><td colspan="6" class="muted">${hist ? "We haven't picked this stock yet." : "No picks yet — first picks arrive " + nextRun().label + "."}</td></tr>`;
-  flash($("#hist tbody"));
+  const isPick = !!pickRec, e = a.edge, an = a.analysts?.[0];
+  const badge = isPick ? `<span class="flag" style="color:var(--acc);border-color:#2c3d5c">${frozenDay === latest ? "In today's picks" : "Picked " + day(pickRec.pick_date)} · frozen at publish time</span>` : "";
+  const m6 = a.context.performance.find(p => p.period === "6 months");
+  $("#body").innerHTML = `
+  <div class="kpis">
+    ${isPick ? `<div class="kpi"><div class="k">Edge ${tip("tier")}</div><div class="v" style="font-size:21px"><span class="tier ${tierCls(e.tier)}" style="font-size:15px">${esc(e.tier)}</span></div><div class="s">${pct(e.expected)} expected vs SPY over 5 days</div></div>`
+             : `<div class="kpi"><div class="k">Rank today ${tip("rank")}</div><div class="v">#${a.rank}</div><div class="s">of ${a.of} S&amp;P 500 stocks${a.rank <= 10 ? " · in today's picks" : ""}</div></div>`}
+    <div class="kpi"><div class="k">Normal weekly swing ${tip("noise")}</div><div class="v">±${(e.typical_week_sd * 100).toFixed(1)}%</div><div class="s">vs SPY${e.expected ? ` · the expected edge is ~1/${Math.round(e.typical_week_sd / Math.abs(e.expected))} of it` : ""}</div></div>
+    <div class="kpi"><div class="k">Next earnings</div><div class="v small">${a.earnings?.next ? day(a.earnings.next.date) : "None soon"}</div><div class="s">${a.earnings?.next ? (HOUR[a.earnings.next.hour] || "time not given") : "no report in the next few days"}</div></div>
+    ${an ? `<div class="kpi"><div class="k">Wall Street analysts</div><div class="v">${Math.round(an.positive / (an.positive + an.neutral + an.negative) * 100)}%</div><div class="s">positive ratings (${an.positive} of ${an.positive + an.neutral + an.negative}) · their view, not ours</div></div>`
+         : `<div class="kpi"><div class="k">Last 6 months</div><div class="v ${cls(m6?.stock)}">${pct(m6?.stock, 1)}</div><div class="s">${pct(m6?.vs_spy, 1)} vs SPY</div></div>`}
+  </div>
+  <p class="lede">${badge} ${esc(a.summary)}</p>
+  <div class="g2" style="margin-top:0">
+    <div class="panel"><h2>${isPick ? "Why it's on the list" : "What helps or hurts its rank"}</h2>${B.why(a)}</div>
+    <div class="panel"><h2>Is this edge meaningful?</h2>${edgeBox(T, e)}${isPick ? "" : `<p class="sm">${esc(T)} is not one of the day's picks; this is what the model would expect if it were.</p>`}</div>
+  </div>
+  <div class="g3">
+    <div class="panel"><h2>Performance vs SPY &amp; sector</h2>${B.perf(a)}</div>
+    <div class="panel"><h2>Position &amp; volatility</h2>${B.range(a)}<h2 style="margin-top:16px">${isPick ? "Risks this week" : "Risk flags"}</h2>${B.risks(a)}</div>
+    <div class="panel"><h2>Earnings</h2>${B.earnings(a)}</div>
+  </div>
+  <div class="g3">
+    <div class="panel"><h2>Wall Street analysts</h2>${B.analysts(a)}</div>
+    <div class="panel"><h2>Our record on ${esc(T)}</h2>${B.track(a, hist)}</div>
+    <div class="panel"><h2>Where this comes from</h2><p class="sm2">Every sentence on this page is written from data: our model's signals on ${day(a.signal_date)}, prices up to that close,
+      our backtest (${(a.backtest_used || []).map(d => day(d, { month: "short", year: "numeric" })).join(" – ")}), and Finnhub's earnings and analyst data.
+      ${isPick ? "Picks are frozen when published: later data never changes them." : ""} News headlines below are never part of any score.</p></div>
+  </div>
+  <div class="g2"><div class="panel chartbox" id="chart"></div><div class="panel chartbox" id="news"></div></div>
+  <div class="panel" style="margin-top:16px"><details open><summary>Every signal: value, rank, how much it moved the score, and its backtest record</summary>${B.details(a)}</details></div>`;
+  if (st?.synthetic) { $("#chart").innerHTML = $("#news").innerHTML = '<div class="widget-msg">Chart and news are not shown for demo data.</div>'; flash($("#body")); return; }
+  tvWidget($("#chart"), "symbol-overview", { symbols: [[name, sym + "|12M"]], chartOnly: false, width: "100%", height: "100%", colorTheme: "dark", isTransparent: true, chartType: "area", dateRanges: ["1m|1D", "3m|1D", "12m|1D", "60m|1W"] }, sym);
+  tvWidget($("#news"), "timeline", { feedMode: "symbol", symbol: sym, colorTheme: "dark", isTransparent: true, displayMode: "regular", width: "100%", height: "100%" }, sym);
+  flash($("#body"));
 })();
 </script>
 </body></html>

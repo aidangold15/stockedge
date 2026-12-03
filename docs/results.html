@@ -2,186 +2,113 @@
 <html lang="en"><head><meta charset="utf-8"><title>StockEdge · Results</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"></head>
 <body>
-<main class="wrap">
-  <h1>Results</h1>
-  <div class="sub">Every pick is graded automatically after 5 trading days: did it beat SPY over the same days? Nothing is deleted or re-picked.</div>
-  <div class="tabs" id="mainTabs"><button data-v="live" class="on">Live picks</button><button data-v="backtest">Backtest (simulated)</button></div>
+<main>
+  <div class="kpis" id="kpis"></div>
+  <p class="lede" id="lede"></p>
+  <div class="g2" style="margin-top:0">
+    <div class="panel"><h2>Is this edge meaningful?</h2><div id="edge"></div></div>
+    <div class="panel"><h2>Live picks, day by day</h2><div id="liveBox"></div></div>
+  </div>
+  <div class="panel" id="liveChartPanel" style="margin-top:16px;display:none"><h2>Live paper profit: $1,000 in every pick vs the same money in SPY</h2><div id="liveCurve"></div></div>
+  <div id="daysWrap" style="margin-top:16px;display:none"><div class="panel" style="padding:0"><table id="days"><thead><tr><th>Picked</th><th>Checked</th><th>Beat SPY</th><th class="num">Avg stock</th><th class="num">SPY</th><th class="num">Avg vs SPY</th><th>Best</th><th>Worst</th></tr></thead><tbody></tbody></table></div><div id="moreWrap"></div></div>
 
-  <section id="live">
-    <h2>Live track record</h2><div id="liveTiles"><div class="loading-box"><span class="spin"></span>Loading results…</div></div>
-    <div id="liveMore">
-    <h2>Day by day <span class="h-note">green = that day's 10 picks beat SPY on average, red = they trailed · click a square to open the day</span> <span id="h-strip"></span></h2>
-    <div class="panel"><div class="strip" id="strip"></div></div>
-    <h2>Total paper profit since the first pick <span class="h-note">$1,000 in every pick vs the same $1,000 in SPY on the same days · starts at $0</span> <span id="h-paper"></span></h2>
-    <div class="panel"><div id="liveCurve"></div></div>
-    <h2>Graded pick days <span class="h-note">click a day (or press Enter) to see its 10 picks · click a pick to open the stock</span></h2>
-    <table id="days"><thead><tr><th>Picked</th><th>Sold</th><th>Beat SPY</th><th class="num">Avg stock</th><th class="num">SPY</th><th class="num">Avg excess <span id="h-ex"></span></th><th>Best</th><th>Worst</th></tr></thead>
-      <tbody><tr class="loading"><td colspan="8"><span class="spin"></span>Loading…</td></tr></tbody></table>
-    <div id="moreWrap"></div>
-    </div>
-    <p class="note" id="rules"></p>
-  </section>
-
-  <section id="backtest" style="display:none">
-    <div class="tabs" id="btPick" style="margin-top:14px"><button data-v="long">10 years</button><button data-v="short">Last ~1.5 years</button></div>
-    <h2>Backtest: the same model replayed day by day on past data <span class="muted" id="btPeriod"></span></h2>
-    <div class="note">Simulated, using only data available each day. After 0.10% trading cost per pick. The 10-year test includes dividends; the short test does not.</div>
-    <div id="btBody">
-    <div id="btTiles"><div class="loading-box"><span class="spin"></span>Loading backtest…</div></div>
-    <div class="grid2" style="margin-top:16px">
-      <div class="panel" id="btChecks"></div>
-      <div class="panel" id="btHalves"></div>
-    </div>
-    <h2>Total paper profit (simulated) <span class="h-note">$1,000 in every pick vs the same $1,000 in SPY on the same days · starts at $0</span></h2><div class="panel"><div id="btCurve"></div></div>
-    <h2>Which signals worked on their own</h2>
-    <table id="factors"><thead><tr><th>Signal</th><th class="num">Weight</th><th class="num">Top-10 avg excess / 5 days <span class="h-ex2"></span></th><th class="num">t-stat <span class="h-t"></span></th><th>Read</th></tr></thead><tbody></tbody></table>
-    <p class="note">Each signal tested alone: every day, buy the 10 S&amp;P stocks ranked highest on that signal only. Before trading costs.</p>
-    <h2>Was the confidence number honest?</h2>
-    <table id="calib"><thead><tr><th>Confidence group <span class="h-conf"></span></th><th class="num">Avg confidence</th><th class="num">Actual win rate</th><th class="num">Avg expected</th><th class="num">Avg actual excess</th><th class="num">Picks</th></tr></thead><tbody></tbody></table>
-    <p class="note">If the confidence number is honest, groups with higher confidence should actually win more often.</p>
-    </div>
-  </section>
+  <h2 style="font-size:19px;margin:30px 0 4px">Simulation on past data (backtest)</h2>
+  <p class="sm">The same model replayed day by day, using only data available each day, after a 0.10% trading cost per pick.</p>
+  <div class="tabs" id="btPick"><button data-v="long">10 years</button><button data-v="short">Last ~1.5 years</button></div>
+  <div id="btBody"></div>
 </main>
 <script src="app.js"></script>
 <script>
-shell("Results");
-$("#h-strip").outerHTML = tip("strip"); $("#h-paper").outerHTML = tip("paper"); $("#h-ex").outerHTML = tip("excess");
-document.querySelectorAll(".h-ex2").forEach(e => e.outerHTML = tip("excess"));
-document.querySelectorAll(".h-t").forEach(e => e.outerHTML = tip("t"));
-document.querySelectorAll(".h-conf").forEach(e => e.outerHTML = tip("confidence"));
-
-const read = t => !isFinite(t) ? "—" : t >= 2 ? '<span class="pos">Clear edge</span>' : t >= 1 ? '<span style="color:var(--warn)">Weak hint</span>' : t <= -2 ? '<span class="neg">Clearly hurt</span>' : '<span class="muted">No real effect</span>';
-let BT, BTS = {}, loaded = false;
-
-// Tabs remember their choice in the address bar (#tab=backtest&bt=short), so refresh / Back keep it.
-const showMain = makeTabs($("#mainTabs"), v => {
-  ["live", "backtest"].forEach(id => $("#" + id).style.display = id === v ? "" : "none");
-  flash($("#" + v));
-  if (loaded) setHashState({ tab: v === "live" ? "" : v });
-  redrawCharts();
-});
-const showBt = makeTabs($("#btPick"), v => {
-  if (!loaded) return;
-  setHashState({ bt: v === defaultBt() ? "" : v });
-  renderBt(BTS[v], v); flash($("#btBody"));
-});
-const defaultBt = () => BTS.long ? "long" : "short";
-function applyHash() {
-  const h = hashState();
-  showMain(h.tab === "backtest" ? "backtest" : "live");
-  showBt(h.bt || defaultBt());
-}
-window.addEventListener("hashchange", applyHash);
-window.addEventListener("popstate", applyHash);
+shell("Results", "Results", "every pick is checked against SPY after 5 trading days · nothing is deleted or re-picked");
+$("#edge").innerHTML = loadingBox(); $("#btBody").innerHTML = loadingBox("Loading the backtest…");
+let BTS = {}, loaded = false;
 
 (async () => {
-  const [r, bt, bt10, hist] = await Promise.all([load("results.json"), load("backtest.json"), load("backtest_10y.json"), load("picks_history.json")]);
-  demoBanner(r, bt);
-  $("#rules").innerHTML = `<b>Verdict rules:</b> "Too early" until there are 12 independent weeks (about 600 picks).
-    Then "Working" if picks beat SPY on average with t ≥ 2 (about 95% confidence), "Promising" if t ≥ 1, otherwise "Not beating SPY".
-    Picks made on back-to-back days overlap for 4 of their 5 days, so the t-stat uses Newey-West errors that account for that overlap.`;
-  const s = r?.summary;
-  const pending = (hist || []).filter(p => p.status !== "graded");
-  const firstExit = pending.map(p => p.exit_date).filter(Boolean).sort()[0];
-  $("#liveTiles").innerHTML = tiles(s, { empty: s?.n_picks ? "" : (firstExit
-    ? `No graded picks yet — the first results arrive after the close on ${day(firstExit)}.`
-    : `No graded picks yet — first picks arrive ${nextRun().label}, and are graded 5 trading days later.`) });
-  if (!s?.n_picks) $("#liveTiles").insertAdjacentHTML("beforeend", `<p class="note">Meanwhile, the <a href="#tab=backtest">backtest tab</a> shows how the same model did on past data.</p>`);
-  const graded = (hist || r?.recent || []).filter(p => p.status === "graded");
-  $("#liveMore").style.display = graded.length ? "" : "none";
-  const firstPick = graded.map(p => p.pick_date).sort()[0];
-  if (r?.curve?.length) profitChart($("#liveCurve"), r.curve, firstPick);
-  drawDays(graded);
+  const [R, BT, BT10, H, L] = await Promise.all([load("results.json"), load("backtest.json"), load("backtest_10y.json"), load("picks_history.json"), load("picks_latest.json")]);
+  demoBanner(R, BT);
+  const s = R?.summary, bt = BT10 || BT, bs = bt?.summary, graded = (H || []).filter(p => p.status === "graded");
+  const pending = (H || []).filter(p => p.status !== "graded"), firstExit = pending.map(p => p.exit_date_planned).filter(Boolean).sort()[0];
+  const weeksNeeded = bs?.t_stat > 0 ? Math.ceil(bs.n_weeks * (2 / bs.t_stat) ** 2) : null;
 
-  BTS = { short: bt, long: bt10 };
-  loaded = true;
-  applyHash();
+  // ---- key numbers ----
+  $("#kpis").innerHTML = `
+    <div class="kpi"><div class="k">Live picks</div><div class="v ${s?.n_picks ? "" : "small"}">${s?.n_picks ? `${(s.win_rate * 100).toFixed(0)}% beat SPY` : "No results yet"}</div>
+      <div class="s">${s?.n_picks ? `${s.n_picks} graded · ${num(s.n_weeks, 1)} of 12 independent weeks ${tip("weeks")}` : firstExit ? `first check after the close ${day(firstExit)}` : "the first picks are checked 5 trading days after they're made"}</div></div>
+    <div class="kpi"><div class="k">Live average vs SPY ${tip("excess")}</div><div class="v ${cls(s?.avg_excess)}">${s?.n_picks ? pct(s.avg_excess) : "—"}</div><div class="s">${s?.n_picks ? "per pick over 5 days" : "appears with the first results"}</div></div>
+    <div class="kpi"><div class="k">Backtest average vs SPY</div><div class="v ${cls(bs?.avg_excess)}">${pct(bs?.avg_excess)}</div><div class="s">per pick after costs · ${(bs?.win_rate * 100 || 0).toFixed(1)}% beat SPY (50% = coin flip)</div></div>
+    <div class="kpi"><div class="k">Verdict ${tip("t")}</div><div class="v small warn">${s?.n_picks && s.verdict !== "Too early" ? esc(s.verdict) : bs?.verdict === "Working" ? "Working (backtest)" : "Hint, not proof"}</div>
+      <div class="s">${weeksNeeded ? `~${weeksNeeded} independent weeks needed to rule out luck` : ""}</div></div>`;
+
+  // ---- data-written summary ----
+  $("#lede").innerHTML = (s?.n_picks ? `So far ${s.n_picks} live picks have been graded: ${(s.win_rate * 100).toFixed(1)}% beat SPY, by ${pct(s.avg_excess)} each on average. That is ${num(s.n_weeks, 1)} of the 12 independent weeks needed before any verdict, so it is still <b>${esc(s.verdict.toLowerCase())}</b>. `
+      : `No live pick has been graded yet${firstExit ? ` — the first ones are checked after the close on <b>${day(firstExit)}</b>` : ""}. `)
+    + (bs ? `In the simulation (${day(bt.period[0], { month: "short", year: "numeric" })} – ${day(bt.period[1], { month: "short", year: "numeric" })}), picks beat SPY by <b>${pct(bs.avg_excess)}</b> each after costs and won ${(bs.win_rate * 100).toFixed(1)}% of the time: <b>a hint, not proof</b>.` : "");
+
+  // ---- the model-level "is this edge meaningful?" box ----
+  const A = Object.values(L?.analysis || {});
+  if (A.length) {
+    const ex = avg(A.map(a => a.edge.expected)), sd = avg(A.map(a => a.edge.typical_week_sd));
+    $("#edge").innerHTML = `<div class="edgebox"><div class="big ${cls(ex)}">${pct(ex)} <span class="unit">average expected edge of today's picks vs SPY over 5 days</span></div>
+      <p>A typical pick normally moves about <b>±${(sd * 100).toFixed(1)}%</b> against SPY in a week ${tip("noise")}, so the edge is about <b>1/${Math.round(sd / Math.abs(ex))}</b> of the normal swing. Any single pick, or any single week, is mostly luck.</p>
+      ${edgeBar(ex, [avg(A.map(a => a.edge.typical_range[0])), avg(A.map(a => a.edge.typical_range[1]))], 360)}
+      <div class="sm">Shaded: a typical pick's usual 5-day range vs SPY · dashed: SPY · green: expected edge</div>
+      <p>The simulation calls the model <b>${esc((bs?.verdict || "").toLowerCase())}</b> (t = ${num(bs?.t_stat)} ${tip("t")}). If the edge is as big as it suggests,
+        it takes ${weeksText(weeksNeeded)} of picks before luck can be ruled out. That's why the verdict waits, and why this site stays an experiment.</p></div>`;
+  } else $("#edge").innerHTML = `<p class="sm2">The simulation calls the model <b>${esc((bs?.verdict || "").toLowerCase())}</b>: at its size, ruling out luck takes ${weeksText(weeksNeeded)} of picks.</p>`;
+
+  // ---- live: day by day ----
+  drawDays(graded, firstExit);
+  if (R?.curve?.length) { $("#liveChartPanel").style.display = ""; profitChart($("#liveCurve"), R.curve, graded.map(p => p.pick_date).sort()[0]); }
+
+  // ---- backtest tabs ----
+  BTS = { long: BT10, short: BT }; loaded = true;
+  const showBt = makeTabs($("#btPick"), v => { if (!loaded) return; setHashState({ bt: v === (BT10 ? "long" : "short") ? "" : v }); renderBt(BTS[v], v); flash($("#btBody")); });
+  const apply = () => showBt(hashState().bt || (BT10 ? "long" : "short"));
+  window.addEventListener("hashchange", apply); apply();
 })();
 
-// ---- live results grouped by pick day ----
-function drawDays(graded) {
-  const by = {};
-  graded.forEach(p => (by[p.pick_date] ||= []).push(p));
-  const days = Object.entries(by).sort((a, b) => b[0].localeCompare(a[0])).map(([d, ps]) => {
-    ps.sort((a, b) => a.rank - b.rank);
-    const best = ps.reduce((a, b) => b.excess > a.excess ? b : a), worst = ps.reduce((a, b) => b.excess < a.excess ? b : a);
-    return { d, ps, exit: ps[0].exit_date, beat: ps.filter(p => p.beat).length, ret: avg(ps.map(p => p.ret)), spy: avg(ps.map(p => p.spy_ret)), ex: avg(ps.map(p => p.excess)), best, worst };
-  });
-  if (!days.length) { $("#days tbody").innerHTML = ""; return; }
-  $("#strip").innerHTML = [...days].reverse().map(x => {
-    const t = `${day(x.d)}: ${x.beat} of ${x.ps.length} beat SPY, average ${pct(x.ex)} vs SPY`;
-    return `<button class="${x.ex > 0 ? "w" : "l"}" data-d="${x.d}" data-tip="${t}" aria-label="${t}"></button>`;
-  }).join("");
-  const who = p => `<a class="tk" href="stock.html?t=${esc(p.ticker)}">${esc(p.ticker)}</a> <span class="${cls(p.excess)}">${pct(p.excess, 1)}</span>`;
-  const LIMIT = 20;
+function drawDays(graded, firstExit) {
+  const by = {}; graded.forEach(p => (by[p.pick_date] ||= []).push(p));
+  const days = Object.entries(by).sort((a, b) => b[0].localeCompare(a[0])).map(([d, ps]) => { ps.sort((a, b) => a.rank - b.rank);
+    return { d, ps, exit: ps[0].exit_date, beat: ps.filter(p => p.beat).length, ret: avg(ps.map(p => p.ret)), spy: avg(ps.map(p => p.spy_ret)), ex: avg(ps.map(p => p.excess)),
+      best: ps.reduce((a, b) => b.excess > a.excess ? b : a), worst: ps.reduce((a, b) => b.excess < a.excess ? b : a) }; });
+  if (!days.length) { $("#liveBox").innerHTML = `<p class="sm2">Each square here will be one pick day: green if that day's 10 picks beat SPY on average, red if not.</p>
+    <p class="sm2">${firstExit ? `The first day is checked after the close on <b>${day(firstExit)}</b>.` : "No picks have been checked yet."}</p>`; return; }
+  $("#liveBox").innerHTML = `<div class="strip" id="strip">${[...days].reverse().map(x => { const t = `${day(x.d)}: ${x.beat} of ${x.ps.length} beat SPY, average ${pct(x.ex)} vs SPY`;
+    return `<button class="${x.ex > 0 ? "w" : "l"}" data-d="${x.d}" data-tip="${t}" aria-label="${t}"></button>`; }).join("")}</div><p class="sm">Green: the day's picks beat SPY on average · red: they trailed · click a square to open that day ${tip("strip")}</p>`;
+  $("#daysWrap").style.display = "";
+  const who = p => `<a class="tk" href="stock.html?t=${encodeURIComponent(p.ticker)}&d=${p.pick_date}">${esc(p.ticker)}</a> <span class="${cls(p.excess)}">${pct(p.excess, 1)}</span>`, LIMIT = 15;
   $("#days tbody").innerHTML = days.map((x, i) => `<tr class="dayrow" data-d="${x.d}" tabindex="0" role="button" aria-expanded="false" ${i >= LIMIT ? 'style="display:none"' : ""}>
-    <td><span class="caret" aria-hidden="true">▸</span>${day(x.d)}</td><td class="nm">${day(x.exit)}</td>
-    <td><span class="dots" aria-hidden="true">${x.ps.map(p => `<span class="${p.beat ? "w" : "l"}">${p.beat ? "●" : "○"}</span>`).join("")}</span> <b>${x.beat}</b><span class="muted"> of ${x.ps.length}</span></td>
-    <td class="num ${cls(x.ret)}">${pct(x.ret)}</td><td class="num ${cls(x.spy)}">${pct(x.spy)}</td><td class="num ${cls(x.ex)}">${pct(x.ex)}</td>
-    <td>${who(x.best)}</td><td>${who(x.worst)}</td></tr>
-    <tr class="sub" data-for="${x.d}" style="display:none"><td colspan="8"><table><thead><tr><th class="num">#</th><th>Stock</th><th class="num">Expected</th><th class="num">Stock</th><th class="num">SPY</th><th class="num">Excess</th><th>Result</th></tr></thead><tbody>
-    ${x.ps.map(p => `<tr data-href="stock.html?t=${esc(p.ticker)}" tabindex="0"><td class="num">${p.rank}</td><td><a class="tk" href="stock.html?t=${esc(p.ticker)}" tabindex="-1">${esc(p.ticker)}</a> <span class="nm">${esc(p.name)}</span></td>
-      <td class="num ${cls(p.expected_excess)}">${pct(p.expected_excess)}</td><td class="num ${cls(p.ret)}">${pct(p.ret)}</td>
-      <td class="num ${cls(p.spy_ret)}">${pct(p.spy_ret)}</td><td class="num ${cls(p.excess)}">${pct(p.excess)}</td>
-      <td>${p.beat ? '<span class="pos">Beat SPY</span>' : '<span class="neg">Trailed SPY</span>'}</td></tr>`).join("")}</tbody></table></td></tr>`).join("");
-  const showAll = () => { document.querySelectorAll("#days tr.dayrow").forEach(tr => tr.style.display = ""); $("#moreWrap").innerHTML = ""; };
-  if (days.length > LIMIT) { $("#moreWrap").innerHTML = `<button class="more">Show all ${days.length} days</button>`; $("#moreWrap button").onclick = showAll; }
-  const toggle = (tr, open) => {
-    open ??= !tr.classList.contains("open"); tr.classList.toggle("open", open); tr.setAttribute("aria-expanded", open);
-    tr.querySelector(".caret").textContent = open ? "▾" : "▸";
-    const sub = $(`#days tr.sub[data-for="${tr.dataset.d}"]`); sub.style.display = open ? "" : "none"; if (open) flash(sub);
-  };
-  document.querySelectorAll("#days tr.dayrow").forEach(tr => {
-    tr.onclick = e => { if (!e.target.closest("a") && !String(getSelection())) toggle(tr); };
-    tr.onkeydown = e => { if (e.target === tr && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggle(tr); } };
-  });
-  $("#strip").onclick = e => {
-    const d = e.target.dataset?.d; if (!d) return;
-    const tr = $(`#days tr.dayrow[data-d="${d}"]`); if (tr.style.display === "none") showAll();
-    toggle(tr, true); tr.scrollIntoView({ block: "center", behavior: "smooth" });
-    tr.classList.remove("flash"); void tr.offsetWidth; tr.classList.add("flash"); tr.focus({ preventScroll: true });
-  };
-}
-
-// Running profit chart that starts at $0 on the first pick day.
-// curve = [{date, picks, spy}]: running $ profit by exit date (from the pipeline).
-function profitChart(el, curve, start) {
-  const pts = [...curve];
-  if (pts.length && start && start < pts[0].date) pts.unshift({ date: start, picks: 0, spy: 0 });
-  lineChart(el, [{ name: "Model picks", color: "#3ccf8e", points: pts.map(c => ({ x: c.date, y: c.picks })) },
-                 { name: "SPY (same money, same days)", color: "#8b94a3", points: pts.map(c => ({ x: c.date, y: c.spy })) }], { gap: true, yLabel: "Profit ($)" });
+    <td><span class="caret">▸</span>${day(x.d)}</td><td class="nmc">${day(x.exit)}</td>
+    <td><span class="dots">${x.ps.map(p => `<span class="${p.beat ? "w" : "l"}">${p.beat ? "●" : "○"}</span>`).join("")}</span> <b>${x.beat}</b><span class="mu"> of ${x.ps.length}</span></td>
+    <td class="num ${cls(x.ret)}">${pct(x.ret)}</td><td class="num ${cls(x.spy)}">${pct(x.spy)}</td><td class="num ${cls(x.ex)}">${pct(x.ex)}</td><td>${who(x.best)}</td><td>${who(x.worst)}</td></tr>
+    <tr class="sub" data-for="${x.d}" style="display:none"><td colspan="8"><table><tbody>${x.ps.map(p => `<tr data-href="stock.html?t=${encodeURIComponent(p.ticker)}&d=${p.pick_date}" tabindex="0">
+      <td class="num">#${p.rank}</td><td><span class="tk">${esc(p.ticker)}</span> <span class="nmc">${esc(p.name)}</span></td><td class="num ${cls(p.ret)}">${pct(p.ret)}</td>
+      <td class="num ${cls(p.excess)}">${pct(p.excess)} vs SPY</td><td>${p.beat ? '<span class="pos">Beat SPY</span>' : '<span class="neg">Trailed SPY</span>'}</td></tr>`).join("")}</tbody></table></td></tr>`).join("");
+  if (days.length > LIMIT) { $("#moreWrap").innerHTML = `<button class="more">Show all ${days.length} days</button>`; $("#moreWrap button").onclick = () => { document.querySelectorAll("#days tr.dayrow").forEach(r => r.style.display = ""); $("#moreWrap").innerHTML = ""; }; }
+  const toggle = (tr, open) => { open ??= !tr.classList.contains("open"); tr.classList.toggle("open", open); tr.setAttribute("aria-expanded", open); tr.querySelector(".caret").textContent = open ? "▾" : "▸";
+    const sub = $(`#days tr.sub[data-for="${tr.dataset.d}"]`); sub.style.display = open ? "" : "none"; if (open) flash(sub); };
+  document.querySelectorAll("#days tr.dayrow").forEach(tr => { tr.onclick = e => { if (!e.target.closest("a")) toggle(tr); };
+    tr.onkeydown = e => { if (e.target === tr && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggle(tr); } }; });
+  $("#strip").onclick = e => { const d = e.target.dataset?.d; if (!d) return; const tr = $(`#days tr.dayrow[data-d="${d}"]`); tr.style.display = ""; toggle(tr, true); tr.scrollIntoView({ block: "center", behavior: "smooth" }); tr.focus({ preventScroll: true }); };
 }
 
 function renderBt(bt, which) {
-  BT = bt;
-  const parts = ["#btChecks", "#btHalves", "#btCurve"];
-  document.querySelectorAll("#btBody > :not(#btTiles)").forEach(e => e.style.display = bt ? "" : "none");
-  if (!bt) {
-    parts.forEach(s => $(s).innerHTML = "");
-    $("#factors tbody").innerHTML = $("#calib tbody").innerHTML = "";
-    $("#btPeriod").textContent = "";
-    $("#btTiles").innerHTML = which === "long"
-      ? emptyState("The 10-year test is still downloading prices.", `The free data plan allows about 45 stocks an hour, so this takes a day or two. Results appear here automatically. Meanwhile, see the <a href="#tab=backtest&bt=short">last ~1.5 years</a>.`)
-      : emptyState("The short backtest hasn't been run yet.");
-    return;
-  }
-  $("#btPeriod").textContent = `(${day(bt.period[0])} – ${day(bt.period[1])})`;
-  $("#btTiles").innerHTML = tiles(bt.summary, { net: true });
-  const eq = bt.vs_equal_weight, sl = bt.sleeve || {};
-  $("#btChecks").innerHTML = `<b>Honesty checks</b>
-    <p class="note">Before costs: avg excess ${pct(bt.summary_gross.avg_excess)} per pick (t = ${num(bt.summary_gross.t_stat)}).</p>
-    <p class="note">Edge over simply buying all S&amp;P 500 stocks equally ${tip("ew")}: <span class="${cls(eq.avg_edge)}">${pct(eq.avg_edge)}</span> per 5 days (t = ${num(eq.t_stat)}).
-      The equal-weight basket itself did ${pct(eq.basket.avg_excess_vs_spy)} vs SPY. If the model's edge is mostly this, it is not skill.</p>
-    <p class="note">Rolling portfolio (always holding the last 5 days of picks, so no overlap): ${pct(sl.annualized_excess, 1)} a year vs SPY, t = ${num(sl.t_stat)},
-      worst drop vs SPY ${pct(sl.max_relative_drawdown, 1)}.</p>
-    <p class="note">Non-overlapping subsets (every 5th day): ${(bt.summary.non_overlapping || []).map(n => `${pct(n.mean_excess)} (t ${num(n.t, 1)})`).join(" · ")}</p>`;
-  $("#btHalves").innerHTML = `<b>Did it hold up over time?</b>` + (bt.halves || []).map(h =>
-    `<p class="note">${esc(h.period)}: avg excess <span class="${cls(h.avg_excess)}">${pct(h.avg_excess)}</span>, win rate ${pct(h.win_rate, 1, false)}, t = ${num(h.t_stat)}</p>`).join("");
-  $("#factors tbody").innerHTML = bt.factors.map(f => `<tr><td>${esc(f.factor)}</td><td class="num">${f.weight ?? "—"}</td>
-    <td class="num ${cls(f.avg_excess_top10)}">${pct(f.avg_excess_top10)}</td><td class="num">${num(f.t_stat)}</td><td>${read(f.t_stat)}</td></tr>`).join("");
-  $("#calib tbody").innerHTML = (bt.calibration || []).map(c => `<tr><td>${["Lowest", "Low", "High", "Highest"][c.bucket] ?? c.bucket}</td>
-    <td class="num">${pct(c.avg_conf, 1, false)}</td><td class="num">${pct(c.win_rate, 1, false)}</td><td class="num">${pct(c.avg_expected)}</td>
-    <td class="num ${cls(c.avg_excess)}">${pct(c.avg_excess)}</td><td class="num">${c.n}</td></tr>`).join("");
+  if (!bt) { $("#btBody").innerHTML = which === "long" ? emptyState("The 10-year simulation is still being prepared.", `Its prices are still downloading (the free data plan limits how fast). It appears here automatically. Meanwhile, see the <a href="#bt=short">last ~1.5 years</a>.`)
+    : emptyState("The short simulation hasn't been run yet."); return; }
+  const s = bt.summary, fs = (bt.factors || []).filter(f => f.key !== "score"), mx = Math.max(...fs.map(f => Math.abs(f.avg_excess_top10))) || 1, eq = bt.vs_equal_weight || {};
+  $("#btBody").innerHTML = `
+    <div class="panel"><h2>Paper profit (simulated): $1,000 in every pick vs the same money in SPY · ${day(bt.period[0], { month: "short", year: "numeric" })} – ${day(bt.period[1], { month: "short", year: "numeric" })}</h2><div id="btCurve"></div></div>
+    <div class="g2"><div class="panel"><h2>Which ideas worked on their own · extra return per pick vs SPY, before costs</h2><div class="bars">
+      ${fs.map(f => { const ev = f.t_stat >= 2 ? "proven" : f.t_stat >= 1 ? "weak" : "none", w = Math.abs(f.avg_excess_top10) / mx * 50;
+        return `<div class="b"><span>${esc(f.factor)}</span><div class="track"><i style="left:${f.avg_excess_top10 >= 0 ? 50 : 50 - w}%;width:${w}%;background:${ev === "proven" ? "var(--pos)" : "#4b5563"}"></i><i style="left:50%;width:1px;background:#6b7482"></i></div>
+          <span><b class="${cls(f.avg_excess_top10)}">${pct(f.avg_excess_top10)}</b> <span class="evt ev-${ev}">${EVID_TXT[ev]}</span></span></div>`; }).join("")}</div>
+      <p class="sm">Each idea tested alone: every day, the 10 S&amp;P 500 stocks ranked highest on that idea only. "Proven" needs t ≥ 2.</p></div>
+    <div class="panel"><h2>Honesty checks</h2>
+      <p class="sm2">Before costs, picks beat SPY by ${pct(bt.summary_gross?.avg_excess)} each; after a 0.10% cost per pick, ${pct(s.avg_excess)}.</p>
+      <p class="sm2">Against simply buying every S&amp;P 500 stock equally ${tip("ew")}, the edge is ${pct(eq.avg_edge)} per pick (t = ${num(eq.t_stat)}). If the edge were mostly this, it wouldn't be skill.</p>
+      ${(bt.halves || []).map(h => `<p class="sm2">${esc(h.period)}: ${pct(h.avg_excess)} per pick, t = ${num(h.t_stat)}.</p>`).join("")}
+      <details><summary>Statistics</summary><p class="sm">t = ${num(s.t_stat)} (overlap-adjusted), p = ${num(s.p_value, 3)}, ${num(s.n_weeks, 1)} independent weeks, ${s.n_picks.toLocaleString()} simulated picks, median ${pct(s.median_excess)} per pick.</p></details></div></div>`;
   profitChart($("#btCurve"), bt.curve, bt.period?.[0]);
 }
 </script>

@@ -29,7 +29,8 @@ FACTORS = {
     "relvol":   (0.5, "Unusual volume"),          # Gervais et al.: high-volume stocks tend to outperform after
     "pead":     (1.0, "Reaction to last earnings"),  # post-earnings drift: good reactions keep drifting
 }
-EARN_BUMP = 0.5          # bonus (in z units) if earnings are due inside the 5-day window (earnings announcement premium)
+EARN_BUMP = 0.0          # earnings bonus REMOVED Dec 3, 2026: never tested (no earnings dates in the backtest), and our rule is strict.
+                         # Earnings dates are still shown as context and risk. Picks made before Dec 3 used 0.5 (recorded per pick as earn_bump).
 
 # Verdict rules (applied to both the backtest and live results)
 VERDICT_MIN_WEEKS = 12   # fewer than 12 independent weeks of results -> "Too early"

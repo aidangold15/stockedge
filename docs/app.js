@@ -1,355 +1,268 @@
-// Shared helpers for every page. Plain JavaScript, no libraries.
+// Shared code for every page. Plain JavaScript, no libraries. Every sentence shown is built from the data files.
 const DISCLAIMER = "Not financial advice · for tracking and education only · paper picks, no real trades";
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const pct = (x, d = 2, sign = true) => x == null || !isFinite(x) ? "—" : (sign && x > 0 ? "+" : "") + (x * 100).toFixed(d) + "%";
-const cls = x => x == null || !isFinite(x) ? "muted" : x > 0 ? "pos" : x < 0 ? "neg" : "";
+const pct = (x, d = 2, sign = true) => x == null || !isFinite(x) ? "—" : (sign && x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x * 100).toFixed(d) + "%";
+const cls = x => x == null || !isFinite(x) ? "mu" : x > 0 ? "pos" : x < 0 ? "neg" : "";
 const money = x => x == null || !isFinite(x) ? "—" : (x < 0 ? "−$" : "$") + Math.abs(x).toLocaleString(undefined, { maximumFractionDigits: 0 });
-const smoney = x => (x > 0 ? "+" : "") + money(x);   // signed money: +$440 / −$440
+const smoney = x => (x > 0 ? "+" : "") + money(x);
 const num = (x, d = 2) => x == null || !isFinite(x) ? "—" : Number(x).toFixed(d);
-const day = s => { if (!s || s === "DEMO") return s || "—"; const d = new Date(s + "T12:00:00"); return d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric" }); };
-const sday = s => { if (!s || s === "DEMO") return s || "—"; const d = new Date(s + "T12:00:00"); return d.toLocaleDateString(undefined, { month: "short", day: "numeric" }); };
+const day = (s, o = { weekday: "short", month: "short", day: "numeric" }) => !s || s === "DEMO" ? (s || "—") : new Date(s + "T12:00:00").toLocaleDateString("en-US", o);
 const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+const HOUR = { amc: "after the close", bmo: "before the open", dmh: "during market hours" };
 
 async function load(name) {
-  try {
-    const r = await fetch("data/" + name + "?v=" + Date.now());
-    return r.ok ? await r.json() : null;
-  } catch (e) { return null; }   // offline or blocked: treat as "no data yet"
+  try { const r = await fetch("data/" + name + "?v=" + Date.now()); return r.ok ? await r.json() : null; } catch (e) { return null; }
 }
 
-function shell(active) {
-  const links = [["index.html", "Picks"], ["results.html", "Results"], ["stocks.html", "Stocks"], ["method.html", "How it works"]];
-  document.body.insertAdjacentHTML("afterbegin", `
-  <div class="top">
-    <header><div class="wrap">
-      <a class="brand" href="index.html">Stock<span>Edge</span></a>
-      <nav>${links.map(([h, t]) => `<a href="${h}" class="${t === active ? "on" : ""}"${t === active ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>
-      <span class="hd-note">10 S&amp;P 500 picks a day · graded vs SPY after 5 trading days</span>
-      <form class="search" role="search" autocomplete="off">
-        <input name="q" placeholder="Search stocks…   press /" aria-label="Search for a stock by ticker or company name"
-          role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg" spellcheck="false">
-        <div class="sugg" id="sugg" role="listbox" hidden></div></form>
-    </div></header>
-    <div class="disclaimer">${DISCLAIMER}</div>
-  </div>`);
-  document.body.insertAdjacentHTML("beforeend", `<footer><div class="wrap">
-    <div class="ft">
-      <div><div class="fh">StockEdge</div><p class="ft-dis">${DISCLAIMER}.</p>
-        <p>Past performance, real or simulated, does not predict future results.</p></div>
-      <div><div class="fh">Data sources</div>
-        <p>Prices: Massive (end-of-day) · 10-year test: Tiingo<br>Earnings dates: SEC EDGAR, Finnhub<br>Analyst trends &amp; company profiles: Finnhub<br>
-        Charts &amp; news on stock pages: TradingView widgets<br>S&amp;P 500 membership: fja05680/sp500, Wikipedia</p></div>
-      <div><div class="fh">Pages</div><p>${links.map(([h, t]) => `<a href="${h}">${t}</a>`).join("<br>")}</p></div>
-    </div></div></footer>`);
+// ---------- page shell: side menu (long-term outlook first) + main column ----------
+const NAV = [["outlook.html", "Long-term outlook", '<span class="soon">testing</span>'], ["index.html", "Today's picks", ""],
+  ["results.html", "Results", ""], ["stocks.html", "All stocks", ""], ["method.html", "How it works", ""]];
+function shell(active, title, sub = "") {
+  const main = $("main");
+  document.body.insertAdjacentHTML("afterbegin", `<div class="app"><aside class="side"><a class="brand" href="index.html">Stock<span>Edge</span></a>
+    <nav aria-label="Pages">${NAV.map(([h, t, x]) => `<a href="${h}" class="${t === active ? "on" : ""}"${t === active ? ' aria-current="page"' : ""}>${t}${x}</a>`).join("")}</nav>
+    <div class="side-disc">${DISCLAIMER}.</div></aside><div class="main" id="mainCol">
+    <div class="topbar"><h1 id="pageTitle">${title}</h1><span class="sub" id="pageSub">${sub}</span>
+      <form class="search" role="search" autocomplete="off"><input name="q" placeholder="Search stocks…  press /" aria-label="Search for a stock by ticker or company name"
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg" spellcheck="false"><div class="sugg" id="sugg" role="listbox" hidden></div></form></div>
+    <div class="disc">${DISCLAIMER}</div></div></div>`);
+  $("#mainCol").appendChild(main);
+  $("#mainCol").insertAdjacentHTML("beforeend", `<footer class="foot">${DISCLAIMER}. Prices: Massive (end of day) · 10-year test: Tiingo · Earnings dates, earnings surprises, analysts' ratings and company profiles: Finnhub ·
+    Charts &amp; news: TradingView widgets · S&amp;P 500 membership: fja05680/sp500, Wikipedia. Past performance, real or simulated, does not predict future results.</footer>`);
   initUX();
 }
+function setTitle(t, sub) { $("#pageTitle").textContent = t; if (sub != null) $("#pageSub").textContent = sub; document.title = "StockEdge · " + t; }
+function demoBanner(...ds) { if (ds.some(d => d && d.synthetic)) document.body.insertAdjacentHTML("afterbegin", `<div class="demo">DEMO DATA — fake random prices for testing the site. Not real stocks.</div>`); }
 
-function demoBanner(...datasets) {
-  if (datasets.some(d => d && d.synthetic))
-    document.body.insertAdjacentHTML("afterbegin", `<div class="demo">DEMO DATA — fake random prices for testing the site. Not real stocks.</div>`);
-}
+// ---------- plain-English helpers ----------
+const SHORT = { mom: "Strong 6-month rise", hi126: "Near its 6-month high", rev5: "Fell behind the market last week",
+  relvol: "Heavy trading", pead: "Strong reaction to last earnings", earn_next: "Earnings bonus (since removed)" };
+const EVID = { "Proven": "proven", "Weak evidence": "weak", "No evidence": "none", "Hurt results": "hurt", "Not tested": "untested" };
+const EVID_TXT = { proven: "Proven in our backtest", weak: "Weak evidence", none: "No proven effect", hurt: "Hurt results", untested: "Untested" };
+const tierCls = t => "t-" + String(t || "").split(" ")[0];
 
-function verdictBadge(v) {
-  return `<span class="verdict v-${esc((v || "Too early").split(" ")[0])}">${esc(v || "Too early")}</span>`;
-}
-
-// Short, colour-coded tag for one of the model's reason sentences (full sentence on hover).
-function reasonTag(r) {
-  const rules = [
-    [/^Momentum: up ([+-]?[\d.]+%)/, m => `Momentum ${m[1]}`, "mom"],
-    [/^At its 6-month high/, () => "At 6-mo high", "hi"],
-    [/^Trading ([\d.]+%) below its 6-month high/, m => `${m[1]} below 6-mo high`, "hi"],
-    [/^Pulled back ([+-]?[\d.]+%)/, m => `Bounce ${m[1].replace("-", "−")}`, "rev"],
-    [/^Unusual volume: ([\d.]+x)/, m => `Volume ${m[1]}`, "vol"],
-    [/^Beat SPY by ([+-]?[\d.]+%) on its last earnings/, m => `Earnings beat ${m[1]}`, "ern"],
-    [/^Earnings report due/, () => "Earnings soon", "ern"],
-  ];
-  for (const [re, f, k] of rules) { const m = r.match(re); if (m) return `<span class="tag t-${k}" data-tip="${esc(r)}">${esc(f(m))}</span>`; }
-  return `<span class="tag" data-tip="${esc(r)}">${esc(r)}</span>`;
-}
-
-// Small horizontal bar, value scaled between lo and hi.
-function meter(x, lo, hi, color = "var(--accent)") {
-  const w = x == null || !isFinite(x) ? 0 : Math.max(0, Math.min(100, (x - lo) / (hi - lo) * 100));
-  return `<span class="bar"><i style="width:${w}%;background:${color}"></i></span>`;
-}
-
-const VERDICT_TEXT = {
-  "Too early": s => `Too early to judge: ${num(s.n_weeks, 1)} of the 12 independent weeks needed so far.`,
-  "Working": s => `Verdict: Working. The edge is statistically clear (t = ${num(s.t_stat)}).`,
-  "Promising": s => `Verdict: Promising. A hint of an edge, not yet proven (t = ${num(s.t_stat)}).`,
-  "Not beating SPY": s => `Verdict: Not beating SPY. No real edge so far (t = ${num(s.t_stat)}).`,
-};
-
-function headline(s, opts = {}) {
-  if (!s || !s.n_picks) return "";
-  const gap = s.paper_profit_picks - s.paper_profit_spy;
-  const say = (VERDICT_TEXT[s.verdict] || VERDICT_TEXT["Too early"])(s);
-  return `<div class="headline">
-    <div class="hk">Picks vs SPY${opts.net ? " · after trading costs" : ""} ${tip("paper")}</div>
-    <div class="hv"><span class="${cls(gap)}">${smoney(gap)}</span><span class="hsep">·</span><span class="${cls(s.avg_excess)}">${pct(s.avg_excess)}</span><span class="hu">per pick, over 5 days</span></div>
-    <div class="hs">${gap >= 0 ? "Beating" : "Trailing"} SPY by ${money(Math.abs(gap))} on paper ($1,000 in each of ${s.n_picks.toLocaleString()} picks vs the same money in SPY). ${esc(say)}</div>
-  </div>`;
-}
-
-function tiles(s, opts = {}) {
-  if (!s || !s.n_picks) return emptyState(opts.empty || "No graded picks yet. Each pick is graded 5 trading days after it is made.");
-  return headline(s, opts) + `<div class="tiles">
-    <div class="tile"><div class="k">Verdict ${tip("verdict")}</div><div class="v" style="font-size:15px;margin-top:8px">${verdictBadge(s.verdict)}</div><div class="s">${num(s.n_weeks, 1)} independent weeks ${tip("weeks")}</div></div>
-    <div class="tile"><div class="k">Graded picks</div><div class="v">${s.n_picks.toLocaleString()}</div><div class="s">${s.n_days} pick days</div></div>
-    <div class="tile"><div class="k">Win rate vs SPY ${tip("win")}</div><div class="v ${s.win_rate > .5 ? "pos" : "neg"}">${pct(s.win_rate, 1, false)}</div><div class="s">50% = coin flip</div></div>
-    <div class="tile"><div class="k">Avg excess / pick ${tip("excess")}</div><div class="v ${cls(s.avg_excess)}">${pct(s.avg_excess)}</div><div class="s">over 5 days vs SPY${opts.net ? ", after costs" : ""}</div></div>
-    <div class="tile"><div class="k">Median excess / pick ${tip("median")}</div><div class="v ${cls(s.median_excess)}">${pct(s.median_excess)}</div><div class="s">the typical pick, not the average</div></div>
-    <div class="tile"><div class="k">Significance ${tip("t")}</div><div class="v">t = ${num(s.t_stat)}</div><div class="s">p = ${num(s.p_value, 3)} (overlap-adjusted)</div></div>
-  </div>`;
-}
-
-// SVG line chart with hover read-out.
-// series = [{name, color, points:[{x:Date|string, y}]}]; gap:true shades between the first two series.
-function lineChart(el, series, opts = {}) {
-  CHARTS.set(el, () => drawLineChart(el, series, opts));
-  if (el.offsetParent !== null) drawLineChart(el, series, opts);   // hidden (other tab): drawn when shown
-}
-const CHARTS = new Map();
-function redrawCharts() { CHARTS.forEach((draw, el) => { if (el.offsetParent !== null && el.dataset.w != el.clientWidth) draw(); }); }
-window.addEventListener("resize", () => { clearTimeout(window._rz); window._rz = setTimeout(redrawCharts, 150); });
-
-function drawLineChart(el, series, { height = 260, yFmt = money, gap = false, yLabel = "" } = {}) {
-  el.dataset.w = el.clientWidth;
-  const W = el.clientWidth || 1000, H = height, P = { l: yLabel ? 86 : 70, r: 16, t: 14, b: 26 };
-  const all = series.flatMap(s => s.points);
-  if (!all.length) { el.innerHTML = `<div class="muted">No data yet.</div>`; return; }
-  const xs = all.map(p => +new Date(p.x)), ys = all.map(p => p.y).concat([0]);
-  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-  const X = v => P.l + (W - P.l - P.r) * ((+new Date(v) - x0) / ((x1 - x0) || 1));
-  const Y = v => H - P.b - (H - P.t - P.b) * ((v - y0) / ((y1 - y0) || 1));
-  const ticks = [...Array(5)].map((_, i) => y0 + (y1 - y0) * i / 4);
-  const dates = [...Array(5)].map((_, i) => new Date(x0 + (x1 - x0) * i / 4));
-  const PX = series.map(s => s.points.map(p => X(p.x)));
-  const f = n => n.toFixed(1);
-
-  let shade = "";
-  const A = series[0]?.points, B = series[1]?.points;
-  if (gap && A && B && A.length === B.length) {
-    const path = { up: "", dn: "" }, add = (pts, up) => path[up ? "up" : "dn"] += "M" + pts.map(([x, y]) => f(x) + "," + f(y)).join("L") + "Z";
-    for (let i = 0; i < A.length - 1; i++) {
-      const xa = PX[0][i], xb = PX[0][i + 1], a0 = Y(A[i].y), a1 = Y(A[i + 1].y), b0 = Y(B[i].y), b1 = Y(B[i + 1].y);
-      const d0 = A[i].y - B[i].y, d1 = A[i + 1].y - B[i + 1].y;
-      if ((d0 >= 0) === (d1 >= 0)) add([[xa, a0], [xb, a1], [xb, b1], [xa, b0]], d0 + d1 >= 0);
-      else { const t = d0 / (d0 - d1), xc = xa + (xb - xa) * t, yc = a0 + (a1 - a0) * t;
-        add([[xa, a0], [xc, yc], [xa, b0]], d0 > 0); add([[xc, yc], [xb, a1], [xb, b1]], d1 > 0); }
-    }
-    shade = `<path d="${path.up}" fill="var(--pos)" fill-opacity=".14"/><path d="${path.dn}" fill="var(--neg)" fill-opacity=".18"/>`;
-  }
-
-  el.style.position = "relative";
-  el.innerHTML = `<svg width="${W}" height="${H}">
-    ${ticks.map(t => `<line x1="${P.l}" x2="${W - P.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="#222831"/><text x="${P.l - 8}" y="${Y(t) + 4}" text-anchor="end">${yFmt(t)}</text>`).join("")}
-    <line x1="${P.l}" x2="${W - P.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="#3a4250"/>
-    ${dates.map((d, i) => `<text x="${X(d)}" y="${H - 6}" text-anchor="${i === 0 ? "start" : i === 4 ? "end" : "middle"}">${d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: x1 - x0 > 3e10 ? "2-digit" : undefined })}</text>`).join("")}
-    ${yLabel ? `<text transform="translate(12 ${(P.t + H - P.b) / 2}) rotate(-90)" text-anchor="middle" style="fill:var(--text)">${esc(yLabel)}</text>` : ""}
-    ${shade}
-    ${series.map((s, k) => `<polyline fill="none" stroke="${s.color}" stroke-width="2" points="${s.points.map((p, i) => f(PX[k][i]) + "," + f(Y(p.y))).join(" ")}"/>`).join("")}
-    <g class="cross" style="display:none"><line y1="${P.t}" y2="${H - P.b}" stroke="#5a6472" stroke-dasharray="3 3"/>
-      ${series.map(s => `<circle r="3.5" fill="${s.color}" stroke="#0f1216" stroke-width="1.5"/>`).join("")}</g>
-    <rect x="${P.l}" y="0" width="${W - P.l - P.r}" height="${H}" fill="transparent"/>
-  </svg><div class="tip" style="display:none"></div>
-  <div class="note">${series.map(s => `<span style="color:${s.color}">■</span> ${esc(s.name)}`).join("&nbsp;&nbsp;&nbsp;")}${shade ? `&nbsp;&nbsp;&nbsp;<span class="pos">▮</span> ahead of SPY &nbsp;<span class="neg">▮</span> behind SPY` : ""}&nbsp;&nbsp;&nbsp;<span class="muted">Hover the chart for exact values.</span></div>`;
-
-  const svg = el.querySelector("svg"), g = svg.querySelector(".cross"), tip = el.querySelector(".tip");
-  const nearest = (arr, mx) => { let lo = 0, hi = arr.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; arr[m] < mx ? lo = m : hi = m; } return Math.abs(arr[lo] - mx) <= Math.abs(arr[hi] - mx) ? lo : hi; };
-  svg.onmouseleave = () => { g.style.display = tip.style.display = "none"; };
-  svg.onmousemove = e => {
-    const mx = e.clientX - svg.getBoundingClientRect().left;
-    if (mx < P.l || mx > W - P.r) return svg.onmouseleave();
-    const idx = series.map((s, k) => s.points.length ? nearest(PX[k], mx) : -1);
-    const k0 = idx.findIndex(i => i >= 0), px = PX[k0][idx[k0]], pt = series[k0].points[idx[k0]];
-    g.style.display = ""; tip.style.display = "";
-    g.querySelector("line").setAttribute("x1", px); g.querySelector("line").setAttribute("x2", px);
-    g.querySelectorAll("circle").forEach((c, k) => { if (idx[k] < 0) return; c.setAttribute("cx", PX[k][idx[k]]); c.setAttribute("cy", Y(series[k].points[idx[k]].y)); });
-    const vals = series.map((s, k) => idx[k] < 0 ? null : s.points[idx[k]].y);
-    tip.innerHTML = `<b>${day(String(pt.x).slice(0, 10))}</b>` + series.map((s, k) => `<div><span><span style="color:${s.color}">■</span> ${esc(s.name)}</span><span>${yFmt(vals[k])}</span></div>`).join("")
-      + (gap && vals.length > 1 ? `<div class="tg">Gap<span class="${cls(vals[0] - vals[1])}">${smoney(vals[0] - vals[1])}</span></div>` : "");
-    const tw = tip.offsetWidth;
-    tip.style.left = (px + 14 + tw > W ? px - 14 - tw : px + 14) + "px";
-    tip.style.top = P.t + "px";
-  };
-}
-
-// Click (or Enter on) a column heading to sort; click again to reverse. onSort(col, dir) lets the page remember it.
-function sortable(table, onSort) {
-  const ths = [...table.querySelectorAll("th.sort")];
-  const apply = (th, dir) => {
-    const col = [...th.parentNode.children].indexOf(th), body = table.tBodies[0];
-    ths.forEach(x => { x.removeAttribute("aria-sort"); delete x.dataset.dir; });
-    th.dataset.dir = dir; th.setAttribute("aria-sort", dir === "1" ? "ascending" : "descending");
-    [...body.rows].sort((a, b) => {
-      const A = a.cells[col].dataset.v ?? a.cells[col].textContent, B = b.cells[col].dataset.v ?? b.cells[col].textContent;
-      return (isNaN(A) || isNaN(B) ? String(A).localeCompare(B) : A - B) * dir;
-    }).forEach(r => body.appendChild(r));
-    flash(table);
-    onSort && onSort(col, dir);
-  };
-  ths.forEach(th => {
-    th.tabIndex = 0; th.setAttribute("role", "button"); th.title = "";
-    th.insertAdjacentHTML("beforeend", '<span class="sort-ic" aria-hidden="true"></span>');
-    const go = () => apply(th, th.dataset.dir === "1" ? "-1" : "1");
-    th.onclick = e => { if (!e.target.closest(".q")) go(); };
-    th.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } };
-  });
-  return (col, dir) => { const th = table.rows[0].cells[col]; if (th && th.classList.contains("sort")) apply(th, String(dir)); };
-}
-
-// ---------- usability helpers ----------
 const TIPS = {
-  excess: "Excess = how much better (+) or worse (−) a stock did than SPY over the same days. +1% means it beat SPY by 1 percentage point.",
-  expected: "The model's estimate of how much this stock will beat (+) or trail (−) SPY over the 5 trading days. Honest estimates are small: around +0.3% is typical.",
-  confidence: "The model's estimated chance that this stock beats SPY over the 5 days. 50% = a coin flip; 52–55% is normal for one stock over one week.",
-  t: "The t-stat says how likely a result is to be real rather than luck. Under 1: could easily be luck. 1–2: a hint. 2 or more: fairly convincing. It is adjusted for picks that overlap in time.",
-  p: "The chance of seeing a result at least this good by pure luck if the model had no real edge. Smaller is better; 0.05 or less is the usual bar.",
+  excess: "Excess = how much better (+) or worse (−) a stock did than SPY over the same days.",
+  expected: "The model's estimate of how much this stock will beat (+) or trail (−) SPY over the 5 trading days. Honest estimates are small.",
+  tier: "Edge tiers, fixed in advance: Slight (0.2–0.4% expected vs SPY over 5 days), Moderate (0.4–0.6%), Larger (0.6%+). Below 0.2%: Minimal.",
+  t: "The t-stat says how likely a result is to be real rather than luck. Under 1: could easily be luck. 1–2: a hint. 2 or more: fairly convincing. Adjusted for picks that overlap in time.",
   win: "Share of picks that beat SPY over their 5 days. 50% is a coin flip.",
-  median: "The middle result: half the picks did better than this and half did worse. A few big winners can't move it, unlike the average.",
   weeks: "Picks made on back-to-back days share 4 of their 5 days, so they aren't separate tests. We count roughly separate weeks instead; 12 are needed before any verdict.",
-  verdict: "Too early: fewer than 12 independent weeks. Working: beats SPY with t ≥ 2. Promising: t ≥ 1. Otherwise: Not beating SPY.",
-  paper: "Paper money only: as if $1,000 went into every pick, compared with putting the same $1,000 into SPY on the same days. No real trades.",
-  score: "The model's combined ranking score for today: higher = ranked higher. It is a ranking, not a price target.",
+  noise: "How much this stock usually moves against SPY in one week (one standard deviation, last 12 months). The expected edge has to be judged against this.",
   rank: "Where the stock ranks today among all S&P 500 stocks on the model's score. The top 10 are today's picks.",
-  analysts: "Wall Street analyst ratings (from Finnhub), shown for context only. They are not part of the score.",
-  earnings: "Next earnings report date, if known. Before open / after close = when the report comes out.",
-  reasons: "The 2–3 signals adding most to this stock's score today. Hover a tag for the full sentence.",
-  vol: "How much the price swings, as a yearly percentage, based on the last 20 trading days.",
-  ew: "Equal-weight basket = buying every S&P 500 stock in equal amounts. Beating SPY only because smaller stocks did well isn't skill, so we check against this too.",
+  ew: "Equal-weight basket = buying every S&P 500 stock in equal amounts. Beating SPY only because smaller stocks did well isn't skill, so we check this too.",
   strip: "Each square is one pick day. Green: that day's 10 picks beat SPY on average. Red: they trailed. Click one to open that day.",
+  pctile: "Rank vs all S&P 500 stocks that day, in the direction that helps the score: 99th = more favourable than 99% of stocks.",
+  moved: "How much this signal added to (or took from) the stock's score, and its share of the total.",
 };
 const tip = (key, text) => `<span class="q" tabindex="0" role="note" data-tip="${esc(text || TIPS[key])}" aria-label="${esc(text || TIPS[key])}">?</span>`;
-
 const emptyState = (msg, extra = "") => `<div class="empty"><div class="empty-t">${msg}</div>${extra ? `<div class="empty-s">${extra}</div>` : ""}</div>`;
-const loadingRow = cols => `<tr class="loading"><td colspan="${cols}"><span class="spin"></span>Loading…</td></tr>`;
+const loadingBox = (what = "Loading…") => `<div class="loading"><span class="spin"></span>${what}</div>`;
 
-// Next time the daily job runs (weekdays 10:40 UTC, before the US market opens), e.g. "Monday morning".
+// Next time the daily job runs (weekdays 10:40 UTC, before the US market opens), e.g. "tomorrow (Friday) morning".
 function nextRun() {
   const n = new Date(), d = new Date(Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate(), 10, 40));
   if (n > d) d.setUTCDate(d.getUTCDate() + 1);
   while ([0, 6].includes(d.getUTCDay())) d.setUTCDate(d.getUTCDate() + 1);
   const days = Math.round((Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate())) / 864e5);
-  const wd = d.toLocaleDateString(undefined, { weekday: "long", timeZone: "UTC" });
-  const label = days === 0 ? "this morning" : days === 1 ? `tomorrow (${wd}) morning` : wd + " morning";
-  return { date: d, label };
+  const wd = d.toLocaleDateString("en-US", { weekday: "long", timeZone: "UTC" });
+  return { date: d, label: days === 0 ? "this morning" : days === 1 ? `tomorrow (${wd}) morning` : wd + " morning" };
 }
 
-// Page state kept in the address bar (#tab=backtest&sector=Energy) so refresh and Back keep your choices.
-function hashState() {
-  const h = location.hash.slice(1);
-  if (!h) return {};
-  if (!h.includes("=")) return { tab: decodeURIComponent(h) };   // old links like results.html#backtest
-  return Object.fromEntries(new URLSearchParams(h));
+// ---------- the "edge vs normal noise" picture and box (shown on every pick and on Results) ----------
+function edgeBar(expected, range, w = 320) {
+  if (!range || expected == null) return "";
+  const lo = -0.12, hi = 0.12, X = v => (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * w;
+  const [a, b] = range, mid = X(0), ex = X(expected);
+  return `<svg class="edgebar" width="${w}" height="36" viewBox="0 0 ${w} 36" role="img" aria-label="Usual 5-day move vs SPY from ${pct(a, 1)} to ${pct(b, 1)}; expected edge ${pct(expected)}">
+    <rect x="${X(a)}" y="8" width="${Math.max(1, X(b) - X(a))}" height="10" fill="#2a3340"/>
+    <line x1="${mid}" x2="${mid}" y1="3" y2="23" stroke="#6b7482" stroke-dasharray="2 2"/>
+    <rect x="${ex - 1.5}" y="2" width="3" height="22" fill="#34d399"/>
+    <text x="${X(a)}" y="34" font-size="10" fill="#8e97a4">${pct(a, 0)}</text><text x="${X(b)}" y="34" font-size="10" fill="#8e97a4" text-anchor="end">${pct(b, 0)}</text></svg>`;
 }
+function weeksText(w) { return w ? `about <b>${w} independent weeks (~${Math.max(1, Math.round(w / 52))} years)</b>` : "several years"; }
+function edgeBox(ticker, e, { compact = false } = {}) {
+  if (!e || e.expected == null) return `<p class="sm">No edge estimate for this stock.</p>`;
+  const sd = e.typical_week_sd, ratio = sd && e.expected ? Math.round(sd / Math.abs(e.expected)) : null, bt = e.backtest || {};
+  return `<div class="edgebox"><div class="big ${cls(e.expected)}">${pct(e.expected)} <span class="unit">expected vs SPY over 5 days · ${esc(e.tier)} ${tip("tier")}</span></div>
+    <p>${esc(ticker)} normally moves about <b>±${(sd * 100).toFixed(1)}%</b> against SPY in a week ${tip("noise")}${compact ? "" : ` (in 8 of 10 weeks between ${pct(e.typical_range[0], 1)} and ${pct(e.typical_range[1], 1)})`}.
+      The expected edge is about <b>1/${ratio}</b> of that normal swing, so any single week is mostly luck.</p>
+    ${edgeBar(e.expected, e.typical_range, compact ? 300 : 340)}
+    <div class="sm">Shaded: its usual 5-day range vs SPY · dashed line: SPY · green: expected edge</div>
+    <p>Our backtest calls the model <b>${esc((bt.verdict || "untested").toLowerCase())}</b>, not proven${bt.avg_excess != null ? `: simulated picks beat SPY by ${pct(bt.avg_excess)} each on average after costs` : ""}.
+      At that size it takes ${weeksText(e.weeks_needed_at_backtest_edge)} of picks before luck can be ruled out.</p></div>`;
+}
+
+// ---------- stock-analysis blocks (data-written) ----------
+const B = {
+  why: a => (a.reasons || []).length ? `<ul class="why">${a.reasons.map(r => { const ev = EVID[r.evidence] || "untested"; return `<li><span class="ev ev-${ev}" data-tip="${EVID_TXT[ev]}"></span><div><b>${esc(SHORT[r.key] || r.key)}</b>
+      <div class="sm">${esc(r.text)}</div><span class="evt ev-${ev}">${EVID_TXT[ev]}</span></div></li>`; }).join("")}</ul>`
+    : `<p class="sm2">No single signal is meaningfully large for this stock; its rank comes from a mix of small ones.</p>`,
+  perf: a => { const c = a.context; return `<table class="perf"><thead><tr><th></th><th>${esc(a.ticker)}</th><th>vs SPY</th><th>vs ${esc(c.sector || "sector")}</th></tr></thead><tbody>
+    ${c.performance.map(r => `<tr><td>${r.period}</td><td class="${cls(r.stock)}">${pct(r.stock, 1)}</td><td class="${cls(r.vs_spy)}">${pct(r.vs_spy, 1)}</td><td class="${cls(r.vs_sector)}">${pct(r.vs_sector, 1)}</td></tr>`).join("")}
+    </tbody></table><div class="sm">"vs ${esc(c.sector || "sector")}" compares with the middle stock of its ${c.sector_peers} sector peers in the S&amp;P 500.</div>`; },
+  range: a => { const c = a.context, r = c.range52, v = c.volatility; return `<div class="range52"><div class="rl"><span>52-week low</span><span>52-week high</span></div>
+    <div class="rb"><i style="left:calc(${Math.round((r.position ?? .5) * 100)}% - 2px)"></i></div>
+    <div class="sm">${r.below_high < 0.005 ? "At its 52-week high" : `${(r.below_high * 100).toFixed(0)}% below its 52-week high`} · ${(r.above_low * 100).toFixed(0)}% above its low</div></div>
+    <p class="sm2">Swings <b>${num(v.ratio, 1)}×</b> as much as SPY (volatility ${(v.stock * 100).toFixed(0)}% a year vs ${(v.spy * 100).toFixed(0)}%).</p>`; },
+  earnings: a => { const n = a.earnings?.next, eps = a.eps_surprises;
+    return `<p class="sm2">${n ? `Next report: <b>${day(n.date)}, ${HOUR[n.hour] || "time not given"}</b>${a.pick ? " — inside this pick's 5 days" : ""}.` : "No report in the next few days."}</p>
+    ${eps && eps.length ? `<div class="sm">Last ${eps.length} quarters, earnings per share vs analysts' estimate:</div><div class="eps">${eps.filter(e => e.surprise_pct != null).map(e => `<div><b class="${cls(e.surprise_pct)}">${e.surprise_pct > 0 ? "+" : ""}${e.surprise_pct.toFixed(1)}%</b><span>${day(e.period, { month: "short", year: "numeric" })}</span></div>`).join("")}</div>
+      <div class="sm">${eps.every(e => e.surprise_pct > 0) ? `Beat the estimate all ${eps.length} times. ` : eps.every(e => e.surprise_pct < 0) ? `Missed the estimate all ${eps.length} times. ` : ""}Source: Finnhub.</div>` : ""}`; },
+  analysts: a => { const h = a.analysts; if (!h || !h.length) return `<p class="sm">Analysts' ratings are collected for the day's picks only.</p>`;
+    const n = h[0], tot = n.positive + n.neutral + n.negative || 1, o = h[h.length - 1], seg = (k, c) => `<i class="${c}" style="width:${(n[k] / tot * 100).toFixed(1)}%"></i>`;
+    return `<div class="stack">${seg("positive", "sp")}${seg("neutral", "sn")}${seg("negative", "sg2")}</div>
+      <p class="sm2"><b>${n.positive}</b> positive · <b>${n.neutral}</b> neutral · <b>${n.negative}</b> negative <span class="sm">(${day(n.period, { month: "short", year: "numeric" })})</span></p>
+      <div class="sm">${h.length > 1 ? `${h.length - 1} months earlier: ${o.positive} · ${o.neutral} · ${o.negative}. ` : ""}Wall Street analysts' own ratings, from Finnhub — context only, not our view and not in our score.</div>`; },
+  risks: a => `<ul class="risks">${(a.risks || []).map(r => `<li>${esc(r.text.replace(/on (\d{4}-\d\d-\d\d)/, (m, d) => "on " + day(d)))}</li>`).join("") || "<li>No data-driven risk flags.</li>"}</ul>`,
+  track: (a, hist) => { const mine = (hist || []).filter(p => p.ticker === a.ticker), g = mine.filter(p => p.status === "graded");
+    return `<p class="sm2">${!mine.length ? `The model hasn't picked ${esc(a.ticker)} yet.` : `Picked ${mine.length} time${mine.length > 1 ? "s" : ""}${g.length ? `; ${g.filter(p => p.beat).length} of ${g.length} graded picks beat SPY (average ${pct(avg(g.map(p => p.excess)))})` : ", none graded yet"}.`}</p>
+      ${mine.length ? `<table><tbody>${mine.slice().reverse().slice(0, 6).map(p => `<tr data-href="stock.html?t=${esc(p.ticker)}&d=${p.pick_date}" tabindex="0"><td>${day(p.pick_date)}</td><td class="num">#${p.rank}</td><td class="num ${cls(p.excess)}">${p.status === "graded" ? pct(p.excess) + " vs SPY" : (p.exit_date_planned ? "checked " + day(p.exit_date_planned) : "pending")}</td></tr>`).join("")}</tbody></table>` : ""}`; },
+  details: a => `<table><thead><tr><th>Signal</th><th class="num">Value</th><th>Rank vs S&amp;P 500 ${tip("pctile")}</th><th class="num">Moved the score ${tip("moved")}</th><th>Backtest (signal alone)</th></tr></thead><tbody>
+    ${a.signals.map(s => { const ev = EVID[s.evidence.label] || "untested"; return `<tr><td><b>${esc(s.name)}</b><div class="sm">${esc(s.sentence)}</div></td>
+      <td class="num">${s.key === "relvol" ? (s.value ? s.value.toFixed(1) + "×" : "—") : s.key === "earn_next" ? (s.value ? "Yes" : "No") : pct(s.value, 1)}</td>
+      <td>${s.percentile == null ? "—" : `<span class="pbar"><i style="width:${s.percentile}%"></i></span>${s.percentile.toFixed(0)}th`}</td>
+      <td class="num ${cls(s.contribution)}">${s.contribution > 0 ? "+" : ""}${s.contribution.toFixed(2)} <span class="sm">(${(s.share * 100).toFixed(0)}%)</span></td>
+      <td><span class="evt ev-${ev}">${EVID_TXT[ev]}</span>${s.evidence.t != null ? `<div class="sm">t = ${s.evidence.t.toFixed(2)} · top-10 avg ${pct(s.evidence.avg)} per 5 days</div>` : `<div class="sm">${esc(s.evidence.plain || "")}</div>`}</td></tr>`; }).join("")}
+    </tbody></table><p class="sm">Score ${num(a.score, 3)} = weighted sum of the signals above, each ranked against all ${a.of} S&amp;P 500 stocks that day. Rank #${a.rank} of ${a.of}.
+      Backtest period: ${(a.backtest_used || []).map(d => day(d, { month: "short", year: "numeric" })).join(" – ") || "—"}. t-stat ${tip("t")}</p>`,
+};
+
+// ---------- TradingView widgets, with a fallback if they can't load (blockers often stop them) ----------
+function tvSymbol(t, exchange) {
+  const ex = String(exchange || "").toUpperCase();
+  return (ex.includes("NASDAQ") ? "NASDAQ:" : ex.includes("NEW YORK") || ex.includes("NYSE") ? "NYSE:" : ex.includes("CBOE") || ex.includes("BATS") ? "CBOE:" : "") + t;
+}
+function tvWidget(el, file, cfg, symbol) {
+  const link = `https://www.tradingview.com/symbols/${symbol.replace(":", "-")}/`;
+  el.innerHTML = `<div class="tradingview-widget-container"><div class="tradingview-widget-container__widget" style="height:100%"></div></div>
+    <div class="widget-msg"><span class="spin"></span>Loading from TradingView…</div>`;
+  const s = document.createElement("script");
+  s.src = `https://s3.tradingview.com/external-embedding/embed-widget-${file}.js`; s.async = true; s.text = JSON.stringify(cfg);
+  let done = false;
+  const fail = () => { if (done) return; const m = el.querySelector(".widget-msg"); if (m) m.innerHTML = `Couldn't load this from TradingView — a browser ad or privacy blocker often stops it.
+    <a href="${link}" target="_blank" rel="noopener">Open ${esc(symbol)} on TradingView ↗</a>`; };
+  s.onerror = fail;
+  new MutationObserver((m, o) => { const f = el.querySelector("iframe"); if (f) { o.disconnect(); f.addEventListener("load", () => { done = true; el.querySelector(".widget-msg")?.remove(); }); } })
+    .observe(el, { childList: true, subtree: true });
+  setTimeout(fail, 12000);
+  el.querySelector(".tradingview-widget-container").appendChild(s);
+}
+
+// ---------- page state in the address bar (#t=VEEV, #tab=backtest), so refresh and Back keep it ----------
+function hashState() { const h = location.hash.slice(1); if (!h) return {}; if (!h.includes("=")) return { tab: decodeURIComponent(h) }; return Object.fromEntries(new URLSearchParams(h)); }
 function setHashState(patch) {
-  const st = { ...hashState(), ...patch };
-  Object.keys(st).forEach(k => (st[k] === "" || st[k] == null) && delete st[k]);
-  const h = new URLSearchParams(st).toString();
-  history.replaceState(history.state, "", h ? "#" + h : location.pathname + location.search);
+  const st = { ...hashState(), ...patch }; Object.keys(st).forEach(k => (st[k] === "" || st[k] == null) && delete st[k]);
+  const h = new URLSearchParams(st).toString(); history.replaceState(history.state, "", h ? "#" + h : location.pathname + location.search);
 }
-
-// Tabs: a row of buttons; arrow keys move between them; onSelect(value) shows the right content.
 function makeTabs(box, onSelect) {
-  const btns = [...box.querySelectorAll("button")];
-  box.setAttribute("role", "tablist");
-  const select = (b, focus) => {
-    btns.forEach(x => { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; });
-    if (focus) b.focus();
-    onSelect(b.dataset.v);
-  };
-  btns.forEach((b, i) => {
-    b.setAttribute("role", "tab");
-    b.onclick = () => select(b);
-    b.onkeydown = e => {
-      const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-      if (k) { e.preventDefault(); select(btns[(i + k + btns.length) % btns.length], true); }
-    };
-  });
-  return v => { const b = btns.find(x => x.dataset.v === v) || btns[0]; select(b); };
+  const btns = [...box.querySelectorAll("button")]; box.setAttribute("role", "tablist");
+  const select = (b, focus) => { btns.forEach(x => { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; }); if (focus) b.focus(); onSelect(b.dataset.v); };
+  btns.forEach((b, i) => { b.setAttribute("role", "tab"); b.onclick = () => select(b);
+    b.onkeydown = e => { const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (k) { e.preventDefault(); select(btns[(i + k + btns.length) % btns.length], true); } }; });
+  return v => select(btns.find(x => x.dataset.v === v) || btns[0]);
 }
-
-// Quick fade so changes are visible but never slow.
 function flash(el) { if (!el) return; el.classList.remove("fade"); void el.offsetWidth; el.classList.add("fade"); }
 
-// Stocks list for search suggestions (loaded once, only when needed).
+// Click (or Enter on) a column heading to sort; click again to reverse.
+function sortable(table, onSort) {
+  const ths = [...table.querySelectorAll("th.sort")];
+  const apply = (th, dir) => {
+    const col = [...th.parentNode.children].indexOf(th), body = table.tBodies[0];
+    ths.forEach(x => { x.removeAttribute("aria-sort"); delete x.dataset.dir; }); th.dataset.dir = dir; th.setAttribute("aria-sort", dir === "1" ? "ascending" : "descending");
+    [...body.rows].sort((a, b) => { const A = a.cells[col].dataset.v ?? a.cells[col].textContent, B = b.cells[col].dataset.v ?? b.cells[col].textContent;
+      return (isNaN(A) || isNaN(B) ? String(A).localeCompare(B) : A - B) * dir; }).forEach(r => body.appendChild(r));
+    flash(table); onSort && onSort(col, dir);
+  };
+  ths.forEach(th => { th.tabIndex = 0; th.setAttribute("role", "button"); th.insertAdjacentHTML("beforeend", '<span class="sort-ic" aria-hidden="true"></span>');
+    const go = () => apply(th, th.dataset.dir === "1" ? "-1" : "1");
+    th.onclick = e => { if (!e.target.closest(".q")) go(); }; th.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }; });
+  return (col, dir) => { const th = table.rows[0].cells[col]; if (th && th.classList.contains("sort")) apply(th, String(dir)); };
+}
+
+// Profit chart with hover read-out. series = [{name, color, points:[{x, y}]}]; gap shades between the first two.
+const CHARTS = new Map();
+function lineChart(el, series, opts = {}) { CHARTS.set(el, () => drawLineChart(el, series, opts)); if (el.offsetParent !== null) drawLineChart(el, series, opts); }
+function redrawCharts() { CHARTS.forEach((draw, el) => { if (el.offsetParent !== null && el.dataset.w != el.clientWidth) draw(); }); }
+window.addEventListener("resize", () => { clearTimeout(window._rz); window._rz = setTimeout(redrawCharts, 150); });
+function drawLineChart(el, series, { height = 250, yFmt = money, gap = false, yLabel = "" } = {}) {
+  el.dataset.w = el.clientWidth; el.classList.add("chart");
+  const W = el.clientWidth || 900, H = height, P = { l: yLabel ? 86 : 70, r: 16, t: 14, b: 26 };
+  const all = series.flatMap(s => s.points); if (!all.length) { el.innerHTML = `<div class="sm">No data yet.</div>`; return; }
+  const xs = all.map(p => +new Date(p.x)), ys = all.map(p => p.y).concat([0]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const X = v => P.l + (W - P.l - P.r) * ((+new Date(v) - x0) / ((x1 - x0) || 1)), Y = v => H - P.b - (H - P.t - P.b) * ((v - y0) / ((y1 - y0) || 1));
+  const PX = series.map(s => s.points.map(p => X(p.x))), f = n => n.toFixed(1);
+  let shade = ""; const A = series[0]?.points, Bp = series[1]?.points;
+  if (gap && A && Bp && A.length === Bp.length) {
+    const path = { up: "", dn: "" }, add = (pts, up) => path[up ? "up" : "dn"] += "M" + pts.map(([x, y]) => f(x) + "," + f(y)).join("L") + "Z";
+    for (let i = 0; i < A.length - 1; i++) { const xa = PX[0][i], xb = PX[0][i + 1], a0 = Y(A[i].y), a1 = Y(A[i + 1].y), b0 = Y(Bp[i].y), b1 = Y(Bp[i + 1].y), d0 = A[i].y - Bp[i].y, d1 = A[i + 1].y - Bp[i + 1].y;
+      if ((d0 >= 0) === (d1 >= 0)) add([[xa, a0], [xb, a1], [xb, b1], [xa, b0]], d0 + d1 >= 0);
+      else { const t = d0 / (d0 - d1), xc = xa + (xb - xa) * t, yc = a0 + (a1 - a0) * t; add([[xa, a0], [xc, yc], [xa, b0]], d0 > 0); add([[xc, yc], [xb, a1], [xb, b1]], d1 > 0); } }
+    shade = `<path d="${path.up}" fill="var(--pos)" fill-opacity=".14"/><path d="${path.dn}" fill="var(--neg)" fill-opacity=".18"/>`;
+  }
+  const ticks = [...Array(5)].map((_, i) => y0 + (y1 - y0) * i / 4), dates = [...Array(5)].map((_, i) => new Date(x0 + (x1 - x0) * i / 4));
+  el.style.position = "relative";
+  el.innerHTML = `<svg width="${W}" height="${H}">${ticks.map(t => `<line x1="${P.l}" x2="${W - P.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="#1e252e"/><text x="${P.l - 8}" y="${Y(t) + 4}" text-anchor="end">${yFmt(t)}</text>`).join("")}
+    <line x1="${P.l}" x2="${W - P.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="#3a4250"/>
+    ${dates.map((d, i) => `<text x="${X(d)}" y="${H - 6}" text-anchor="${i === 0 ? "start" : i === 4 ? "end" : "middle"}">${d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: x1 - x0 > 3e10 ? "2-digit" : undefined })}</text>`).join("")}
+    ${yLabel ? `<text transform="translate(12 ${(P.t + H - P.b) / 2}) rotate(-90)" text-anchor="middle" style="fill:var(--soft)">${esc(yLabel)}</text>` : ""}${shade}
+    ${series.map((s, k) => `<polyline fill="none" stroke="${s.color}" stroke-width="2" points="${s.points.map((p, i) => f(PX[k][i]) + "," + f(Y(p.y))).join(" ")}"/>`).join("")}
+    <g class="cross" style="display:none"><line y1="${P.t}" y2="${H - P.b}" stroke="#5a6472" stroke-dasharray="3 3"/>${series.map(s => `<circle r="3.5" fill="${s.color}"/>`).join("")}</g>
+    <rect x="${P.l}" y="0" width="${W - P.l - P.r}" height="${H}" fill="transparent"/></svg><div class="tip" style="display:none"></div>
+    <div class="legend">${series.map(s => `<span><span style="color:${s.color}">■</span>${esc(s.name)}</span>`).join("")}${shade ? `<span><span class="pos">▮</span>ahead of SPY</span><span><span class="neg">▮</span>behind SPY</span>` : ""}<span>Hover for exact values</span></div>`;
+  const svg = el.querySelector("svg"), g = svg.querySelector(".cross"), tp = el.querySelector(".tip");
+  const near = (arr, mx) => { let lo = 0, hi = arr.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; arr[m] < mx ? lo = m : hi = m; } return Math.abs(arr[lo] - mx) <= Math.abs(arr[hi] - mx) ? lo : hi; };
+  svg.onmouseleave = () => { g.style.display = tp.style.display = "none"; };
+  svg.onmousemove = e => { const mx = e.clientX - svg.getBoundingClientRect().left; if (mx < P.l || mx > W - P.r) return svg.onmouseleave();
+    const idx = series.map((s, k) => near(PX[k], mx)), px = PX[0][idx[0]], vals = series.map((s, k) => s.points[idx[k]].y);
+    g.style.display = tp.style.display = ""; g.querySelector("line").setAttribute("x1", px); g.querySelector("line").setAttribute("x2", px);
+    g.querySelectorAll("circle").forEach((c, k) => { c.setAttribute("cx", PX[k][idx[k]]); c.setAttribute("cy", Y(vals[k])); });
+    tp.innerHTML = `<b>${day(String(series[0].points[idx[0]].x).slice(0, 10), { month: "short", day: "numeric", year: "numeric" })}</b>` + series.map((s, k) => `<div><span><span style="color:${s.color}">■</span> ${esc(s.name)}</span><span>${yFmt(vals[k])}</span></div>`).join("")
+      + (gap ? `<div>Gap<span class="${cls(vals[0] - vals[1])}">${smoney(vals[0] - vals[1])}</span></div>` : "");
+    const tw = tp.offsetWidth; tp.style.left = (px + 14 + tw > W ? px - 14 - tw : px + 14) + "px"; tp.style.top = P.t + "px"; };
+}
+function profitChart(el, curve, start) {
+  const pts = [...curve]; if (pts.length && start && start < pts[0].date) pts.unshift({ date: start, picks: 0, spy: 0 });
+  lineChart(el, [{ name: "Model picks", color: "#34d399", points: pts.map(c => ({ x: c.date, y: c.picks })) },
+                 { name: "SPY (same money, same days)", color: "#8e97a4", points: pts.map(c => ({ x: c.date, y: c.spy })) }], { gap: true, yLabel: "Profit ($)" });
+}
+
+// ---------- shared behaviour: tooltips, whole-row links, search suggestions, keyboard ----------
 let _stocks;
 const stockList = () => (_stocks ||= load("stocks.json").then(d => d?.stocks ? Object.entries(d.stocks).map(([t, s]) => ({ t, n: s.name || "", r: s.rank })) : []));
-
 function initUX() {
-  // keep the sticky header's height in a CSS variable (sticky table headings sit just under it)
-  const top = $(".top");
-  const setTop = () => document.documentElement.style.setProperty("--top-h", (top?.offsetHeight || 0) + "px");
-  setTop(); window.addEventListener("resize", setTop);
-
-  // ---- tooltips: hover or keyboard focus on anything with data-tip ----
   const tipBox = document.createElement("div"); tipBox.className = "tipbox"; tipBox.setAttribute("role", "tooltip"); document.body.appendChild(tipBox);
   let tipFor = null;
-  const showTip = el => {
-    tipFor = el; tipBox.textContent = el.dataset.tip; tipBox.classList.add("on");
+  const showTip = el => { tipFor = el; tipBox.textContent = el.dataset.tip; tipBox.classList.add("on");
     const r = el.getBoundingClientRect(), w = tipBox.offsetWidth, h = tipBox.offsetHeight;
-    let x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8), y = r.bottom + 8;
-    if (y + h > innerHeight - 8) y = r.top - h - 8;
-    tipBox.style.left = x + "px"; tipBox.style.top = y + "px";
-  };
+    let x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8), y = r.bottom + 8; if (y + h > innerHeight - 8) y = r.top - h - 8;
+    tipBox.style.left = x + "px"; tipBox.style.top = y + "px"; };
   const hideTip = () => { tipFor = null; tipBox.classList.remove("on"); };
   document.addEventListener("mouseover", e => { const el = e.target.closest("[data-tip]"); if (el && el !== tipFor) showTip(el); else if (!el && tipFor) hideTip(); });
   document.addEventListener("focusin", e => { const el = e.target.closest("[data-tip]"); el ? showTip(el) : hideTip(); });
-  document.addEventListener("focusout", hideTip);
-  window.addEventListener("scroll", hideTip, { passive: true });
+  document.addEventListener("focusout", hideTip); window.addEventListener("scroll", hideTip, { passive: true });
   document.addEventListener("keydown", e => { if (e.key === "Escape") hideTip(); });
-
-  // ---- whole table rows open the stock page (click, Enter, or Ctrl/⌘-click for a new tab) ----
-  const go = (href, newTab) => newTab ? window.open(href, "_blank") : (location.href = href);
-  document.addEventListener("click", e => {
-    const tr = e.target.closest("tr[data-href]");
-    if (!tr || e.target.closest("a, button, input, .q") || String(getSelection())) return;
-    go(tr.dataset.href, e.ctrlKey || e.metaKey);
-  });
-  document.addEventListener("auxclick", e => { const tr = e.target.closest("tr[data-href]"); if (tr && e.button === 1 && !e.target.closest("a")) go(tr.dataset.href, true); });
-  document.addEventListener("keydown", e => {
-    const tr = e.target.closest && e.target.closest("tr[data-href]");
-    if (tr && e.target === tr && e.key === "Enter") go(tr.dataset.href, e.ctrlKey || e.metaKey);
-  });
-
-  // ---- search with suggestions ----
-  const form = $(".search"), inp = form.q, box = $("#sugg");
-  let items = [], active = -1;
+  const go = (href, nt) => nt ? window.open(href, "_blank") : (location.href = href);
+  document.addEventListener("click", e => { const tr = e.target.closest("tr[data-href]"); if (!tr || e.target.closest("a, button, input, .q") || String(getSelection())) return; go(tr.dataset.href, e.ctrlKey || e.metaKey); });
+  document.addEventListener("keydown", e => { const tr = e.target.closest && e.target.closest("tr[data-href]"); if (tr && e.target === tr && e.key === "Enter") go(tr.dataset.href, e.ctrlKey || e.metaKey); });
+  const form = $(".search"), inp = form.q, box = $("#sugg"); let items = [], active = -1;
   const close = () => { box.hidden = true; inp.setAttribute("aria-expanded", "false"); active = -1; };
   const goTicker = t => { if (t) location.href = "stock.html?t=" + encodeURIComponent(t.toUpperCase()); };
-  const render = () => {
-    box.innerHTML = items.length
-      ? items.map((s, i) => `<div class="sg${i === active ? " on" : ""}" role="option" id="sg${i}" aria-selected="${i === active}" data-t="${esc(s.t)}">
-          <b class="tk">${esc(s.t)}</b><span class="nm">${esc(s.n)}</span>${s.r ? `<span class="sg-r">#${s.r}</span>` : ""}</div>`).join("")
+  const render = () => { box.innerHTML = items.length ? items.map((s, i) => `<div class="sg${i === active ? " on" : ""}" role="option" id="sg${i}" aria-selected="${i === active}" data-t="${esc(s.t)}"><span class="tk">${esc(s.t)}</span><span class="nm">${esc(s.n)}</span>${s.r ? `<span class="sg-r">#${s.r}</span>` : ""}</div>`).join("")
       : `<div class="sg-none">${inp.value.trim() ? "No matching S&P 500 stock — press Enter to look up the ticker anyway" : "Type a ticker or company name"}</div>`;
-    box.hidden = false; inp.setAttribute("aria-expanded", "true");
-    active >= 0 ? inp.setAttribute("aria-activedescendant", "sg" + active) : inp.removeAttribute("aria-activedescendant");
-  };
-  const update = async () => {
-    const q = inp.value.trim().toLowerCase(), all = await stockList();
+    box.hidden = false; inp.setAttribute("aria-expanded", "true"); };
+  const update = async () => { const q = inp.value.trim().toLowerCase(), all = await stockList();
     if (!q) { items = []; active = -1; return all.length ? render() : close(); }
-    const score = s => { const t = s.t.toLowerCase(), n = s.n.toLowerCase();
-      return t === q ? 0 : t.startsWith(q) ? 1 : n.startsWith(q) ? 2 : n.includes(" " + q) ? 3 : n.includes(q) || t.includes(q) ? 4 : 9; };
-    items = all.map(s => [score(s), s]).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0] || a[1].t.localeCompare(b[1].t)).slice(0, 8).map(x => x[1]);
-    active = items.length ? 0 : -1;
-    render();
-  };
-  inp.addEventListener("input", update);
-  inp.addEventListener("focus", () => { inp.select(); stockList().then(l => l.length && update()); });
+    const score = s => { const t = s.t.toLowerCase(), n = s.n.toLowerCase(); return t === q ? 0 : t.startsWith(q) ? 1 : n.startsWith(q) ? 2 : n.includes(" " + q) ? 3 : n.includes(q) || t.includes(q) ? 4 : 9; };
+    items = all.map(s => [score(s), s]).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0] || a[1].t.localeCompare(b[1].t)).slice(0, 8).map(x => x[1]); active = items.length ? 0 : -1; render(); };
+  inp.addEventListener("input", update); inp.addEventListener("focus", () => { inp.select(); stockList().then(l => l.length && update()); });
   inp.addEventListener("blur", () => setTimeout(close, 120));
-  inp.addEventListener("keydown", e => {
-    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-      e.preventDefault(); if (box.hidden) return update();
-      if (items.length) { active = (active + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length; render(); }
-    } else if (e.key === "Escape") { close(); inp.blur(); }
-  });
+  inp.addEventListener("keydown", e => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (box.hidden) return update();
+      if (items.length) { active = (active + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length; render(); } } else if (e.key === "Escape") { close(); inp.blur(); } });
   box.addEventListener("mousedown", e => { const el = e.target.closest(".sg"); if (el) { e.preventDefault(); goTicker(el.dataset.t); } });
   form.addEventListener("submit", e => { e.preventDefault(); goTicker(items[active]?.t || inp.value.trim()); });
-  document.addEventListener("keydown", e => {   // "/" jumps to search, like many sites
-    if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); inp.focus(); }
-  });
+  document.addEventListener("keydown", e => { if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); inp.focus(); } });
 }

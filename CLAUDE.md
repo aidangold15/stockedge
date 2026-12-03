@@ -35,11 +35,12 @@ A public site (GitHub Pages, `docs/` folder → aidangold15.github.io/stockedge)
 
 ## Code map
 - `pipeline/research.py`: long-term signals, overlapping-portfolio test, reports. `python -m pipeline.research --mode research --synthetic [--edge 3]` tests it on fake prices (with `--edge` a real momentum effect is planted and should be found; without it nothing should pass).
-- `pipeline/model.py`: 5-day signals, score, calibration (expected return and confidence), reasons text.
+- `pipeline/model.py`: 5-day signals, score, calibration (expected return and confidence). `EARN_BUMP` = 0 since Dec 3, 2026 (the earnings bonus was never tested; earnings are context/risk only).
+- `pipeline/analysis.py`: per-stock analysis, all data-written: signal breakdown (value, percentile, contribution, backtest evidence), meaningful reasons (sized vs the stock's own normal weekly gap vs SPY), context vs SPY/sector, risks, "is this edge meaningful?" (edge vs noise, weeks needed), one-paragraph summary.
 - `pipeline/backtest.py`: 5-day walk-forward backtest with overlap-aware stats.
-- `pipeline/daily.py`: live 5-day picks and grading. `pipeline/stats.py`: Newey-West t-stat and verdict rules.
+- `pipeline/daily.py`: live 5-day picks, grading, and analysis output: `docs/data/picks_latest.json` (picks + frozen analysis), `docs/data/picks/<date>.json` (archive, written once, never overwritten), `docs/data/analysis/<TICKER>.json` (today's analysis of every stock). If today's picks exist without an archive, a run adds their analysis once without changing them. `pipeline/stats.py`: Newey-West t-stat and verdict rules.
 - `pipeline/data_*.py`: data sources. `pipeline/universe.py`: S&P membership (history: fja05680/sp500; current: Wikipedia).
-- `docs/`: plain HTML/CSS/JS site, no frameworks. Dark, flat, sharp-cornered, data-dense, desktop-first.
+- `docs/`: plain HTML/CSS/JS site, no frameworks. Dark, flat, sharp-cornered, desktop-first. Layout (chosen Dec 3): side menu with the long-term outlook first, key-number strip, pick list + side panel; plain-English sentences written from data; jargon only in "details". The "Is this edge meaningful?" box is on every pick and on Results. TradingView widgets fall back to a link if blocked.
 
 ## Rules we agreed on
 - Free data only; never sign up for or pay for anything without asking Aidan. Don't scrape sites whose terms ban it (Yahoo is out).
@@ -50,6 +51,8 @@ A public site (GitHub Pages, `docs/` folder → aidangold15.github.io/stockedge)
 - Test site changes locally before pushing: `python -m pipeline.demo` makes fake data (DEMO banner), then serve `docs/`. Delete the demo JSON before committing; real data comes from the workflows.
 - Don't change the live site for the long-term outlook until Aidan has seen the research results.
 - Speed changes to the backtest must give identical results (checked on fake 10-year data before pushing).
+- Published picks are frozen: scores, reasons, earnings dates and their analysis never change after publishing; nothing for past days is recomputed.
+- Never publish raw prices, including in Actions logs (public repo): print only derived numbers (% changes, indexes).
 
 ## Status (Dec 1, 2026)
 - Short 5-day backtest: "Promising" (+0.38% per pick vs SPY after costs, t = 1.41, win rate 50.5%). Only 6-month momentum clearly worked.

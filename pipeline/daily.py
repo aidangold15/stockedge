@@ -12,11 +12,13 @@ from datetime import date, datetime, time, timezone, timedelta
 from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
-from . import config as C, model as M, stats as S
+from . import config as C, model as M, stats as S, analysis as A
 from .calendar import is_trading_day, next_trading_days
 
 LEDGER = C.DOCS_DATA / "picks_history.json"   # every pick ever made (the permanent public record)
 LATEST = C.DOCS_DATA / "picks_latest.json"
+ARCHIVE = C.DOCS_DATA / "picks"        # picks/<date>.json: each day's picks + full analysis, frozen at publish time
+ANALYSIS = C.DOCS_DATA / "analysis"    # analysis/<TICKER>.json: today's analysis of every S&P 500 stock (refreshed daily)
 NY = ZoneInfo("America/New_York")
 CUTOFF = time(9, 30)   # US market open: picks are NEVER published at or after this (New York time)
 
@@ -114,6 +116,81 @@ def stock_stats(close, vol, feats_last, cur, profiles, earn_cal):
     return out
 
 
+def load_bt():
+    """The backtest the analysis quotes: the 10-year one once it exists, else the short one."""
+    for f in ("backtest_10y.json", "backtest.json"):
+        if (C.DOCS_DATA / f).exists():
+            return json.loads((C.DOCS_DATA / f).read_text())
+    return None
+
+
+def load_inputs(today, synthetic, download=True):
+    if synthetic:
+        from .backtest import synthetic as synth
+        open_, close, vol, members, earn = synth()
+        cur = {t: {"name": f"Fake Co {t}", "sector": ["Health Care", "Information Technology", "Energy", "Financials"][i % 4]}
+               for i, t in enumerate(close.columns) if t != C.BENCH}
+        today = (close.index[-1] + pd.offsets.BDay(1)).date()
+        window = [d.date() for d in pd.bdate_range(today, periods=C.HOLD_DAYS)]
+        return dict(open_=open_, close=close, vol=vol, members=members, earn=earn, cur=cur, profiles={}, earn_cal={},
+                    rec=lambda t: None, finnhub=None, window=window, today=today)
+    from . import universe, data_massive, data_edgar, data_finnhub as F
+    universe.refresh()
+    cur = universe.current()
+    if download:
+        start = pd.Timestamp.today() - pd.Timedelta(days=C.HISTORY_DAYS)
+        data_massive.update_prices(universe.all_tickers_since(start) | set(cur) | {C.BENCH})
+    open_, close, vol = data_massive.load_adjusted()
+    recent = F.earnings_calendar(today - timedelta(days=30), today)
+    data_edgar.add_dates({t: [d] for t, (d, _) in recent.items()})
+    earn = data_edgar.load()
+    print(f"earnings dates for {len(earn)} stocks")
+    members = universe.membership_mask(close.index, close.columns)
+    members.iloc[-1] = members.columns.isin(list(cur))   # today's picks use today's membership list for the latest row
+    window = next_trading_days(close.index[-1], C.HOLD_DAYS)
+    return dict(open_=open_, close=close, vol=vol, members=members, earn=earn, cur=cur, profiles=F.profiles(sorted(cur)),
+                earn_cal=F.earnings_calendar(window[0], window[-1]), rec=F.recommendation_change,
+                finnhub=lambda t: {"eps_surprises": F.eps_surprises(t), "analysts": F.analyst_trend(t)}, window=window, today=today)
+
+
+def build_analysis(I, feats, signal_day, cal, frozen, ledger):
+    """Full analysis for every stock on signal_day; picks use their frozen published values."""
+    names = {t: (I["profiles"].get(t) or {}).get("name") or I["cur"].get(t, {}).get("name", t) for t in I["cur"]}
+    return A.analyse_all(feats, I["close"].loc[:signal_day], signal_day, {t: m.get("sector") for t, m in I["cur"].items()},
+                         set(I["cur"]), load_bt(), lambda sc: M.apply_calibration(cal, sc), I["earn_cal"] or {}, I["earn"], ledger,
+                         finnhub=I["finnhub"], extra_for=set(frozen), frozen=frozen, names=names)
+
+
+def write_analysis(latest, ana):
+    """Today's analysis for every stock, and the frozen archive of today's picks (written once, never overwritten)."""
+    ANALYSIS.mkdir(exist_ok=True); ARCHIVE.mkdir(exist_ok=True)
+    for t, a in ana.items():
+        (ANALYSIS / f"{t}.json").write_text(json.dumps(a, separators=(",", ":"), default=float))
+    LATEST.write_text(json.dumps(latest, indent=1, default=float))
+    arch = ARCHIVE / f"{latest['pick_date']}.json"
+    if not arch.exists():
+        arch.write_text(json.dumps(latest, indent=1, default=float))
+
+
+def backfill(today, synthetic):
+    """Today's picks were published before the analysis existed: add it once, from the same data, without changing them."""
+    latest = json.loads(LATEST.read_text())
+    signal_day = pd.Timestamp(latest["signal_date"])
+    I = load_inputs(today, synthetic, download=False)
+    I = {**I, **{k: I[k].loc[:signal_day] for k in ("open_", "close", "vol", "members")}}
+    feats = M.build_features(I["open_"], I["close"], I["vol"], I["members"], I["earn"])
+    frozen = {}
+    for p in latest["picks"]:
+        if "earn_bump" not in p:   # picks made before Dec 3, 2026 carried the (since removed) 0.5 earnings bonus
+            p["earn_bump"] = 0.5 if any("Earnings report due" in r for r in p.get("reasons", [])) else 0.0
+        frozen[p["ticker"]] = p
+    ana = build_analysis(I, feats, signal_day, latest["calibration"], frozen, load_ledger())
+    latest["analysis"] = {t: ana[t] for t in frozen if t in ana}
+    latest["analysis_added"] = "after publishing (picks unchanged)"
+    write_analysis(latest, ana)
+    print(f"Added analysis for the {len(frozen)} picks of {latest['pick_date']} (picks themselves unchanged).")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--synthetic", action="store_true")
@@ -123,35 +200,13 @@ def main():
     if not a.synthetic and not a.force and not is_trading_day(today):
         print("Market closed today; nothing to do."); return
     if not a.synthetic and already_picked(today):
-        print(f"Picks for {today} are already published (an earlier run made them); nothing to do."); return
+        if (ARCHIVE / f"{today}.json").exists():
+            print(f"Picks for {today} are already published (an earlier run made them); nothing to do."); return
+        return backfill(today, a.synthetic)
 
-    if a.synthetic:
-        from .backtest import synthetic
-        open_, close, vol, members, earn = synthetic()
-        cur = {t: {"name": f"Fake Co {t}", "sector": "Test"} for t in close.columns if t != C.BENCH}
-        profiles, earn_cal, rec = {}, {}, lambda t: None
-        today = (close.index[-1] + pd.offsets.BDay(1)).date()
-        window = [d.date() for d in pd.bdate_range(today, periods=C.HOLD_DAYS)]
-    else:
-        from . import universe, data_massive, data_edgar, data_finnhub as F
-        universe.refresh()
-        cur = universe.current()
-        start = pd.Timestamp.today() - pd.Timedelta(days=C.HISTORY_DAYS)
-        tickers = universe.all_tickers_since(start) | set(cur) | {C.BENCH}
-        data_massive.update_prices(tickers)
-        open_, close, vol = data_massive.load_adjusted()
-        recent = F.earnings_calendar(today - timedelta(days=30), today)
-        data_edgar.add_dates({t: [d] for t, (d, _) in recent.items()})
-        earn = data_edgar.load()
-        print(f"earnings dates for {len(earn)} stocks")
-        members = universe.membership_mask(close.index, close.columns)
-        # today's picks use today's membership list for the latest row
-        members.iloc[-1] = members.columns.isin(list(cur))
-        window = next_trading_days(close.index[-1], C.HOLD_DAYS)
-        earn_cal = F.earnings_calendar(window[0], window[-1])
-        profiles = F.profiles(sorted(cur))
-        rec = F.recommendation_change
-
+    I = load_inputs(today, a.synthetic)
+    open_, close, vol, members, earn, cur = I["open_"], I["close"], I["vol"], I["members"], I["earn"], I["cur"]
+    profiles, earn_cal, rec, window, today = I["profiles"], I["earn_cal"], I["rec"], I["window"], I["today"]
     signal_day = close.index[-1]
     entry_day = window[0]
     if not a.synthetic and too_late():
@@ -183,21 +238,26 @@ def main():
             "sector": meta.get("sector", ""), "rank": int(r["rank"]), "score": round(float(r["score"]), 3),
             "expected_excess": None if not np.isfinite(e) else round(float(e), 4),
             "confidence": None if not np.isfinite(c) else round(float(c), 3),
-            "reasons": M.reasons(r), "earnings": (earn_cal.get(t) or [None, None]) if earn_cal else [None, None],
+            "earnings": list(earn_cal.get(t) or [None, None]) if earn_cal else [None, None], "earn_bump": float(C.EARN_BUMP) * float(r.get("earn_next", 0)),
             "analysts": rec(t), "close_at_signal": round(float(close.at[signal_day, t]), 2), "status": "pending",
         })
+    ledger = load_ledger()
+    ana = build_analysis(I, feats, signal_day, cal, {p["ticker"]: p for p in picks}, ledger)
+    for p in picks:   # reasons = the meaningful ones from the analysis, frozen with the pick
+        p["reasons"] = [r["text"] for r in ana[p["ticker"]]["reasons"]]
+        p["reason_keys"] = [r["key"] for r in ana[p["ticker"]]["reasons"]]
 
     if not a.synthetic and too_late():   # checked again: the download can take a while
         return grade_only(open_, close, f"It is {ny_now():%H:%M} in New York, past the 9:30 open: picks discarded, grading only.")
-    ledger = load_ledger()
-    ledger = [p for p in ledger if p["pick_date"] != str(entry_day)] + picks   # re-running a day replaces it
-    ledger = grade(ledger, open_, close)
+    if any(p["pick_date"] == str(entry_day) for p in ledger):   # a published day is never replaced
+        return grade_only(open_, close, f"Picks for {entry_day} already exist in the record; they are frozen and not replaced.")
+    ledger = grade(ledger + picks, open_, close)
     LEDGER.write_text(json.dumps(ledger, indent=1, default=str))
 
     now = datetime.now(timezone.utc).isoformat(timespec="minutes")
-    LATEST.write_text(json.dumps({
-        "generated": now, "pick_date": str(entry_day), "signal_date": str(signal_day.date()),
-        "exit_date": str(window[-1]), "calibration": cal, "picks": picks}, indent=1, default=str))
+    latest = {"generated": now, "pick_date": str(entry_day), "signal_date": str(signal_day.date()), "exit_date": str(window[-1]),
+              "calibration": cal, "earn_bump": float(C.EARN_BUMP), "picks": picks, "analysis": {p["ticker"]: ana[p["ticker"]] for p in picks}}
+    write_analysis(latest, ana)
     res = results(ledger); res["generated"] = now
     (C.DOCS_DATA / "results.json").write_text(json.dumps(res, indent=1, default=str))
     stocks = stock_stats(close, vol, last, cur, profiles, earn_cal or {})

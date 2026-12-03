@@ -57,7 +57,7 @@ def _pct(x):
     return f"{x * 100:+.1f}%"
 
 
-def signal_rows(f, day, bt_factors, sig_week, spy_r5=0.0):
+def signal_rows(f, day, bt_factors, sig_week, spy_r5=0.0, earn_bump=None, earn_due=None):
     """Breakdown of every input to the score for one stock (f = its feature row, day = all stocks that day)."""
     rows = []
     for k, (w, name) in C.FACTORS.items():
@@ -89,11 +89,18 @@ def signal_rows(f, day, bt_factors, sig_week, spy_r5=0.0):
                      "percentile": None if pctile is None else round(pctile if w >= 0 else 100 - pctile, 0),
                      "z": round(float(z), 2), "contribution": round(float(contrib), 3), "weight": w,
                      "sentence": sent, "evidence": evidence(bt_factors.get(k))})
-    bump = C.EARN_BUMP * f.get("earn_next", 0)
-    rows.append({"key": "earn_next", "name": "Earnings in the next 5 days", "value": int(f.get("earn_next", 0)),
-                 "percentile": None, "z": None, "contribution": round(float(bump), 3), "weight": C.EARN_BUMP,
-                 "sentence": "An earnings report falls inside the 5 trading days: a small fixed bonus" if bump else "No earnings report in the 5 trading days",
-                 "evidence": {"label": "Not tested", "plain": "Not tested: our backtest has no earnings dates (SEC blocks GitHub's servers)", "t": None, "avg": None}})
+    due = bool(f.get("earn_next", 0)) if earn_due is None else bool(earn_due)
+    bump = C.EARN_BUMP * due if earn_bump is None else earn_bump
+    if bump:
+        sent = (f"Earnings bonus +{bump:.1f}: this pick was made while the untested earnings bonus was still in the model "
+                "(removed Dec 3, 2026)")
+    else:
+        sent = ("An earnings report falls inside the 5 trading days. Shown as context and risk only: it does not add to the score"
+                if due else "No earnings report inside the 5 trading days")
+    rows.append({"key": "earn_next", "name": "Earnings in the next 5 days", "value": int(due),
+                 "percentile": None, "z": None, "contribution": round(float(bump), 3), "weight": bump,
+                 "sentence": sent,
+                 "evidence": {"label": "Not tested", "plain": "Never tested on its own: the earnings bonus was not one of the signals checked in our backtest", "t": None, "avg": None}})
     tot = sum(abs(r["contribution"]) for r in rows) or 1
     for r in rows:
         r["share"] = round(abs(r["contribution"]) / tot, 3)
@@ -124,8 +131,8 @@ def reasons(rows, sig_week, spy_r5=0.0):
     if p["contribution"] > 0.1 and p["value"] is not None and sig_week and p["value"] >= max(0.02, sig_week):
         add("pead", f"Strong reaction to its last earnings: beat SPY by {_pct(p['value'])}")
     e = by["earn_next"]
-    if e["contribution"] > 0:
-        add("earn_next", "Earnings report due within the 5 days (small bonus; untested)")
+    if e["contribution"] > 0:   # only picks made before Dec 3, 2026 carried this bonus
+        add("earn_next", "Earnings bonus (untested; removed from the model on Dec 3, 2026)")
     return sorted(out, key=lambda x: -x["contribution"])
 
 
@@ -193,7 +200,7 @@ def risks(ctx, earn, sig_week, rows, vol_median, emoves, spy_r5=0.0):
         out.append({"key": "volatility", "text": f"Swings more than most: volatility {v['stock'] * 100:.0f}% a year vs {vol_median * 100:.0f}% for a typical S&P 500 stock"})
     r52 = ctx["range52"]
     if r52["below_high"] is not None and r52["below_high"] <= 0.03:
-        out.append({"key": "near_high", "text": f"Trading {r52['below_high'] * 100:.1f}% below its 52-week high"})
+        out.append({"key": "near_high", "text": "At its 52-week high" if r52["below_high"] < 0.005 else f"Trading {r52['below_high'] * 100:.1f}% below its 52-week high"})
     if r52["above_low"] is not None and r52["above_low"] <= 0.05:
         out.append({"key": "near_low", "text": f"Trading only {r52['above_low'] * 100:.1f}% above its 52-week low"})
     r5 = next((r["value"] for r in rows if r["key"] == "rev5"), None)
@@ -249,8 +256,13 @@ def legacy_reason_keys(p):
     return keys
 
 
-def analyse_all(feats, close, signal_day, sector_of, members_today, bt, cal_apply, earn_cal, earn_dates, ledger, finnhub=None, extra_for=()):
-    """Analysis for every stock with a score on signal_day. finnhub(t) -> dict of extras, only called for `extra_for`."""
+def analyse_all(feats, close, signal_day, sector_of, members_today, bt, cal_apply, earn_cal, earn_dates, ledger, finnhub=None, extra_for=(),
+                frozen=None, names=None):
+    """Analysis for every stock with a score on signal_day. finnhub(t) -> dict of extras, only called for `extra_for`.
+    frozen: {ticker: published pick} -- for picks, the published score, rank, expected edge, earnings date and earnings
+    bonus are used exactly as they were at publish time (nothing about a published pick is recomputed)."""
+    frozen = frozen or {}
+    names = names or {}
     day = feats.xs(signal_day, level="date")
     day = day.assign(rank=day["score"].rank(ascending=False, method="first").astype(int))
     bt_factors = {f.get("key"): f for f in (bt or {}).get("factors", []) if f.get("key")}
@@ -265,17 +277,59 @@ def analyse_all(feats, close, signal_day, sector_of, members_today, bt, cal_appl
             continue
         ctx = context(t, close, sector_of, members_today, signal_day)
         sig_week = ctx["week_move_vs_spy"]["sd"] or None   # the stock's normal weekly gap vs SPY, for judging its moves
-        rows = signal_rows(f.to_dict(), day, bt_factors, sig_week, spy_r5)
-        e = earn_cal.get(t)
+        fz = frozen.get(t)
+        if fz:
+            e = fz.get("earnings") or [None, None]
+            e = e if e and e[0] else None
+            due = bool(e and str(e[0]) <= str(fz.get("exit_date_planned") or fz.get("exit_date") or "9999"))
+            rows = signal_rows(f.to_dict(), day, bt_factors, sig_week, spy_r5, earn_bump=fz.get("earn_bump", 0.0), earn_due=due)
+        else:
+            e = earn_cal.get(t)
+            rows = signal_rows(f.to_dict(), day, bt_factors, sig_week, spy_r5)
         earn = {"date": e[0], "hour": e[1]} if e else None
         emoves = earnings_moves(t, close, earn_dates, signal_day)
         a = {"ticker": t, "signal_date": str(pd.Timestamp(signal_day).date()), "rank": int(f["rank"]), "of": int(len(day)),
              "score": round(float(f["score"]), 3), "signals": rows, "reasons": reasons(rows, sig_week, spy_r5), "context": ctx,
              "earnings": {"next": earn, "past_moves": emoves}, "risks": risks(ctx, earn, sig_week, rows, vol_median, emoves, spy_r5),
-             "edge": edge_box(exp_all[i], conf_all[i], ctx, bt_summary),
+             "edge": edge_box(fz["expected_excess"] if fz else exp_all[i], fz["confidence"] if fz else conf_all[i], ctx, bt_summary),
              "track_record": track_record(t, ledger, legacy_reason_keys),
              "backtest_used": (bt or {}).get("period")}
+        if fz:
+            a["score"], a["rank"], a["pick"] = fz["score"], fz["rank"], {"pick_date": fz["pick_date"], "exit_date": fz.get("exit_date_planned")}
         if finnhub and t in extra_for:
             a.update(finnhub(t))
+        a["summary"] = summary(a, names.get(t, t))
         out[t] = a
     return out
+
+
+def summary(a, name):
+    """One or two plain sentences, written only from this stock's numbers (no filler)."""
+    t = a["ticker"]
+    parts = []
+    for r in a["reasons"]:
+        k = r["key"]
+        sig = next(x for x in a["signals"] if x["key"] == k)
+        if k == "mom":
+            parts.append(f"a strong six-month rise ({_pct(sig['value'])}, more than {sig['percentile']:.0f}% of S&P 500 stocks)")
+        elif k == "rev5":
+            parts.append("falling " + r["text"].split(": ")[1].split(",")[0].replace(" vs SPY", "").replace("-", "") + " behind SPY last week, an unusually big gap for this stock")
+        elif k == "hi126":
+            parts.append("trading at its six-month high" if r["text"].startswith("At") else "trading " + r["text"][0].lower() + r["text"][1:])
+        elif k == "relvol":
+            parts.append(f"unusually heavy trading ({sig['value']:.1f}× its usual volume)")
+        elif k == "pead":
+            parts.append(f"a strong reaction to its last earnings (beat SPY by {_pct(sig['value'])})")
+    is_pick = "pick" in a
+    lead = (f"{name} ({t}) is on the list for " if is_pick else f"{name} ({t}) ranks #{a['rank']} of {a['of']} today, helped by ") + " and ".join(parts) + "." if parts else (
+        f"{name} ({t}) has no single signal that stands out; it ranks #{a['rank']} of {a['of']} on a mix of small ones." if not is_pick else
+        f"{name} ({t}) made the list without one strong signal: it ranked high on a mix of small ones" + (" plus the earnings bonus that was still in the model then." if any(r["key"] == "earn_next" for r in a["reasons"]) else "."))
+    e = a["edge"]
+    tail = ""
+    if is_pick and e.get("expected") and e.get("typical_week_sd"):
+        tail = (f" The model expects it to {'beat' if e['expected'] > 0 else 'trail'} SPY by {abs(e['expected']) * 100:.2f}% over five days — a {e['tier'].lower()} by our standards, "
+                f"and small next to the ±{e['typical_week_sd'] * 100:.1f}% it normally moves against SPY in a week.")
+    n = (a.get("earnings") or {}).get("next")
+    if n and n.get("date"):
+        tail += f" It reports earnings on {pd.Timestamp(n['date']):%a %b %-d}, which usually means bigger swings."
+    return lead + tail
