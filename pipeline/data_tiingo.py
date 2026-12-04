@@ -20,6 +20,11 @@ def _state():
     return json.loads(STATE.read_text()) if STATE.exists() else {"missing": [], "fetched_on": {}}
 
 
+# Companies that changed ticker: Tiingo keeps their whole history under the NEW symbol.
+RENAMED = {"ABC": "COR", "ANTM": "ELV", "BLL": "BALL", "COG": "CTRA", "CTL": "LUMN", "FBHS": "FBIN",
+           "GPS": "GAP", "PKI": "RVTY", "RE": "EG", "WLTW": "WTW", "TMK": "GL", "ADS": "BFH", "MMC": "MRSH"}
+
+
 def fetch_batch(tickers, max_calls=45, log=print):
     """Download up to max_calls stocks not downloaded yet.
     Returns (done, total, stopped_reason, new): stopped_reason is non-empty if Tiingo sent ANY limit message
@@ -32,12 +37,18 @@ def fetch_batch(tickers, max_calls=45, log=print):
     todo = [t for t in tickers if t not in have and t not in st["missing"]]
     reason, new = "", 0
     for t in todo[:max_calls]:
-        sym = t.replace(".", "-")
+        sym = RENAMED.get(t, t).replace(".", "-")
         r = requests.get(f"https://api.tiingo.com/tiingo/daily/{sym}/prices",
                          params={"startDate": START, "format": "csv", "token": KEY}, timeout=60)
         body = r.text
         if r.status_code == 404 or (r.status_code == 200 and "not found" in body[:200].lower()):
             st["missing"].append(t); continue
+        if r.status_code == 200 and body.strip() == "[]":
+            # Tiingo has no prices under this name; count it as missing after 2 empty answers (stops endless retries)
+            tries = st.setdefault("empty_tries", {}); tries[t] = tries.get(t, 0) + 1
+            if tries[t] >= 2:
+                st["missing"].append(t); log(f"  {t}: no data at Tiingo -> counted as missing")
+            continue
         if is_limit(r.status_code, body):
             reason = f"Tiingo limit reached ({r.status_code}): {body[:200]!r}"; break
         if r.status_code != 200 or not body.startswith("date"):
