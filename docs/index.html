@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>StockEdge · Today's picks</title>
+<html lang="en"><head><meta charset="utf-8"><title>StockEdge · Experimental: 5-day picks</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"></head>
 <body>
 <main>
@@ -7,7 +7,7 @@
   <p class="lede" id="lede"></p>
   <div id="empty"></div>
   <div class="split" id="split">
-    <div class="panel list" id="list" role="listbox" aria-label="Today's picks"></div>
+    <div class="panel list" id="list" role="listbox" aria-label="Experimental 5-day picks"></div>
     <div class="panel det" id="det" aria-live="polite"></div>
   </div>
   <div class="legend" id="legend"><span><i class="ev ev-proven"></i>Proven in our backtest</span><span><i class="ev ev-none"></i>No proven effect yet</span><span><i class="ev ev-untested"></i>Untested</span>
@@ -15,24 +15,27 @@
 </main>
 <script src="app.js"></script>
 <script>
-shell("Today's picks", "Today's picks", "Loading…");
+shell("Experimental: 5-day picks", "Experimental — 5-day picks", "Loading…");
 $("#list").innerHTML = loadingBox("Loading today's picks…");
 const PHRASE = { mom: "rose strongly over six months", rev5: "fell well behind SPY last week", hi126: "trade near their six-month high",
   pead: "reacted strongly to their last earnings", relvol: "saw unusually heavy trading" };
 
 (async () => {
-  const [L, R, BT] = await Promise.all([load("picks_latest.json"), load("results.json"), load("backtest.json")]);
+  const [L, R, BT] = await Promise.all([load("picks_latest.json"), load("results.json"), currentBT()]);
+  BTNOW = BT;
+  $("main").insertAdjacentHTML("afterbegin", `<div class="empty" style="border-left-color:var(--warn);margin-bottom:16px"><div class="empty-t">Experimental — short-term test, not for trading.</div>
+    <div class="empty-s">${esc(experimentLine(BT))}</div></div>`);
   demoBanner(L, R);
   const s = R?.summary;
   if (!L || !L.picks?.length) {
-    setTitle("Today's picks", "short-term experiment, not for trading");
+    setTitle("Experimental — 5-day picks", "short-term test, not for trading");
     $("#empty").innerHTML = emptyState(`No picks yet — the next picks arrive ${nextRun().label}.`, `Ten picks are made each weekday before the US market opens. Meanwhile, see <a href="results.html">how the model did on past data</a>.`);
     ["#split", "#legend", "#kpis"].forEach(x => $(x).remove()); return;
   }
   const A = L.analysis || {};
   const picks = L.picks.map(p => ({ ...p, a: A[p.ticker] }));
   const inWindow = p => p.earnings && p.earnings[0] && p.earnings[0] <= (L.exit_date || p.exit_date_planned);
-  setTitle("Today's picks", `${day(L.pick_date)} · checked against SPY after the close ${day(L.exit_date)} · short-term experiment, not for trading`);
+  setTitle("Experimental — 5-day picks", `latest picks ${day(L.pick_date)} · checked against SPY after the close ${day(L.exit_date)}`);
 
   // ---- key numbers ----
   const withA = picks.filter(p => p.a), exp = avg(picks.map(p => p.expected_excess).filter(x => x != null)), noise = withA.length ? avg(withA.map(p => p.a.edge.typical_week_sd)) : null;
@@ -43,7 +46,7 @@ const PHRASE = { mom: "rose strongly over six months", rev5: "fell well behind S
     <div class="kpi"><div class="k">Expected edge per pick ${tip("expected")}</div><div class="v ${cls(exp)}">${pct(exp)}</div><div class="s">${noise ? `vs a normal week's swing of ±${(noise * 100).toFixed(1)}% ${tip("noise")}` : "vs SPY over 5 days"}</div></div>
     <div class="kpi"><div class="k">Earnings this week</div><div class="v">${picks.filter(inWindow).length} of ${picks.length}</div><div class="s">expect bigger swings for those</div></div>
     <a class="kpi" href="results.html"><div class="k">Track record</div><div class="v small">${s?.n_picks ? `${(s.win_rate * 100).toFixed(0)}% beat SPY` : "First results " + firstExit}</div>
-      <div class="s">${s?.n_picks ? `${s.n_picks} graded picks · ${esc(s.verdict)}` : `Backtest: ${esc((BT?.summary?.verdict || "").toLowerCase())}, not proven`}</div></a>`;
+      <div class="s">${s?.n_picks ? `${s.n_picks} graded picks · ${esc(s.verdict)} · ` : ""}${BT ? `${btName(BT)}: ${noEdge(BT) ? "no edge vs SPY" : esc(BT.summary.verdict.toLowerCase()) + ", not proven"}` : ""}</div></a>`;
 
   // ---- data-written opening paragraph ----
   const n = k => picks.filter(p => (p.a?.reasons || []).some(r => r.key === k)).length;
@@ -52,7 +55,8 @@ const PHRASE = { mom: "rose strongly over six months", rev5: "fell well behind S
   $("#lede").innerHTML = (top.length ? `Today's list leans on ${top.length > 1 ? "two patterns" : "one pattern"}: ` + top.map(([k, c]) => `<b>${c} of ${picks.length}</b> ${PHRASE[k]}`).join(", and ") + ". " : "")
     + (ne ? `${ne} report earnings before the list is checked on ${day(L.exit_date)}, so expect bigger swings than usual. ` : "")
     + (exp != null && noise ? `The expected edge is small — about <b>${pct(exp)}</b> per stock against SPY, next to normal weekly swings of <b>±${(noise * 100).toFixed(1)}%</b> — so read this as a tracked experiment, not a forecast.` : "")
-    + (weeks ? ` Even if the edge is real, telling it apart from luck takes about ${weeks} independent weeks (~${Math.round(weeks / 52)} years).` : "")
+    + (noEdge(BT) ? ` Our ${btName(BT)} found no edge for this model over SPY, so these picks are tracked to see what happens, not because they are expected to win.`
+       : weeks ? ` Even if the edge is real, telling it apart from luck takes about ${weeks} independent weeks (~${Math.round(weeks / 52)} years).` : "")
     + (bump ? ` <span class="warn">These picks were made while the untested earnings bonus was still in the model; it was removed on Dec 3, 2026.</span>` : "");
 
   // ---- pick list + detail panel ----

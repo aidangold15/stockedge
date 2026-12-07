@@ -17,7 +17,7 @@ async function load(name) {
 }
 
 // ---------- page shell: side menu (long-term outlook first) + main column ----------
-const NAV = [["outlook.html", "Long-term outlook", '<span class="soon">testing</span>'], ["index.html", "Today's picks", ""],
+const NAV = [["outlook.html", "Long-term outlook", '<span class="soon">testing</span>'], ["index.html", "Experimental: 5-day picks", ""],
   ["results.html", "Results", ""], ["stocks.html", "All stocks", ""], ["method.html", "How it works", ""]];
 function shell(active, title, sub = "") {
   const main = $("main");
@@ -41,6 +41,7 @@ const SHORT = { mom: "Strong 6-month rise", hi126: "Near its 6-month high", rev5
   relvol: "Heavy trading", pead: "Strong reaction to last earnings", earn_next: "Earnings bonus (since removed)" };
 const EVID = { "Proven": "proven", "Weak evidence": "weak", "No evidence": "none", "Hurt results": "hurt", "Not tested": "untested" };
 const EVID_TXT = { proven: "Proven in our backtest", weak: "Weak evidence", none: "No proven effect", hurt: "Hurt results", untested: "Untested" };
+let BTNOW = null;   // set by pages (await currentBT()) before rendering, so every label quotes the current test
 const tierCls = t => "t-" + String(t || "").split(" ")[0];
 
 const TIPS = {
@@ -71,6 +72,26 @@ function nextRun() {
   return { date: d, label: days === 0 ? "this morning" : days === 1 ? `tomorrow (${wd}) morning` : wd + " morning" };
 }
 
+// ---------- current evidence: the 10-year backtest when it exists, else the short one ----------
+let _bt;
+const currentBT = () => (_bt ||= Promise.all([load("backtest_10y.json"), load("backtest.json")]).then(([a, b]) => a || b));
+const btName = bt => bt && bt.period && (new Date(bt.period[1]) - new Date(bt.period[0])) > 5 * 365 * 864e5 ? "10-year test" : "short backtest";
+const noEdge = bt => bt?.summary?.verdict === "Not beating SPY";
+function experimentLine(bt) {
+  if (!bt) return "";
+  return noEdge(bt) ? `${btName(bt) === "10-year test" ? "10-year test" : "Backtest"}: no edge vs SPY. Kept running as a public experiment, not for trading.`
+    : `${btName(bt)}: ${bt.summary.verdict.toLowerCase()}, not proven. Kept running as a public experiment, not for trading.`;
+}
+// How a signal did on its own in the current backtest (overrides labels frozen with older picks)
+function evidenceNow(bt, key, stored) {
+  if (key === "earn_next") return { label: "Not tested", plain: "Never tested on its own", t: null };
+  if (key === "pead" && bt && bt.earnings_coverage === 0) return { label: "Not tested", plain: `Not testable: the ${btName(bt)} had no earnings data`, t: null, noData: true };
+  const f = (bt?.factors || []).find(x => x.key === key);
+  if (!f) return stored || { label: "Not tested", plain: "Not tested", t: null };
+  const t = f.t_stat, label = t >= 2 ? "Proven" : t >= 1 ? "Weak evidence" : t <= -2 ? "Hurt results" : "No evidence";
+  return { label, t, avg: f.avg_excess_top10, plain: "" };
+}
+
 // ---------- the "edge vs normal noise" picture and box (shown on every pick and on Results) ----------
 function edgeBar(expected, range, w = 320) {
   if (!range || expected == null) return "";
@@ -82,6 +103,14 @@ function edgeBar(expected, range, w = 320) {
     <rect x="${ex - 1.5}" y="2" width="3" height="22" fill="#34d399"/>
     <text x="${X(a)}" y="34" font-size="10" fill="#8e97a4">${pct(a, 0)}</text><text x="${X(b)}" y="34" font-size="10" fill="#8e97a4" text-anchor="end">${pct(b, 0)}</text></svg>`;
 }
+function verdictPara() {
+  const bt = BTNOW, s = bt?.summary; if (!s) return "";
+  if (noEdge(bt)) return `<p>Our <b>${btName(bt)}</b> found <b>no edge</b>: simulated picks ${s.avg_excess < 0 ? "trailed" : "beat"} SPY by ${pct(Math.abs(s.avg_excess), 2, false)} each after costs
+    (t = ${num(s.t_stat)} ${tip("t")}, ${Math.round(s.n_weeks)} independent weeks). So this expected edge is unproven: treat any single pick as luck.</p>`;
+  const w = s.t_stat > 0 ? Math.ceil(s.n_weeks * (2 / s.t_stat) ** 2) : null;
+  return `<p>Our ${btName(bt)} calls the model <b>${esc(s.verdict.toLowerCase())}</b>, not proven: simulated picks beat SPY by ${pct(s.avg_excess)} each after costs.
+    At that size it takes ${weeksText(w)} of picks before luck can be ruled out.</p>`;
+}
 function weeksText(w) { return w ? `about <b>${w} independent weeks (~${Math.max(1, Math.round(w / 52))} years)</b>` : "several years"; }
 function edgeBox(ticker, e, { compact = false } = {}) {
   if (!e || e.expected == null) return `<p class="sm">No edge estimate for this stock.</p>`;
@@ -91,13 +120,12 @@ function edgeBox(ticker, e, { compact = false } = {}) {
       The expected edge is about <b>1/${ratio}</b> of that normal swing, so any single week is mostly luck.</p>
     ${edgeBar(e.expected, e.typical_range, compact ? 300 : 340)}
     <div class="sm">Shaded: its usual 5-day range vs SPY · dashed line: SPY · green: expected edge</div>
-    <p>Our backtest calls the model <b>${esc((bt.verdict || "untested").toLowerCase())}</b>, not proven${bt.avg_excess != null ? `: simulated picks beat SPY by ${pct(bt.avg_excess)} each on average after costs` : ""}.
-      At that size it takes ${weeksText(e.weeks_needed_at_backtest_edge)} of picks before luck can be ruled out.</p></div>`;
+    ${verdictPara()}</div>`;
 }
 
 // ---------- stock-analysis blocks (data-written) ----------
 const B = {
-  why: a => (a.reasons || []).length ? `<ul class="why">${a.reasons.map(r => { const ev = EVID[r.evidence] || "untested"; return `<li><span class="ev ev-${ev}" data-tip="${EVID_TXT[ev]}"></span><div><b>${esc(SHORT[r.key] || r.key)}</b>
+  why: a => (a.reasons || []).length ? `<ul class="why">${a.reasons.map(r => { const ev = EVID[evidenceNow(BTNOW, r.key, { label: r.evidence }).label] || "untested"; return `<li><span class="ev ev-${ev}" data-tip="${EVID_TXT[ev]}"></span><div><b>${esc(SHORT[r.key] || r.key)}</b>
       <div class="sm">${esc(r.text)}</div><span class="evt ev-${ev}">${EVID_TXT[ev]}</span></div></li>`; }).join("")}</ul>`
     : `<p class="sm2">No single signal is meaningfully large for this stock; its rank comes from a mix of small ones.</p>`,
   perf: a => { const c = a.context; return `<table class="perf"><thead><tr><th></th><th>${esc(a.ticker)}</th><th>vs SPY</th><th>vs ${esc(c.sector || "sector")}</th></tr></thead><tbody>
@@ -121,13 +149,13 @@ const B = {
     return `<p class="sm2">${!mine.length ? `The model hasn't picked ${esc(a.ticker)} yet.` : `Picked ${mine.length} time${mine.length > 1 ? "s" : ""}${g.length ? `; ${g.filter(p => p.beat).length} of ${g.length} graded picks beat SPY (average ${pct(avg(g.map(p => p.excess)))})` : ", none graded yet"}.`}</p>
       ${mine.length ? `<table><tbody>${mine.slice().reverse().slice(0, 6).map(p => `<tr data-href="stock.html?t=${esc(p.ticker)}&d=${p.pick_date}" tabindex="0"><td>${day(p.pick_date)}</td><td class="num">#${p.rank}</td><td class="num ${cls(p.excess)}">${p.status === "graded" ? pct(p.excess) + " vs SPY" : (p.exit_date_planned ? "checked " + day(p.exit_date_planned) : "pending")}</td></tr>`).join("")}</tbody></table>` : ""}`; },
   details: a => `<table><thead><tr><th>Signal</th><th class="num">Value</th><th>Rank vs S&amp;P 500 ${tip("pctile")}</th><th class="num">Moved the score ${tip("moved")}</th><th>Backtest (signal alone)</th></tr></thead><tbody>
-    ${a.signals.map(s => { const ev = EVID[s.evidence.label] || "untested"; return `<tr><td><b>${esc(s.name)}</b><div class="sm">${esc(s.sentence)}</div></td>
+    ${a.signals.map(s0 => { const s = { ...s0, evidence: evidenceNow(BTNOW, s0.key, s0.evidence) }; const ev = EVID[s.evidence.label] || "untested"; return `<tr><td><b>${esc(s.name)}</b><div class="sm">${esc(s.sentence)}</div></td>
       <td class="num">${s.key === "relvol" ? (s.value ? s.value.toFixed(1) + "×" : "—") : s.key === "earn_next" ? (s.value ? "Yes" : "No") : pct(s.value, 1)}</td>
       <td>${s.percentile == null ? "—" : `<span class="pbar"><i style="width:${s.percentile}%"></i></span>${s.percentile.toFixed(0)}th`}</td>
       <td class="num ${cls(s.contribution)}">${s.contribution > 0 ? "+" : ""}${s.contribution.toFixed(2)} <span class="sm">(${(s.share * 100).toFixed(0)}%)</span></td>
       <td><span class="evt ev-${ev}">${EVID_TXT[ev]}</span>${s.evidence.t != null ? `<div class="sm">t = ${s.evidence.t.toFixed(2)} · top-10 avg ${pct(s.evidence.avg)} per 5 days</div>` : `<div class="sm">${esc(s.evidence.plain || "")}</div>`}</td></tr>`; }).join("")}
     </tbody></table><p class="sm">Score ${num(a.score, 3)} = weighted sum of the signals above, each ranked against all ${a.of} S&amp;P 500 stocks that day. Rank #${a.rank} of ${a.of}.
-      Backtest period: ${(a.backtest_used || []).map(d => day(d, { month: "short", year: "numeric" })).join(" – ") || "—"}. t-stat ${tip("t")}</p>`,
+      Backtest shown: ${btName(BTNOW)} (${(BTNOW?.period || []).map(d => day(d, { month: "short", year: "numeric" })).join(" – ") || "—"}). t-stat ${tip("t")}</p>`,
 };
 
 // ---------- TradingView widgets, with a fallback if they can't load (blockers often stop them) ----------

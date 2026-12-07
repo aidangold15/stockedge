@@ -266,6 +266,8 @@ def analyse_all(feats, close, signal_day, sector_of, members_today, bt, cal_appl
     day = feats.xs(signal_day, level="date")
     day = day.assign(rank=day["score"].rank(ascending=False, method="first").astype(int))
     bt_factors = {f.get("key"): f for f in (bt or {}).get("factors", []) if f.get("key")}
+    if (bt or {}).get("earnings_coverage") == 0:   # that test had no earnings data: the earnings signal wasn't really tested
+        bt_factors.pop("pead", None)
     bt_summary = (bt or {}).get("summary")
     vol_median = float(day["vol20"].median()) if "vol20" in day else None
     exp_all, conf_all = cal_apply(day["score"].values)

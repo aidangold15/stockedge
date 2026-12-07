@@ -19,6 +19,7 @@ $("#body").innerHTML = loadingBox(`Loading ${esc(T)}…`);
   const [st, hist, latest, today, arch] = await Promise.all([load("stocks.json"), load("picks_history.json"), load("picks_latest.json"),
     load(`analysis/${encodeURIComponent(T)}.json`), D ? load(`picks/${D}.json`) : null]);
   demoBanner(st, latest);
+  BTNOW = await currentBT();
   const info = st?.stocks?.[T];
   // A pick is shown exactly as it was frozen on its pick day; any other stock shows today's analysis.
   const frozenDay = arch || (latest && (!D || D === latest.pick_date) ? latest : null);
