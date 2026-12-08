@@ -20,7 +20,9 @@ COST = 0.001                     # 0.10% per unit of weight traded (each entry o
 PERIODS = {"Design": (None, "2021-12-31"), "Validation": ("2022-01-01", "2023-12-31"), "Holdout": ("2024-01-01", None)}
 LOOKBACK, SKIP = 252, 21         # 12 months of trading days; momentum skips the last month
 BUCKETS = [("Strong", 0.8, 1.0), ("Positive", 0.6, 0.8), ("Neutral", 0.2, 0.6), ("Weak", 0.0, 0.2)]
-SIGNAL_NAMES = {"mom": "12-month momentum", "lowvol": "Low volatility", "hi52": "Closeness to 52-week high", "combo": "Combined (all three)"}
+SIGNAL_NAMES = {"mom": "12-month momentum", "lowvol": "Low volatility", "hi52": "Closeness to 52-week high", "combo": "Combined (all three)",
+                "gpa": "Gross profitability (gross profit / total assets)"}
+MIN_COVERAGE = 0.70   # V10: at least 70% of member-days on validation dates must have a value (research/plan.md)
 
 VARIANTS = [  # fixed in advance -- see research/plan.md
     {"id": "V1", "signal": "mom", "hold_months": 12, "freq": "M"},
@@ -32,6 +34,7 @@ VARIANTS = [  # fixed in advance -- see research/plan.md
     {"id": "V7", "signal": "combo", "hold_months": 12, "freq": "M"},
     {"id": "V8", "signal": "combo", "hold_months": 6, "freq": "M"},
     {"id": "V9", "signal": "mom", "hold_months": 6, "freq": "W"},
+    {"id": "V10", "signal": "gpa", "hold_months": 12, "freq": "M"},   # added Dec 8, 2026 before loading any financials
 ]
 
 
@@ -153,6 +156,10 @@ def run_variant(v, close, members, sig, spy, last_period=None):
     mem = members.reindex(dates).fillna(False).astype(bool).drop(columns=[spy], errors="ignore")
     ew = rets.where(mem.shift(1).fillna(False).astype(bool)).mean(axis=1)   # equal-weight basket of last period's members
     res = {"variant": v, "hold_periods": hold, "ppy": ppy}
+    vd = split(pd.Series(1, index=dates), "Validation").index
+    if len(vd):   # share of S&P members with a signal value on validation rating dates
+        mv = members.reindex(index=vd, columns=rk.columns).fillna(False).astype(bool)
+        res["coverage_val"] = float((rk.reindex(vd).notna() & mv).values.sum() / max(1, mv.values.sum()))
     for name, lo, hi in (("Strong", 0.8, 1.01), ("Weak", 0.0, 0.2)):
         grp = (rk > lo) & (rk <= hi) if name == "Strong" else (rk <= hi)
         pf = overlapping_portfolio(grp, rets, hold)
@@ -181,6 +188,12 @@ def adopted(sm):
     return bool(a and b and a["avg"] > 0 and b["avg"] > 0 and a["t"] >= 2 and b["t"] >= 2)
 
 
+def passes(res):
+    """Adoption = the validation rule AND enough data (coverage rule, research/plan.md)."""
+    cov_ok = res["variant"]["signal"] != "gpa" or res.get("coverage_val", 0.0) >= MIN_COVERAGE   # coverage rule is V10's only
+    return adopted(summarize(res, "Validation")) and cov_ok
+
+
 def holds_up(sm):
     a, b = sm["spy"], sm["ew"]
     return bool(a and b and a["avg"] > 0 and b["avg"] > 0 and a["t"] >= 1)
@@ -196,7 +209,7 @@ def load_real(log=print):
     return close, members
 
 
-def synthetic(years=11, n=600, seed=7, momentum_edge=0.0):
+def synthetic(years=11, n=600, seed=7, momentum_edge=0.0, extra_drift=None):
     """Random prices. momentum_edge > 0 plants a real 12-1 momentum effect, to check the code can find one."""
     rng = np.random.default_rng(seed)
     idx = pd.bdate_range("2015-06-01", periods=252 * years)
@@ -206,7 +219,7 @@ def synthetic(years=11, n=600, seed=7, momentum_edge=0.0):
     for t in range(len(idx)):
         if t % 63 == 0:
             drift = 0.9 * drift + rng.normal(0, 0.00015, n)
-        R[t] = mkt[t] * rng.uniform(0.8, 1.2) + momentum_edge * drift + rng.normal(0, 0.017, n)
+        R[t] = mkt[t] * rng.uniform(0.8, 1.2) + momentum_edge * drift + rng.normal(0, 0.017, n) + (0 if extra_drift is None else extra_drift)
     cols = [f"S{i:03d}" for i in range(n)]
     close = pd.DataFrame(50 * np.exp(np.cumsum(R, 0)), idx, cols)
     for j in rng.choice(n, 60, replace=False):          # some stocks stop trading part-way (acquired / delisted)
@@ -217,6 +230,23 @@ def synthetic(years=11, n=600, seed=7, momentum_edge=0.0):
     for j in out:
         a = rng.integers(0, len(idx) - 300); members.iloc[a:a + rng.integers(100, 1500), j] = False
     return close, members
+
+
+def synthetic_gpa(n=600, seed=11, gpa_edge=0.0, years=11):
+    """Fake 10-K figures (one filing a year, ~7 weeks after a Dec 31 year-end) and the per-stock drift that plants a
+    profitability effect when gpa_edge > 0. 10% of companies report nothing (like banks)."""
+    rng = np.random.default_rng(seed)
+    g = rng.uniform(0.0, 0.6, n)
+    rows = []
+    for j in range(n):
+        if j % 10 == 9:
+            continue
+        for y in range(2013, 2015 + years):
+            gj = max(0.0, g[j] + rng.normal(0, 0.03))
+            rows.append([f"S{j:03d}", 1000 + j, pd.Timestamp(f"{y}-12-31"), pd.Timestamp(f"{y + 1}-02-20"), gj * 1e9, 1e9, "GrossProfit"])
+    table = pd.DataFrame(rows, columns=["ticker", "cik", "period_end", "filed", "gross_profit", "assets", "gp_source"])
+    table["gpa"] = table["gross_profit"] / table["assets"]
+    return table, gpa_edge * (g - 0.3) * 0.002
 
 
 # ---------------- reports ----------------
@@ -263,6 +293,37 @@ def data_check(log=print):
     return "\n".join(lines)
 
 
+def sec_check(log=print):
+    """Build the V10 data (SEC companyfacts) and report coverage, separately for current and former members."""
+    from . import universe, data_secfacts as SF
+    close, members = load_real(log)
+    stocks = [t for t in close.columns if t != C.BENCH]
+    table = SF.build(stocks, log, refresh=True)
+    SF.STATIC_CSV.parent.mkdir(parents=True, exist_ok=True)   # keep the extract (public-domain SEC figures) so later runs don't depend on SEC
+    table[SF.COLS].to_csv(SF.STATIC_CSV, index=False, compression="gzip")
+    cur = set(universe.current())
+    vd = split(pd.Series(1, index=period_ends(close.index, "M")), "Validation").index
+    panel = SF.gpa_panel(table, vd, stocks)
+    m = members.reindex(index=vd, columns=stocks).fillna(False).astype(bool)
+    have = panel.notna() & m
+    covers = lambda cols: have[cols].values.sum() / max(1, m[cols].values.sum())
+    curc, former = [t for t in stocks if t in cur], [t for t in stocks if t not in cur]
+    cmap = SF.cik_map(log)
+    unmatched = sorted(t for t in stocks if t not in cmap and m[t].any())
+    src = table["gp_source"].value_counts().to_dict()
+    lines = ["## Data check: company financials (V10)", f"_Run {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC_", "",
+             "| | |", "|---|---|",
+             f"| Companies with at least one usable 10-K | {table['ticker'].nunique()} of {len(stocks)} |",
+             f"| Company-years | {len(table)} (gross profit reported: {src.get('GrossProfit', 0)}; revenue minus cost: {src.get('Revenue - CostOfRevenue', 0)}) |",
+             f"| Member-days with a value, validation dates | **{covers(stocks):.0%}** (needs {MIN_COVERAGE:.0%}) |",
+             f"| — current members | {covers(curc):.0%} |", f"| — former members | {covers(former):.0%} |",
+             f"| Tickers SEC's list couldn't match (members during validation) | {len(unmatched)} |", ""]
+    if unmatched:
+        lines += ["Unmatched tickers (add `ticker,cik` lines to research/cik_overrides.csv to include them): " + ", ".join(unmatched), ""]
+    lines += ["Companies without gross profit or revenue/cost data (mostly banks and insurers) are left out of the ranking by design."]
+    return "\n".join(lines)
+
+
 def variant_name(v):
     hold = f"{v['hold_months']}-month hold"
     upd = "weekly updates" if v["freq"] == "W" else "monthly updates"
@@ -274,12 +335,14 @@ def research_report(results, synthetic_run):
     for res in results:
         v = res["variant"]
         d, va = summarize(res, "Design"), summarize(res, "Validation")
-        ok = adopted(va)
+        ok = passes(res)
         s, e, w = va["spy"], va["ew"], va["weak_spy"]
+        cov = res.get("coverage_val")
+        low_cov = v["signal"] == "gpa" and cov is not None and cov < MIN_COVERAGE
         indep = f"{s['periods']} {'months' if v['freq'] == 'M' else 'weeks'} ({s['independent']} full holds)" if s else "—"
         rows.append(f"| {variant_name(v)} | Strong {pct(s and s['avg'])} vs SPY, {pct(e and e['avg'])} vs equal-weight, per "
                     f"{'month' if v['freq'] == 'M' else 'week'} | {fmt_t(s and s['t'])} / {fmt_t(e and e['t'])} | {indep} | "
-                    f"{'**Yes**' if ok else 'No'} |")
+                    f"{'**Yes**' if ok else 'No' + (' (too little data)' if low_cov else '')} |")
         def line(name, sm):
             a, b, wk = sm["spy"], sm["ew"], sm["weak_spy"]
             if not a:
@@ -292,7 +355,8 @@ def research_report(results, synthetic_run):
                    "|---|---|---|---|---|---|---|", line("Design", d), line("Validation", va), "",
                    f"Turnover: on average {res['Strong']['turnover']:.0%} of the Strong portfolio is traded each "
                    f"{'month' if v['freq'] == 'M' else 'week'}; {res['strong_new_share']:.0%} of each new Strong list is new names; "
-                   f"{res['rating_change_rate']:.0%} of ratings change between updates. Strong holds about {res['Strong']['n_held']:.0f} stocks.", ""]
+                   f"{res['rating_change_rate']:.0%} of ratings change between updates. Strong holds about {res['Strong']['n_held']:.0f} stocks."
+                   + (f" Data coverage on validation dates: {cov:.0%} of member-days have a value (needs {MIN_COVERAGE:.0%})." if v["signal"] == "gpa" and cov is not None else ""), ""]
     head = ["## Results: design and validation", f"_Run {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC_" + (" — **FAKE TEST DATA, NOT REAL**" if synthetic_run else ""), "",
             "Holdout (2024 on) is **not** included. It is computed once, later, only for adopted variants.", "",
             "Adopted = on validation (2022–2023), Strong beat SPY **and** the equal-weight S&P basket, both with t ≥ 2. "
@@ -350,7 +414,9 @@ def write_section(title, body):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", choices=["datacheck", "research", "holdout"], required=True)
+    ap.add_argument("--mode", choices=["datacheck", "secdata", "research", "holdout"], required=True)
+    ap.add_argument("--variants", default="all", help="research mode: comma list like V10 (default: all)")
+    ap.add_argument("--gpa-edge", type=float, default=0.0, help="synthetic only: plant a gross-profitability effect")
     ap.add_argument("--synthetic", action="store_true")
     ap.add_argument("--edge", type=float, default=0.0, help="synthetic only: plant a momentum effect")
     a = ap.parse_args()
@@ -360,24 +426,37 @@ def main():
         body = data_check()
         write_section("Data check", body); print(body); return
 
-    close, members = synthetic(momentum_edge=a.edge) if a.synthetic else load_real()
+    if a.mode == "secdata":
+        body = sec_check()
+        write_section("Data check: company financials (V10)", body); print(body); return
+
+    chosen_v = VARIANTS if a.variants == "all" else [v for v in VARIANTS if v["id"] in a.variants.split(",")]
+    gtable, extra = (synthetic_gpa(gpa_edge=a.gpa_edge) if a.synthetic else (None, None))
+    close, members = synthetic(momentum_edge=a.edge, extra_drift=extra) if a.synthetic else load_real()
     spy = C.BENCH
     sig = daily_signals(close.drop(columns=[spy]))
+    if any(v["signal"] == "gpa" for v in (chosen_v if a.mode == "research" else VARIANTS)):
+        from . import data_secfacts as SF
+        if gtable is None:
+            gtable = SF.build([t for t in close.columns if t != spy])
+        sig["gpa"] = SF.gpa_panel(gtable, close.index, [t for t in close.columns if t != spy])
     if a.mode == "research":
         # cut prices at the end of validation so nothing from the holdout can leak in
         cut = close.index[close.index <= PERIODS["Validation"][1]][-1]
         c2, m2 = close.loc[:cut], members.loc[:cut]
         sig2 = {k: v.loc[:cut] for k, v in sig.items()}
-        results = [run_variant(v, c2, m2, sig2, spy) for v in VARIANTS]
+        results = [run_variant(v, c2, m2, sig2, spy) for v in chosen_v]
         body = research_report(results, a.synthetic)
+        title = "Results: design and validation" if a.variants == "all" else f"{'+'.join(v['id'] for v in chosen_v)} results: design and validation"
+        body = body.replace("## Results: design and validation", "## " + title, 1)
         if a.synthetic:
             print(body); return
-        write_section("Results: design and validation", body)
+        write_section(title, body)
         append_log(f"## {stamp}: research run (design + validation)\n" + "\n".join(
             f"- {variant_name(r['variant'])}: validation {pct(summarize(r, 'Validation')['spy'] and summarize(r, 'Validation')['spy']['avg'])} vs SPY, "
             f"t {fmt_t(summarize(r, 'Validation')['spy'] and summarize(r, 'Validation')['spy']['t'])}; "
             f"vs equal-weight t {fmt_t(summarize(r, 'Validation')['ew'] and summarize(r, 'Validation')['ew']['t'])} -> "
-            f"{'ADOPTED' if adopted(summarize(r, 'Validation')) else 'not adopted'}" for r in results))
+            f"{'ADOPTED' if passes(r) else 'not adopted'}" + (f" (data coverage {r['coverage_val']:.0%})" if r['variant']['signal'] == 'gpa' and 'coverage_val' in r else "") for r in results))
         print(body); return
 
     # holdout: once, adopted variants only
@@ -385,7 +464,7 @@ def main():
         raise SystemExit(f"Holdout was already run ({HOLDOUT_LOCK.read_text().strip()}). It may only be looked at once.")
     cut = close.index[close.index <= PERIODS["Validation"][1]][-1]
     pre = [run_variant(v, close.loc[:cut], members.loc[:cut], {k: s.loc[:cut] for k, s in sig.items()}, spy) for v in VARIANTS]
-    chosen = [r["variant"] for r in pre if adopted(summarize(r, "Validation"))]
+    chosen = [r["variant"] for r in pre if passes(r)]
     if not chosen:
         body = ("## Final holdout (run once)\nNo variant passed validation, so the holdout was not looked at. "
                 "The site will show: \"No signal has passed the test yet\".")

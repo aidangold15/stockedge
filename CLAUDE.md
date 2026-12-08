@@ -13,7 +13,7 @@ A public site (GitHub Pages, `docs/` folder → aidangold15.github.io/stockedge)
 - The 5-day picks keep running unchanged, moved to an "Experimental" tab labelled "Experimental — short-term test, not for trading".
 - News headlines stay on stock pages but are **never** in any score.
 - **Strict:** a signal goes into the long-term model only if the 10-year test proves it (rules below). If none passes, the home page shows no ratings and says "No signal has passed the test yet". The Experimental tab keeps running either way.
-- Price-only signals for now (12-month momentum skipping the last month, low volatility, closeness to 52-week high). Company financials are on hold: Aidan said skip them, and don't work around the SEC block.
+- V1–V9 (price-only: 12-month momentum, low volatility, closeness to 52-week high) all failed validation on Dec 8, 2026. V10 (last pre-registered slot, Dec 8): gross profitability from SEC 10-K figures, as Aidan asked; definition fixed in `research/plan.md`. If V10 fails → plan B: home page says "No signal has passed the test yet", the site is an honest tracker, 5-day picks stay a labelled experiment.
 - Grading: each month's ratings are graded after 6 and 12 months vs SPY (do Strong beat SPY, do Weak trail it?). Verdict "Too early" until enough independent periods; the backtest is the main evidence until then.
 
 ## Research rules (so we don't fool ourselves) — full detail in `research/plan.md`
@@ -29,11 +29,12 @@ A public site (GitHub Pages, `docs/` folder → aidangold15.github.io/stockedge)
 - `daily.yml`: weekdays 10:40 UTC, with retries at 11:10 and 11:40 UTC (GitHub's timer sometimes doesn't fire). Downloads yesterday's prices (Massive), grades 5-day picks whose 5 days are up, makes today's picks, commits `docs/data/*.json`. A retry that finds today's picks already made does nothing. **Picks are never published at or after 9:30am New York time** (also not by manual runs): then it only grades.
 - `backtest.yml`: manual. Short 5-day backtest (~1.5 years of Massive data) → `docs/data/backtest.json`.
 - `tiingo.yml`: downloads 10 years of prices from Tiingo, then runs the 10-year 5-day backtest once → `docs/data/backtest_10y.json`. Free plan limits: 50 requests/hour, 1,000/day, **500 different stocks per month**. Up to 4 hourly batches per run; it re-starts itself only if that run downloaded new stocks and Tiingo sent no limit message of any kind. Any limit = stop. **Enabled** (Aidan re-enabled it Dec 1 after the monthly limit reset); don't disable it unless he says so.
-- `research.yml`: manual. Long-term research: `datacheck` (coverage), `research` (design + validation), `holdout` (once; type HOLDOUT to confirm) → `research/results.md`, `research/log.md`.
+- `research.yml`: manual. Long-term research: `datacheck` (price coverage), `secdata` (V10 company financials from SEC + coverage; commits the extract `data_static/sec_gpa.csv.gz`), `research` (design + validation; `variants` box, e.g. V10), `holdout` (once; type HOLDOUT to confirm) → `research/results.md`, `research/log.md`. Reads `SEC_USER_AGENT` (secret, else variable).
 - Secrets: `MASSIVE_API_KEY`, `FINNHUB_API_KEY`, `TIINGO_API_KEY` (Aidan signed up for Tiingo himself). Variable: `SEC_USER_AGENT`.
 - Manual workflows only appear in the Actions tab once their file is on `main`.
 
 ## Code map
+- `pipeline/data_secfacts.py`: SEC companyfacts → annual gross profit and total assets, each year as first reported, keyed by filing date (used only from the day after filing). Sources: cache → hand-downloaded `companyfacts.zip` → committed extract → SEC API. Former tickers → CIK via `research/cik_overrides.csv`.
 - `pipeline/research.py`: long-term signals, overlapping-portfolio test, reports. `python -m pipeline.research --mode research --synthetic [--edge 3]` tests it on fake prices (with `--edge` a real momentum effect is planted and should be found; without it nothing should pass).
 - `pipeline/model.py`: 5-day signals, score, calibration (expected return and confidence). `EARN_BUMP` = 0 since Dec 3, 2026 (the earnings bonus was never tested; earnings are context/risk only).
 - `pipeline/analysis.py`: per-stock analysis, all data-written: signal breakdown (value, percentile, contribution, backtest evidence), meaningful reasons (sized vs the stock's own normal weekly gap vs SPY), context vs SPY/sector, risks, "is this edge meaningful?" (edge vs noise, weeks needed), one-paragraph summary.

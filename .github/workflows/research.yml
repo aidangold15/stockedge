@@ -5,10 +5,14 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "datacheck = data coverage only; research = design + validation; holdout = final test, ONCE"
+        description: "datacheck = price coverage; secdata = company financials for V10; research = design + validation; holdout = final test, ONCE"
         type: choice
-        options: [datacheck, research, holdout]
+        options: [datacheck, secdata, research, holdout]
         default: datacheck
+      variants:
+        description: "research only: which variants, e.g. V10 (default: all)"
+        required: false
+        default: "all"
       confirm_holdout:
         description: "For holdout only: type HOLDOUT to confirm (it can only be run once)"
         required: false
@@ -37,7 +41,9 @@ jobs:
           key: tiingo-none
           restore-keys: tiingo-
       - name: Run
-        run: set -o pipefail; python -W ignore -m pipeline.research --mode ${{ inputs.mode }} | tee research_log.txt
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || vars.SEC_USER_AGENT }}
+        run: set -o pipefail; python -W ignore -m pipeline.research --mode ${{ inputs.mode }} --variants "${{ inputs.variants || 'all' }}" | tee research_log.txt
       - name: Show summary
         if: always()
         run: cat research_log.txt >> $GITHUB_STEP_SUMMARY || true
@@ -45,6 +51,6 @@ jobs:
         run: |
           git config user.name "stockedge-bot"
           git config user.email "stockedge-bot@users.noreply.github.com"
-          git add research/
+          git add research/ $(test -d data_static && echo data_static/)
           git diff --cached --quiet || git commit -m "Research: ${{ inputs.mode }} $(date -u +%F)"
           git pull --rebase -q && git push
