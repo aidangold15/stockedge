@@ -60,7 +60,35 @@ Ratings are relative to other S&P 500 stocks. They are not a prediction that a s
 | V7 | Combined | 12 months | monthly |
 | V8 | Combined | 6 months | monthly |
 | V9 | 12-month momentum | 6 months (26 weeks) | weekly |
-| V10 | spare — only if a clearly justified follow-up is needed, and logged with the reason before it is run |
+| V10 | Gross profitability (see definition below) | 12 months | monthly |
+
+## V10: gross profitability (added Dec 8, 2026, before any company financials were loaded)
+Why: V1–V9 (price-only) all failed validation on Dec 8, 2026 (all t < 2, most negative). This is the last pre-registered
+slot. Gross profitability is a published, widely replicated signal (Novy-Marx, 2013, "The other side of value: the gross
+profitability premium"). Its definition and settings below are fixed now and will not be tuned.
+
+- **Signal**: gross profit ÷ total assets (GP/A), from each company's **annual report (10-K)** as filed with the SEC.
+  - Gross profit = XBRL `us-gaap:GrossProfit` for the fiscal year. If a company doesn't report it: revenue minus cost of
+    revenue from the same filing (revenue: `Revenues`, `RevenueFromContractWithCustomerExcludingAssessedTax`,
+    `SalesRevenueNet`; cost: `CostOfRevenue`, `CostOfGoodsAndServicesSold`, `CostOfGoodsSold`, first one found).
+  - Total assets = `us-gaap:Assets` at the same fiscal-year end.
+  - Annual means a duration of 340–380 days reported in a 10-K or 10-K/A.
+  - Each fiscal year's figures are taken **as first reported** (the earliest filing that contains them); later restatements are ignored.
+- **Only public information**: a figure can be used from the first trading day **after** its SEC filing date (`filed`).
+  At each rating date the latest fiscal year filed before that date is used. Figures older than 18 months (fiscal-year end
+  to rating date) are not used.
+- **Who is ranked**: S&P 500 members on each rating date that have a GP/A value. Companies that report neither gross profit
+  nor revenue and cost of revenue (mostly banks and insurers) are left out of the ranking; the equal-weight benchmark
+  still contains every member.
+- **Ratings, holding, costs, benchmarks, statistics, pass rules**: exactly as for V1–V9 (top 20% = Strong, 12-month hold,
+  monthly updates, 0.10% per entry/exit, SPY and equal-weight S&P basket, t ≥ 2 vs both on validation, then the
+  holdout once).
+- **Data**: SEC EDGAR XBRL "companyfacts" (public domain), fetched with a declared User-Agent; if SEC blocks GitHub's
+  servers, the same data from SEC's bulk `companyfacts.zip`. Tickers are matched to SEC company IDs (CIK) through SEC's
+  ticker list plus a committed, reviewable override file for tickers that no longer trade.
+- **Coverage rule**: the data check reports, separately for current and former members, the share of member-days with a
+  GP/A value, and how many tickers couldn't be matched. If fewer than 70% of all member-days on the validation dates have a
+  value, V10 is reported but **cannot be adopted** (too much missing data to trust).
 
 ## Adoption rule (fixed in advance)
 A variant is adopted only if, on **validation**:
