@@ -28,7 +28,12 @@
    "net_change": -1
   },
   "close_at_signal": 264.85,
-  "status": "pending"
+  "status": "graded",
+  "exit_date": "2026-12-07",
+  "ret": 0.060075471698113336,
+  "spy_ret": -0.019550793996084392,
+  "excess": 0.07962626569419773,
+  "beat": true
  },
  {
   "pick_date": "2026-12-01",
@@ -59,7 +64,12 @@
    "net_change": 0
   },
   "close_at_signal": 235.24,
-  "status": "pending"
+  "status": "graded",
+  "exit_date": "2026-12-07",
+  "ret": 0.06656528351075375,
+  "spy_ret": -0.019550793996084392,
+  "excess": 0.08611607750683814,
+  "beat": true
  },
  {
   "pick_date": "2026-12-01",
@@ -90,7 +100,12 @@
    "net_change": 0
   },
   "close_at_signal": 28.31,
-  "status": "pending"
+  "status": "graded",
+  "exit_date": "2026-12-07",
+  "ret": 0.04867724867724865,
+  "spy_ret": -0.019550793996084392,
+  "excess": 0.06822804267333304,
+  "beat": true
  },
  {
   "pick_date": "2026-12-01",
@@ -121,7 +136,12 @@
    "net_change": 1
   },
   "close_at_signal": 67.06,
-  "status": "pending"
+  "status": "graded",
+  "exit_date": "2026-12-07",
+  "ret": 0.04471846679542413,
+  "spy_ret": -0.019550793996084392,
+  "excess": 0.06426926079150852,
+  "beat": true
  },
  {
   "pick_date": "2026-12-01",
@@ -152,7 +172,12 @@
    "net_change": 0
   },
   "close_at_signal": 649.79,
-  "status": "pending"
+  "status": "graded",
+  "exit_date": "2026-12-07",
+  "ret": 0.010432098765432052,
+  "spy_ret": -0.019550793996084392,
+  "excess": 0.029982892761516444,
+  "beat": true
  },
  {
   "pick_date": "2026-12-01",
@@ -183,7 +208,12 @@
    "net_change": -1
   },
   "close_at_signal": 370.77,
-  "status": "pending"
+  "status": "graded",
+  "exit_date": "2026-12-07",
+  "ret": -0.0017626792724942941,
+  "spy_ret": -0.019550793996084392,
+  "excess": 0.017788114723590098,
+  "beat": true
  },
  {
   "pick_date": "2026-12-01",
@@ -245,7 +275,12 @@
    "net_change": 0
   },
   "close_at_signal": 22.27,
-  "status": "pending"
+  "status": "graded",
+  "exit_date": "2026-12-07",
+  "ret": -0.10307414104882462,
+  "spy_ret": -0.019550793996084392,
+  "excess": -0.08352334705274023,
+  "beat": false
  },
  {
   "pick_date": "2026-12-01",
@@ -276,7 +311,12 @@
    "net_change": 1
   },
   "close_at_signal": 137.97,
-  "status": "pending"
+  "status": "graded",
+  "exit_date": "2026-12-07",
+  "ret": 0.011157803216925055,
+  "spy_ret": -0.019550793996084392,
+  "excess": 0.030708597213009448,
+  "beat": true
  },
  {
   "pick_date": "2026-12-01",
@@ -307,7 +347,12 @@
    "net_change": 0
   },
   "close_at_signal": 62.8,
-  "status": "pending"
+  "status": "graded",
+  "exit_date": "2026-12-07",
+  "ret": 0.028773509082141047,
+  "spy_ret": -0.019550793996084392,
+  "excess": 0.04832430307822544,
+  "beat": true
  },
  {
   "pick_date": "2026-12-02",

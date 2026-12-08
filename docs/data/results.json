@@ -1,9 +1,353 @@
 {
  "summary": {
-  "n_picks": 0,
+  "n_picks": 9,
+  "n_days": 1,
+  "n_weeks": 0.2,
+  "win_rate": 0.8888888888888888,
+  "avg_excess": 0.03794668970994207,
+  "median_excess": 0.04832430307822544,
+  "avg_ret": 0.018395895713857677,
+  "avg_spy_ret": -0.019550793996084392,
+  "t_stat": NaN,
+  "p_value": NaN,
+  "non_overlapping": [],
+  "paper_invested": 9000,
+  "paper_profit_picks": 165.56306142471914,
+  "paper_profit_spy": -175.95714596475955,
   "verdict": "Too early"
  },
- "curve": [],
- "recent": [],
- "generated": "2026-12-08T00:48+00:00"
+ "curve": [
+  {
+   "date": "2026-12-07",
+   "picks": 165.56,
+   "spy": -175.96
+  }
+ ],
+ "recent": [
+  {
+   "pick_date": "2026-12-01",
+   "signal_date": "2026-12-01",
+   "entry_date": "2026-12-01",
+   "exit_date_planned": "2026-12-07",
+   "ticker": "VEEV",
+   "name": "Veeva Systems Inc.",
+   "sector": "Health Care",
+   "rank": 1,
+   "score": 1.203,
+   "expected_excess": 0.0048,
+   "confidence": 0.533,
+   "reasons": [
+    "Momentum: up +64% over 6 months (excl. last month)",
+    "Pulled back -0.5% last week (short-term bounce candidate)",
+    "Earnings report due within the 5-day window"
+   ],
+   "earnings": [
+    "2026-12-03",
+    "amc"
+   ],
+   "analysts": {
+    "period": "2026-11-01",
+    "buy": 26,
+    "hold": 8,
+    "sell": 1,
+    "net_change": -1
+   },
+   "close_at_signal": 264.85,
+   "status": "graded",
+   "exit_date": "2026-12-07",
+   "ret": 0.060075471698113336,
+   "spy_ret": -0.019550793996084392,
+   "excess": 0.07962626569419773,
+   "beat": true
+  },
+  {
+   "pick_date": "2026-12-01",
+   "signal_date": "2026-12-01",
+   "entry_date": "2026-12-01",
+   "exit_date_planned": "2026-12-07",
+   "ticker": "CRWD",
+   "name": "CrowdStrike Holdings, Inc.",
+   "sector": "Information Technology",
+   "rank": 2,
+   "score": 1.146,
+   "expected_excess": 0.0046,
+   "confidence": 0.532,
+   "reasons": [
+    "Unusual volume: 1.9x its normal level",
+    "Momentum: up +34% over 6 months (excl. last month)",
+    "Earnings report due within the 5-day window"
+   ],
+   "earnings": [
+    "2026-12-01",
+    ""
+   ],
+   "analysts": {
+    "period": "2026-11-01",
+    "buy": 45,
+    "hold": 14,
+    "sell": 2,
+    "net_change": 0
+   },
+   "close_at_signal": 235.24,
+   "status": "graded",
+   "exit_date": "2026-12-07",
+   "ret": 0.06656528351075375,
+   "spy_ret": -0.019550793996084392,
+   "excess": 0.08611607750683814,
+   "beat": true
+  },
+  {
+   "pick_date": "2026-12-01",
+   "signal_date": "2026-12-01",
+   "entry_date": "2026-12-01",
+   "exit_date_planned": "2026-12-07",
+   "ticker": "BF.B",
+   "name": "Brown-Forman Corporation",
+   "sector": "Consumer Staples",
+   "rank": 3,
+   "score": 1.133,
+   "expected_excess": 0.0046,
+   "confidence": 0.531,
+   "reasons": [
+    "Pulled back -5.4% last week (short-term bounce candidate)",
+    "Earnings report due within the 5-day window",
+    "Trading 8.6% below its 6-month high"
+   ],
+   "earnings": [
+    "2026-12-03",
+    "bmo"
+   ],
+   "analysts": {
+    "period": "2026-11-01",
+    "buy": 1,
+    "hold": 15,
+    "sell": 7,
+    "net_change": 0
+   },
+   "close_at_signal": 28.31,
+   "status": "graded",
+   "exit_date": "2026-12-07",
+   "ret": 0.04867724867724865,
+   "spy_ret": -0.019550793996084392,
+   "excess": 0.06822804267333304,
+   "beat": true
+  },
+  {
+   "pick_date": "2026-12-01",
+   "signal_date": "2026-12-01",
+   "entry_date": "2026-12-01",
+   "exit_date_planned": "2026-12-07",
+   "ticker": "KR",
+   "name": "Kroger Co",
+   "sector": "Consumer Staples",
+   "rank": 4,
+   "score": 0.954,
+   "expected_excess": 0.004,
+   "confidence": 0.526,
+   "reasons": [
+    "Pulled back -2.0% last week (short-term bounce candidate)",
+    "Earnings report due within the 5-day window",
+    "Trading 5.4% below its 6-month high"
+   ],
+   "earnings": [
+    "2026-12-03",
+    "bmo"
+   ],
+   "analysts": {
+    "period": "2026-11-01",
+    "buy": 21,
+    "hold": 12,
+    "sell": 0,
+    "net_change": 1
+   },
+   "close_at_signal": 67.06,
+   "status": "graded",
+   "exit_date": "2026-12-07",
+   "ret": 0.04471846679542413,
+   "spy_ret": -0.019550793996084392,
+   "excess": 0.06426926079150852,
+   "beat": true
+  },
+  {
+   "pick_date": "2026-12-01",
+   "signal_date": "2026-12-01",
+   "entry_date": "2026-12-01",
+   "exit_date_planned": "2026-12-07",
+   "ticker": "ULTA",
+   "name": "Ulta Beauty Inc",
+   "sector": "Consumer Discretionary",
+   "rank": 5,
+   "score": 0.921,
+   "expected_excess": 0.0039,
+   "confidence": 0.525,
+   "reasons": [
+    "Earnings report due within the 5-day window",
+    "Momentum: up +29% over 6 months (excl. last month)",
+    "Trading 2.3% below its 6-month high"
+   ],
+   "earnings": [
+    "2026-12-03",
+    "amc"
+   ],
+   "analysts": {
+    "period": "2026-11-01",
+    "buy": 25,
+    "hold": 10,
+    "sell": 0,
+    "net_change": 0
+   },
+   "close_at_signal": 649.79,
+   "status": "graded",
+   "exit_date": "2026-12-07",
+   "ret": 0.010432098765432052,
+   "spy_ret": -0.019550793996084392,
+   "excess": 0.029982892761516444,
+   "beat": true
+  },
+  {
+   "pick_date": "2026-12-01",
+   "signal_date": "2026-12-01",
+   "entry_date": "2026-12-01",
+   "exit_date_planned": "2026-12-07",
+   "ticker": "WST",
+   "name": "West Pharmaceutical Services, Inc.",
+   "sector": "Health Care",
+   "rank": 6,
+   "score": 0.901,
+   "expected_excess": 0.0038,
+   "confidence": 0.524,
+   "reasons": [
+    "Pulled back -5.0% last week (short-term bounce candidate)",
+    "Momentum: up +32% over 6 months (excl. last month)",
+    "Unusual volume: 1.4x its normal level"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-11-01",
+    "buy": 20,
+    "hold": 1,
+    "sell": 0,
+    "net_change": -1
+   },
+   "close_at_signal": 370.77,
+   "status": "graded",
+   "exit_date": "2026-12-07",
+   "ret": -0.0017626792724942941,
+   "spy_ret": -0.019550793996084392,
+   "excess": 0.017788114723590098,
+   "beat": true
+  },
+  {
+   "pick_date": "2026-12-01",
+   "signal_date": "2026-12-01",
+   "entry_date": "2026-12-01",
+   "exit_date_planned": "2026-12-07",
+   "ticker": "HRL",
+   "name": "Hormel Foods Corp",
+   "sector": "Consumer Staples",
+   "rank": 8,
+   "score": 0.9,
+   "expected_excess": 0.0038,
+   "confidence": 0.524,
+   "reasons": [
+    "Pulled back -5.4% last week (short-term bounce candidate)",
+    "Earnings report due within the 5-day window",
+    "Unusual volume: 1.2x its normal level"
+   ],
+   "earnings": [
+    "2026-12-03",
+    "bmo"
+   ],
+   "analysts": {
+    "period": "2026-11-01",
+    "buy": 6,
+    "hold": 9,
+    "sell": 0,
+    "net_change": 0
+   },
+   "close_at_signal": 22.27,
+   "status": "graded",
+   "exit_date": "2026-12-07",
+   "ret": -0.10307414104882462,
+   "spy_ret": -0.019550793996084392,
+   "excess": -0.08352334705274023,
+   "beat": false
+  },
+  {
+   "pick_date": "2026-12-01",
+   "signal_date": "2026-12-01",
+   "entry_date": "2026-12-01",
+   "exit_date_planned": "2026-12-07",
+   "ticker": "DG",
+   "name": "Dollar General Corp",
+   "sector": "Consumer Staples",
+   "rank": 9,
+   "score": 0.877,
+   "expected_excess": 0.0038,
+   "confidence": 0.524,
+   "reasons": [
+    "Earnings report due within the 5-day window",
+    "Trading 2.6% below its 6-month high",
+    "Momentum: up +18% over 6 months (excl. last month)"
+   ],
+   "earnings": [
+    "2026-12-03",
+    "bmo"
+   ],
+   "analysts": {
+    "period": "2026-11-01",
+    "buy": 20,
+    "hold": 19,
+    "sell": 1,
+    "net_change": 1
+   },
+   "close_at_signal": 137.97,
+   "status": "graded",
+   "exit_date": "2026-12-07",
+   "ret": 0.011157803216925055,
+   "spy_ret": -0.019550793996084392,
+   "excess": 0.030708597213009448,
+   "beat": true
+  },
+  {
+   "pick_date": "2026-12-01",
+   "signal_date": "2026-12-01",
+   "entry_date": "2026-12-01",
+   "exit_date_planned": "2026-12-07",
+   "ticker": "TSN",
+   "name": "Tyson Foods Inc",
+   "sector": "Consumer Staples",
+   "rank": 10,
+   "score": 0.811,
+   "expected_excess": 0.0036,
+   "confidence": 0.522,
+   "reasons": [
+    "Pulled back -3.6% last week (short-term bounce candidate)",
+    "Beat SPY by +10.7% on its last earnings report",
+    "Trading 3.6% below its 6-month high"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-11-01",
+    "buy": 9,
+    "hold": 9,
+    "sell": 1,
+    "net_change": 0
+   },
+   "close_at_signal": 62.8,
+   "status": "graded",
+   "exit_date": "2026-12-07",
+   "ret": 0.028773509082141047,
+   "spy_ret": -0.019550793996084392,
+   "excess": 0.04832430307822544,
+   "beat": true
+  }
+ ],
+ "generated": "2026-12-08T22:04+00:00"
 }
