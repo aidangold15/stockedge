@@ -383,7 +383,12 @@
    "net_change": 0
   },
   "close_at_signal": 265.71,
-  "status": "pending"
+  "status": "graded",
+  "exit_date": "2026-12-08",
+  "ret": 0.04333544847150139,
+  "spy_ret": -0.018415881834812686,
+  "excess": 0.06175133030631408,
+  "beat": true
  },
  {
   "pick_date": "2026-12-02",
@@ -414,7 +419,12 @@
    "net_change": 2
   },
   "close_at_signal": 134.43,
-  "status": "pending"
+  "status": "graded",
+  "exit_date": "2026-12-08",
+  "ret": 0.011243435165323001,
+  "spy_ret": -0.018415881834812686,
+  "excess": 0.029659317000135688,
+  "beat": true
  },
  {
   "pick_date": "2026-12-02",
@@ -445,7 +455,12 @@
    "net_change": 0
   },
   "close_at_signal": 369.7,
-  "status": "pending"
+  "status": "graded",
+  "exit_date": "2026-12-08",
+  "ret": -0.027250608272506027,
+  "spy_ret": -0.018415881834812686,
+  "excess": -0.008834726437693341,
+  "beat": false
  },
  {
   "pick_date": "2026-12-02",
@@ -476,7 +491,12 @@
    "net_change": 0
   },
   "close_at_signal": 644.64,
-  "status": "pending"
+  "status": "graded",
+  "exit_date": "2026-12-08",
+  "ret": 0.03307705503485492,
+  "spy_ret": -0.018415881834812686,
+  "excess": 0.051492936869667605,
+  "beat": true
  },
  {
   "pick_date": "2026-12-02",
@@ -538,7 +558,12 @@
    "net_change": 0
   },
   "close_at_signal": 28.63,
-  "status": "pending"
+  "status": "graded",
+  "exit_date": "2026-12-08",
+  "ret": 0.00932320441988943,
+  "spy_ret": -0.018415881834812686,
+  "excess": 0.027739086254702117,
+  "beat": true
  },
  {
   "pick_date": "2026-12-02",
@@ -569,7 +594,12 @@
    "net_change": 0
   },
   "close_at_signal": 519.73,
-  "status": "pending"
+  "status": "graded",
+  "exit_date": "2026-12-08",
+  "ret": 0.028551837107864575,
+  "spy_ret": -0.018415881834812686,
+  "excess": 0.04696771894267726,
+  "beat": true
  },
  {
   "pick_date": "2026-12-02",
@@ -600,7 +630,12 @@
    "net_change": -1
   },
   "close_at_signal": 150.15,
-  "status": "pending"
+  "status": "graded",
+  "exit_date": "2026-12-08",
+  "ret": 0.016983016983016963,
+  "spy_ret": -0.018415881834812686,
+  "excess": 0.03539889881782965,
+  "beat": true
  },
  {
   "pick_date": "2026-12-02",
@@ -631,7 +666,12 @@
    "net_change": 1
   },
   "close_at_signal": 66.31,
-  "status": "pending"
+  "status": "graded",
+  "exit_date": "2026-12-08",
+  "ret": 0.04604966139954847,
+  "spy_ret": -0.018415881834812686,
+  "excess": 0.06446554323436116,
+  "beat": true
  },
  {
   "pick_date": "2026-12-02",
@@ -662,7 +702,12 @@
    "net_change": 0
   },
   "close_at_signal": 22.2,
-  "status": "pending"
+  "status": "graded",
+  "exit_date": "2026-12-08",
+  "ret": -0.13968957871396903,
+  "spy_ret": -0.018415881834812686,
+  "excess": -0.12127369687915635,
+  "beat": false
  },
  {
   "pick_date": "2026-12-03",
@@ -973,5 +1018,351 @@
   },
   "close_at_signal": 3175.13,
   "status": "pending"
+ },
+ {
+  "pick_date": "2026-12-09",
+  "signal_date": "2026-12-08",
+  "entry_date": "2026-12-09",
+  "exit_date_planned": "2026-12-15",
+  "ticker": "CRL",
+  "name": "Charles River Laboratories International, Inc.",
+  "sector": "Health Care",
+  "rank": 1,
+  "score": 0.837,
+  "expected_excess": 0.004,
+  "confidence": 0.527,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": {
+   "period": "2026-12-01",
+   "buy": 17,
+   "hold": 5,
+   "sell": 0,
+   "net_change": 0
+  },
+  "close_at_signal": 341.69,
+  "status": "pending",
+  "reasons": [
+   "Strong 6-month trend: +77.8% (excluding the last month), higher than 99% of S&P 500 stocks"
+  ],
+  "reason_keys": [
+   "mom"
+  ]
+ },
+ {
+  "pick_date": "2026-12-09",
+  "signal_date": "2026-12-08",
+  "entry_date": "2026-12-09",
+  "exit_date_planned": "2026-12-15",
+  "ticker": "ULTA",
+  "name": "Ulta Beauty Inc",
+  "sector": "Consumer Discretionary",
+  "rank": 2,
+  "score": 0.772,
+  "expected_excess": 0.0037,
+  "confidence": 0.525,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": {
+   "period": "2026-12-01",
+   "buy": 25,
+   "hold": 10,
+   "sell": 0,
+   "net_change": 0
+  },
+  "close_at_signal": 662.44,
+  "status": "pending",
+  "reasons": [
+   "Heavy trading: volume 1.7\u00d7 its usual level",
+   "Strong 6-month trend: +34.9% (excluding the last month), higher than 94% of S&P 500 stocks",
+   "Within 1.7% of its 6-month high",
+   "Strong reaction to its last earnings: beat SPY by +6.0%"
+  ],
+  "reason_keys": [
+   "relvol",
+   "mom",
+   "hi126",
+   "pead"
+  ]
+ },
+ {
+  "pick_date": "2026-12-09",
+  "signal_date": "2026-12-08",
+  "entry_date": "2026-12-09",
+  "exit_date_planned": "2026-12-15",
+  "ticker": "JKHY",
+  "name": "Jack Henry & Associates Inc",
+  "sector": "Financials",
+  "rank": 3,
+  "score": 0.766,
+  "expected_excess": 0.0037,
+  "confidence": 0.525,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": {
+   "period": "2026-12-01",
+   "buy": 20,
+   "hold": 6,
+   "sell": 1,
+   "net_change": 0
+  },
+  "close_at_signal": 162.39,
+  "status": "pending",
+  "reasons": [
+   "Fell behind SPY last week: -5.7% vs SPY, 1.2\u00d7 its normal weekly gap (short-term bounce candidate)",
+   "Strong 6-month trend: +36.0% (excluding the last month), higher than 94% of S&P 500 stocks"
+  ],
+  "reason_keys": [
+   "rev5",
+   "mom"
+  ]
+ },
+ {
+  "pick_date": "2026-12-09",
+  "signal_date": "2026-12-08",
+  "entry_date": "2026-12-09",
+  "exit_date_planned": "2026-12-15",
+  "ticker": "VEEV",
+  "name": "Veeva Systems Inc.",
+  "sector": "Health Care",
+  "rank": 4,
+  "score": 0.654,
+  "expected_excess": 0.0034,
+  "confidence": 0.521,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": {
+   "period": "2026-12-01",
+   "buy": 26,
+   "hold": 9,
+   "sell": 1,
+   "net_change": 0
+  },
+  "close_at_signal": 279.52,
+  "status": "pending",
+  "reasons": [
+   "Strong 6-month trend: +81.1% (excluding the last month), higher than 100% of S&P 500 stocks"
+  ],
+  "reason_keys": [
+   "mom"
+  ]
+ },
+ {
+  "pick_date": "2026-12-09",
+  "signal_date": "2026-12-08",
+  "entry_date": "2026-12-09",
+  "exit_date_planned": "2026-12-15",
+  "ticker": "DG",
+  "name": "Dollar General Corp",
+  "sector": "Consumer Staples",
+  "rank": 5,
+  "score": 0.618,
+  "expected_excess": 0.0032,
+  "confidence": 0.52,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": {
+   "period": "2026-12-01",
+   "buy": 22,
+   "hold": 18,
+   "sell": 1,
+   "net_change": 2
+  },
+  "close_at_signal": 136.71,
+  "status": "pending",
+  "reasons": [
+   "Heavy trading: volume 1.6\u00d7 its usual level",
+   "Strong 6-month trend: +22.3% (excluding the last month), higher than 85% of S&P 500 stocks"
+  ],
+  "reason_keys": [
+   "relvol",
+   "mom"
+  ]
+ },
+ {
+  "pick_date": "2026-12-09",
+  "signal_date": "2026-12-08",
+  "entry_date": "2026-12-09",
+  "exit_date_planned": "2026-12-15",
+  "ticker": "DXCM",
+  "name": "Dexcom Inc",
+  "sector": "Health Care",
+  "rank": 6,
+  "score": 0.612,
+  "expected_excess": 0.0032,
+  "confidence": 0.52,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": {
+   "period": "2026-12-01",
+   "buy": 32,
+   "hold": 4,
+   "sell": 0,
+   "net_change": 0
+  },
+  "close_at_signal": 78.05,
+  "status": "pending",
+  "reasons": [
+   "Heavy trading: volume 1.8\u00d7 its usual level",
+   "Fell behind SPY last week: -6.0% vs SPY, 1.1\u00d7 its normal weekly gap (short-term bounce candidate)"
+  ],
+  "reason_keys": [
+   "relvol",
+   "rev5"
+  ]
+ },
+ {
+  "pick_date": "2026-12-09",
+  "signal_date": "2026-12-08",
+  "entry_date": "2026-12-09",
+  "exit_date_planned": "2026-12-15",
+  "ticker": "GDDY",
+  "name": "GoDaddy Inc.",
+  "sector": "Information Technology",
+  "rank": 7,
+  "score": 0.605,
+  "expected_excess": 0.0032,
+  "confidence": 0.52,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": {
+   "period": "2026-12-01",
+   "buy": 13,
+   "hold": 11,
+   "sell": 1,
+   "net_change": 0
+  },
+  "close_at_signal": 100.4,
+  "status": "pending",
+  "reasons": [
+   "Heavy trading: volume 2.3\u00d7 its usual level",
+   "Strong 6-month trend: +40.2% (excluding the last month), higher than 96% of S&P 500 stocks"
+  ],
+  "reason_keys": [
+   "relvol",
+   "mom"
+  ]
+ },
+ {
+  "pick_date": "2026-12-09",
+  "signal_date": "2026-12-08",
+  "entry_date": "2026-12-09",
+  "exit_date_planned": "2026-12-15",
+  "ticker": "GILD",
+  "name": "Gilead Sciences, Inc.",
+  "sector": "Health Care",
+  "rank": 8,
+  "score": 0.584,
+  "expected_excess": 0.0031,
+  "confidence": 0.519,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": {
+   "period": "2026-12-01",
+   "buy": 31,
+   "hold": 6,
+   "sell": 0,
+   "net_change": 1
+  },
+  "close_at_signal": 171.72,
+  "status": "pending",
+  "reasons": [
+   "Strong 6-month trend: +33.0% (excluding the last month), higher than 92% of S&P 500 stocks"
+  ],
+  "reason_keys": [
+   "mom"
+  ]
+ },
+ {
+  "pick_date": "2026-12-09",
+  "signal_date": "2026-12-08",
+  "entry_date": "2026-12-09",
+  "exit_date_planned": "2026-12-15",
+  "ticker": "TSLA",
+  "name": "Tesla Inc",
+  "sector": "Consumer Discretionary",
+  "rank": 9,
+  "score": 0.58,
+  "expected_excess": 0.0031,
+  "confidence": 0.519,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": {
+   "period": "2026-12-01",
+   "buy": 30,
+   "hold": 23,
+   "sell": 1,
+   "net_change": 2
+  },
+  "close_at_signal": 364.7,
+  "status": "pending",
+  "reasons": [
+   "Fell behind SPY last week: -12.1% vs SPY, 2.3\u00d7 its normal weekly gap (short-term bounce candidate)"
+  ],
+  "reason_keys": [
+   "rev5"
+  ]
+ },
+ {
+  "pick_date": "2026-12-09",
+  "signal_date": "2026-12-08",
+  "entry_date": "2026-12-09",
+  "exit_date_planned": "2026-12-15",
+  "ticker": "TSCO",
+  "name": "Tractor Supply Company",
+  "sector": "Consumer Discretionary",
+  "rank": 10,
+  "score": 0.573,
+  "expected_excess": 0.0031,
+  "confidence": 0.519,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": {
+   "period": "2026-12-01",
+   "buy": 19,
+   "hold": 19,
+   "sell": 0,
+   "net_change": -1
+  },
+  "close_at_signal": 34.97,
+  "status": "pending",
+  "reasons": [
+   "Fell behind SPY last week: -7.4% vs SPY, 1.4\u00d7 its normal weekly gap (short-term bounce candidate)",
+   "Strong 6-month trend: +21.3% (excluding the last month), higher than 83% of S&P 500 stocks"
+  ],
+  "reason_keys": [
+   "rev5",
+   "mom"
+  ]
  }
 ]
