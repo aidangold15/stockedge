@@ -3,20 +3,35 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"></head>
 <body>
 <main class="prose">
-  <div class="empty" style="max-width:820px"><div class="empty-t">No ratings yet — the long-term outlook is still being tested.</div>
-    <div class="empty-s">It will become the main page of this site, but only if a signal passes our 10-year test. If none passes, this page will say "No signal has passed the test yet".</div></div>
-  <h2>What it will be</h2>
+  <div class="empty" style="max-width:820px"><div class="empty-t">No signal has passed the test yet.</div>
+    <div class="empty-s">We tested nine ways of rating stocks for the next 6–12 months on ten years of data. None beat SPY clearly enough, so this page shows no ratings. Showing ratings we couldn't back up would be guessing.</div></div>
+  <h2>What it would be</h2>
   <p>Every S&amp;P 500 stock gets an outlook versus SPY for the next 6–12 months: <b>Strong</b> (top 20%), <b>Positive</b> (next 20%), <b>Neutral</b> (middle 40%) or <b>Weak</b> (bottom 20%), with its main reasons.
     Ratings are <b>relative to other S&amp;P 500 stocks</b>. They are not a prediction that a stock will go up, and they are not advice to buy or sell anything.</p>
-  <h2>How it's being tested</h2>
+  <h2>How it was tested</h2>
   <ul><li>Ten years of prices, including stocks that later left the S&amp;P 500, so the test doesn't only look at survivors.</li>
     <li>Ideas are designed on 2016–2021, checked once on 2022–2023, and a final check on 2024 onwards is looked at only once, at the end.</li>
     <li>An idea is adopted only if its top-rated stocks beat both SPY and an equal-weight S&amp;P 500 basket clearly (t ≥ 2), after trading costs, and then hold up in the final check.</li>
     <li>Every idea tried is logged, including the ones that fail. At most ten are tried.</li></ul>
   <h2>Status</h2>
-  <p id="status">The 10-year price download is being completed. Results will be shown here, in plain English, as soon as the test has run.</p>
+  <p>Tested Dec 8, 2026 on 2016–2023 prices for 749 stocks (97.4% of S&amp;P 500 member-days, including stocks that later left the index). The check years were 2022–2023, after trading costs. "Top-rated" means the top 20% of S&amp;P 500 stocks on that signal.</p>
+  <table class="tbl" style="max-width:820px"><thead><tr><th>Idea</th><th>Held for</th><th class="num">Top-rated vs SPY, per month</th><th>Result</th></tr></thead><tbody>
+    <tr><td>Rose the most over the past year (momentum)</td><td style="white-space:nowrap">12 months</td><td class="num">−0.23%</td><td>Failed</td></tr>
+    <tr><td>Rose the most over the past year (momentum)</td><td style="white-space:nowrap">6 months</td><td class="num">+0.01%</td><td>Failed</td></tr>
+    <tr><td>Steadiest stocks (low volatility)</td><td style="white-space:nowrap">12 months</td><td class="num">−0.34%</td><td>Failed</td></tr>
+    <tr><td>Steadiest stocks (low volatility)</td><td style="white-space:nowrap">6 months</td><td class="num">−0.36%</td><td>Failed</td></tr>
+    <tr><td>Closest to their 52-week high</td><td style="white-space:nowrap">12 months</td><td class="num">−0.32%</td><td>Failed</td></tr>
+    <tr><td>Closest to their 52-week high</td><td style="white-space:nowrap">6 months</td><td class="num">−0.32%</td><td>Failed</td></tr>
+    <tr><td>All three combined</td><td style="white-space:nowrap">12 months</td><td class="num">−0.53%</td><td>Failed</td></tr>
+    <tr><td>All three combined</td><td style="white-space:nowrap">6 months</td><td class="num">−0.44%</td><td>Failed</td></tr>
+    <tr><td>Momentum, updated weekly</td><td style="white-space:nowrap">6 months</td><td class="num">+0.01%</td><td>Failed</td></tr>
+    <tr><td>Most profitable companies (gross profit ÷ assets)</td><td style="white-space:nowrap">12 months</td><td class="num">—</td><td>Not tested: the SEC's company data couldn't be downloaded from our servers</td></tr>
+  </tbody></table>
+  <p>To pass, an idea's top-rated stocks had to beat both SPY and an equal-weight S&amp;P 500 basket with a t-stat of 2 or more (roughly 95% confidence). None came close. In 2016–2021, most of these ideas actually trailed SPY by about 3–6% a year, during a decade when a handful of giant companies carried the index.</p>
+  <p>The short-term picks were tested the same way over ten years (27,610 picks): no edge either, −0.09% per pick versus SPY after costs.</p>
+  <p><b>What this means:</b> simple, well-known rules based on prices didn't beat the S&amp;P 500 in this period. That's the normal finding. Beating the index after costs is hard, and most rules that look good over a year or two turn out to be luck.</p>
   <p class="sm">Meanwhile, the short-term experiment runs on <a href="index.html">Experimental: 5-day picks</a>.</p>
 </main>
 <script src="app.js"></script>
-<script>shell("Long-term outlook", "Long-term outlook", "6–12 months · in testing");</script>
+<script>shell("Long-term outlook", "Long-term outlook", "6–12 months · no signal has passed");</script>
 </body></html>

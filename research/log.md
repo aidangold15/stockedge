@@ -12,3 +12,10 @@ Every run and every variant tried, including failures. Never edited, only added 
 - V8 Combined (all three), 6-month hold, monthly updates: validation -0.44% vs SPY, t -0.89; vs equal-weight t -0.94 -> not adopted
 - V9 12-month momentum, 6-month hold, weekly updates: validation +0.01% vs SPY, t 0.11; vs equal-weight t 0.15 -> not adopted
 
+
+
+## 2026-12-09 — V10 (gross profitability): NOT RUN
+SEC refused GitHub's servers (`sec: ticker list refused (403)`, 0/742 tickers matched), as it did for earnings dates earlier.
+Aidan chose not to supply the data by hand (hand-downloaded companyfacts.zip). V10 is recorded as **untested**, not failed.
+Decision: plan B — the long-term outlook shows no ratings ("No signal has passed the test yet"). The holdout stays unused (nothing qualified).
+V10 can still be run later with no plan changes if companyfacts.zip is provided (see pipeline/data_secfacts.py).

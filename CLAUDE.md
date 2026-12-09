@@ -55,9 +55,9 @@ A public site (GitHub Pages, `docs/` folder → aidangold15.github.io/stockedge)
 - Published picks are frozen: scores, reasons, earnings dates and their analysis never change after publishing; nothing for past days is recomputed.
 - Never publish raw prices, including in Actions logs (public repo): print only derived numbers (% changes, indexes).
 
-## Status (Dec 1, 2026)
-- Short 5-day backtest: "Promising" (+0.38% per pick vs SPY after costs, t = 1.41, win rate 50.5%). Only 6-month momentum clearly worked.
-- 5-day picks: day one was Tue Dec 1, 2026 (VEEV, CRWD, BF.B, KR, ULTA, WST, TECH, HRL, DG, TSN). GitHub's timer missed all 3 tries that day; Aidan started it by hand at 11:51 UTC. The timer is unreliable here: if picks are missing, a manual run before 9:30am New York time works.
-- 10-year Tiingo download: hit the 500-stocks-per-month limit Nov 30; resumed Dec 1 (644/754 at 16:40 UTC), expected to finish the evening of Dec 1. The research must NOT run until all stocks are in (survivorship bias) and Aidan says go. Then: run `research.yml` → datacheck, then research; show Aidan the results before any site change.
-- Long-term research code and plan are ready and tested on fake data; no real results yet.
-- 5-day backtest code made ~3x faster (identical results).
+## Status (Dec 9, 2026) — plan B is live
+- 5-day model: 10-year test (27,610 picks) found no edge (−0.09%/pick after costs, t = −1.32). Picks keep running as a labelled public experiment.
+- Long-term: V1–V9 failed validation (Dec 8). V10 (gross profitability) NOT RUN: SEC refuses GitHub (403) and Aidan chose not to download companyfacts.zip by hand. Untested, not failed; it can run later unchanged if the zip is supplied.
+- Site: plan B. Outlook page says "No signal has passed the test yet" and shows the V1–V10 table; home card and menu say "No signal passed".
+- GitHub's daily timer fires hours late on this repo. A Claude scheduled task ("StockEdge morning picks starter", 6:07am Toronto, weekdays) dispatches daily.yml if today's picks are missing. It worked on Dec 9.
+- Nothing else is pending. Don't start new signal tests without Aidan; the 10-slot plan is used up.

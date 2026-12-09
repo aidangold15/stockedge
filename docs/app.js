@@ -17,7 +17,7 @@ async function load(name) {
 }
 
 // ---------- page shell: side menu (long-term outlook first) + main column ----------
-const NAV = [["outlook.html", "Long-term outlook", '<span class="soon">testing</span>'], ["index.html", "Experimental: 5-day picks", ""],
+const NAV = [["outlook.html", "Long-term outlook", '<span class="soon">no signal</span>'], ["index.html", "Experimental: 5-day picks", ""],
   ["results.html", "Results", ""], ["stocks.html", "All stocks", ""], ["method.html", "How it works", ""]];
 function shell(active, title, sub = "") {
   const main = $("main");

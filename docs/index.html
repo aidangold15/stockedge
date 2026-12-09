@@ -42,7 +42,7 @@ const PHRASE = { mom: "rose strongly over six months", rev5: "fell well behind S
   const weeks = withA[0]?.a.edge.weeks_needed_at_backtest_edge;
   const firstExit = s?.n_picks ? null : day(picks[0].exit_date_planned || L.exit_date);
   $("#kpis").innerHTML = `
-    <a class="kpi" href="outlook.html"><div class="k">Long-term outlook</div><div class="v small">In testing</div><div class="s">Ratings appear only if a signal passes our 10-year test</div></a>
+    <a class="kpi" href="outlook.html"><div class="k">Long-term outlook</div><div class="v small">No signal passed</div><div class="s">9 ideas tested on 10 years of data; none beat SPY</div></a>
     <div class="kpi"><div class="k">Expected edge per pick ${tip("expected")}</div><div class="v ${cls(exp)}">${pct(exp)}</div><div class="s">${noise ? `vs a normal week's swing of ±${(noise * 100).toFixed(1)}% ${tip("noise")}` : "vs SPY over 5 days"}</div></div>
     <div class="kpi"><div class="k">Earnings this week</div><div class="v">${picks.filter(inWindow).length} of ${picks.length}</div><div class="s">expect bigger swings for those</div></div>
     <a class="kpi" href="results.html"><div class="k">Track record</div><div class="v small">${s?.n_picks ? `${(s.win_rate * 100).toFixed(0)}% beat SPY` : "First results " + firstExit}</div>
