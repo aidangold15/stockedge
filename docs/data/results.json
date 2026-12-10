@@ -1,19 +1,19 @@
 {
  "summary": {
-  "n_picks": 18,
-  "n_days": 2,
-  "n_weeks": 0.4,
-  "win_rate": 0.8333333333333334,
-  "avg_excess": 0.02938258974990647,
-  "median_excess": 0.041183308880253455,
-  "avg_ret": 0.010399251834457933,
-  "avg_spy_ret": -0.01898333791544854,
-  "t_stat": NaN,
+  "n_picks": 28,
+  "n_days": 3,
+  "n_weeks": 0.6,
+  "win_rate": 0.8571428571428571,
+  "avg_excess": 0.030231166254427753,
+  "median_excess": 0.03463781923603654,
+  "avg_ret": 0.013959739121865647,
+  "avg_spy_ret": -0.016271427132562105,
+  "t_stat": 18.04501110035112,
   "p_value": NaN,
   "non_overlapping": [],
-  "paper_invested": 18000,
-  "paper_profit_picks": 187.18653302024282,
-  "paper_profit_spy": -341.7000824780738,
+  "paper_invested": 28000,
+  "paper_profit_picks": 390.8726954122381,
+  "paper_profit_spy": -455.59995971173896,
   "verdict": "Too early"
  },
  "curve": [
@@ -26,9 +26,374 @@
    "date": "2026-12-08",
    "picks": 187.19,
    "spy": -341.7
+  },
+  {
+   "date": "2026-12-09",
+   "picks": 390.87,
+   "spy": -455.6
   }
  ],
  "recent": [
+  {
+   "pick_date": "2026-12-03",
+   "signal_date": "2026-12-03",
+   "entry_date": "2026-12-03",
+   "exit_date_planned": "2026-12-09",
+   "ticker": "DG",
+   "name": "Dollar General Corp",
+   "sector": "Consumer Staples",
+   "rank": 1,
+   "score": 1.271,
+   "expected_excess": 0.0043,
+   "confidence": 0.53,
+   "reasons": [
+    "Pulled back -3.8% last week (short-term bounce candidate)",
+    "Earnings report due within the 5-day window",
+    "Momentum: up +29% over 6 months (excl. last month)"
+   ],
+   "earnings": [
+    "2026-12-03",
+    "bmo"
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 22,
+    "hold": 18,
+    "sell": 1,
+    "net_change": 2
+   },
+   "close_at_signal": 133.32,
+   "status": "graded",
+   "exit_date": "2026-12-09",
+   "ret": 0.06282061400047345,
+   "spy_ret": -0.011389987723366524,
+   "excess": 0.07421060172383998,
+   "beat": true
+  },
+  {
+   "pick_date": "2026-12-03",
+   "signal_date": "2026-12-03",
+   "entry_date": "2026-12-03",
+   "exit_date_planned": "2026-12-09",
+   "ticker": "VEEV",
+   "name": "Veeva Systems Inc.",
+   "sector": "Health Care",
+   "rank": 2,
+   "score": 1.161,
+   "expected_excess": 0.004,
+   "confidence": 0.527,
+   "reasons": [
+    "Momentum: up +72% over 6 months (excl. last month)",
+    "Earnings report due within the 5-day window",
+    "Pulled back -0.5% last week (short-term bounce candidate)"
+   ],
+   "earnings": [
+    "2026-12-03",
+    "amc"
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 26,
+    "hold": 9,
+    "sell": 1,
+    "net_change": 0
+   },
+   "close_at_signal": 272.2,
+   "status": "graded",
+   "exit_date": "2026-12-09",
+   "ret": 0.03873345367027681,
+   "spy_ret": -0.011389987723366524,
+   "excess": 0.05012344139364333,
+   "beat": true
+  },
+  {
+   "pick_date": "2026-12-03",
+   "signal_date": "2026-12-03",
+   "entry_date": "2026-12-03",
+   "exit_date_planned": "2026-12-09",
+   "ticker": "ULTA",
+   "name": "Ulta Beauty Inc",
+   "sector": "Consumer Discretionary",
+   "rank": 3,
+   "score": 1.109,
+   "expected_excess": 0.0039,
+   "confidence": 0.526,
+   "reasons": [
+    "Momentum: up +35% over 6 months (excl. last month)",
+    "Earnings report due within the 5-day window",
+    "Trading 2.4% below its 6-month high"
+   ],
+   "earnings": [
+    "2026-12-03",
+    "amc"
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 25,
+    "hold": 10,
+    "sell": 0,
+    "net_change": 0
+   },
+   "close_at_signal": 649.18,
+   "status": "graded",
+   "exit_date": "2026-12-09",
+   "ret": 0.022486751930876903,
+   "spy_ret": -0.011389987723366524,
+   "excess": 0.033876739654243426,
+   "beat": true
+  },
+  {
+   "pick_date": "2026-12-03",
+   "signal_date": "2026-12-03",
+   "entry_date": "2026-12-03",
+   "exit_date_planned": "2026-12-09",
+   "ticker": "BF.B",
+   "name": "Brown-Forman Corporation",
+   "sector": "Consumer Staples",
+   "rank": 4,
+   "score": 1.062,
+   "expected_excess": 0.0037,
+   "confidence": 0.525,
+   "reasons": [
+    "Pulled back -2.6% last week (short-term bounce candidate)",
+    "Earnings report due within the 5-day window",
+    "Momentum: up +21% over 6 months (excl. last month)"
+   ],
+   "earnings": [
+    "2026-12-03",
+    "bmo"
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 1,
+    "hold": 15,
+    "sell": 7,
+    "net_change": 0
+   },
+   "close_at_signal": 29.11,
+   "status": "graded",
+   "exit_date": "2026-12-09",
+   "ret": 0.026959914863426748,
+   "spy_ret": -0.011389987723366524,
+   "excess": 0.03834990258679327,
+   "beat": true
+  },
+  {
+   "pick_date": "2026-12-03",
+   "signal_date": "2026-12-03",
+   "entry_date": "2026-12-03",
+   "exit_date_planned": "2026-12-09",
+   "ticker": "KR",
+   "name": "Kroger Co",
+   "sector": "Consumer Staples",
+   "rank": 5,
+   "score": 0.94,
+   "expected_excess": 0.0034,
+   "confidence": 0.521,
+   "reasons": [
+    "Pulled back -4.5% last week (short-term bounce candidate)",
+    "Earnings report due within the 5-day window",
+    "Trading 5.6% below its 6-month high"
+   ],
+   "earnings": [
+    "2026-12-03",
+    "bmo"
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 22,
+    "hold": 12,
+    "sell": 0,
+    "net_change": 1
+   },
+   "close_at_signal": 66.94,
+   "status": "graded",
+   "exit_date": "2026-12-09",
+   "ret": 0.043664777079822414,
+   "spy_ret": -0.011389987723366524,
+   "excess": 0.05505476480318894,
+   "beat": true
+  },
+  {
+   "pick_date": "2026-12-03",
+   "signal_date": "2026-12-03",
+   "entry_date": "2026-12-03",
+   "exit_date_planned": "2026-12-09",
+   "ticker": "DLTR",
+   "name": "Dollar Tree Inc",
+   "sector": "Consumer Staples",
+   "rank": 6,
+   "score": 0.839,
+   "expected_excess": 0.0032,
+   "confidence": 0.519,
+   "reasons": [
+    "Pulled back -4.5% last week (short-term bounce candidate)",
+    "Beat SPY by +6.4% on its last earnings report",
+    "Trading 4.5% below its 6-month high"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 16,
+    "hold": 17,
+    "sell": 4,
+    "net_change": 0
+   },
+   "close_at_signal": 147.69,
+   "status": "graded",
+   "exit_date": "2026-12-09",
+   "ret": 0.004892165644594604,
+   "spy_ret": -0.011389987723366524,
+   "excess": 0.016282153367961127,
+   "beat": true
+  },
+  {
+   "pick_date": "2026-12-03",
+   "signal_date": "2026-12-03",
+   "entry_date": "2026-12-03",
+   "exit_date_planned": "2026-12-09",
+   "ticker": "VRTX",
+   "name": "Vertex Pharmaceuticals Incorporated",
+   "sector": "Health Care",
+   "rank": 7,
+   "score": 0.836,
+   "expected_excess": 0.0032,
+   "confidence": 0.519,
+   "reasons": [
+    "Pulled back -4.3% last week (short-term bounce candidate)",
+    "Momentum: up +29% over 6 months (excl. last month)",
+    "Unusual volume: 1.4x its normal level"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 32,
+    "hold": 6,
+    "sell": 1,
+    "net_change": 0
+   },
+   "close_at_signal": 539.87,
+   "status": "graded",
+   "exit_date": "2026-12-09",
+   "ret": 0.008273857220058689,
+   "spy_ret": -0.011389987723366524,
+   "excess": 0.019663844943425213,
+   "beat": true
+  },
+  {
+   "pick_date": "2026-12-03",
+   "signal_date": "2026-12-03",
+   "entry_date": "2026-12-03",
+   "exit_date_planned": "2026-12-09",
+   "ticker": "ABBV",
+   "name": "AbbVie Inc.",
+   "sector": "Health Care",
+   "rank": 8,
+   "score": 0.827,
+   "expected_excess": 0.0032,
+   "confidence": 0.518,
+   "reasons": [
+    "Pulled back -4.7% last week (short-term bounce candidate)",
+    "Momentum: up +33% over 6 months (excl. last month)",
+    "Trading 4.7% below its 6-month high"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 31,
+    "hold": 7,
+    "sell": 0,
+    "net_change": 0
+   },
+   "close_at_signal": 286.2,
+   "status": "graded",
+   "exit_date": "2026-12-09",
+   "ret": 0.019441919015315667,
+   "spy_ret": -0.011389987723366524,
+   "excess": 0.03083190673868219,
+   "beat": true
+  },
+  {
+   "pick_date": "2026-12-03",
+   "signal_date": "2026-12-03",
+   "entry_date": "2026-12-03",
+   "exit_date_planned": "2026-12-09",
+   "ticker": "WST",
+   "name": "West Pharmaceutical Services, Inc.",
+   "sector": "Health Care",
+   "rank": 9,
+   "score": 0.823,
+   "expected_excess": 0.0031,
+   "confidence": 0.518,
+   "reasons": [
+    "Pulled back -6.2% last week (short-term bounce candidate)",
+    "Unusual volume: 1.6x its normal level",
+    "Momentum: up +29% over 6 months (excl. last month)"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 20,
+    "hold": 1,
+    "sell": 0,
+    "net_change": 0
+   },
+   "close_at_signal": 364.53,
+   "status": "graded",
+   "exit_date": "2026-12-09",
+   "ret": -0.0015237989693578369,
+   "spy_ret": -0.011389987723366524,
+   "excess": 0.009866188754008687,
+   "beat": true
+  },
+  {
+   "pick_date": "2026-12-03",
+   "signal_date": "2026-12-03",
+   "entry_date": "2026-12-03",
+   "exit_date_planned": "2026-12-09",
+   "ticker": "AZO",
+   "name": "AutoZone, Inc.",
+   "sector": "Consumer Discretionary",
+   "rank": 10,
+   "score": 0.818,
+   "expected_excess": 0.0031,
+   "confidence": 0.518,
+   "reasons": [
+    "Pulled back -5.4% last week (short-term bounce candidate)",
+    "Earnings report due within the 5-day window",
+    "Trading 6.7% below its 6-month high"
+   ],
+   "earnings": [
+    "2026-12-08",
+    "bmo"
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 27,
+    "hold": 7,
+    "sell": 0,
+    "net_change": 0
+   },
+   "close_at_signal": 3175.13,
+   "status": "graded",
+   "exit_date": "2026-12-09",
+   "ret": -0.02206349206349212,
+   "spy_ret": -0.011389987723366524,
+   "excess": -0.010673504340125595,
+   "beat": false
+  },
   {
    "pick_date": "2026-12-02",
    "signal_date": "2026-12-02",
@@ -678,5 +1043,5 @@
    "beat": true
   }
  ],
- "generated": "2026-12-09T11:17+00:00"
+ "generated": "2026-12-10T11:11+00:00"
 }
