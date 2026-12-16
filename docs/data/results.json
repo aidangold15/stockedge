@@ -1,19 +1,19 @@
 {
  "summary": {
-  "n_picks": 28,
-  "n_days": 3,
-  "n_weeks": 0.6,
-  "win_rate": 0.8571428571428571,
-  "avg_excess": 0.030231166254427753,
-  "median_excess": 0.03463781923603654,
-  "avg_ret": 0.013959739121865647,
-  "avg_spy_ret": -0.016271427132562105,
-  "t_stat": 18.04501110035112,
+  "n_picks": 38,
+  "n_days": 4,
+  "n_weeks": 0.8,
+  "win_rate": 0.7631578947368421,
+  "avg_excess": 0.022850449071142778,
+  "median_excess": 0.03077025197584582,
+  "avg_ret": -0.0014001948827702144,
+  "avg_spy_ret": -0.024250643953912993,
+  "t_stat": 5.141367396391875,
   "p_value": NaN,
   "non_overlapping": [],
-  "paper_invested": 28000,
-  "paper_profit_picks": 390.8726954122381,
-  "paper_profit_spy": -455.59995971173896,
+  "paper_invested": 38000,
+  "paper_profit_picks": -53.207405545268195,
+  "paper_profit_spy": -921.5244702486934,
   "verdict": "Too early"
  },
  "curve": [
@@ -31,9 +31,410 @@
    "date": "2026-12-09",
    "picks": 390.87,
    "spy": -455.6
+  },
+  {
+   "date": "2026-12-15",
+   "picks": -53.21,
+   "spy": -921.52
   }
  ],
  "recent": [
+  {
+   "pick_date": "2026-12-09",
+   "signal_date": "2026-12-09",
+   "entry_date": "2026-12-09",
+   "exit_date_planned": "2026-12-15",
+   "ticker": "CRL",
+   "name": "Charles River Laboratories International, Inc.",
+   "sector": "Health Care",
+   "rank": 1,
+   "score": 0.837,
+   "expected_excess": 0.004,
+   "confidence": 0.527,
+   "reasons": [
+    "Strong 6-month trend: +77.8% (excluding the last month), higher than 99% of S&P 500 stocks"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 17,
+    "hold": 5,
+    "sell": 0,
+    "net_change": 0
+   },
+   "close_at_signal": 341.69,
+   "status": "graded",
+   "exit_date": "2026-12-15",
+   "ret": -0.05540198788449091,
+   "spy_ret": -0.04659245105369547,
+   "excess": -0.00880953683079544,
+   "beat": false,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "mom"
+   ]
+  },
+  {
+   "pick_date": "2026-12-09",
+   "signal_date": "2026-12-09",
+   "entry_date": "2026-12-09",
+   "exit_date_planned": "2026-12-15",
+   "ticker": "ULTA",
+   "name": "Ulta Beauty Inc",
+   "sector": "Consumer Discretionary",
+   "rank": 2,
+   "score": 0.772,
+   "expected_excess": 0.0037,
+   "confidence": 0.525,
+   "reasons": [
+    "Heavy trading: volume 1.7\u00d7 its usual level",
+    "Strong 6-month trend: +34.9% (excluding the last month), higher than 94% of S&P 500 stocks",
+    "Within 1.7% of its 6-month high",
+    "Strong reaction to its last earnings: beat SPY by +6.0%"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 25,
+    "hold": 10,
+    "sell": 0,
+    "net_change": 0
+   },
+   "close_at_signal": 662.44,
+   "status": "graded",
+   "exit_date": "2026-12-15",
+   "ret": -0.09610046764217817,
+   "spy_ret": -0.04659245105369547,
+   "excess": -0.049508016588482695,
+   "beat": false,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "relvol",
+    "mom",
+    "hi126",
+    "pead"
+   ]
+  },
+  {
+   "pick_date": "2026-12-09",
+   "signal_date": "2026-12-09",
+   "entry_date": "2026-12-09",
+   "exit_date_planned": "2026-12-15",
+   "ticker": "JKHY",
+   "name": "Jack Henry & Associates Inc",
+   "sector": "Financials",
+   "rank": 3,
+   "score": 0.766,
+   "expected_excess": 0.0037,
+   "confidence": 0.525,
+   "reasons": [
+    "Fell behind SPY last week: -5.7% vs SPY, 1.2\u00d7 its normal weekly gap (short-term bounce candidate)",
+    "Strong 6-month trend: +36.0% (excluding the last month), higher than 94% of S&P 500 stocks"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 20,
+    "hold": 6,
+    "sell": 1,
+    "net_change": 0
+   },
+   "close_at_signal": 162.39,
+   "status": "graded",
+   "exit_date": "2026-12-15",
+   "ret": -0.11312908946370692,
+   "spy_ret": -0.04659245105369547,
+   "excess": -0.06653663841001145,
+   "beat": false,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "rev5",
+    "mom"
+   ]
+  },
+  {
+   "pick_date": "2026-12-09",
+   "signal_date": "2026-12-09",
+   "entry_date": "2026-12-09",
+   "exit_date_planned": "2026-12-15",
+   "ticker": "VEEV",
+   "name": "Veeva Systems Inc.",
+   "sector": "Health Care",
+   "rank": 4,
+   "score": 0.654,
+   "expected_excess": 0.0034,
+   "confidence": 0.521,
+   "reasons": [
+    "Strong 6-month trend: +81.1% (excluding the last month), higher than 100% of S&P 500 stocks"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 26,
+    "hold": 9,
+    "sell": 1,
+    "net_change": 0
+   },
+   "close_at_signal": 279.52,
+   "status": "graded",
+   "exit_date": "2026-12-15",
+   "ret": -0.05826111867077266,
+   "spy_ret": -0.04659245105369547,
+   "excess": -0.011668667617077189,
+   "beat": false,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "mom"
+   ]
+  },
+  {
+   "pick_date": "2026-12-09",
+   "signal_date": "2026-12-09",
+   "entry_date": "2026-12-09",
+   "exit_date_planned": "2026-12-15",
+   "ticker": "DG",
+   "name": "Dollar General Corp",
+   "sector": "Consumer Staples",
+   "rank": 5,
+   "score": 0.618,
+   "expected_excess": 0.0032,
+   "confidence": 0.52,
+   "reasons": [
+    "Heavy trading: volume 1.6\u00d7 its usual level",
+    "Strong 6-month trend: +22.3% (excluding the last month), higher than 85% of S&P 500 stocks"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 22,
+    "hold": 18,
+    "sell": 1,
+    "net_change": 2
+   },
+   "close_at_signal": 136.71,
+   "status": "graded",
+   "exit_date": "2026-12-15",
+   "ret": 0.00860104388737759,
+   "spy_ret": -0.04659245105369547,
+   "excess": 0.05519349494107306,
+   "beat": true,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "relvol",
+    "mom"
+   ]
+  },
+  {
+   "pick_date": "2026-12-09",
+   "signal_date": "2026-12-09",
+   "entry_date": "2026-12-09",
+   "exit_date_planned": "2026-12-15",
+   "ticker": "DXCM",
+   "name": "Dexcom Inc",
+   "sector": "Health Care",
+   "rank": 6,
+   "score": 0.612,
+   "expected_excess": 0.0032,
+   "confidence": 0.52,
+   "reasons": [
+    "Heavy trading: volume 1.8\u00d7 its usual level",
+    "Fell behind SPY last week: -6.0% vs SPY, 1.1\u00d7 its normal weekly gap (short-term bounce candidate)"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 32,
+    "hold": 4,
+    "sell": 0,
+    "net_change": 0
+   },
+   "close_at_signal": 78.05,
+   "status": "graded",
+   "exit_date": "2026-12-15",
+   "ret": -0.017660609163040686,
+   "spy_ret": -0.04659245105369547,
+   "excess": 0.028931841890654786,
+   "beat": true,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "relvol",
+    "rev5"
+   ]
+  },
+  {
+   "pick_date": "2026-12-09",
+   "signal_date": "2026-12-09",
+   "entry_date": "2026-12-09",
+   "exit_date_planned": "2026-12-15",
+   "ticker": "GDDY",
+   "name": "GoDaddy Inc.",
+   "sector": "Information Technology",
+   "rank": 7,
+   "score": 0.605,
+   "expected_excess": 0.0032,
+   "confidence": 0.52,
+   "reasons": [
+    "Heavy trading: volume 2.3\u00d7 its usual level",
+    "Strong 6-month trend: +40.2% (excluding the last month), higher than 96% of S&P 500 stocks"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 13,
+    "hold": 11,
+    "sell": 1,
+    "net_change": 0
+   },
+   "close_at_signal": 100.4,
+   "status": "graded",
+   "exit_date": "2026-12-15",
+   "ret": -0.015209498577175906,
+   "spy_ret": -0.04659245105369547,
+   "excess": 0.031382952476519566,
+   "beat": true,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "relvol",
+    "mom"
+   ]
+  },
+  {
+   "pick_date": "2026-12-09",
+   "signal_date": "2026-12-09",
+   "entry_date": "2026-12-09",
+   "exit_date_planned": "2026-12-15",
+   "ticker": "GILD",
+   "name": "Gilead Sciences, Inc.",
+   "sector": "Health Care",
+   "rank": 8,
+   "score": 0.584,
+   "expected_excess": 0.0031,
+   "confidence": 0.519,
+   "reasons": [
+    "Strong 6-month trend: +33.0% (excluding the last month), higher than 92% of S&P 500 stocks"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 31,
+    "hold": 6,
+    "sell": 0,
+    "net_change": 1
+   },
+   "close_at_signal": 171.72,
+   "status": "graded",
+   "exit_date": "2026-12-15",
+   "ret": -0.096689284043051,
+   "spy_ret": -0.04659245105369547,
+   "excess": -0.05009683298935552,
+   "beat": false,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "mom"
+   ]
+  },
+  {
+   "pick_date": "2026-12-09",
+   "signal_date": "2026-12-09",
+   "entry_date": "2026-12-09",
+   "exit_date_planned": "2026-12-15",
+   "ticker": "TSLA",
+   "name": "Tesla Inc",
+   "sector": "Consumer Discretionary",
+   "rank": 9,
+   "score": 0.58,
+   "expected_excess": 0.0031,
+   "confidence": 0.519,
+   "reasons": [
+    "Fell behind SPY last week: -12.1% vs SPY, 2.3\u00d7 its normal weekly gap (short-term bounce candidate)"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 30,
+    "hold": 23,
+    "sell": 1,
+    "net_change": 2
+   },
+   "close_at_signal": 364.7,
+   "status": "graded",
+   "exit_date": "2026-12-15",
+   "ret": 0.018368907738302243,
+   "spy_ret": -0.04659245105369547,
+   "excess": 0.06496135879199771,
+   "beat": true,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "rev5"
+   ]
+  },
+  {
+   "pick_date": "2026-12-09",
+   "signal_date": "2026-12-09",
+   "entry_date": "2026-12-09",
+   "exit_date_planned": "2026-12-15",
+   "ticker": "TSCO",
+   "name": "Tractor Supply Company",
+   "sector": "Consumer Discretionary",
+   "rank": 10,
+   "score": 0.573,
+   "expected_excess": 0.0031,
+   "confidence": 0.519,
+   "reasons": [
+    "Fell behind SPY last week: -7.4% vs SPY, 1.4\u00d7 its normal weekly gap (short-term bounce candidate)",
+    "Strong 6-month trend: +21.3% (excluding the last month), higher than 83% of S&P 500 stocks"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 19,
+    "hold": 19,
+    "sell": 0,
+    "net_change": -1
+   },
+   "close_at_signal": 34.97,
+   "status": "graded",
+   "exit_date": "2026-12-15",
+   "ret": -0.01859799713876986,
+   "spy_ret": -0.04659245105369547,
+   "excess": 0.02799445391492561,
+   "beat": true,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "rev5",
+    "mom"
+   ]
+  },
   {
    "pick_date": "2026-12-03",
    "signal_date": "2026-12-03",
@@ -68,7 +469,9 @@
    "ret": 0.06282061400047345,
    "spy_ret": -0.011389987723366524,
    "excess": 0.07421060172383998,
-   "beat": true
+   "beat": true,
+   "earn_bump": NaN,
+   "reason_keys": NaN
   },
   {
    "pick_date": "2026-12-03",
@@ -104,7 +507,9 @@
    "ret": 0.03873345367027681,
    "spy_ret": -0.011389987723366524,
    "excess": 0.05012344139364333,
-   "beat": true
+   "beat": true,
+   "earn_bump": NaN,
+   "reason_keys": NaN
   },
   {
    "pick_date": "2026-12-03",
@@ -140,7 +545,9 @@
    "ret": 0.022486751930876903,
    "spy_ret": -0.011389987723366524,
    "excess": 0.033876739654243426,
-   "beat": true
+   "beat": true,
+   "earn_bump": NaN,
+   "reason_keys": NaN
   },
   {
    "pick_date": "2026-12-03",
@@ -176,7 +583,9 @@
    "ret": 0.026959914863426748,
    "spy_ret": -0.011389987723366524,
    "excess": 0.03834990258679327,
-   "beat": true
+   "beat": true,
+   "earn_bump": NaN,
+   "reason_keys": NaN
   },
   {
    "pick_date": "2026-12-03",
@@ -212,7 +621,9 @@
    "ret": 0.043664777079822414,
    "spy_ret": -0.011389987723366524,
    "excess": 0.05505476480318894,
-   "beat": true
+   "beat": true,
+   "earn_bump": NaN,
+   "reason_keys": NaN
   },
   {
    "pick_date": "2026-12-03",
@@ -248,7 +659,9 @@
    "ret": 0.004892165644594604,
    "spy_ret": -0.011389987723366524,
    "excess": 0.016282153367961127,
-   "beat": true
+   "beat": true,
+   "earn_bump": NaN,
+   "reason_keys": NaN
   },
   {
    "pick_date": "2026-12-03",
@@ -284,7 +697,9 @@
    "ret": 0.008273857220058689,
    "spy_ret": -0.011389987723366524,
    "excess": 0.019663844943425213,
-   "beat": true
+   "beat": true,
+   "earn_bump": NaN,
+   "reason_keys": NaN
   },
   {
    "pick_date": "2026-12-03",
@@ -320,7 +735,9 @@
    "ret": 0.019441919015315667,
    "spy_ret": -0.011389987723366524,
    "excess": 0.03083190673868219,
-   "beat": true
+   "beat": true,
+   "earn_bump": NaN,
+   "reason_keys": NaN
   },
   {
    "pick_date": "2026-12-03",
@@ -356,7 +773,9 @@
    "ret": -0.0015237989693578369,
    "spy_ret": -0.011389987723366524,
    "excess": 0.009866188754008687,
-   "beat": true
+   "beat": true,
+   "earn_bump": NaN,
+   "reason_keys": NaN
   },
   {
    "pick_date": "2026-12-03",
@@ -392,7 +811,9 @@
    "ret": -0.02206349206349212,
    "spy_ret": -0.011389987723366524,
    "excess": -0.010673504340125595,
-   "beat": false
+   "beat": false,
+   "earn_bump": NaN,
+   "reason_keys": NaN
   },
   {
    "pick_date": "2026-12-02",
@@ -428,7 +849,9 @@
    "ret": 0.04333544847150139,
    "spy_ret": -0.018415881834812686,
    "excess": 0.06175133030631408,
-   "beat": true
+   "beat": true,
+   "earn_bump": NaN,
+   "reason_keys": NaN
   },
   {
    "pick_date": "2026-12-02",
@@ -464,7 +887,9 @@
    "ret": 0.011243435165323001,
    "spy_ret": -0.018415881834812686,
    "excess": 0.029659317000135688,
-   "beat": true
+   "beat": true,
+   "earn_bump": NaN,
+   "reason_keys": NaN
   },
   {
    "pick_date": "2026-12-02",
@@ -500,7 +925,9 @@
    "ret": -0.027250608272506027,
    "spy_ret": -0.018415881834812686,
    "excess": -0.008834726437693341,
-   "beat": false
+   "beat": false,
+   "earn_bump": NaN,
+   "reason_keys": NaN
   },
   {
    "pick_date": "2026-12-02",
@@ -536,7 +963,9 @@
    "ret": 0.03307705503485492,
    "spy_ret": -0.018415881834812686,
    "excess": 0.051492936869667605,
-   "beat": true
+   "beat": true,
+   "earn_bump": NaN,
+   "reason_keys": NaN
   },
   {
    "pick_date": "2026-12-02",
@@ -572,7 +1001,9 @@
    "ret": 0.00932320441988943,
    "spy_ret": -0.018415881834812686,
    "excess": 0.027739086254702117,
-   "beat": true
+   "beat": true,
+   "earn_bump": NaN,
+   "reason_keys": NaN
   },
   {
    "pick_date": "2026-12-02",
@@ -608,7 +1039,9 @@
    "ret": 0.028551837107864575,
    "spy_ret": -0.018415881834812686,
    "excess": 0.04696771894267726,
-   "beat": true
+   "beat": true,
+   "earn_bump": NaN,
+   "reason_keys": NaN
   },
   {
    "pick_date": "2026-12-02",
@@ -644,7 +1077,9 @@
    "ret": 0.016983016983016963,
    "spy_ret": -0.018415881834812686,
    "excess": 0.03539889881782965,
-   "beat": true
+   "beat": true,
+   "earn_bump": NaN,
+   "reason_keys": NaN
   },
   {
    "pick_date": "2026-12-02",
@@ -680,7 +1115,9 @@
    "ret": 0.04604966139954847,
    "spy_ret": -0.018415881834812686,
    "excess": 0.06446554323436116,
-   "beat": true
+   "beat": true,
+   "earn_bump": NaN,
+   "reason_keys": NaN
   },
   {
    "pick_date": "2026-12-02",
@@ -716,7 +1153,9 @@
    "ret": -0.13968957871396903,
    "spy_ret": -0.018415881834812686,
    "excess": -0.12127369687915635,
-   "beat": false
+   "beat": false,
+   "earn_bump": NaN,
+   "reason_keys": NaN
   },
   {
    "pick_date": "2026-12-01",
@@ -752,7 +1191,9 @@
    "ret": 0.060075471698113336,
    "spy_ret": -0.019550793996084392,
    "excess": 0.07962626569419773,
-   "beat": true
+   "beat": true,
+   "earn_bump": NaN,
+   "reason_keys": NaN
   },
   {
    "pick_date": "2026-12-01",
@@ -788,7 +1229,9 @@
    "ret": 0.06656528351075375,
    "spy_ret": -0.019550793996084392,
    "excess": 0.08611607750683814,
-   "beat": true
+   "beat": true,
+   "earn_bump": NaN,
+   "reason_keys": NaN
   },
   {
    "pick_date": "2026-12-01",
@@ -824,7 +1267,9 @@
    "ret": 0.04867724867724865,
    "spy_ret": -0.019550793996084392,
    "excess": 0.06822804267333304,
-   "beat": true
+   "beat": true,
+   "earn_bump": NaN,
+   "reason_keys": NaN
   },
   {
    "pick_date": "2026-12-01",
@@ -860,7 +1305,9 @@
    "ret": 0.04471846679542413,
    "spy_ret": -0.019550793996084392,
    "excess": 0.06426926079150852,
-   "beat": true
+   "beat": true,
+   "earn_bump": NaN,
+   "reason_keys": NaN
   },
   {
    "pick_date": "2026-12-01",
@@ -896,7 +1343,9 @@
    "ret": 0.010432098765432052,
    "spy_ret": -0.019550793996084392,
    "excess": 0.029982892761516444,
-   "beat": true
+   "beat": true,
+   "earn_bump": NaN,
+   "reason_keys": NaN
   },
   {
    "pick_date": "2026-12-01",
@@ -932,7 +1381,9 @@
    "ret": -0.0017626792724942941,
    "spy_ret": -0.019550793996084392,
    "excess": 0.017788114723590098,
-   "beat": true
+   "beat": true,
+   "earn_bump": NaN,
+   "reason_keys": NaN
   },
   {
    "pick_date": "2026-12-01",
@@ -968,7 +1419,9 @@
    "ret": -0.10307414104882462,
    "spy_ret": -0.019550793996084392,
    "excess": -0.08352334705274023,
-   "beat": false
+   "beat": false,
+   "earn_bump": NaN,
+   "reason_keys": NaN
   },
   {
    "pick_date": "2026-12-01",
@@ -1004,7 +1457,9 @@
    "ret": 0.011157803216925055,
    "spy_ret": -0.019550793996084392,
    "excess": 0.030708597213009448,
-   "beat": true
+   "beat": true,
+   "earn_bump": NaN,
+   "reason_keys": NaN
   },
   {
    "pick_date": "2026-12-01",
@@ -1040,8 +1495,10 @@
    "ret": 0.028773509082141047,
    "spy_ret": -0.019550793996084392,
    "excess": 0.04832430307822544,
-   "beat": true
+   "beat": true,
+   "earn_bump": NaN,
+   "reason_keys": NaN
   }
  ],
- "generated": "2026-12-15T07:57+00:00"
+ "generated": "2026-12-16T05:02+00:00"
 }
