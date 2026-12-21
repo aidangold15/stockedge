@@ -70,8 +70,8 @@ def build(ledger, open_, close, today):
         planned = p.get("exit_date_planned")
         if not graded and planned and pd.Timestamp(planned) <= last:
             # grading already ran on these prices, so a pick past its removal day that is still open lacks price data
-            unchecked.append({"ticker": t, "pick_date": p["pick_date"], "exit_date_planned": planned,
-                              "why": "Price data for its entry or removal day is missing, so it can't be checked yet."})
+            unchecked.append({"ticker": t, "pick_date": p["pick_date"], "exit_date_planned": planned, "void": p.get("status") == "void",
+                              "why": p.get("void_reason") or "Price data for its entry or removal day is missing, so it can't be checked yet."})
             continue
         first = e if first is None or e < first else first
         o = open_.at[e, t] if t in open_.columns else np.nan
@@ -129,8 +129,8 @@ def build_from_ledger(ledger, today):
         if p.get("status") == "graded":
             continue
         if as_of and p.get("exit_date_planned") and p["exit_date_planned"] <= as_of:
-            unchecked.append({"ticker": p["ticker"], "pick_date": p["pick_date"], "exit_date_planned": p["exit_date_planned"],
-                              "why": "Price data for its entry or removal day is missing, so it can't be checked yet."})
+            unchecked.append({"ticker": p["ticker"], "pick_date": p["pick_date"], "exit_date_planned": p["exit_date_planned"], "void": p.get("status") == "void",
+                              "why": p.get("void_reason") or "Price data for its entry or removal day is missing, so it can't be checked yet."})
         else:
             holding.append({"ticker": p["ticker"], "name": p.get("name"), "pick_date": p["pick_date"],
                             "exit_date_planned": p.get("exit_date_planned"), "days_held": None,

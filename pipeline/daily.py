@@ -95,7 +95,37 @@ def grade(ledger, open_, close):
         p.update(status="graded", exit_date=str(idx[j].date()), ret=float(c / o - 1), spy_ret=float(sc / so - 1))
         p["excess"] = p["ret"] - p["spy_ret"]
         p["beat"] = p["excess"] > 0
+    mark_stopped_trading(ledger, close)
     return ledger
+
+
+STOP_GRACE = 3   # trading days after the planned removal day before a missing stock counts as stopped (not a one-day data gap)
+
+
+def mark_stopped_trading(ledger, close):
+    """A pick whose stock has no price on or after its planned removal day, several trading days later, can never be
+    checked (e.g. taken over and delisted mid-week). Mark it 'void' with the reason; it stays out of every number.
+    Prices are never invented and nothing else about the pick changes."""
+    idx = close.index
+    for p in ledger:
+        if p.get("status") == "graded" or not p.get("exit_date_planned"):
+            continue
+        planned = pd.Timestamp(p["exit_date_planned"])
+        if (idx > planned).sum() < STOP_GRACE:
+            continue
+        t = p["ticker"]
+        col = close[t] if t in close.columns else pd.Series(dtype=float)
+        last = col.last_valid_index()
+        if last is not None and last >= planned:
+            continue   # it trades; a gap elsewhere is not this rule's business
+        if p.get("status") == "void":
+            continue
+        name = p.get("name") or t
+        p["status"] = "void"
+        p["void_reason"] = (f"{name} stopped trading under the symbol {t} after {last.date() if last is not None else 'it was picked'}"
+                            f" (no price since, e.g. taken over or delisted), so there is no price on its removal day ({p['exit_date_planned']})"
+                            " to check it against SPY. It is left out of every number.")
+        print(f"void: {t} picked {p['pick_date']} (stock stopped trading)")
 
 
 def results(ledger):

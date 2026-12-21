@@ -42,11 +42,11 @@ async function scoreLine() {
   const [R, H, BT] = await Promise.all([load("results.json"), loadHist(), currentBT()]);
   const s = R?.summary, el = $("#score .wrap"), first = (H || []).map(p => p.pick_date).sort()[0];
   const bt = BT ? (noEdge(BT) ? "10-year test found no edge" : `${btName(BT)}: ${BT.summary.verdict.toLowerCase()}, not proven`) : "";
-  if (!s?.n_picks) { el.innerHTML = `<span class="lbl">${first ? "SINCE " + day(first, { month: "short", day: "numeric" }).toUpperCase() : "SCORE"}</span><span>No pick has been checked yet</span><span class="r">${bt}</span>`; return; }
-  const gap = s.avg_ret - s.avg_spy_ret;
-  el.innerHTML = `<span class="lbl">SINCE ${day(first, { month: "short", day: "numeric" }).toUpperCase()}</span><span>our picks ${pct(s.avg_ret)}</span><span>SPY ${pct(s.avg_spy_ret)}</span>
-    <span class="${gap > 0 ? "pos" : ""}">${gap > 0 ? "▲" : "▼"} ${pct(Math.abs(gap), 2, false)} ${gap > 0 ? "ahead of" : "behind"} SPY per pick</span>
-    <span class="r">${s.n_picks} picks checked · ${esc(s.verdict === "Too early" ? "too early to judge" : s.verdict.toLowerCase())}${bt ? " · " + bt : ""}</span>`;
+  if (!s?.n_picks) { el.innerHTML = `<span>${first ? "Since " + day(first, { month: "short", day: "numeric" }) + " · " : ""}no pick has been checked yet</span><span class="r">${bt}</span>`; return; }
+  const gap = s.avg_ret - s.avg_spy_ret, since = day(first, { month: "short", day: "numeric" });
+  el.innerHTML = `<span>Since ${since} · picks <b class="m">${pct(s.avg_ret)}</b> vs SPY <b class="m">${pct(s.avg_spy_ret)}</b> per pick ·
+    <b class="m ${gap > 0 ? "pos" : "neg"}">${pct(Math.abs(gap), 2, false)}</b> ${gap > 0 ? "ahead" : "behind"} · ${esc(s.verdict === "Too early" ? "too early to judge" : s.verdict.toLowerCase())}</span>
+    <span class="r"><span class="m">${s.n_picks}</span> picks checked${bt ? " · " + bt : ""}</span>`;
 }
 let _hist;
 const loadHist = () => (_hist ||= load("picks_history.json"));
@@ -136,11 +136,11 @@ function edgeBar(expected, range, w = 320) {
   if (!range || expected == null) return "";
   const lo = -0.12, hi = 0.12, X = v => (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * w;
   const [a, b] = range, mid = X(0), ex = X(expected);
-  return `<svg class="edgebar" width="${w}" height="36" viewBox="0 0 ${w} 36" role="img" aria-label="Usual 5-day move vs SPY from ${pct(a, 1)} to ${pct(b, 1)}; expected edge ${pct(expected)}">
+  return `<svg class="edgebar" width="${w}" height="44" viewBox="0 0 ${w} 44" role="img" aria-label="Usual 5-day move vs SPY from ${pct(a, 1)} to ${pct(b, 1)}; expected edge ${pct(expected)}">
     <rect x="${X(a)}" y="8" width="${Math.max(1, X(b) - X(a))}" height="10" fill="#2e2e2e"/>
     <line x1="${mid}" x2="${mid}" y1="3" y2="23" stroke="#f2f0ea" stroke-width="2"/>
     <rect x="${ex - 1.5}" y="2" width="3" height="22" fill="#ff7a1a"/>
-    <text x="${X(a)}" y="34" font-size="10" fill="#a3a09a">${pct(a, 0)}</text><text x="${X(b)}" y="34" font-size="10" fill="#8e97a4" text-anchor="end">${pct(b, 0)}</text></svg>`;
+    <text x="${X(a)}" y="40" font-size="14" fill="#a3a09a">${pct(a, 0)}</text><text x="${X(b)}" y="40" font-size="14" fill="#a3a09a" text-anchor="end">${pct(b, 0)}</text></svg>`;
 }
 function verdictPara() {
   const bt = BTNOW, s = bt?.summary; if (!s) return "";

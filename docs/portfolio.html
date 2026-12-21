@@ -33,18 +33,19 @@ const todayNY = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_
   const hist = H || [], graded = hist.filter(p => p.status === "graded");
   // Without portfolio.json (first run), fall back to the pick record: profit counted when picks are removed.
   const P = P0 || { series_kind: "removed", series: [{ date: hist.map(p => p.pick_date).sort()[0], picks: 0, spy: 0 }, ...(R?.curve || [])],
-    holding: hist.filter(p => p.status !== "graded").map(p => ({ ticker: p.ticker, pick_date: p.pick_date, exit_date_planned: p.exit_date_planned })), unchecked: [], missed: [] };
+    holding: hist.filter(p => p.status !== "graded" && p.status !== "void").map(p => ({ ticker: p.ticker, pick_date: p.pick_date, exit_date_planned: p.exit_date_planned })), unchecked: [], missed: [] };
   if (!hist.length) { $("#hero").innerHTML = emptyState("No picks yet.", `The portfolio starts with the first picks, ${nextRun().label}.`); return; }
 
   // ---- hero: how far above or below the SPY line ----
   const last = P.series[P.series.length - 1] || { picks: 0, spy: 0 }, gap = last.picks - last.spy, s = R?.summary || {};
-  const kind = P.series_kind === "marked" ? `including the ${P.holding.filter(h => h.excess != null).length} picks still held, valued at the ${day(P.as_of)} close` : `on the ${graded.length} picks removed so far`;
+  const weeks = new Set(hist.map(p => { const d = new Date(p.pick_date + "T12:00:00"); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.toDateString(); })).size;
+  const said = (who, x) => `${who} ${x < 0 ? "lost" : "made"} ${money(Math.abs(x)).replace("−", "")}.`;
   $("#hero").innerHTML = `<div class="kick">Paper portfolio · $1,000 per pick · ${graded.length} removed · ${P.holding.length} held</div>
-    <div class="herorow"><div><div class="gapnum ${gap < 0 ? "l" : ""}">${gap < 0 ? "−" : "+"}${money(Math.abs(gap)).replace("−", "")}</div>
-      <div style="font-size:18px;margin-top:6px">${gap < 0 ? "below" : "above"} the SPY line</div></div>
-    <p class="lede" style="margin:0 0 6px">Our picks made <b class="m">${smoney(last.picks)}</b> ${kind}. The same money in SPY over the same days made <b class="m">${smoney(last.spy)}</b>.
-      ${graded.length ? `${graded.filter(p => p.beat).length} of ${graded.length} removed picks beat SPY.` : ""} ${s.verdict === "Too early" || !s.verdict ? "Far too few weeks to tell skill from luck." : ""}</p></div>
-    <p class="sm" style="margin-top:14px">${esc(P.rule || "Each pick is added with $1,000 at the open on its pick day and removed at the close 5 trading days later.")} Paper money only.</p>`;
+    <h1 class="big s" style="margin-top:8px">${said("We", last.picks)} ${said("SPY", last.spy)}
+      <span class="${gap > 0 ? "pos" : ""}">We're ${money(Math.abs(gap)).replace("−", "")} ${gap >= 0 ? "ahead" : "behind"}.</span></h1>
+    <p class="lede" style="margin-top:14px">Only ${weeks} week${weeks === 1 ? "" : "s"} so far. Short streaks like this are usually luck; our 10-year test found no edge.</p>
+    <p class="sm" style="margin-top:10px">${esc(P.rule || "Each pick is added with $1,000 at the open on its pick day and removed at the close 5 trading days later.")}
+      Counted ${P.series_kind === "marked" ? `on the ${graded.length} removed picks plus the ${P.holding.filter(h => h.excess != null).length} still held, at the ${esc(day(P.as_of))} close` : `on the ${graded.length} picks removed so far`}${graded.length ? `; ${graded.filter(p => p.beat).length} of ${graded.length} removed picks beat SPY` : ""}. Paper money only.</p>`;
 
   // ---- dot field: each removed pick above/below the SPY line, by pick day; missed days as empty columns ----
   if (graded.length) {
@@ -56,16 +57,16 @@ const todayNY = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_
     const k = 150 / Math.max(10, ...xs), miss = Object.fromEntries((P.missed || []).map(m => [m.date, m.why]));
     let svg = "", dots = "";
     cols.forEach((d, i) => { const cx = w * i + w / 2, ps = (by[d] || []).sort((a, b) => a.rank - b.rank), bw = Math.min(120, w - 6);
-      svg += miss[d] ? `<rect x="${cx - bw / 2}" y="20" width="${bw}" height="340" fill="none" stroke="#444" stroke-dasharray="4 4" data-tip="${esc(day(d))}: no picks. ${esc(miss[d])}"/>`
+      svg += miss[d] ? `<rect x="${cx - bw / 2}" y="20" width="${bw}" height="340" fill="none" stroke="#77736d" stroke-dasharray="4 4" data-tip="${esc(day(d))}: no picks. ${esc(miss[d])}"/>`
         : `<rect x="${cx - bw / 2}" y="20" width="${bw}" height="340" fill="#161616"/>`;
-      svg += `<text x="${cx}" y="388" text-anchor="middle" font-size="${w < 70 ? 10 : 13}" fill="${miss[d] ? "#77736d" : "#f2f0ea"}">${esc(day(d, { month: "short", day: "numeric" }).toUpperCase())}${miss[d] && w > 110 ? " · MISSED" : ""}</text>`;
+      svg += `<text x="${cx}" y="388" text-anchor="middle" font-size="${phone ? 16 : 14}" fill="${miss[d] ? "#a3a09a" : "#f2f0ea"}">${esc(w < 80 && i > 0 && cols[i - 1].slice(0, 7) === d.slice(0, 7) ? String(+d.slice(8)) : day(d, { month: "short", day: "numeric" }).toUpperCase())}${miss[d] && w > 110 ? " · MISSED" : ""}</text>`;
       const per = Math.max(1, Math.min(5, Math.floor(bw / 22)));
       ps.forEach((p, j) => { const x = cx - ((per - 1) * 22) / 2 + (j % per) * 22 + (Math.floor(j / per) % 2 ? 11 : 0), y = Lc - p.excess * 100 * k, up = p.excess > 0;
         dots += `<a href="stock.html?t=${encodeURIComponent(p.ticker)}&d=${p.pick_date}" aria-label="${esc(p.ticker)}, added ${esc(day(p.pick_date))}: ${beatTxt(p.excess)}">
           <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="${up ? "#ff7a1a" : "#111"}" stroke="${up ? "#ff7a1a" : "#d6d3cc"}" stroke-width="2"
           data-tip="${esc(p.ticker)}, added ${esc(day(p.pick_date))}: ${beatTxt(p.excess)}"/></a>`; }); });
     $("#dots").innerHTML = `<svg class="linechart" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Each removed pick as a dot above or below the SPY line">${svg}
-      <line x1="0" x2="${W}" y1="${Lc}" y2="${Lc}" stroke="#f2f0ea" stroke-width="2"/><text x="0" y="${Lc - 8}" font-size="12" fill="#f2f0ea">SPY</text>${dots}</svg>
+      <line x1="0" x2="${W}" y1="${Lc}" y2="${Lc}" stroke="#f2f0ea" stroke-width="2"/><text x="0" y="${Lc - 8}" font-size="14" fill="#f2f0ea">SPY</text>${dots}</svg>
       <div class="legend"><span><span class="mark w"></span>beat SPY</span><span><span class="mark"></span>trailed SPY</span><span>height = how far above or below SPY it finished</span>${(P.missed || []).length ? "<span>dashed column = a day with no picks</span>" : ""}${cut ? `<span>showing the last ${LIMIT} pick days</span>` : ""}<span>hover a dot for details</span></div>`;
     $("#dotsWrap").hidden = false;
   }
@@ -117,7 +118,8 @@ const todayNY = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_
   // ---- honest notes: missed days, picks that couldn't be checked ----
   const notes = [];
   if ((P.missed || []).length) notes.push(`<b>Days with no picks:</b> ${P.missed.map(m => `${esc(day(m.date))} (${esc(m.why.replace(/\.$/, ""))})`).join("; ")}.`);
-  if ((P.unchecked || []).length) notes.push(`<b>Not checked yet:</b> ${P.unchecked.map(u => `${esc(u.ticker)} (added ${esc(day(u.pick_date))})`).join(", ")}. ${esc(P.unchecked[0].why)} They are left out of every number above until they can be checked.`);
+  const groups = {}; (P.unchecked || []).forEach(u => (groups[u.why] ||= []).push(u));
+  Object.entries(groups).forEach(([why, us]) => notes.push(`<b>${us[0].void ? "Couldn't be checked" : "Not checked yet"}:</b> ${us.map(u => `<a href="stock.html?t=${encodeURIComponent(u.ticker)}&d=${u.pick_date}">${esc(u.ticker)}</a> (added ${esc(day(u.pick_date))})`).join(", ")}. ${esc(why.replace(/\(\d{4}-\d\d-\d\d\)/, m => "(" + day(m.slice(1, -1)) + ")").replace(/after (\d{4}-\d\d-\d\d)/, (m, d) => "after " + day(d)))}`));
   if (notes.length) { $("#note").innerHTML = notes.join("<br>"); $("#note").hidden = false; }
 })();
 </script>
