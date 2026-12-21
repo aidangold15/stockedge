@@ -1,13 +1,17 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>StockEdge · Research</title>
+<html lang="en"><head><meta charset="utf-8"><title>StockEdge · How it works</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"></head>
 <body>
 <main>
   <section class="hero">
-    <div class="kick">Research · every test we ran, including the ones that failed</div>
-    <h1 class="big">Nothing has beaten<br>the SPY line yet</h1>
-    <p class="lede" id="lede">We test every idea on ten years of prices before trusting it. So far none has passed: not the 5-day picks, and not any of the long-term ratings. This page shows each test and its result.</p>
-    <nav class="secnav" aria-label="Sections"><a href="#short">5-day picks: 10-year test</a><a href="#early">Early-exit rule</a><a href="#longterm">Long-term outlook</a><a href="#congress">Congress trades (planned)</a><a href="#how">How it works</a></nav>
+    <h1 class="big">How it works</h1>
+    <div class="lead3" id="lead3">
+      <p><b>What we pick:</b> every weekday before the market opens, a simple model picks the 10 S&amp;P 500 stocks it rates highest for the next week.</p>
+      <p><b>How we score it:</b> after 5 trading days each pick is a <b class="pos">WIN</b> if it beat the S&amp;P 500 over those days, or a <b>LOSS</b> if it trailed it. Every result is kept, good or bad.</p>
+      <p id="lead3c"><b>What 10 years of testing found:</b> run on ten years of past prices, the same model won about half the time, no better than a coin flip. So the picks are a public experiment, not advice.</p>
+    </div>
+    <p class="sm2" style="margin-top:18px">Below: every test we ran, including the ones that failed. These sections use some statistics words; each one is explained where it appears.</p>
+    <nav class="secnav" aria-label="Sections"><a href="#short">5-day picks: 10-year test</a><a href="#early">Early-exit rule</a><a href="#longterm">Long-term outlook</a><a href="#congress">Congress trades (planned)</a><a href="#how">The details</a></nav>
   </section>
 
   <section class="secblock" id="short">
@@ -64,12 +68,12 @@
   </section>
 
   <section class="secblock prose" id="how">
-    <h2 class="sec">How it works</h2>
-    <p class="sm2">StockEdge is a public, paper-only experiment. It never trades and gives no advice. It makes picks and then grades every one of them honestly against SPY.</p>
+    <h2 class="sec">The details</h2>
+    <p class="sm2">StockEdge is a public, paper-only experiment. It never trades and gives no advice. It makes picks and then scores every one of them honestly against the S&amp;P 500. (In the tests above, "SPY" is the fund that tracks the S&amp;P 500, which is what we measure against.)</p>
     <h3>The three tabs</h3>
-    <ul><li><b>Today</b>: the 10 newest 5-day picks, one sentence each on why, and every S&amp;P 500 stock ranked.</li>
-      <li><b>Portfolio</b>: every pick is added with $1,000 of paper money at the open on its pick day and removed at the close 5 trading days later, compared with the same money in SPY. A recap is written every Friday.</li>
-      <li><b>Research</b>: this page. Click any stock anywhere for its own page: our record on it first, then a plain summary, then the details.</li></ul>
+    <ul><li><b>This week</b>: the record (wins vs losses), each pick day's record, and this week's 10 picks with one plain reason each. Every S&amp;P 500 stock is listed at the bottom.</li>
+      <li><b>Scoreboard</b>: the record over time, every pick with WIN or LOSS and by how much, a weekly recap, and the money view: each pick gets $1,000 of paper money at the open on its pick day and is removed at the close 5 trading days later, compared with the same money in the S&amp;P 500.</li>
+      <li><b>How it works</b>: this page. Click any stock anywhere for its own page: our record on it first, then the details.</li></ul>
     <h3>The 5-day picks</h3>
     <p>Each weekday before the US market opens, the model ranks every S&amp;P 500 stock on a few price-based signals and lists the top 10. The signals:</p>
     <ul><li><b>Strong 6-month rise</b> (skipping the latest month): it looked strong in our short 1.5-year backtest, but showed no effect over 10 years.</li>
@@ -90,7 +94,7 @@
 </main>
 <script src="app.js"></script>
 <script>
-shell("Research", "Research");
+shell("How it works", "How it works");
 $("#edge").innerHTML = loadingBox(); $("#btBody").innerHTML = loadingBox("Loading the backtest…");
 let BTS = {}, loaded = false;
 
@@ -99,6 +103,7 @@ let BTS = {}, loaded = false;
   demoBanner(BT, L);
   BTNOW = BT10 || BT;
   const bt = BTNOW, bs = bt?.summary;
+  if (bs && btName(bt) === "10-year test") $("#lead3c").innerHTML = `<b>What 10 years of testing found:</b> run on ten years of past prices (${bs.n_picks.toLocaleString()} picks), the same model won ${Math.round(bs.win_rate * 100)}% of the time${noEdge(bt) ? ", no better than a coin flip. So the picks are a public experiment, not advice." : `. That isn't proven yet, so the picks are a public experiment, not advice.`}`;
 
   // ---- 10-year summary, written from the data ----
   $("#shortSum").innerHTML = bs ? `<div class="bignum ${bs.avg_excess > 0 ? "pos" : "neg"}">${pct(bs.avg_excess)}</div>

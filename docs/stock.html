@@ -12,24 +12,22 @@ const P = new URLSearchParams(location.search), T = (P.get("t") || "").toUpperCa
 shell("", T || "Pick a stock");
 $("#body").innerHTML = loadingBox(`Loading ${esc(T)}…`);
 
-// Our history on this stock: each pick as a dot above or below the SPY line, then one line per pick.
+// Our record on this stock: each pick as a dot above (WIN) or below (LOSS) the S&P 500 line, then one line per pick.
 function history(mine) {
-  if (!mine.length) return `<div class="kick">Our history on ${esc(T)}</div><p class="sm2" style="margin-top:8px"><b>Not picked yet.</b> The model has never put ${esc(T)} in its daily 10.</p>`;
-  const g = mine.filter(p => p.status === "graded"), held = mine.filter(p => p.status !== "graded" && p.status !== "void");
+  if (!mine.length) return `<div class="kick">Our record on ${esc(T)}</div><p class="sm2" style="margin-top:8px"><b>Not picked yet.</b> The model has never put ${esc(T)} in its daily 10.</p>`;
+  const g = mine.filter(p => p.status === "graded"), r = record(mine), pend = mine.filter(p => p.status === "pending").length;
   const W = 640, H = 170, L = 85, n = mine.length, step = Math.min(56, (W - 40) / n), k = 70 / Math.max(0.05, ...g.map(p => Math.abs(p.excess)));
+  const what = p => p.status === "graded" ? `${p.excess > 0 ? "WIN" : "LOSS"}, ${beatTxt(p.excess)}` : p.status === "void" ? "not counted (the stock stopped trading)" : `pending, result ${p.exit_date_planned < todayNY ? "next morning" : day(p.exit_date_planned)}`;
   const dots = mine.map((p, i) => { const x = 20 + step * i + step / 2, gr = p.status === "graded", y = gr ? L - p.excess * k : L, up = gr && p.excess > 0;
-    const t = `${day(p.pick_date)}: ${gr ? beatTxt(p.excess) : p.status === "void" ? "couldn't be checked (stopped trading)" : p.exit_date_planned < todayNY ? "removed, checked next morning" : "still held"}`;
+    const t = `${day(p.pick_date)}: ${what(p)}`;
     return `<a href="stock.html?t=${encodeURIComponent(T)}&d=${p.pick_date}" aria-label="${esc(t)}"><circle cx="${x}" cy="${y}" r="7" fill="${up ? "#ff7a1a" : "#111"}" stroke="${up ? "#ff7a1a" : "#d6d3cc"}" stroke-width="2"${gr ? "" : ' stroke-dasharray="3 3"'} data-tip="${esc(t)}"/></a>`; }).join("");
-  const rows = mine.slice().reverse().map(p => p.status === "void"
-    ? `<a class="histrow" href="stock.html?t=${encodeURIComponent(T)}&d=${p.pick_date}" style="color:inherit;text-decoration:none">${mark(null)}<span>Picked ${esc(day(p.pick_date, { month: "short", day: "numeric" }))} → <span class="mu">couldn't be checked: the stock stopped trading</span></span></a>`
-    : p.status === "graded"
-    ? `<a class="histrow" href="stock.html?t=${encodeURIComponent(T)}&d=${p.pick_date}" style="color:inherit;text-decoration:none">${mark(p.excess)}<span>Picked ${esc(day(p.pick_date, { month: "short", day: "numeric" }))} → <b class="${p.excess > 0 ? "verdict-w" : "verdict-l"}">${beatTxt(p.excess).toLowerCase().replace("spy", "SPY")}</b></span></a>`
-    : `<a class="histrow" href="stock.html?t=${encodeURIComponent(T)}&d=${p.pick_date}" style="color:inherit;text-decoration:none">${mark(null)}<span>Picked ${esc(day(p.pick_date, { month: "short", day: "numeric" }))} → <span class="mu">${p.exit_date_planned < todayNY ? `removed after the close ${esc(day(p.exit_date_planned, { month: "short", day: "numeric" }))}, checked next morning` : `still held, removed after the close ${esc(day(p.exit_date_planned, { month: "short", day: "numeric" }))}`}</span></span></a>`);
+  const rows = mine.slice().reverse().map(p => `<a class="histrow" href="stock.html?t=${encodeURIComponent(T)}&d=${p.pick_date}" style="color:inherit;text-decoration:none">
+      <span class="hd2">Picked ${esc(day(p.pick_date, { month: "short", day: "numeric" }))}</span>${wl(p, { long: true })}</a>`);
   const SHOW = 5, list = rows.length > SHOW ? rows.slice(0, SHOW).join("") + `<details><summary>All ${rows.length} picks</summary>${rows.slice(SHOW).join("")}</details>` : rows.join("");
-  return `<div class="kick">Our history on ${esc(T)}</div>
-    <p class="sm2" style="margin:8px 0 4px"><b>Picked ${n} time${n > 1 ? "s" : ""}</b>${g.length ? ` · beat SPY in ${g.filter(p => p.beat).length} of ${g.length} (average ${pct(avg(g.map(p => p.excess)))})` : " · none checked yet"}${held.filter(p => !(p.exit_date_planned < todayNY)).length && g.length ? ` · ${held.filter(p => !(p.exit_date_planned < todayNY)).length} still held` : ""}${held.some(p => p.exit_date_planned < todayNY) ? ` · ${held.filter(p => p.exit_date_planned < todayNY).length} removed, checked next morning` : ""}</p>
-    ${n > 1 ? `<svg class="linechart" viewBox="0 0 ${W} ${H}" style="max-width:${W}px" role="img" aria-label="Each pick of ${esc(T)} above or below the SPY line">
-      <line x1="0" x2="${W}" y1="${L}" y2="${L}" stroke="#f2f0ea" stroke-width="2"/><text x="0" y="${L - 8}" font-size="14" fill="#f2f0ea">SPY</text>${dots}</svg>` : ""}
+  return `<div class="kick">Our record on ${esc(T)}</div>
+    <p class="sm2" style="margin:8px 0 4px">${r.w + r.l ? `<b class="m" style="font-size:22px">${recTxt(r)}</b> wins vs losses` : `<b>No result yet</b>`} · picked ${n} time${n > 1 ? "s" : ""}${pend ? ` · ${pend} pending` : ""}</p>
+    ${n > 1 ? `<svg class="linechart" viewBox="0 0 ${W} ${H}" style="max-width:${W}px" role="img" aria-label="Each pick of ${esc(T)} above (win) or below (loss) the S&amp;P 500 line">
+      <line x1="0" x2="${W}" y1="${L}" y2="${L}" stroke="#f2f0ea" stroke-width="2"/><text x="0" y="${L - 8}" font-size="14" fill="#f2f0ea">S&amp;P 500</text>${dots}</svg>` : ""}
     <div>${list}</div>`;
 }
 
@@ -62,15 +60,20 @@ function history(mine) {
   const isPick = !!pickRec, e = a.edge;
   const badge = isPick ? `<span class="flag">${frozenDay === latest ? "In the latest picks" : "Picked " + day(pickRec.pick_date)} · frozen at publish time</span> ` : "";
   $("#body").innerHTML = head + `
-  <p class="summary">${badge}${esc(a.summary)}</p>
-  <section class="secblock g2">
-    <div><div class="kick">${isPick ? "Why it was picked" : "What helps or hurts its rank"}</div>${B.why(a)}</div>
-    <div><div class="kick">Is this edge meaningful?</div>${edgeBox(T, e)}${isPick ? "" : `<p class="sm">${esc(T)} is not one of the day's picks; this is what the model would expect if it were.</p>`}</div>
+  <section class="secblock"><div class="kick">${isPick ? "Why it was picked" : "Where the model ranks it"}</div>
+    <p class="lede" style="margin-top:8px">${isPick ? "" : `Not one of the day's picks: #${a.rank} of ${a.of} on ${esc(day(a.signal_date))}. `}${esc(whyLine(a))}</p>
+    ${isPick ? `<p class="sm" style="margin-top:8px">${badge}</p>` : ""}
+    <details class="more-d" style="margin-top:18px"><summary>The model's numbers for ${esc(T)}</summary>
+      <p class="summary" style="margin-top:12px">${esc(a.summary)}</p>
+      <div class="g2" style="margin-top:18px">
+        <div><div class="kick">${isPick ? "Each reason, and whether it held up in testing" : "What helps or hurts its rank"}</div>${B.why(a)}</div>
+        <div><div class="kick">Is this edge meaningful?</div>${edgeBox(T, e)}${isPick ? "" : `<p class="sm">${esc(T)} is not one of the day's picks; this is what the model would expect if it were.</p>`}</div>
+      </div></details>
   </section>
   <section class="secblock">
     <h2 class="sec">Details</h2>
     <div class="g3" style="margin-top:18px">
-      <div class="cell"><div class="kick">Performance vs SPY &amp; sector</div>${B.perf(a)}</div>
+      <div class="cell"><div class="kick">Performance vs the S&amp;P 500 &amp; sector</div>${B.perf(a)}</div>
       <div class="cell"><div class="kick">Position &amp; volatility</div>${B.range(a)}<div class="kick" style="margin-top:16px">${isPick ? "Risks this week" : "Risk flags"}</div>${B.risks(a)}</div>
       <div class="cell"><div class="kick">Earnings</div>${B.earnings(a)}</div>
     </div>

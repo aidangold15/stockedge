@@ -17,8 +17,8 @@ async function load(name) {
     const t = await r.text(); try { return JSON.parse(t); } catch (e) { return JSON.parse(t.replace(/\bNaN\b|-?\bInfinity\b/g, "null")); } } catch (e) { return null; }
 }
 
-// ---------- page shell: 3 tabs (Today, Portfolio, Research), search, score line, footer ----------
-const NAV = [["index.html", "Today"], ["portfolio.html", "Portfolio"], ["research.html", "Research"]];
+// ---------- page shell: 3 tabs (This week, Scoreboard, How it works), search, score line, footer ----------
+const NAV = [["index.html", "This week"], ["portfolio.html", "Scoreboard"], ["research.html", "How it works"]];
 function shell(active, title) {
   const main = $("main"); main.classList.add("wrap");
   document.body.insertAdjacentHTML("afterbegin", `<header><div class="wrap hdr"><a class="brand" href="index.html">StockEdge</a>
@@ -37,21 +37,36 @@ function shell(active, title) {
 function setTitle(t) { document.title = "StockEdge · " + t; }
 function demoBanner(...ds) { if (ds.some(d => d && d.synthetic)) document.body.insertAdjacentHTML("afterbegin", `<div class="demo">DEMO DATA — fake random prices for testing the site. Not real stocks.</div>`); }
 
-// One line at the top of every page: "Since Dec 1: our picks +X%, SPY −Y% · too early to judge (10-year test found no edge)"
+// One line at the top of every page: "Since Dec 1 · Record 47–21 · too early to call it skill" + "10-year test found no edge"
 async function scoreLine() {
-  const [R, H, BT] = await Promise.all([load("results.json"), loadHist(), currentBT()]);
-  const s = R?.summary, el = $("#score .wrap"), first = (H || []).map(p => p.pick_date).sort()[0];
-  const bt = BT ? (noEdge(BT) ? "10-year test found no edge" : `${btName(BT)}: ${BT.summary.verdict.toLowerCase()}, not proven`) : "";
-  if (!s?.n_picks) { el.innerHTML = `<span>${first ? "Since " + day(first, { month: "short", day: "numeric" }) + " · " : ""}no pick has been checked yet</span><span class="r">${bt}</span>`; return; }
-  const gap = s.avg_ret - s.avg_spy_ret, since = day(first, { month: "short", day: "numeric" });
-  el.innerHTML = `<span>Since ${since} · picks <b class="m">${pct(s.avg_ret)}</b> vs SPY <b class="m">${pct(s.avg_spy_ret)}</b> per pick ·
-    <b class="m ${gap > 0 ? "pos" : "neg"}">${pct(Math.abs(gap), 2, false)}</b> ${gap > 0 ? "ahead" : "behind"} · ${esc(s.verdict === "Too early" ? "too early to judge" : s.verdict.toLowerCase())}</span>
-    <span class="r"><span class="m">${s.n_picks}</span> picks checked${bt ? " · " + bt : ""}</span>`;
+  const [H, BT, R] = await Promise.all([loadHist(), currentBT(), load("results.json")]);
+  const el = $("#score .wrap"), first = (H || []).map(p => p.pick_date).sort()[0], r = record(H), n = r.w + r.l;
+  const bt = BT ? (noEdge(BT) ? "Paper picks · 10-year test found no edge" : `Paper picks · ${btName(BT)}: ${BT.summary.verdict.toLowerCase()}, not proven`) : "Paper picks";
+  const since = first ? "Since " + day(first, { month: "short", day: "numeric" }) + " · " : "";
+  if (!n) { el.innerHTML = `<span>${since}no pick has a result yet</span><span class="r">${bt}</span>`; return; }
+  el.innerHTML = `<span>${since}Record <b class="m">${r.w}–${r.l}</b> · ${callIt(R?.summary?.verdict)}</span><span class="r">${bt}</span>`;
+}
+// The record: a WIN is a pick that beat the S&P 500 over its 5 days, a LOSS one that trailed it. Picks that couldn't be checked don't count.
+const record = H => { const g = (H || []).filter(p => p.status === "graded"); const w = g.filter(p => p.excess > 0).length; return { w, l: g.length - w }; };
+const recTxt = r => `${r.w}–${r.l}`;
+// What the record means, from the pre-set verdict rules (12 independent weeks needed, overlap-adjusted)
+const callIt = v => ({ "Too early": "too early to call it skill", "Not beating SPY": "no sign of skill so far", Promising: "a hint of skill, not proven", Working: "holding up so far" }[v] || "too early to call it skill");
+// Our 10-year test in plain words: "about 50/50"
+const btOdds = bt => { const w = bt?.summary?.win_rate; return w == null ? "" : Math.abs(w - 0.5) < 0.04 ? "about 50/50" : `about ${Math.round(w * 100)} wins in 100`; };
+// Distinct Monday-weeks with picks: "3 weeks in"
+const weeksIn = H => new Set((H || []).map(p => { const d = new Date(p.pick_date + "T12:00:00"); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.toISOString().slice(0, 10); })).size;
+// WIN / LOSS / Pending badge for one pick from the ledger
+function wl(h, { long = false } = {}) {
+  if (!h) return "";
+  if (h.status === "graded") return `<span class="wl ${h.excess > 0 ? "win" : "loss"}">${h.excess > 0 ? "WIN" : "LOSS"}</span>${long ? ` <span class="by">${beatTxt(h.excess)}</span>` : ""}`;
+  if (h.status === "void") return `<span class="wl void">Not counted</span>${long ? ` <span class="by">the stock stopped trading</span>` : ""}`;
+  const x = h.exit_date_planned, today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+  return `<span class="wl pend">Pending · result ${x && x >= today ? esc(day(x, { weekday: "short", month: "short", day: "numeric" })) : "next morning"}</span>`;
 }
 let _hist;
 const loadHist = () => (_hist ||= load("picks_history.json"));
-// "Beat SPY by 3.20%" / "Trailed SPY by 1.10%", with a filled (beat) or hollow (trailed) mark
-const beatTxt = (x, short) => x == null ? "—" : (x > 0 ? (short ? "beat by " : "Beat SPY by ") : (short ? "trailed by " : "Trailed SPY by ")) + pct(Math.abs(x), 2, false);
+// "beat the market by 3.2%" / "trailed the market by 1.1%", with a filled (beat) or hollow (trailed) mark
+const beatTxt = (x, short) => x == null ? "—" : (x > 0 ? (short ? "beat by " : "beat the market by ") : (short ? "trailed by " : "trailed the market by ")) + pct(Math.abs(x), 1, false);
 const mark = x => `<span class="mark${x == null ? " h" : x > 0 ? " w" : ""}" aria-hidden="true"></span>`;
 
 // ---------- plain-English helpers ----------
@@ -66,10 +81,10 @@ function whyLine(a, p) {
   const grab = (t, re) => { const m = String(t || "").replace(/−/g, "-").match(re); return m ? parseFloat(m[1]) : null; };
   const ph = r => {
     if (r.key === "mom") { const v = sig("mom")?.value; return v != null ? `up ${Math.round(v * 100)}% over six months` : "a strong six-month rise"; }
-    if (r.key === "rev5") { const v = grab(r.text, /([+-]?\d+(?:\.\d+)?)% vs SPY/); return v != null ? `fell ${Math.abs(v).toFixed(1)}% behind SPY last week` : "fell behind SPY last week"; }
+    if (r.key === "rev5") { const v = grab(r.text, /([+-]?\d+(?:\.\d+)?)% vs SPY/); return v != null ? `fell ${Math.abs(v).toFixed(1)}% behind the market last week` : "fell behind the market last week"; }
     if (r.key === "hi126") return "trading near its six-month high";
     if (r.key === "relvol") { const v = sig("relvol")?.value; return v ? `trading ${v.toFixed(1)}× its usual volume` : "unusually heavy trading"; }
-    if (r.key === "pead") { const v = grab(r.text, /SPY by ([+-]?\d+(?:\.\d+)?)%/); return v != null ? `beat SPY by ${Math.abs(v).toFixed(1)}% after its last earnings` : "a strong reaction to its last earnings"; }
+    if (r.key === "pead") { const v = grab(r.text, /SPY by ([+-]?\d+(?:\.\d+)?)%/); return v != null ? `beat the market by ${Math.abs(v).toFixed(1)}% after its last earnings` : "a strong reaction to its last earnings"; }
     return (SHORT[r.key] || r.key).toLowerCase();
   };
   let two = rs.slice(0, 2);
@@ -84,16 +99,16 @@ let BTNOW = null;   // set by pages (await currentBT()) before rendering, so eve
 const tierCls = t => "t-" + String(t || "").split(" ")[0];
 
 const TIPS = {
-  excess: "Excess = how much better (+) or worse (−) a stock did than SPY over the same days.",
-  expected: "The model's estimate of how much this stock will beat (+) or trail (−) SPY over the 5 trading days. Honest estimates are small.",
-  tier: "Edge tiers, fixed in advance: Slight (0.2–0.4% expected vs SPY over 5 days), Moderate (0.4–0.6%), Larger (0.6%+). Below 0.2%: Minimal.",
+  excess: "Excess = how much better (+) or worse (−) a stock did than the S&P 500 over the same days.",
+  expected: "The model's estimate of how much this stock will beat (+) or trail (−) the S&P 500 over the 5 trading days. Honest estimates are small.",
+  tier: "Edge tiers, fixed in advance: Slight (0.2–0.4% expected vs the S&P 500 over 5 days), Moderate (0.4–0.6%), Larger (0.6%+). Below 0.2%: Minimal.",
   t: "The t-stat says how likely a result is to be real rather than luck. Under 1: could easily be luck. 1–2: a hint. 2 or more: fairly convincing. Adjusted for picks that overlap in time.",
-  win: "Share of picks that beat SPY over their 5 days. 50% is a coin flip.",
+  win: "Share of picks that beat the S&P 500 over their 5 days. 50% is a coin flip.",
   weeks: "Picks made on back-to-back days share 4 of their 5 days, so they aren't separate tests. We count roughly separate weeks instead; 12 are needed before any verdict.",
-  noise: "How much this stock usually moves against SPY in one week (one standard deviation, last 12 months). The expected edge has to be judged against this.",
+  noise: "How much this stock usually moves against the S&P 500 in one week (one standard deviation, last 12 months). The expected edge has to be judged against this.",
   rank: "Where the stock ranks today among all S&P 500 stocks on the model's score. The top 10 are today's picks.",
-  ew: "Equal-weight basket = buying every S&P 500 stock in equal amounts. Beating SPY only because smaller stocks did well isn't skill, so we check this too.",
-  strip: "Each square is one pick day. Green: that day's 10 picks beat SPY on average. Red: they trailed. Click one to open that day.",
+  ew: "Equal-weight basket = buying every S&P 500 stock in equal amounts. Beating the S&P 500 only because smaller stocks did well isn't skill, so we check this too.",
+  strip: "Each square is one pick day. Green: that day's 10 picks beat the S&P 500 on average. Red: they trailed. Click one to open that day.",
   pctile: "Rank vs all S&P 500 stocks that day, in the direction that helps the score: 99th = more favourable than 99% of stocks.",
   moved: "How much this signal added to (or took from) the stock's score, and its share of the total.",
 };
@@ -118,7 +133,7 @@ const btName = bt => bt && bt.period && (new Date(bt.period[1]) - new Date(bt.pe
 const noEdge = bt => bt?.summary?.verdict === "Not beating SPY";
 function experimentLine(bt) {
   if (!bt) return "";
-  return noEdge(bt) ? `${btName(bt) === "10-year test" ? "10-year test" : "Backtest"}: no edge vs SPY. Kept running as a public experiment, not for trading.`
+  return noEdge(bt) ? `${btName(bt) === "10-year test" ? "10-year test" : "Backtest"}: no edge over the S&P 500. Kept running as a public experiment, not for trading.`
     : `${btName(bt)}: ${bt.summary.verdict.toLowerCase()}, not proven. Kept running as a public experiment, not for trading.`;
 }
 // How a signal did on its own in the current backtest (overrides labels frozen with older picks)
@@ -136,7 +151,7 @@ function edgeBar(expected, range, w = 320) {
   if (!range || expected == null) return "";
   const lo = -0.12, hi = 0.12, X = v => (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * w;
   const [a, b] = range, mid = X(0), ex = X(expected);
-  return `<svg class="edgebar" width="${w}" height="44" viewBox="0 0 ${w} 44" role="img" aria-label="Usual 5-day move vs SPY from ${pct(a, 1)} to ${pct(b, 1)}; expected edge ${pct(expected)}">
+  return `<svg class="edgebar" width="${w}" height="44" viewBox="0 0 ${w} 44" role="img" aria-label="Usual 5-day move vs the S&P 500 from ${pct(a, 1)} to ${pct(b, 1)}; expected edge ${pct(expected)}">
     <rect x="${X(a)}" y="8" width="${Math.max(1, X(b) - X(a))}" height="10" fill="#2e2e2e"/>
     <line x1="${mid}" x2="${mid}" y1="3" y2="23" stroke="#f2f0ea" stroke-width="2"/>
     <rect x="${ex - 1.5}" y="2" width="3" height="22" fill="#ff7a1a"/>
@@ -144,21 +159,21 @@ function edgeBar(expected, range, w = 320) {
 }
 function verdictPara() {
   const bt = BTNOW, s = bt?.summary; if (!s) return "";
-  if (noEdge(bt)) return `<p>Our <b>${btName(bt)}</b> found <b>no edge</b>: simulated picks ${s.avg_excess < 0 ? "trailed" : "beat"} SPY by ${pct(Math.abs(s.avg_excess), 2, false)} each after costs
+  if (noEdge(bt)) return `<p>Our <b>${btName(bt)}</b> found <b>no edge</b>: simulated picks ${s.avg_excess < 0 ? "trailed" : "beat"} the S&P 500 by ${pct(Math.abs(s.avg_excess), 2, false)} each after costs
     (t = ${num(s.t_stat)} ${tip("t")}, ${Math.round(s.n_weeks)} independent weeks). So this expected edge is unproven: treat any single pick as luck.</p>`;
   const w = s.t_stat > 0 ? Math.ceil(s.n_weeks * (2 / s.t_stat) ** 2) : null;
-  return `<p>Our ${btName(bt)} calls the model <b>${esc(s.verdict.toLowerCase())}</b>, not proven: simulated picks beat SPY by ${pct(s.avg_excess)} each after costs.
+  return `<p>Our ${btName(bt)} calls the model <b>${esc(s.verdict.toLowerCase())}</b>, not proven: simulated picks beat the S&P 500 by ${pct(s.avg_excess)} each after costs.
     At that size it takes ${weeksText(w)} of picks before luck can be ruled out.</p>`;
 }
 function weeksText(w) { return w ? `about <b>${w} independent weeks (~${Math.max(1, Math.round(w / 52))} years)</b>` : "several years"; }
 function edgeBox(ticker, e, { compact = false } = {}) {
   if (!e || e.expected == null) return `<p class="sm">No edge estimate for this stock.</p>`;
   const sd = e.typical_week_sd, ratio = sd && e.expected ? Math.round(sd / Math.abs(e.expected)) : null, bt = e.backtest || {};
-  return `<div class="edgebox"><div class="big ${cls(e.expected)}">${pct(e.expected)} <span class="unit">expected vs SPY over 5 days · ${esc(e.tier)} ${tip("tier")}</span></div>
-    <p>${esc(ticker)} normally moves about <b>±${(sd * 100).toFixed(1)}%</b> against SPY in a week ${tip("noise")}${compact ? "" : ` (in 8 of 10 weeks between ${pct(e.typical_range[0], 1)} and ${pct(e.typical_range[1], 1)})`}.
+  return `<div class="edgebox"><div class="big ${cls(e.expected)}">${pct(e.expected)} <span class="unit">expected vs the S&P 500 over 5 days · ${esc(e.tier)} ${tip("tier")}</span></div>
+    <p>${esc(ticker)} normally moves about <b>±${(sd * 100).toFixed(1)}%</b> against the S&P 500 in a week ${tip("noise")}${compact ? "" : ` (in 8 of 10 weeks between ${pct(e.typical_range[0], 1)} and ${pct(e.typical_range[1], 1)})`}.
       The expected edge is about <b>1/${ratio}</b> of that normal swing, so any single week is mostly luck.</p>
     ${edgeBar(e.expected, e.typical_range, compact ? 300 : 340)}
-    <div class="sm">Grey: its usual 5-day range vs SPY · white line: SPY · orange: expected edge</div>
+    <div class="sm">Grey: its usual 5-day range vs the S&P 500 · white line: the S&P 500 · orange: expected edge</div>
     ${verdictPara()}</div>`;
 }
 
@@ -167,13 +182,13 @@ const B = {
   why: a => (a.reasons || []).length ? `<ul class="why">${a.reasons.map(r => { const ev = EVID[evidenceNow(BTNOW, r.key, { label: r.evidence }).label] || "untested"; return `<li><span class="ev ev-${ev}" data-tip="${EVID_TXT[ev]}"></span><div><b>${esc(SHORT[r.key] || r.key)}</b>
       <div class="sm">${esc(r.text)}</div><span class="evt ev-${ev}">${EVID_TXT[ev]}</span></div></li>`; }).join("")}</ul>`
     : `<p class="sm2">No single signal is meaningfully large for this stock; its rank comes from a mix of small ones.</p>`,
-  perf: a => { const c = a.context; return `<table class="perf"><thead><tr><th></th><th>${esc(a.ticker)}</th><th>vs SPY</th><th>vs ${esc(c.sector || "sector")}</th></tr></thead><tbody>
+  perf: a => { const c = a.context; return `<div class="tblbox" style="border:0"><table class="perf"><thead><tr><th></th><th>${esc(a.ticker)}</th><th>vs S&amp;P 500</th><th>vs ${esc(c.sector || "sector")}</th></tr></thead><tbody>
     ${c.performance.map(r => `<tr><td>${r.period}</td><td class="${cls(r.stock)}">${pct(r.stock, 1)}</td><td class="${cls(r.vs_spy)}">${pct(r.vs_spy, 1)}</td><td class="${cls(r.vs_sector)}">${pct(r.vs_sector, 1)}</td></tr>`).join("")}
-    </tbody></table><div class="sm">"vs ${esc(c.sector || "sector")}" compares with the middle stock of its ${c.sector_peers} sector peers in the S&amp;P 500.</div>`; },
+    </tbody></table></div><div class="sm">"vs ${esc(c.sector || "sector")}" compares with the middle stock of its ${c.sector_peers} sector peers in the S&amp;P 500.</div>`; },
   range: a => { const c = a.context, r = c.range52, v = c.volatility; return `<div class="range52"><div class="rl"><span>52-week low</span><span>52-week high</span></div>
     <div class="rb"><i style="left:calc(${Math.round((r.position ?? .5) * 100)}% - 2px)"></i></div>
     <div class="sm">${r.below_high < 0.005 ? "At its 52-week high" : `${(r.below_high * 100).toFixed(0)}% below its 52-week high`} · ${(r.above_low * 100).toFixed(0)}% above its low</div></div>
-    <p class="sm2">Swings <b>${num(v.ratio, 1)}×</b> as much as SPY (volatility ${(v.stock * 100).toFixed(0)}% a year vs ${(v.spy * 100).toFixed(0)}%).</p>`; },
+    <p class="sm2">Swings <b>${num(v.ratio, 1)}×</b> as much as the S&amp;P 500 (volatility ${(v.stock * 100).toFixed(0)}% a year vs ${(v.spy * 100).toFixed(0)}%).</p>`; },
   earnings: a => { const n = a.earnings?.next, eps = a.eps_surprises;
     return `<p class="sm2">${n ? `Next report: <b>${day(n.date)}, ${HOUR[n.hour] || "time not given"}</b>${a.pick ? " — inside this pick's 5 days" : ""}.` : "No report in the next few days."}</p>
     ${eps && eps.length ? `<div class="sm">Last ${eps.length} quarters, earnings per share vs analysts' estimate:</div><div class="eps">${eps.filter(e => e.surprise_pct != null).map(e => `<div><b class="${cls(e.surprise_pct)}">${e.surprise_pct > 0 ? "+" : ""}${e.surprise_pct.toFixed(1)}%</b><span>${day(e.period, { month: "short", year: "numeric" })}</span></div>`).join("")}</div>
@@ -185,8 +200,8 @@ const B = {
       <div class="sm">${h.length > 1 ? `${h.length - 1} months earlier: ${o.positive} · ${o.neutral} · ${o.negative}. ` : ""}Wall Street analysts' own ratings, from Finnhub — context only, not our view and not in our score.</div>`; },
   risks: a => `<ul class="risks">${(a.risks || []).map(r => `<li>${esc(r.text.replace(/on (\d{4}-\d\d-\d\d)/, (m, d) => "on " + day(d)))}</li>`).join("") || "<li>No data-driven risk flags.</li>"}</ul>`,
   track: (a, hist) => { const mine = (hist || []).filter(p => p.ticker === a.ticker), g = mine.filter(p => p.status === "graded");
-    return `<p class="sm2">${!mine.length ? `The model hasn't picked ${esc(a.ticker)} yet.` : `Picked ${mine.length} time${mine.length > 1 ? "s" : ""}${g.length ? `; ${g.filter(p => p.beat).length} of ${g.length} graded picks beat SPY (average ${pct(avg(g.map(p => p.excess)))})` : ", none graded yet"}.`}</p>
-      ${mine.length ? `<table><tbody>${mine.slice().reverse().slice(0, 6).map(p => `<tr data-href="stock.html?t=${esc(p.ticker)}&d=${p.pick_date}" tabindex="0"><td>${day(p.pick_date)}</td><td class="num">#${p.rank}</td><td class="num ${cls(p.excess)}">${p.status === "graded" ? pct(p.excess) + " vs SPY" : (p.exit_date_planned ? "checked " + day(p.exit_date_planned) : "pending")}</td></tr>`).join("")}</tbody></table>` : ""}`; },
+    return `<p class="sm2">${!mine.length ? `The model hasn't picked ${esc(a.ticker)} yet.` : `Picked ${mine.length} time${mine.length > 1 ? "s" : ""}${g.length ? `; ${g.filter(p => p.beat).length} of ${g.length} graded picks beat the market` : ", none graded yet"}.`}</p>
+      ${mine.length ? `<table><tbody>${mine.slice().reverse().slice(0, 6).map(p => `<tr data-href="stock.html?t=${esc(p.ticker)}&d=${p.pick_date}" tabindex="0"><td>${day(p.pick_date)}</td><td class="num">#${p.rank}</td><td class="num ${cls(p.excess)}">${wl(p, { long: true })}</td></tr>`).join("")}</tbody></table>` : ""}`; },
   details: a => `<table><thead><tr><th>Signal</th><th class="num">Value</th><th>Rank vs S&amp;P 500 ${tip("pctile")}</th><th class="num">Moved the score ${tip("moved")}</th><th>Backtest (signal alone)</th></tr></thead><tbody>
     ${a.signals.map(s0 => { const s = { ...s0, evidence: evidenceNow(BTNOW, s0.key, s0.evidence) }; const ev = EVID[s.evidence.label] || "untested"; return `<tr><td><b>${esc(s.name)}</b><div class="sm">${esc(s.sentence)}</div></td>
       <td class="num">${s.key === "relvol" ? (s.value ? s.value.toFixed(1) + "×" : "—") : s.key === "earn_next" ? (s.value ? "Yes" : "No") : pct(s.value, 1)}</td>
@@ -281,7 +296,7 @@ function drawLineChart(el, series, { height = 250, yFmt = money, gap = false, yL
     ${series.map((s, k) => `<polyline fill="none" stroke="${s.color}" stroke-width="2" points="${s.points.map((p, i) => f(PX[k][i]) + "," + f(Y(p.y))).join(" ")}"/>`).join("")}
     <g class="cross" style="display:none"><line y1="${P.t}" y2="${H - P.b}" stroke="#77736d" stroke-dasharray="3 3"/>${series.map(s => `<circle r="3.5" fill="${s.color}"/>`).join("")}</g>
     <rect x="${P.l}" y="0" width="${W - P.l - P.r}" height="${H}" fill="transparent"/></svg><div class="tip" style="display:none"></div>
-    <div class="legend">${series.map(s => `<span><span style="color:${s.color}">■</span>${esc(s.name)}</span>`).join("")}${shade ? `<span><span class="pos">▮</span>ahead of SPY</span>` : ""}<span>white line = $0 profit · hover for exact values</span></div>`;
+    <div class="legend">${series.map(s => `<span><span style="color:${s.color}">■</span>${esc(s.name)}</span>`).join("")}${shade ? `<span><span class="pos">▮</span>ahead of the market</span>` : ""}<span>white line = $0 profit · hover for exact values</span></div>`;
   const svg = el.querySelector("svg"), g = svg.querySelector(".cross"), tp = el.querySelector(".tip");
   const near = (arr, mx) => { let lo = 0, hi = arr.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; arr[m] < mx ? lo = m : hi = m; } return Math.abs(arr[lo] - mx) <= Math.abs(arr[hi] - mx) ? lo : hi; };
   svg.onmouseleave = () => { g.style.display = tp.style.display = "none"; };
@@ -293,7 +308,7 @@ function drawLineChart(el, series, { height = 250, yFmt = money, gap = false, yL
       + (gap ? `<div>Gap<span class="${cls(vals[0] - vals[1])}">${smoney(vals[0] - vals[1])}</span></div>` : "");
     const tw = tp.offsetWidth; tp.style.left = (px + 14 + tw > W ? px - 14 - tw : px + 14) + "px"; tp.style.top = P.t + "px"; };
 }
-function profitChart(el, curve, start, names = ["Our picks", "Same money in SPY"]) {
+function profitChart(el, curve, start, names = ["Our picks", "Same money in the S&P 500"]) {
   const pts = [...curve]; if (pts.length && start && start < pts[0].date) pts.unshift({ date: start, picks: 0, spy: 0 });
   lineChart(el, [{ name: names[0], color: "#ff7a1a", points: pts.map(c => ({ x: c.date, y: c.picks })) },
                  { name: names[1], color: "#8a867f", points: pts.map(c => ({ x: c.date, y: c.spy })) }], { gap: true, yLabel: "Profit ($)" });

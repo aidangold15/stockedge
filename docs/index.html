@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>StockEdge · Today</title>
+<html lang="en"><head><meta charset="utf-8"><title>StockEdge · This week</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"></head>
 <body>
 <main>
-  <section class="hero" id="hero"><div class="loading"><span class="spin"></span>Loading today's picks…</div></section>
+  <section class="hero" id="hero"><div class="loading"><span class="spin"></span>Loading the record…</div></section>
   <section class="plist" id="plist" aria-label="The picks"></section>
   <section class="secblock" id="explain" hidden></section>
 
@@ -25,68 +25,69 @@
 </main>
 <script src="app.js"></script>
 <script>
-shell("Today", "Today");
+shell("This week", "This week");
 $("#h-rank").outerHTML = tip("rank");
 
 (async () => {
-  const [L, BT] = await Promise.all([load("picks_latest.json"), currentBT()]);
+  const [L, BT, R, H] = await Promise.all([load("picks_latest.json"), currentBT(), load("results.json"), loadHist()]);
   BTNOW = BT; demoBanner(L);
+  const hist = H || [], r = record(hist), weeks = weeksIn(hist), odds = btOdds(BT);
+
+  // ---- the record ----
+  const days = [...new Set(hist.map(p => p.pick_date))].sort();
+  const box = d => { const g = hist.filter(p => p.pick_date === d), dr = record(g), done = dr.w + dr.l, pend = g.some(p => p.status === "pending");
+    return `<a class="dbox${done ? "" : " p"}" href="portfolio.html#day-${d}"><span class="dd">${esc(day(d, { month: "short", day: "numeric" }))}</span>
+      <span class="dr m">${done ? recTxt(dr) : "Pending"}</span>${done && pend ? `<span class="dp">more pending</span>` : ""}</a>`; };
+  const verdict = R?.summary?.verdict;
+  $("#hero").innerHTML = `<div class="kick">Can 10 stock picks a week beat the S&amp;P 500?</div>
+    ${r.w + r.l ? `<div class="record"><h1 class="big rec m">${recTxt(r)}</h1><span class="recl">wins vs losses</span></div>
+    <p class="lede">${weeks} week${weeks === 1 ? "" : "s"} in, ${callIt(verdict)}.${odds ? ` Our 10-year test says expect ${odds}.` : ""}</p>`
+    : `<h1 class="big s">No results yet</h1><p class="lede">Each pick gets a result after 5 trading days.${odds ? ` Our 10-year test says expect ${odds}.` : ""}</p>`}
+    <p class="sm2 how1">A pick is a <b class="pos">WIN</b> if it beat the S&amp;P 500 over its 5 trading days, a <b>LOSS</b> if it trailed it. Paper picks, no real money.</p>
+    ${days.length ? `<div class="dboxes" aria-label="Record for each pick day">${days.map(box).join("")}</div>` : ""}`;
+
   if (!L || !L.picks?.length) {
-    $("#hero").innerHTML = emptyState(`No picks yet — the next picks arrive ${nextRun().label}.`, `Ten picks are made each weekday before the US market opens. Meanwhile, see the <a href="portfolio.html">portfolio</a> and the <a href="research.html">research</a>.`);
+    $("#plist").innerHTML = emptyState(`No picks yet — the next picks arrive ${nextRun().label}.`, `Ten picks are made each weekday before the US market opens.`);
     return;
   }
-  const [R, H] = await Promise.all([load("results.json"), loadHist()]);
   const A = L.analysis || {}, picks = L.picks.map(p => ({ ...p, a: A[p.ticker] }));
   const inWindow = p => p.earnings && p.earnings[0] && p.earnings[0] <= (L.exit_date || p.exit_date_planned);
   const href = p => `stock.html?t=${encodeURIComponent(p.ticker)}&d=${L.pick_date}`;
-  const todayNY = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
-  const rec = Object.fromEntries((H || []).filter(h => h.pick_date === L.pick_date).map(h => [h.ticker, h]));
+  const rec = Object.fromEntries(hist.filter(h => h.pick_date === L.pick_date).map(h => [h.ticker, h]));
   const sds = picks.map(p => p.a?.edge?.typical_week_sd).filter(x => x != null), noise = sds.length ? avg(sds) : null;
   const exp = avg(picks.map(p => p.a?.edge?.expected ?? p.expected_excess).filter(x => x != null));
 
-  // ---- live headline, written from the results so far ----
-  const s = R?.summary, days = s?.n_days, word = { "Too early": "probably luck", "Not beating SPY": "no edge so far", Promising: "promising, not proven", Working: "holding up so far" };
-  const headline = s?.n_picks
-    ? `Picks are ${pct(Math.abs(s.avg_excess), 1, false)} ${s.avg_excess >= 0 ? "ahead of" : "behind"} SPY after ${days} pick day${days === 1 ? "" : "s"} — ${word[s.verdict] || esc(s.verdict.toLowerCase())}.`
-    : `First results after the close on ${day(picks[0].exit_date_planned || L.exit_date, { weekday: "short", month: "short", day: "numeric" })}.`;
-  $("#hero").innerHTML = `<div class="kick">${L.pick_date === todayNY ? "Today's picks" : "Latest picks"} · ${esc(day(L.pick_date, { weekday: "long", month: "short", day: "numeric" }))} · <span class="acc">Experimental — short-term test, not for trading</span></div>
-    <h1 class="big s">${headline}</h1>
-    <p class="lede">${s?.n_picks ? `That's the average per checked pick (${s.n_picks} so far), compared with SPY over the same 5 days. ` : ""}Below: the ${picks.length} picks made on ${esc(day(L.pick_date))}.
-      Each is added with $1,000 of paper money at the open and removed after the close on <b>${esc(day(L.exit_date))}</b>.</p>`;
-
-  // ---- the picks: one row each ----
-  const result = p => { const h = rec[p.ticker];
-    if (h?.status === "graded") return `${mark(h.excess)}<span class="${h.excess > 0 ? "verdict-w" : "verdict-l"}">${beatTxt(h.excess)}</span>`;
-    if (h?.status === "void") return `<span class="mu">Couldn't be checked: stopped trading</span>`;
-    const x = h?.exit_date_planned || L.exit_date;
-    return `<span class="mu">${x && x < todayNY ? `Result after the next morning run` : `Result ${esc(day(x))}`}</span>`; };
-  $("#plist").innerHTML = picks.map(p => `<a class="prow2" href="${href(p)}">
+  // ---- this week's picks: one row each ----
+  const result = p => rec[p.ticker] ? wl(rec[p.ticker], { long: true })
+    : `<span class="wl pend">Pending · result ${esc(day(p.exit_date_planned || L.exit_date))}</span>`;
+  $("#plist").innerHTML = `<div class="plhd"><h2 class="sec">This week's picks</h2>
+      <div class="sm">Picked ${esc(day(L.pick_date, { weekday: "long", month: "short", day: "numeric" }))} · <span class="pos">Experimental — short-term test, not for trading</span></div></div>`
+    + picks.map(p => `<a class="prow2" href="${href(p)}">
       <span class="rk m">${p.rank}</span>
       <span class="who"><span class="tk">${esc(p.ticker)}</span><span class="nm">${esc(p.a?.name || p.name || "")}</span></span>
       <span class="why1">${esc(whyLine(p.a, p))}${inWindow(p) ? `<span class="earn">Reports earnings ${esc(day(p.earnings[0]))}: expect a bigger swing.</span>` : ""}</span>
-      <span class="tier">${esc((p.a?.edge?.tier || "").replace(" edge", "")) || "—"} edge <span class="m">${p.a?.edge?.expected != null ? pct(p.a.edge.expected) : ""}</span></span>
       <span class="res">${result(p)}</span></a>`).join("");
   const rows = [...document.querySelectorAll("#plist .prow2")];
   rows.forEach((c, i) => c.addEventListener("keydown", e => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key];
     if (d) { e.preventDefault(); rows[(i + d + rows.length) % rows.length].focus(); } }));
 
-  // ---- explainer: why each pick is close to a coin flip ----
+  // ---- details: the model's numbers (why each pick is close to a coin flip) ----
   const bs = BT?.summary, bump = picks.some(p => p.earn_bump > 0);
   if (sds.length) {
-    const maxS = Math.max(...sds), X = v => 50 + v / maxS * 48;   // % of the bar width; SPY in the middle
+    const maxS = Math.max(...sds), X = v => 50 + v / maxS * 48;   // % of the bar width; the S&P 500 in the middle
     $("#explain").hidden = false;
-    $("#explain").innerHTML = `<div class="kick">Why each pick is close to a coin flip</div>
-      <p class="sm2" style="max-width:760px;margin:6px 0 14px">The expected edge (orange) vs a normal week's swing against SPY (grey), on the same scale. The white line is SPY.</p>
+    $("#explain").innerHTML = `<details class="more-d"><summary>Why each pick is close to a coin flip (the model's numbers)</summary>
+      <p class="sm2" style="max-width:760px;margin:10px 0 14px">The model's expected edge for each pick (orange) next to how far the stock normally swings against the S&amp;P 500 in a week (grey), on the same scale. The white line is the S&amp;P 500.</p>
       <div class="swing">${picks.map(p => { const e = p.a?.edge || {}, sd = e.typical_week_sd || 0, ex = e.expected ?? p.expected_excess ?? 0;
         return `<a class="sw" href="${href(p)}"><span class="tk">${esc(p.ticker)}</span>
           <svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-label="${esc(p.ticker)}: expected ${pct(ex)}, normal weekly swing ±${(sd * 100).toFixed(1)}%">
             <rect x="${X(-sd)}" y="1" width="${X(sd) - X(-sd)}" height="8" fill="#3a3a3a"/><rect x="${ex >= 0 ? 50 : X(ex)}" y="1" width="${Math.max(0.6, Math.abs(X(ex) - 50))}" height="8" fill="#ff7a1a"/>
             <rect x="49.85" y="0" width="0.3" height="10" fill="#f2f0ea"/></svg>
           <span class="m"><span class="pos">${pct(ex)}</span> vs ±${(sd * 100).toFixed(1)}%</span></a>`; }).join("")}</div>
-      <p class="sm2" style="max-width:860px;margin-top:16px">${exp != null && noise ? `The model expects about <b class="m">${pct(exp)}</b> per pick; a normal week moves a stock about <b class="m">±${(noise * 100).toFixed(1)}%</b> against SPY. ` : ""}`
-      + (bs ? (noEdge(BT) ? `Over ${btName(BT) === "10-year test" ? "ten years" : "the backtest"} (${bs.n_picks.toLocaleString()} simulated picks) the edge didn't show up: <b class="m">${pct(bs.avg_excess)}</b> per pick after costs. ` : `The ${btName(BT)} calls the model ${esc(bs.verdict.toLowerCase())}, not proven. `) : "")
+      <p class="sm2" style="max-width:860px;margin-top:16px">${exp != null && noise ? `The model expects about <b class="m">${pct(exp)}</b> per pick; a normal week moves a stock about <b class="m">±${(noise * 100).toFixed(1)}%</b> against the S&amp;P 500. ` : ""}`
+      + (bs ? (noEdge(BT) ? `Over ${btName(BT) === "10-year test" ? "ten years" : "the backtest"} (${bs.n_picks.toLocaleString()} simulated picks) the edge didn't show up: <b class="m">${pct(bs.avg_excess)}</b> per pick after costs, ${Math.round(bs.win_rate * 100)}% wins. ` : `The ${btName(BT)} calls the model ${esc(bs.verdict.toLowerCase())}, not proven. `) : "")
       + `This is an experiment, not a forecast. <a href="research.html#short">How it was tested</a>.</p>`
-      + (bump ? `<div class="flagline">These picks were made while the untested earnings bonus was still in the model; it was removed on Dec 3, 2026.</div>` : "");
+      + (bump ? `<div class="flagline">These picks were made while the untested earnings bonus was still in the model; it was removed on Dec 3, 2026.</div>` : "") + `</details>`;
   }
 })();
 
