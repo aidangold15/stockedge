@@ -24,7 +24,7 @@ def main():
         hi = max(pd.Timestamp(p["exit_date_planned"]) for p in mine) + pd.Timedelta(days=10)
         print(f"\n== {t}: picks {', '.join(p['pick_date'] for p in mine)}")
         r = raw[(raw["ticker"] == t) & (raw["date"] >= lo) & (raw["date"] <= hi)]
-        days = [d.date() for d in trading_days(lo.date(), hi.date())]
+        days = [pd.Timestamp(d).date() for d in trading_days(lo.date(), hi.date())]
         have = {d.date(): bool(pd.notna(o) and pd.notna(c)) for d, o, c in zip(r["date"], r["open"], r["close"])}
         print("  in our price cache: " + " ".join(f"{d:%m-%d}:{'yes' if have.get(d) else 'NO'}" for d in days))
         print(f"  latest day with any {t} row in the cache: {raw.loc[raw['ticker'] == t, 'date'].max()}")
