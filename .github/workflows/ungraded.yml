@@ -2,6 +2,11 @@ name: Check picks that can't be graded
 # Manual. Explains why a pick past its exit day has no result. Prints dates, yes/no checks and listing info only, never prices.
 on:
   workflow_dispatch:
+    inputs:
+      meta:
+        description: "Listing info only (skip the slow day-by-day check)"
+        type: boolean
+        default: true
 permissions:
   contents: read
 concurrency: data-update
@@ -21,4 +26,4 @@ jobs:
           restore-keys: data-
       - env:
           MASSIVE_API_KEY: ${{ secrets.MASSIVE_API_KEY }}
-        run: python -m pipeline.ungraded
+        run: python -m pipeline.ungraded ${{ inputs.meta && '--meta' || '' }}
