@@ -129,7 +129,8 @@ let BTS = {}, loaded = false;
       <div><table><tbody>
         <tr><td>Without the rule</td><td class="num">${pct(wo.avg_excess)} per pick vs SPY</td></tr>
         <tr><td>With the rule</td><td class="num">${pct(wi.avg_excess)} per pick vs SPY</td></tr>
-        <tr><td>Picks it removed early</td><td class="num">${(EE.fired_picks ?? 0).toLocaleString()} of ${(wo.n_picks ?? 0).toLocaleString()}</td></tr>
+        <tr><td>Picks it removed early</td><td class="num">${Object.values(EE.fired_by_day || {}).reduce((x, y) => x + y, 0).toLocaleString()} of ${(wo.n_picks ?? bs?.n_picks ?? 0).toLocaleString()}</td></tr>
+        ${EE.fired_picks?.avg_excess_rule != null ? `<tr><td>Those picks, removed early</td><td class="num">${pct(EE.fired_picks.avg_excess_rule)} vs SPY</td></tr><tr><td>Same picks, kept 5 days</td><td class="num">${pct(EE.fired_picks.avg_excess_held)} vs SPY</td></tr>` : ""}
         <tr><td>Independent weeks</td><td class="num">${num(im.n_weeks, 0)}</td></tr></tbody></table>
         <p class="sm">Same 0.10% cost per pick either way. Removing at the next open means overnight gaps count against the rule, as they would in reality. No separate holdout years: this is one test, read once.</p></div></div>`;
   } else $("#earlyBody").innerHTML = pre + `<p class="mu">Result pending: the test runs on the 10-year price data in GitHub's storage and appears here when it finishes.</p>`;

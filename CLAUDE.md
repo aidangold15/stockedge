@@ -63,6 +63,6 @@ A public site (GitHub Pages, `docs/` folder → aidangold15.github.io/stockedge)
 - Site: plan B. Outlook page says "No signal has passed the test yet" and shows the V1–V10 table; home card and menu say "No signal passed".
 - GitHub's daily timer fires hours late on this repo. A Claude scheduled task ("StockEdge morning picks starter", 6:07am Toronto, weekdays) dispatches daily.yml if today's picks are missing. It worked on Dec 9.
 - Dec 21: site rebuilt in the "SPY line" design with 3 tabs, Portfolio and Friday recaps (recaps for Dec 4/11/18 backfilled from the pick record). Missed pick days: Dec 4 (job started after the open), Dec 7 and 8 (timer didn't fire). TECH picks of Dec 1 and 2 have never been graded (no price data) and are left out of every number.
-- Early-exit rule (remove a pick 10% behind SPY at the next open) pre-registered Dec 21 in `research/plan.md`; result from `earlyexit.yml`.
+- Early-exit rule (remove a pick 10% behind SPY at the next open), pre-registered Dec 21: ran Dec 21 on the 10-year data, fired on 517 of 27,610 picks, change −0.004%/pick (t = −0.76) → not adopted.
 - Congress-trades test: plan only, `research/congress_plan.md` (data from aidangold15/capitol-tape). Not run; needs Aidan's go-ahead.
 - Don't start new signal tests without Aidan; the 10-slot plan is used up.
