@@ -19,3 +19,11 @@ SEC refused GitHub's servers (`sec: ticker list refused (403)`, 0/742 tickers ma
 Aidan chose not to supply the data by hand (hand-downloaded companyfacts.zip). V10 is recorded as **untested**, not failed.
 Decision: plan B — the long-term outlook shows no ratings ("No signal has passed the test yet"). The holdout stays unused (nothing qualified).
 V10 can still be run later with no plan changes if companyfacts.zip is provided (see pipeline/data_secfacts.py).
+
+
+## 2026-12-21 — 5-day early-exit rule (pre-registered Dec 21, 2026)
+```
+EARLY EXIT 2015-11-27 to 2026-11-27: 27610 picks, rule fired on 517 (1.9%)
+  without rule -0.094%/pick (t=-1.32); with rule -0.098%/pick (t=-1.42)
+  improvement -0.004%/pick, t=-0.76 -> not adopted
+```

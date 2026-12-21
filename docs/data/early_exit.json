@@ -1,0 +1,38 @@
+{
+ "generated": "2026-12-21T05:42+00:00",
+ "rule": "Remove a pick at the next open once it is 10% or more behind SPY at a close on days 1-4 (pre-registered Dec 21, 2026).",
+ "period": [
+  "2015-11-27",
+  "2026-11-27"
+ ],
+ "n_picks": 27610,
+ "n_fired": 517,
+ "share_fired": 0.018725099601593624,
+ "fired_by_day": {
+  "1": 22,
+  "2": 99,
+  "3": 166,
+  "4": 230
+ },
+ "without_rule": {
+  "avg_excess": -0.0009419904003122422,
+  "t_stat": -1.323116749945438,
+  "win_rate": 0.48051430641072074
+ },
+ "with_rule": {
+  "avg_excess": -0.0009849209228948387,
+  "t_stat": -1.4153206064354602,
+  "win_rate": 0.48004346251358204
+ },
+ "improvement": {
+  "avg_per_pick": -4.29305225825961e-05,
+  "t_stat": -0.7555920380329905,
+  "n_weeks": 552.2
+ },
+ "fired_picks": {
+  "avg_excess_rule": -0.12362451199097998,
+  "avg_excess_held": -0.12133183940199452
+ },
+ "adopted": false,
+ "synthetic": false
+}
