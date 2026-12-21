@@ -154,11 +154,9 @@ def stock_stats(close, vol, feats_last, cur, profiles, earn_cal):
             "name": prof.get("name") or meta.get("name") or t, "sector": meta.get("sector", ""), "industry": prof.get("industry"),
             "market_cap_b": round(prof["market_cap_m"] / 1000, 1) if prof.get("market_cap_m") else None,
             "exchange": prof.get("exchange"),
-            "close": round(float(c.iloc[-1]), 2), "as_of": str(last.date()),
+            "as_of": str(last.date()),   # no raw prices or volumes are published: derived % only
             "r1w": r(5), "r1m": r(21), "r3m": r(63), "r6m": r(126),
-            "hi6m": round(float(c.iloc[-126:].max()), 2), "lo6m": round(float(c.iloc[-126:].min()), 2),
             "vol20": float(c.pct_change().iloc[-20:].std() * np.sqrt(252)),
-            "avg_vol20": float(vol[t].iloc[-20:].mean()),
             "next_earnings": earn_cal.get(t, (None,))[0],
             "score": None if f is None else round(float(f["score"]), 3),
             "rank": None if f is None else int(f["rank"]),
@@ -293,7 +291,7 @@ def main():
             "expected_excess": None if not np.isfinite(e) else round(float(e), 4),
             "confidence": None if not np.isfinite(c) else round(float(c), 3),
             "earnings": list(earn_cal.get(t) or [None, None]) if earn_cal else [None, None], "earn_bump": float(C.EARN_BUMP) * float(r.get("earn_next", 0)),
-            "analysts": rec(t), "close_at_signal": round(float(close.at[signal_day, t]), 2), "status": "pending",
+            "analysts": rec(t), "status": "pending",
         })
     ledger = load_ledger()
     ana = build_analysis(I, feats, signal_day, cal, {p["ticker"]: p for p in picks}, ledger)

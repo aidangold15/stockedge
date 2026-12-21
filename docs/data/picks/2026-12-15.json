@@ -36,7 +36,6 @@
     "sell": 1,
     "net_change": 0
    },
-   "close_at_signal": 153.24,
    "status": "pending",
    "reasons": [
     "Fell behind SPY last week: -8.5% vs SPY, 1.7\u00d7 its normal weekly gap (short-term bounce candidate)",
@@ -73,7 +72,6 @@
     "sell": 1,
     "net_change": 1
    },
-   "close_at_signal": 430.13,
    "status": "pending",
    "reasons": [
     "Strong reaction to its last earnings: beat SPY by +17.7%"
@@ -106,7 +104,6 @@
     "sell": 1,
     "net_change": 0
    },
-   "close_at_signal": 54.87,
    "status": "pending",
    "reasons": [
     "Fell behind SPY last week: -11.9% vs SPY, 3.0\u00d7 its normal weekly gap (short-term bounce candidate)",
@@ -141,7 +138,6 @@
     "sell": 0,
     "net_change": 0
    },
-   "close_at_signal": 321.46,
    "status": "pending",
    "reasons": [
     "Strong 6-month trend: +80.8% (excluding the last month), higher than 99% of S&P 500 stocks"
@@ -174,7 +170,6 @@
     "sell": 1,
     "net_change": 0
    },
-   "close_at_signal": 265.19,
    "status": "pending",
    "reasons": [
     "Strong 6-month trend: +86.5% (excluding the last month), higher than 100% of S&P 500 stocks"
@@ -207,7 +202,6 @@
     "sell": 8,
     "net_change": -9
    },
-   "close_at_signal": 227.18,
    "status": "pending",
    "reasons": [
     "Strong 6-month trend: +343.8% (excluding the last month), higher than 100% of S&P 500 stocks"
@@ -240,7 +234,6 @@
     "sell": 0,
     "net_change": 0
    },
-   "close_at_signal": 631.53,
    "status": "pending",
    "reasons": [
     "Strong 6-month trend: +38.0% (excluding the last month), higher than 95% of S&P 500 stocks",
@@ -277,7 +270,6 @@
     "sell": 0,
     "net_change": -1
    },
-   "close_at_signal": 98.14,
    "status": "pending",
    "reasons": [
     "Fell behind SPY last week: -7.4% vs SPY, 1.5\u00d7 its normal weekly gap (short-term bounce candidate)",
@@ -312,7 +304,6 @@
     "sell": 3,
     "net_change": 1
    },
-   "close_at_signal": 162.87,
    "status": "pending",
    "reasons": [
     "Fell behind SPY last week: -5.6% vs SPY, 1.2\u00d7 its normal weekly gap (short-term bounce candidate)",
@@ -349,7 +340,6 @@
     "sell": 0,
     "net_change": -2
    },
-   "close_at_signal": 344.2,
    "status": "pending",
    "reasons": [
     "Strong 6-month trend: +64.6% (excluding the last month), higher than 99% of S&P 500 stocks",

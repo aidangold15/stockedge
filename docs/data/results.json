@@ -75,7 +75,6 @@
     "sell": 0,
     "net_change": 0
    },
-   "close_at_signal": 327.65,
    "status": "graded",
    "exit_date": "2026-12-17",
    "ret": 0.04101938043644138,
@@ -115,7 +114,6 @@
     "sell": 2,
     "net_change": 0
    },
-   "close_at_signal": 234.57,
    "status": "graded",
    "exit_date": "2026-12-17",
    "ret": 0.034719539933908417,
@@ -155,7 +153,6 @@
     "sell": 1,
     "net_change": 1
    },
-   "close_at_signal": 439.12,
    "status": "graded",
    "exit_date": "2026-12-17",
    "ret": 0.05666666666666664,
@@ -194,7 +191,6 @@
     "sell": 0,
     "net_change": 0
    },
-   "close_at_signal": 196.28,
    "status": "graded",
    "exit_date": "2026-12-17",
    "ret": 0.09714845562831953,
@@ -235,7 +231,6 @@
     "sell": 0,
     "net_change": 0
    },
-   "close_at_signal": 636.55,
    "status": "graded",
    "exit_date": "2026-12-17",
    "ret": -0.015055027076815608,
@@ -275,7 +270,6 @@
     "sell": 1,
     "net_change": 2
    },
-   "close_at_signal": 347.87,
    "status": "graded",
    "exit_date": "2026-12-17",
    "ret": 0.08735758487074197,
@@ -313,7 +307,6 @@
     "sell": 1,
     "net_change": 0
    },
-   "close_at_signal": 270.39,
    "status": "graded",
    "exit_date": "2026-12-17",
    "ret": -0.016962962962962957,
@@ -351,7 +344,6 @@
     "sell": 1,
     "net_change": 0
    },
-   "close_at_signal": 161.93,
    "status": "graded",
    "exit_date": "2026-12-17",
    "ret": -0.07154835103409718,
@@ -390,7 +382,6 @@
     "sell": 3,
     "net_change": 1
    },
-   "close_at_signal": 164.99,
    "status": "graded",
    "exit_date": "2026-12-17",
    "ret": -0.01294380935099504,
@@ -429,7 +420,6 @@
     "sell": 1,
     "net_change": 0
    },
-   "close_at_signal": 152.84,
    "status": "graded",
    "exit_date": "2026-12-17",
    "ret": 0.04206188264538491,
@@ -467,7 +457,6 @@
     "sell": 0,
     "net_change": 0
    },
-   "close_at_signal": 341.34,
    "status": "graded",
    "exit_date": "2026-12-16",
    "ret": -0.000707964601769917,
@@ -506,7 +495,6 @@
     "sell": 1,
     "net_change": 0
    },
-   "close_at_signal": 162.1,
    "status": "graded",
    "exit_date": "2026-12-16",
    "ret": -0.07599900410805438,
@@ -548,7 +536,6 @@
     "sell": 0,
     "net_change": 0
    },
-   "close_at_signal": 657.96,
    "status": "graded",
    "exit_date": "2026-12-16",
    "ret": -0.04993932318468797,
@@ -589,7 +576,6 @@
     "sell": 1,
     "net_change": 0
    },
-   "close_at_signal": 276.22,
    "status": "graded",
    "exit_date": "2026-12-16",
    "ret": -0.025180251070526682,
@@ -628,7 +614,6 @@
     "sell": 0,
     "net_change": 0
    },
-   "close_at_signal": 77.86,
    "status": "graded",
    "exit_date": "2026-12-16",
    "ret": 0.01215311626697857,
@@ -667,7 +652,6 @@
     "sell": 1,
     "net_change": 2
    },
-   "close_at_signal": 349.02,
    "status": "graded",
    "exit_date": "2026-12-16",
    "ret": 0.04083940508739037,
@@ -705,7 +689,6 @@
     "sell": 0,
     "net_change": -1
    },
-   "close_at_signal": 106.98,
    "status": "graded",
    "exit_date": "2026-12-16",
    "ret": -0.08510839723563379,
@@ -744,7 +727,6 @@
     "sell": 3,
     "net_change": 1
    },
-   "close_at_signal": 171.77,
    "status": "graded",
    "exit_date": "2026-12-16",
    "ret": -0.021867469879518042,
@@ -784,7 +766,6 @@
     "sell": 0,
     "net_change": 0
    },
-   "close_at_signal": 188.63,
    "status": "graded",
    "exit_date": "2026-12-16",
    "ret": -0.040185966974830234,
@@ -823,7 +804,6 @@
     "sell": 3,
     "net_change": 4
    },
-   "close_at_signal": 51.58,
    "status": "graded",
    "exit_date": "2026-12-16",
    "ret": -0.07833740831295843,
@@ -861,7 +841,6 @@
     "sell": 0,
     "net_change": 0
    },
-   "close_at_signal": 341.69,
    "status": "graded",
    "exit_date": "2026-12-15",
    "ret": -0.05540198788449091,
@@ -902,7 +881,6 @@
     "sell": 0,
     "net_change": 0
    },
-   "close_at_signal": 662.44,
    "status": "graded",
    "exit_date": "2026-12-15",
    "ret": -0.09610046764217817,
@@ -944,7 +922,6 @@
     "sell": 1,
     "net_change": 0
    },
-   "close_at_signal": 162.39,
    "status": "graded",
    "exit_date": "2026-12-15",
    "ret": -0.11312908946370692,
@@ -983,7 +960,6 @@
     "sell": 1,
     "net_change": 0
    },
-   "close_at_signal": 279.52,
    "status": "graded",
    "exit_date": "2026-12-15",
    "ret": -0.05826111867077266,
@@ -1022,7 +998,6 @@
     "sell": 1,
     "net_change": 2
    },
-   "close_at_signal": 136.71,
    "status": "graded",
    "exit_date": "2026-12-15",
    "ret": 0.00860104388737759,
@@ -1062,7 +1037,6 @@
     "sell": 0,
     "net_change": 0
    },
-   "close_at_signal": 78.05,
    "status": "graded",
    "exit_date": "2026-12-15",
    "ret": -0.017660609163040686,
@@ -1102,7 +1076,6 @@
     "sell": 1,
     "net_change": 0
    },
-   "close_at_signal": 100.4,
    "status": "graded",
    "exit_date": "2026-12-15",
    "ret": -0.015209498577175906,
@@ -1141,7 +1114,6 @@
     "sell": 0,
     "net_change": 1
    },
-   "close_at_signal": 171.72,
    "status": "graded",
    "exit_date": "2026-12-15",
    "ret": -0.096689284043051,
@@ -1179,7 +1151,6 @@
     "sell": 1,
     "net_change": 2
    },
-   "close_at_signal": 364.7,
    "status": "graded",
    "exit_date": "2026-12-15",
    "ret": 0.018368907738302243,
@@ -1218,7 +1189,6 @@
     "sell": 0,
     "net_change": -1
    },
-   "close_at_signal": 34.97,
    "status": "graded",
    "exit_date": "2026-12-15",
    "ret": -0.01859799713876986,
@@ -1259,7 +1229,6 @@
     "sell": 1,
     "net_change": 2
    },
-   "close_at_signal": 133.32,
    "status": "graded",
    "exit_date": "2026-12-09",
    "ret": 0.06282061400047345,
@@ -1297,7 +1266,6 @@
     "sell": 1,
     "net_change": 0
    },
-   "close_at_signal": 272.2,
    "status": "graded",
    "exit_date": "2026-12-09",
    "ret": 0.03873345367027681,
@@ -1335,7 +1303,6 @@
     "sell": 0,
     "net_change": 0
    },
-   "close_at_signal": 649.18,
    "status": "graded",
    "exit_date": "2026-12-09",
    "ret": 0.022486751930876903,
@@ -1373,7 +1340,6 @@
     "sell": 7,
     "net_change": 0
    },
-   "close_at_signal": 29.11,
    "status": "graded",
    "exit_date": "2026-12-09",
    "ret": 0.026959914863426748,
@@ -1411,7 +1377,6 @@
     "sell": 0,
     "net_change": 1
    },
-   "close_at_signal": 66.94,
    "status": "graded",
    "exit_date": "2026-12-09",
    "ret": 0.043664777079822414,
@@ -1449,7 +1414,6 @@
     "sell": 4,
     "net_change": 0
    },
-   "close_at_signal": 147.69,
    "status": "graded",
    "exit_date": "2026-12-09",
    "ret": 0.004892165644594604,
@@ -1487,7 +1451,6 @@
     "sell": 1,
     "net_change": 0
    },
-   "close_at_signal": 539.87,
    "status": "graded",
    "exit_date": "2026-12-09",
    "ret": 0.008273857220058689,
@@ -1525,7 +1488,6 @@
     "sell": 0,
     "net_change": 0
    },
-   "close_at_signal": 286.2,
    "status": "graded",
    "exit_date": "2026-12-09",
    "ret": 0.019441919015315667,
@@ -1563,7 +1525,6 @@
     "sell": 0,
     "net_change": 0
    },
-   "close_at_signal": 364.53,
    "status": "graded",
    "exit_date": "2026-12-09",
    "ret": -0.0015237989693578369,
@@ -1601,7 +1562,6 @@
     "sell": 0,
     "net_change": 0
    },
-   "close_at_signal": 3175.13,
    "status": "graded",
    "exit_date": "2026-12-09",
    "ret": -0.02206349206349212,
@@ -1639,7 +1599,6 @@
     "sell": 1,
     "net_change": 0
    },
-   "close_at_signal": 265.71,
    "status": "graded",
    "exit_date": "2026-12-08",
    "ret": 0.04333544847150139,
@@ -1677,7 +1636,6 @@
     "sell": 1,
     "net_change": 2
    },
-   "close_at_signal": 134.43,
    "status": "graded",
    "exit_date": "2026-12-08",
    "ret": 0.011243435165323001,
@@ -1715,7 +1673,6 @@
     "sell": 0,
     "net_change": 0
    },
-   "close_at_signal": 369.7,
    "status": "graded",
    "exit_date": "2026-12-08",
    "ret": -0.027250608272506027,
@@ -1753,7 +1710,6 @@
     "sell": 0,
     "net_change": 0
    },
-   "close_at_signal": 644.64,
    "status": "graded",
    "exit_date": "2026-12-08",
    "ret": 0.03307705503485492,
@@ -1791,7 +1747,6 @@
     "sell": 7,
     "net_change": 0
    },
-   "close_at_signal": 28.63,
    "status": "graded",
    "exit_date": "2026-12-08",
    "ret": 0.00932320441988943,
@@ -1829,7 +1784,6 @@
     "sell": 1,
     "net_change": 0
    },
-   "close_at_signal": 519.73,
    "status": "graded",
    "exit_date": "2026-12-08",
    "ret": 0.028551837107864575,
@@ -1867,7 +1821,6 @@
     "sell": 0,
     "net_change": -1
    },
-   "close_at_signal": 150.15,
    "status": "graded",
    "exit_date": "2026-12-08",
    "ret": 0.016983016983016963,
@@ -1905,7 +1858,6 @@
     "sell": 0,
     "net_change": 1
    },
-   "close_at_signal": 66.31,
    "status": "graded",
    "exit_date": "2026-12-08",
    "ret": 0.04604966139954847,
@@ -1943,7 +1895,6 @@
     "sell": 0,
     "net_change": 0
    },
-   "close_at_signal": 22.2,
    "status": "graded",
    "exit_date": "2026-12-08",
    "ret": -0.13968957871396903,
@@ -1981,7 +1932,6 @@
     "sell": 1,
     "net_change": -1
    },
-   "close_at_signal": 264.85,
    "status": "graded",
    "exit_date": "2026-12-07",
    "ret": 0.060075471698113336,

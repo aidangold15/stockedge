@@ -56,7 +56,7 @@ A public site (GitHub Pages, `docs/` folder → aidangold15.github.io/stockedge)
 - Don't change the live site for the long-term outlook until Aidan has seen the research results.
 - Speed changes to the backtest must give identical results (checked on fake 10-year data before pushing).
 - Published picks are frozen: scores, reasons, earnings dates and their analysis never change after publishing; nothing for past days is recomputed.
-- Never publish raw prices, including in Actions logs (public repo): print only derived numbers (% changes, indexes).
+- Never publish raw prices or raw volumes, including in Actions logs (public repo) and in any JSON field: print/write only derived numbers (% changes, indexes, ratios).
 
 ## Status (Dec 21, 2026) — plan B is live
 - 5-day model: 10-year test (27,610 picks) found no edge (−0.09%/pick after costs, t = −1.32). Picks keep running as a labelled public experiment.
@@ -66,5 +66,5 @@ A public site (GitHub Pages, `docs/` folder → aidangold15.github.io/stockedge)
 - Dec 21: site rebuilt in the "SPY line" design with 3 tabs, Portfolio and Friday recaps (recaps for Dec 4/11/18 backfilled from the pick record). Missed pick days: Dec 4 (job started after the open), Dec 7 and 8 (timer didn't fire). TECH (Bio-Techne) picks of Dec 1 and 2: Bio-Techne last traded Dec 1 and was delisted Dec 3 (Massive; left the S&P 500 Dec 4), so no price exists on their removal days. The void rule marks them "couldn't be checked" on the next daily run; left out of every number.
 - Early-exit rule (remove a pick 10% behind SPY at the next open), pre-registered Dec 21: ran Dec 21 on the 10-year data, fired on 517 of 27,610 picks, change −0.004%/pick (t = −0.76) → not adopted.
 - Congress-trades test: plan only, `research/congress_plan.md` (data from aidangold15/capitol-tape). Not run; needs Aidan's go-ahead.
-- Open question for Aidan (Dec 21): every pick record since Nov 26 includes `close_at_signal` (a raw closing price) in public files (picks_history.json, picks_latest.json, picks/<date>.json, results.json), against the no-raw-prices rule. Not changed yet; waiting for his decision.
+- One-time licensing cleanup (Dec 21, approved by Aidan): removed `close_at_signal` (a raw closing price) from the daily run's output and from all past pick files (picks_history.json, picks_latest.json, picks/<date>.json, results.json), and the raw `close`/`hi6m`/`lo6m`/`avg_vol20` from stocks.json. Only those fields were removed; no pick, score, reason or result changed, so the frozen-picks rule holds. Git history was not rewritten (old commits still contain them; accepted).
 - Don't start new signal tests without Aidan; the 10-slot plan is used up.

@@ -36,7 +36,6 @@
     "sell": 0,
     "net_change": 0
    },
-   "close_at_signal": 326.71,
    "status": "pending",
    "reasons": [
     "Strong 6-month trend: +82.8% (excluding the last month), higher than 99% of S&P 500 stocks",
@@ -71,7 +70,6 @@
     "sell": 1,
     "net_change": 1
    },
-   "close_at_signal": 439.82,
    "status": "pending",
    "reasons": [
     "Strong reaction to its last earnings: beat SPY by +17.7%",
@@ -106,7 +104,6 @@
     "sell": 2,
     "net_change": 0
    },
-   "close_at_signal": 231.4,
    "status": "pending",
    "reasons": [
     "Fell behind SPY last week: -10.3% vs SPY, 1.2\u00d7 its normal weekly gap (short-term bounce candidate)",
@@ -143,7 +140,6 @@
     "sell": 0,
     "net_change": 0
    },
-   "close_at_signal": 195.5,
    "status": "pending",
    "reasons": [
     "Fell behind SPY last week: -11.3% vs SPY, 1.1\u00d7 its normal weekly gap (short-term bounce candidate)",
@@ -178,7 +174,6 @@
     "sell": 1,
     "net_change": 0
    },
-   "close_at_signal": 153.46,
    "status": "pending",
    "reasons": [
     "Fell behind SPY last week: -8.9% vs SPY, 1.8\u00d7 its normal weekly gap (short-term bounce candidate)",
@@ -215,7 +210,6 @@
     "sell": 0,
     "net_change": 0
    },
-   "close_at_signal": 637.04,
    "status": "pending",
    "reasons": [
     "Strong 6-month trend: +40.9% (excluding the last month), higher than 95% of S&P 500 stocks",
@@ -250,7 +244,6 @@
     "sell": 8,
     "net_change": -1
    },
-   "close_at_signal": 89.64,
    "status": "pending",
    "reasons": [
     "Fell behind SPY last week: -15.2% vs SPY, 5.0\u00d7 its normal weekly gap (short-term bounce candidate)",
@@ -285,7 +278,6 @@
     "sell": 1,
     "net_change": 0
    },
-   "close_at_signal": 264.62,
    "status": "pending",
    "reasons": [
     "Strong 6-month trend: +91.0% (excluding the last month), higher than 100% of S&P 500 stocks"
@@ -318,7 +310,6 @@
     "sell": 3,
     "net_change": 1
    },
-   "close_at_signal": 164.3,
    "status": "pending",
    "reasons": [
     "Strong reaction to its last earnings: beat SPY by +7.7%",
@@ -353,7 +344,6 @@
     "sell": 0,
     "net_change": 1
    },
-   "close_at_signal": 88.72,
    "status": "pending",
    "reasons": [
     "Fell behind SPY last week: -7.7% vs SPY, 2.6\u00d7 its normal weekly gap (short-term bounce candidate)"

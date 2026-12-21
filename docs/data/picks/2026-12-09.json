@@ -36,7 +36,6 @@
     "sell": 0,
     "net_change": 0
    },
-   "close_at_signal": 341.69,
    "status": "pending",
    "reasons": [
     "Strong 6-month trend: +77.8% (excluding the last month), higher than 99% of S&P 500 stocks"
@@ -69,7 +68,6 @@
     "sell": 0,
     "net_change": 0
    },
-   "close_at_signal": 662.44,
    "status": "pending",
    "reasons": [
     "Heavy trading: volume 1.7\u00d7 its usual level",
@@ -108,7 +106,6 @@
     "sell": 1,
     "net_change": 0
    },
-   "close_at_signal": 162.39,
    "status": "pending",
    "reasons": [
     "Fell behind SPY last week: -5.7% vs SPY, 1.2\u00d7 its normal weekly gap (short-term bounce candidate)",
@@ -143,7 +140,6 @@
     "sell": 1,
     "net_change": 0
    },
-   "close_at_signal": 279.52,
    "status": "pending",
    "reasons": [
     "Strong 6-month trend: +81.1% (excluding the last month), higher than 100% of S&P 500 stocks"
@@ -176,7 +172,6 @@
     "sell": 1,
     "net_change": 2
    },
-   "close_at_signal": 136.71,
    "status": "pending",
    "reasons": [
     "Heavy trading: volume 1.6\u00d7 its usual level",
@@ -211,7 +206,6 @@
     "sell": 0,
     "net_change": 0
    },
-   "close_at_signal": 78.05,
    "status": "pending",
    "reasons": [
     "Heavy trading: volume 1.8\u00d7 its usual level",
@@ -246,7 +240,6 @@
     "sell": 1,
     "net_change": 0
    },
-   "close_at_signal": 100.4,
    "status": "pending",
    "reasons": [
     "Heavy trading: volume 2.3\u00d7 its usual level",
@@ -281,7 +274,6 @@
     "sell": 0,
     "net_change": 1
    },
-   "close_at_signal": 171.72,
    "status": "pending",
    "reasons": [
     "Strong 6-month trend: +33.0% (excluding the last month), higher than 92% of S&P 500 stocks"
@@ -314,7 +306,6 @@
     "sell": 1,
     "net_change": 2
    },
-   "close_at_signal": 364.7,
    "status": "pending",
    "reasons": [
     "Fell behind SPY last week: -12.1% vs SPY, 2.3\u00d7 its normal weekly gap (short-term bounce candidate)"
@@ -347,7 +338,6 @@
     "sell": 0,
     "net_change": -1
    },
-   "close_at_signal": 34.97,
    "status": "pending",
    "reasons": [
     "Fell behind SPY last week: -7.4% vs SPY, 1.4\u00d7 its normal weekly gap (short-term bounce candidate)",

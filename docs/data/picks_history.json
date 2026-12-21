@@ -27,7 +27,6 @@
    "sell": 1,
    "net_change": -1
   },
-  "close_at_signal": 264.85,
   "status": "graded",
   "exit_date": "2026-12-07",
   "ret": 0.060075471698113336,
@@ -63,7 +62,6 @@
    "sell": 2,
    "net_change": 0
   },
-  "close_at_signal": 235.24,
   "status": "graded",
   "exit_date": "2026-12-07",
   "ret": 0.06656528351075375,
@@ -99,7 +97,6 @@
    "sell": 7,
    "net_change": 0
   },
-  "close_at_signal": 28.31,
   "status": "graded",
   "exit_date": "2026-12-07",
   "ret": 0.04867724867724865,
@@ -135,7 +132,6 @@
    "sell": 0,
    "net_change": 1
   },
-  "close_at_signal": 67.06,
   "status": "graded",
   "exit_date": "2026-12-07",
   "ret": 0.04471846679542413,
@@ -171,7 +167,6 @@
    "sell": 0,
    "net_change": 0
   },
-  "close_at_signal": 649.79,
   "status": "graded",
   "exit_date": "2026-12-07",
   "ret": 0.010432098765432052,
@@ -207,7 +202,6 @@
    "sell": 0,
    "net_change": -1
   },
-  "close_at_signal": 370.77,
   "status": "graded",
   "exit_date": "2026-12-07",
   "ret": -0.0017626792724942941,
@@ -243,7 +237,6 @@
    "sell": 4,
    "net_change": -10
   },
-  "close_at_signal": 72.88,
   "status": "pending"
  },
  {
@@ -274,7 +267,6 @@
    "sell": 0,
    "net_change": 0
   },
-  "close_at_signal": 22.27,
   "status": "graded",
   "exit_date": "2026-12-07",
   "ret": -0.10307414104882462,
@@ -310,7 +302,6 @@
    "sell": 1,
    "net_change": 1
   },
-  "close_at_signal": 137.97,
   "status": "graded",
   "exit_date": "2026-12-07",
   "ret": 0.011157803216925055,
@@ -346,7 +337,6 @@
    "sell": 1,
    "net_change": 0
   },
-  "close_at_signal": 62.8,
   "status": "graded",
   "exit_date": "2026-12-07",
   "ret": 0.028773509082141047,
@@ -382,7 +372,6 @@
    "sell": 1,
    "net_change": 0
   },
-  "close_at_signal": 265.71,
   "status": "graded",
   "exit_date": "2026-12-08",
   "ret": 0.04333544847150139,
@@ -418,7 +407,6 @@
    "sell": 1,
    "net_change": 2
   },
-  "close_at_signal": 134.43,
   "status": "graded",
   "exit_date": "2026-12-08",
   "ret": 0.011243435165323001,
@@ -454,7 +442,6 @@
    "sell": 0,
    "net_change": 0
   },
-  "close_at_signal": 369.7,
   "status": "graded",
   "exit_date": "2026-12-08",
   "ret": -0.027250608272506027,
@@ -490,7 +477,6 @@
    "sell": 0,
    "net_change": 0
   },
-  "close_at_signal": 644.64,
   "status": "graded",
   "exit_date": "2026-12-08",
   "ret": 0.03307705503485492,
@@ -526,7 +512,6 @@
    "sell": 4,
    "net_change": 0
   },
-  "close_at_signal": 72.99,
   "status": "pending"
  },
  {
@@ -557,7 +542,6 @@
    "sell": 7,
    "net_change": 0
   },
-  "close_at_signal": 28.63,
   "status": "graded",
   "exit_date": "2026-12-08",
   "ret": 0.00932320441988943,
@@ -593,7 +577,6 @@
    "sell": 1,
    "net_change": 0
   },
-  "close_at_signal": 519.73,
   "status": "graded",
   "exit_date": "2026-12-08",
   "ret": 0.028551837107864575,
@@ -629,7 +612,6 @@
    "sell": 0,
    "net_change": -1
   },
-  "close_at_signal": 150.15,
   "status": "graded",
   "exit_date": "2026-12-08",
   "ret": 0.016983016983016963,
@@ -665,7 +647,6 @@
    "sell": 0,
    "net_change": 1
   },
-  "close_at_signal": 66.31,
   "status": "graded",
   "exit_date": "2026-12-08",
   "ret": 0.04604966139954847,
@@ -701,7 +682,6 @@
    "sell": 0,
    "net_change": 0
   },
-  "close_at_signal": 22.2,
   "status": "graded",
   "exit_date": "2026-12-08",
   "ret": -0.13968957871396903,
@@ -737,7 +717,6 @@
    "sell": 1,
    "net_change": 2
   },
-  "close_at_signal": 133.32,
   "status": "graded",
   "exit_date": "2026-12-09",
   "ret": 0.06282061400047345,
@@ -773,7 +752,6 @@
    "sell": 1,
    "net_change": 0
   },
-  "close_at_signal": 272.2,
   "status": "graded",
   "exit_date": "2026-12-09",
   "ret": 0.03873345367027681,
@@ -809,7 +787,6 @@
    "sell": 0,
    "net_change": 0
   },
-  "close_at_signal": 649.18,
   "status": "graded",
   "exit_date": "2026-12-09",
   "ret": 0.022486751930876903,
@@ -845,7 +822,6 @@
    "sell": 7,
    "net_change": 0
   },
-  "close_at_signal": 29.11,
   "status": "graded",
   "exit_date": "2026-12-09",
   "ret": 0.026959914863426748,
@@ -881,7 +857,6 @@
    "sell": 0,
    "net_change": 1
   },
-  "close_at_signal": 66.94,
   "status": "graded",
   "exit_date": "2026-12-09",
   "ret": 0.043664777079822414,
@@ -917,7 +892,6 @@
    "sell": 4,
    "net_change": 0
   },
-  "close_at_signal": 147.69,
   "status": "graded",
   "exit_date": "2026-12-09",
   "ret": 0.004892165644594604,
@@ -953,7 +927,6 @@
    "sell": 1,
    "net_change": 0
   },
-  "close_at_signal": 539.87,
   "status": "graded",
   "exit_date": "2026-12-09",
   "ret": 0.008273857220058689,
@@ -989,7 +962,6 @@
    "sell": 0,
    "net_change": 0
   },
-  "close_at_signal": 286.2,
   "status": "graded",
   "exit_date": "2026-12-09",
   "ret": 0.019441919015315667,
@@ -1025,7 +997,6 @@
    "sell": 0,
    "net_change": 0
   },
-  "close_at_signal": 364.53,
   "status": "graded",
   "exit_date": "2026-12-09",
   "ret": -0.0015237989693578369,
@@ -1061,7 +1032,6 @@
    "sell": 0,
    "net_change": 0
   },
-  "close_at_signal": 3175.13,
   "status": "graded",
   "exit_date": "2026-12-09",
   "ret": -0.02206349206349212,
@@ -1093,7 +1063,6 @@
    "sell": 0,
    "net_change": 0
   },
-  "close_at_signal": 341.69,
   "status": "graded",
   "reasons": [
    "Strong 6-month trend: +77.8% (excluding the last month), higher than 99% of S&P 500 stocks"
@@ -1131,7 +1100,6 @@
    "sell": 0,
    "net_change": 0
   },
-  "close_at_signal": 662.44,
   "status": "graded",
   "reasons": [
    "Heavy trading: volume 1.7\u00d7 its usual level",
@@ -1175,7 +1143,6 @@
    "sell": 1,
    "net_change": 0
   },
-  "close_at_signal": 162.39,
   "status": "graded",
   "reasons": [
    "Fell behind SPY last week: -5.7% vs SPY, 1.2\u00d7 its normal weekly gap (short-term bounce candidate)",
@@ -1215,7 +1182,6 @@
    "sell": 1,
    "net_change": 0
   },
-  "close_at_signal": 279.52,
   "status": "graded",
   "reasons": [
    "Strong 6-month trend: +81.1% (excluding the last month), higher than 100% of S&P 500 stocks"
@@ -1253,7 +1219,6 @@
    "sell": 1,
    "net_change": 2
   },
-  "close_at_signal": 136.71,
   "status": "graded",
   "reasons": [
    "Heavy trading: volume 1.6\u00d7 its usual level",
@@ -1293,7 +1258,6 @@
    "sell": 0,
    "net_change": 0
   },
-  "close_at_signal": 78.05,
   "status": "graded",
   "reasons": [
    "Heavy trading: volume 1.8\u00d7 its usual level",
@@ -1333,7 +1297,6 @@
    "sell": 1,
    "net_change": 0
   },
-  "close_at_signal": 100.4,
   "status": "graded",
   "reasons": [
    "Heavy trading: volume 2.3\u00d7 its usual level",
@@ -1373,7 +1336,6 @@
    "sell": 0,
    "net_change": 1
   },
-  "close_at_signal": 171.72,
   "status": "graded",
   "reasons": [
    "Strong 6-month trend: +33.0% (excluding the last month), higher than 92% of S&P 500 stocks"
@@ -1411,7 +1373,6 @@
    "sell": 1,
    "net_change": 2
   },
-  "close_at_signal": 364.7,
   "status": "graded",
   "reasons": [
    "Fell behind SPY last week: -12.1% vs SPY, 2.3\u00d7 its normal weekly gap (short-term bounce candidate)"
@@ -1449,7 +1410,6 @@
    "sell": 0,
    "net_change": -1
   },
-  "close_at_signal": 34.97,
   "status": "graded",
   "reasons": [
    "Fell behind SPY last week: -7.4% vs SPY, 1.4\u00d7 its normal weekly gap (short-term bounce candidate)",
@@ -1489,7 +1449,6 @@
    "sell": 0,
    "net_change": 0
   },
-  "close_at_signal": 341.34,
   "status": "graded",
   "reasons": [
    "Strong 6-month trend: +89.7% (excluding the last month), higher than 100% of S&P 500 stocks"
@@ -1527,7 +1486,6 @@
    "sell": 1,
    "net_change": 0
   },
-  "close_at_signal": 162.1,
   "status": "graded",
   "reasons": [
    "Fell behind SPY last week: -8.4% vs SPY, 1.7\u00d7 its normal weekly gap (short-term bounce candidate)",
@@ -1567,7 +1525,6 @@
    "sell": 0,
    "net_change": 0
   },
-  "close_at_signal": 657.96,
   "status": "graded",
   "reasons": [
    "Heavy trading: volume 1.7\u00d7 its usual level",
@@ -1611,7 +1568,6 @@
    "sell": 1,
    "net_change": 0
   },
-  "close_at_signal": 276.22,
   "status": "graded",
   "reasons": [
    "Strong 6-month trend: +87.1% (excluding the last month), higher than 99% of S&P 500 stocks"
@@ -1649,7 +1605,6 @@
    "sell": 0,
    "net_change": 0
   },
-  "close_at_signal": 77.86,
   "status": "graded",
   "reasons": [
    "Fell behind SPY last week: -6.6% vs SPY, 1.2\u00d7 its normal weekly gap (short-term bounce candidate)",
@@ -1689,7 +1644,6 @@
    "sell": 1,
    "net_change": 2
   },
-  "close_at_signal": 349.02,
   "status": "graded",
   "reasons": [
    "Fell behind SPY last week: -15.9% vs SPY, 2.9\u00d7 its normal weekly gap (short-term bounce candidate)"
@@ -1727,7 +1681,6 @@
    "sell": 0,
    "net_change": -1
   },
-  "close_at_signal": 106.98,
   "status": "graded",
   "reasons": [
    "Strong 6-month trend: +52.4% (excluding the last month), higher than 98% of S&P 500 stocks"
@@ -1765,7 +1718,6 @@
    "sell": 3,
    "net_change": 1
   },
-  "close_at_signal": 171.77,
   "status": "graded",
   "reasons": [
    "Strong reaction to its last earnings: beat SPY by +7.7%",
@@ -1805,7 +1757,6 @@
    "sell": 0,
    "net_change": 0
   },
-  "close_at_signal": 188.63,
   "status": "graded",
   "reasons": [
    "Strong 6-month trend: +47.3% (excluding the last month), higher than 96% of S&P 500 stocks",
@@ -1845,7 +1796,6 @@
    "sell": 3,
    "net_change": 4
   },
-  "close_at_signal": 51.58,
   "status": "graded",
   "reasons": [
    "Fell behind SPY last week: -7.9% vs SPY, 1.3\u00d7 its normal weekly gap (short-term bounce candidate)"
@@ -1883,7 +1833,6 @@
    "sell": 0,
    "net_change": 0
   },
-  "close_at_signal": 327.65,
   "status": "graded",
   "reasons": [
    "Strong 6-month trend: +83.9% (excluding the last month), higher than 99% of S&P 500 stocks"
@@ -1921,7 +1870,6 @@
    "sell": 2,
    "net_change": 0
   },
-  "close_at_signal": 234.57,
   "status": "graded",
   "reasons": [
    "Fell behind SPY last week: -8.8% vs SPY, 1.0\u00d7 its normal weekly gap (short-term bounce candidate)",
@@ -1963,7 +1911,6 @@
    "sell": 1,
    "net_change": 1
   },
-  "close_at_signal": 439.12,
   "status": "graded",
   "reasons": [
    "Strong reaction to its last earnings: beat SPY by +17.7%"
@@ -2001,7 +1948,6 @@
    "sell": 0,
    "net_change": 0
   },
-  "close_at_signal": 196.28,
   "status": "graded",
   "reasons": [
    "Fell behind SPY last week: -10.6% vs SPY, 1.0\u00d7 its normal weekly gap (short-term bounce candidate)",
@@ -2041,7 +1987,6 @@
    "sell": 0,
    "net_change": 0
   },
-  "close_at_signal": 636.55,
   "status": "graded",
   "reasons": [
    "Heavy trading: volume 1.6\u00d7 its usual level",
@@ -2083,7 +2028,6 @@
    "sell": 1,
    "net_change": 2
   },
-  "close_at_signal": 347.87,
   "status": "graded",
   "reasons": [
    "Fell behind SPY last week: -13.3% vs SPY, 2.4\u00d7 its normal weekly gap (short-term bounce candidate)"
@@ -2121,7 +2065,6 @@
    "sell": 1,
    "net_change": 0
   },
-  "close_at_signal": 270.39,
   "status": "graded",
   "reasons": [
    "Strong 6-month trend: +89.1% (excluding the last month), higher than 100% of S&P 500 stocks"
@@ -2159,7 +2102,6 @@
    "sell": 1,
    "net_change": 0
   },
-  "close_at_signal": 161.93,
   "status": "graded",
   "reasons": [
    "Strong 6-month trend: +39.1% (excluding the last month), higher than 94% of S&P 500 stocks"
@@ -2197,7 +2139,6 @@
    "sell": 3,
    "net_change": 1
   },
-  "close_at_signal": 164.99,
   "status": "graded",
   "reasons": [
    "Strong reaction to its last earnings: beat SPY by +7.7%",
@@ -2237,7 +2178,6 @@
    "sell": 1,
    "net_change": 0
   },
-  "close_at_signal": 152.84,
   "status": "graded",
   "reasons": [
    "Fell behind SPY last week: -5.0% vs SPY, 1.5\u00d7 its normal weekly gap (short-term bounce candidate)"
@@ -2275,7 +2215,6 @@
    "sell": 0,
    "net_change": 0
   },
-  "close_at_signal": 326.71,
   "status": "pending",
   "reasons": [
    "Strong 6-month trend: +82.8% (excluding the last month), higher than 99% of S&P 500 stocks",
@@ -2310,7 +2249,6 @@
    "sell": 1,
    "net_change": 1
   },
-  "close_at_signal": 439.82,
   "status": "pending",
   "reasons": [
    "Strong reaction to its last earnings: beat SPY by +17.7%",
@@ -2345,7 +2283,6 @@
    "sell": 2,
    "net_change": 0
   },
-  "close_at_signal": 231.4,
   "status": "pending",
   "reasons": [
    "Fell behind SPY last week: -10.3% vs SPY, 1.2\u00d7 its normal weekly gap (short-term bounce candidate)",
@@ -2382,7 +2319,6 @@
    "sell": 0,
    "net_change": 0
   },
-  "close_at_signal": 195.5,
   "status": "pending",
   "reasons": [
    "Fell behind SPY last week: -11.3% vs SPY, 1.1\u00d7 its normal weekly gap (short-term bounce candidate)",
@@ -2417,7 +2353,6 @@
    "sell": 1,
    "net_change": 0
   },
-  "close_at_signal": 153.46,
   "status": "pending",
   "reasons": [
    "Fell behind SPY last week: -8.9% vs SPY, 1.8\u00d7 its normal weekly gap (short-term bounce candidate)",
@@ -2454,7 +2389,6 @@
    "sell": 0,
    "net_change": 0
   },
-  "close_at_signal": 637.04,
   "status": "pending",
   "reasons": [
    "Strong 6-month trend: +40.9% (excluding the last month), higher than 95% of S&P 500 stocks",
@@ -2489,7 +2423,6 @@
    "sell": 8,
    "net_change": -1
   },
-  "close_at_signal": 89.64,
   "status": "pending",
   "reasons": [
    "Fell behind SPY last week: -15.2% vs SPY, 5.0\u00d7 its normal weekly gap (short-term bounce candidate)",
@@ -2524,7 +2457,6 @@
    "sell": 1,
    "net_change": 0
   },
-  "close_at_signal": 264.62,
   "status": "pending",
   "reasons": [
    "Strong 6-month trend: +91.0% (excluding the last month), higher than 100% of S&P 500 stocks"
@@ -2557,7 +2489,6 @@
    "sell": 3,
    "net_change": 1
   },
-  "close_at_signal": 164.3,
   "status": "pending",
   "reasons": [
    "Strong reaction to its last earnings: beat SPY by +7.7%",
@@ -2592,7 +2523,6 @@
    "sell": 0,
    "net_change": 1
   },
-  "close_at_signal": 88.72,
   "status": "pending",
   "reasons": [
    "Fell behind SPY last week: -7.7% vs SPY, 2.6\u00d7 its normal weekly gap (short-term bounce candidate)"
@@ -2625,7 +2555,6 @@
    "sell": 1,
    "net_change": 0
   },
-  "close_at_signal": 153.24,
   "status": "pending",
   "reasons": [
    "Fell behind SPY last week: -8.5% vs SPY, 1.7\u00d7 its normal weekly gap (short-term bounce candidate)",
@@ -2662,7 +2591,6 @@
    "sell": 1,
    "net_change": 1
   },
-  "close_at_signal": 430.13,
   "status": "pending",
   "reasons": [
    "Strong reaction to its last earnings: beat SPY by +17.7%"
@@ -2695,7 +2623,6 @@
    "sell": 1,
    "net_change": 0
   },
-  "close_at_signal": 54.87,
   "status": "pending",
   "reasons": [
    "Fell behind SPY last week: -11.9% vs SPY, 3.0\u00d7 its normal weekly gap (short-term bounce candidate)",
@@ -2730,7 +2657,6 @@
    "sell": 0,
    "net_change": 0
   },
-  "close_at_signal": 321.46,
   "status": "pending",
   "reasons": [
    "Strong 6-month trend: +80.8% (excluding the last month), higher than 99% of S&P 500 stocks"
@@ -2763,7 +2689,6 @@
    "sell": 1,
    "net_change": 0
   },
-  "close_at_signal": 265.19,
   "status": "pending",
   "reasons": [
    "Strong 6-month trend: +86.5% (excluding the last month), higher than 100% of S&P 500 stocks"
@@ -2796,7 +2721,6 @@
    "sell": 8,
    "net_change": -9
   },
-  "close_at_signal": 227.18,
   "status": "pending",
   "reasons": [
    "Strong 6-month trend: +343.8% (excluding the last month), higher than 100% of S&P 500 stocks"
@@ -2829,7 +2753,6 @@
    "sell": 0,
    "net_change": 0
   },
-  "close_at_signal": 631.53,
   "status": "pending",
   "reasons": [
    "Strong 6-month trend: +38.0% (excluding the last month), higher than 95% of S&P 500 stocks",
@@ -2866,7 +2789,6 @@
    "sell": 0,
    "net_change": -1
   },
-  "close_at_signal": 98.14,
   "status": "pending",
   "reasons": [
    "Fell behind SPY last week: -7.4% vs SPY, 1.5\u00d7 its normal weekly gap (short-term bounce candidate)",
@@ -2901,7 +2823,6 @@
    "sell": 3,
    "net_change": 1
   },
-  "close_at_signal": 162.87,
   "status": "pending",
   "reasons": [
    "Fell behind SPY last week: -5.6% vs SPY, 1.2\u00d7 its normal weekly gap (short-term bounce candidate)",
@@ -2938,7 +2859,6 @@
    "sell": 0,
    "net_change": -2
   },
-  "close_at_signal": 344.2,
   "status": "pending",
   "reasons": [
    "Strong 6-month trend: +64.6% (excluding the last month), higher than 99% of S&P 500 stocks",
@@ -2973,7 +2893,6 @@
    "sell": 0,
    "net_change": 0
   },
-  "close_at_signal": 599.2,
   "status": "pending",
   "reasons": [
    "Strong 6-month trend: +42.5% (excluding the last month), higher than 96% of S&P 500 stocks",
@@ -3010,7 +2929,6 @@
    "sell": 1,
    "net_change": 1
   },
-  "close_at_signal": 439.64,
   "status": "pending",
   "reasons": [
    "Strong reaction to its last earnings: beat SPY by +17.7%"
@@ -3043,7 +2961,6 @@
    "sell": 0,
    "net_change": 1
   },
-  "close_at_signal": 85.28,
   "status": "pending",
   "reasons": [
    "Fell behind SPY last week: -9.4% vs SPY, 3.1\u00d7 its normal weekly gap (short-term bounce candidate)",
@@ -3080,7 +2997,6 @@
    "sell": 8,
    "net_change": -9
   },
-  "close_at_signal": 218.63,
   "status": "pending",
   "reasons": [
    "Strong 6-month trend: +303.2% (excluding the last month), higher than 100% of S&P 500 stocks"
@@ -3113,7 +3029,6 @@
    "sell": 1,
    "net_change": 0
   },
-  "close_at_signal": 53.5,
   "status": "pending",
   "reasons": [
    "Fell behind SPY last week: -8.9% vs SPY, 2.2\u00d7 its normal weekly gap (short-term bounce candidate)",
@@ -3148,7 +3063,6 @@
    "sell": 3,
    "net_change": 0
   },
-  "close_at_signal": 38.05,
   "status": "pending",
   "reasons": [
    "Fell behind SPY last week: -9.9% vs SPY, 1.5\u00d7 its normal weekly gap (short-term bounce candidate)",
@@ -3183,7 +3097,6 @@
    "sell": 1,
    "net_change": 0
   },
-  "close_at_signal": 262.99,
   "status": "pending",
   "reasons": [
    "Strong 6-month trend: +84.6% (excluding the last month), higher than 100% of S&P 500 stocks"
@@ -3216,7 +3129,6 @@
    "sell": 1,
    "net_change": 0
   },
-  "close_at_signal": 145.03,
   "status": "pending",
   "reasons": [
    "Fell behind SPY last week: -5.7% vs SPY, 1.2\u00d7 its normal weekly gap (short-term bounce candidate)",
@@ -3251,7 +3163,6 @@
    "sell": 8,
    "net_change": -1
   },
-  "close_at_signal": 93.22,
   "status": "pending",
   "reasons": [
    "Fell behind SPY last week: -9.1% vs SPY, 2.9\u00d7 its normal weekly gap (short-term bounce candidate)",
@@ -3286,7 +3197,6 @@
    "sell": 11,
    "net_change": 0
   },
-  "close_at_signal": 291.32,
   "status": "pending",
   "reasons": [
    "Fell behind SPY last week: -8.9% vs SPY, 1.3\u00d7 its normal weekly gap (short-term bounce candidate)",
@@ -3321,7 +3231,6 @@
    "sell": 0,
    "net_change": 0
   },
-  "close_at_signal": 618.48,
   "status": "pending",
   "reasons": [
    "Strong 6-month trend: +44.7% (excluding the last month), higher than 95% of S&P 500 stocks",
@@ -3358,7 +3267,6 @@
    "sell": 0,
    "net_change": 1
   },
-  "close_at_signal": 85.99,
   "status": "pending",
   "reasons": [
    "Fell behind SPY last week: -9.2% vs SPY, 3.0\u00d7 its normal weekly gap (short-term bounce candidate)",
@@ -3395,7 +3303,6 @@
    "sell": 1,
    "net_change": 0
   },
-  "close_at_signal": 53.46,
   "status": "pending",
   "reasons": [
    "Fell behind SPY last week: -10.3% vs SPY, 2.5\u00d7 its normal weekly gap (short-term bounce candidate)",
@@ -3430,7 +3337,6 @@
    "sell": 1,
    "net_change": 0
   },
-  "close_at_signal": 148.45,
   "status": "pending",
   "reasons": [
    "Strong 6-month trend: +44.0% (excluding the last month), higher than 95% of S&P 500 stocks",
@@ -3465,7 +3371,6 @@
    "sell": 3,
    "net_change": 0
   },
-  "close_at_signal": 38.05,
   "status": "pending",
   "reasons": [
    "Fell behind SPY last week: -11.3% vs SPY, 1.6\u00d7 its normal weekly gap (short-term bounce candidate)",
@@ -3500,7 +3405,6 @@
    "sell": 0,
    "net_change": -2
   },
-  "close_at_signal": 220.9,
   "status": "pending",
   "reasons": [
    "Strong 6-month trend: +58.8% (excluding the last month), higher than 99% of S&P 500 stocks"
@@ -3533,7 +3437,6 @@
    "sell": 0,
    "net_change": -2
   },
-  "close_at_signal": 340.47,
   "status": "pending",
   "reasons": [
    "Strong 6-month trend: +64.4% (excluding the last month), higher than 99% of S&P 500 stocks",
@@ -3568,7 +3471,6 @@
    "sell": 0,
    "net_change": -1
   },
-  "close_at_signal": 191.15,
   "status": "pending",
   "reasons": [
    "Strong 6-month trend: +39.8% (excluding the last month), higher than 93% of S&P 500 stocks",
@@ -3605,7 +3507,6 @@
    "sell": 8,
    "net_change": -1
   },
-  "close_at_signal": 92.41,
   "status": "pending",
   "reasons": [
    "Fell behind SPY last week: -10.1% vs SPY, 3.2\u00d7 its normal weekly gap (short-term bounce candidate)",
@@ -3640,7 +3541,6 @@
    "sell": 8,
    "net_change": -9
   },
-  "close_at_signal": 220.83,
   "status": "pending",
   "reasons": [
    "Strong 6-month trend: +248.3% (excluding the last month), higher than 100% of S&P 500 stocks"
@@ -3673,7 +3573,6 @@
    "sell": 0,
    "net_change": -2
   },
-  "close_at_signal": 213.98,
   "status": "pending",
   "reasons": [
    "Strong 6-month trend: +87.0% (excluding the last month), higher than 99% of S&P 500 stocks",
@@ -3708,7 +3607,6 @@
    "sell": 0,
    "net_change": 0
   },
-  "close_at_signal": 620.21,
   "status": "pending",
   "reasons": [
    "Strong 6-month trend: +40.4% (excluding the last month), higher than 95% of S&P 500 stocks",
@@ -3745,7 +3643,6 @@
    "sell": 0,
    "net_change": 1
   },
-  "close_at_signal": 154.56,
   "status": "pending",
   "reasons": [
    "Fell behind SPY last week: -11.0% vs SPY, 2.8\u00d7 its normal weekly gap (short-term bounce candidate)",
@@ -3780,7 +3677,6 @@
    "sell": 1,
    "net_change": 0
   },
-  "close_at_signal": 149.49,
   "status": "pending",
   "reasons": [
    "Strong 6-month trend: +39.2% (excluding the last month), higher than 94% of S&P 500 stocks",
@@ -3817,7 +3713,6 @@
    "sell": 0,
    "net_change": -1
   },
-  "close_at_signal": 190.98,
   "status": "pending",
   "reasons": [
    "Strong 6-month trend: +37.0% (excluding the last month), higher than 93% of S&P 500 stocks"
@@ -3850,7 +3745,6 @@
    "sell": 0,
    "net_change": 0
   },
-  "close_at_signal": 400.01,
   "status": "pending",
   "reasons": [
    "Strong 6-month trend: +46.8% (excluding the last month), higher than 96% of S&P 500 stocks",
@@ -3885,7 +3779,6 @@
    "sell": 1,
    "net_change": 0
   },
-  "close_at_signal": 53.93,
   "status": "pending",
   "reasons": [
    "Fell behind SPY last week: -13.8% vs SPY, 3.4\u00d7 its normal weekly gap (short-term bounce candidate)",
@@ -3920,7 +3813,6 @@
    "sell": 1,
    "net_change": 0
   },
-  "close_at_signal": 126.37,
   "status": "pending",
   "reasons": [
    "Fell behind SPY last week: -6.8% vs SPY, 2.1\u00d7 its normal weekly gap (short-term bounce candidate)",
@@ -3955,7 +3847,6 @@
    "sell": 1,
    "net_change": 0
   },
-  "close_at_signal": 265.42,
   "status": "pending",
   "reasons": [
    "Strong 6-month trend: +88.1% (excluding the last month), higher than 100% of S&P 500 stocks"
@@ -3988,7 +3879,6 @@
    "sell": 0,
    "net_change": 0
   },
-  "close_at_signal": 241.44,
   "status": "pending",
   "reasons": [
    "Strong 6-month trend: +54.6% (excluding the last month), higher than 98% of S&P 500 stocks",
