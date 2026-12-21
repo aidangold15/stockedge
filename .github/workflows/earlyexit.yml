@@ -1,0 +1,41 @@
+name: Early-exit test (5-day picks)
+# Manual. Runs the pre-registered early-exit test (research/plan.md, Dec 21, 2026) on the 10-year Tiingo prices in the
+# Actions cache and publishes docs/data/early_exit.json (derived statistics only). Changes nothing about the live picks.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+concurrency: tiingo
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - name: Restore 10-year prices
+        uses: actions/cache/restore@v4
+        with:
+          path: data_cache
+          key: tiingo-${{ github.run_id }}
+          restore-keys: tiingo-
+      - name: Run the test
+        run: set -o pipefail; python -m pipeline.early_exit | tee early_exit_log.txt
+      - name: Show summary
+        if: always()
+        run: |
+          echo '```' >> $GITHUB_STEP_SUMMARY
+          tail -4 early_exit_log.txt >> $GITHUB_STEP_SUMMARY || true
+          echo '```' >> $GITHUB_STEP_SUMMARY
+      - name: Publish result and log it
+        run: |
+          printf '\n\n## %s — 5-day early-exit rule (pre-registered Dec 21, 2026)\n```\n%s\n```\n' "$(date -u +%F)" "$(tail -3 early_exit_log.txt)" >> research/log.md
+          git config user.name "stockedge-bot"
+          git config user.email "stockedge-bot@users.noreply.github.com"
+          git add docs/data/early_exit.json research/log.md
+          git diff --cached --quiet || git commit -m "Early-exit test result $(date -u +%F)"
+          git pull --rebase -q && git push

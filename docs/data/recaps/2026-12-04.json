@@ -1,0 +1,28 @@
+{
+ "friday": "2026-12-04",
+ "week": [
+  "2026-11-30",
+  "2026-12-04"
+ ],
+ "data_through": "2026-12-03",
+ "added": 30,
+ "added_days": [
+  "2026-12-01",
+  "2026-12-02",
+  "2026-12-03"
+ ],
+ "removed": 0,
+ "beat": 0,
+ "best": null,
+ "worst": null,
+ "running": {
+  "n": 0,
+  "picks_profit": 0,
+  "spy_profit": 0,
+  "avg_ret": null,
+  "avg_spy_ret": null
+ },
+ "text": "We added 30 picks this week (3 pick days). No picks were removed this week yet.",
+ "written": "2026-12-21",
+ "note": "Written on Dec 21 from the permanent pick record (the recap job didn't exist yet)."
+}

@@ -9,7 +9,7 @@
   "avg_ret": -0.002328919134522183,
   "avg_spy_ret": -0.017127338170042503,
   "t_stat": 2.160803961181779,
-  "p_value": NaN,
+  "p_value": null,
   "non_overlapping": [],
   "paper_invested": 58000,
   "paper_profit_picks": -135.07730980228666,
@@ -1266,8 +1266,8 @@
    "spy_ret": -0.011389987723366524,
    "excess": 0.07421060172383998,
    "beat": true,
-   "earn_bump": NaN,
-   "reason_keys": NaN
+   "earn_bump": null,
+   "reason_keys": null
   },
   {
    "pick_date": "2026-12-03",
@@ -1304,8 +1304,8 @@
    "spy_ret": -0.011389987723366524,
    "excess": 0.05012344139364333,
    "beat": true,
-   "earn_bump": NaN,
-   "reason_keys": NaN
+   "earn_bump": null,
+   "reason_keys": null
   },
   {
    "pick_date": "2026-12-03",
@@ -1342,8 +1342,8 @@
    "spy_ret": -0.011389987723366524,
    "excess": 0.033876739654243426,
    "beat": true,
-   "earn_bump": NaN,
-   "reason_keys": NaN
+   "earn_bump": null,
+   "reason_keys": null
   },
   {
    "pick_date": "2026-12-03",
@@ -1380,8 +1380,8 @@
    "spy_ret": -0.011389987723366524,
    "excess": 0.03834990258679327,
    "beat": true,
-   "earn_bump": NaN,
-   "reason_keys": NaN
+   "earn_bump": null,
+   "reason_keys": null
   },
   {
    "pick_date": "2026-12-03",
@@ -1418,8 +1418,8 @@
    "spy_ret": -0.011389987723366524,
    "excess": 0.05505476480318894,
    "beat": true,
-   "earn_bump": NaN,
-   "reason_keys": NaN
+   "earn_bump": null,
+   "reason_keys": null
   },
   {
    "pick_date": "2026-12-03",
@@ -1456,8 +1456,8 @@
    "spy_ret": -0.011389987723366524,
    "excess": 0.016282153367961127,
    "beat": true,
-   "earn_bump": NaN,
-   "reason_keys": NaN
+   "earn_bump": null,
+   "reason_keys": null
   },
   {
    "pick_date": "2026-12-03",
@@ -1494,8 +1494,8 @@
    "spy_ret": -0.011389987723366524,
    "excess": 0.019663844943425213,
    "beat": true,
-   "earn_bump": NaN,
-   "reason_keys": NaN
+   "earn_bump": null,
+   "reason_keys": null
   },
   {
    "pick_date": "2026-12-03",
@@ -1532,8 +1532,8 @@
    "spy_ret": -0.011389987723366524,
    "excess": 0.03083190673868219,
    "beat": true,
-   "earn_bump": NaN,
-   "reason_keys": NaN
+   "earn_bump": null,
+   "reason_keys": null
   },
   {
    "pick_date": "2026-12-03",
@@ -1570,8 +1570,8 @@
    "spy_ret": -0.011389987723366524,
    "excess": 0.009866188754008687,
    "beat": true,
-   "earn_bump": NaN,
-   "reason_keys": NaN
+   "earn_bump": null,
+   "reason_keys": null
   },
   {
    "pick_date": "2026-12-03",
@@ -1608,8 +1608,8 @@
    "spy_ret": -0.011389987723366524,
    "excess": -0.010673504340125595,
    "beat": false,
-   "earn_bump": NaN,
-   "reason_keys": NaN
+   "earn_bump": null,
+   "reason_keys": null
   },
   {
    "pick_date": "2026-12-02",
@@ -1646,8 +1646,8 @@
    "spy_ret": -0.018415881834812686,
    "excess": 0.06175133030631408,
    "beat": true,
-   "earn_bump": NaN,
-   "reason_keys": NaN
+   "earn_bump": null,
+   "reason_keys": null
   },
   {
    "pick_date": "2026-12-02",
@@ -1684,8 +1684,8 @@
    "spy_ret": -0.018415881834812686,
    "excess": 0.029659317000135688,
    "beat": true,
-   "earn_bump": NaN,
-   "reason_keys": NaN
+   "earn_bump": null,
+   "reason_keys": null
   },
   {
    "pick_date": "2026-12-02",
@@ -1722,8 +1722,8 @@
    "spy_ret": -0.018415881834812686,
    "excess": -0.008834726437693341,
    "beat": false,
-   "earn_bump": NaN,
-   "reason_keys": NaN
+   "earn_bump": null,
+   "reason_keys": null
   },
   {
    "pick_date": "2026-12-02",
@@ -1760,8 +1760,8 @@
    "spy_ret": -0.018415881834812686,
    "excess": 0.051492936869667605,
    "beat": true,
-   "earn_bump": NaN,
-   "reason_keys": NaN
+   "earn_bump": null,
+   "reason_keys": null
   },
   {
    "pick_date": "2026-12-02",
@@ -1798,8 +1798,8 @@
    "spy_ret": -0.018415881834812686,
    "excess": 0.027739086254702117,
    "beat": true,
-   "earn_bump": NaN,
-   "reason_keys": NaN
+   "earn_bump": null,
+   "reason_keys": null
   },
   {
    "pick_date": "2026-12-02",
@@ -1836,8 +1836,8 @@
    "spy_ret": -0.018415881834812686,
    "excess": 0.04696771894267726,
    "beat": true,
-   "earn_bump": NaN,
-   "reason_keys": NaN
+   "earn_bump": null,
+   "reason_keys": null
   },
   {
    "pick_date": "2026-12-02",
@@ -1874,8 +1874,8 @@
    "spy_ret": -0.018415881834812686,
    "excess": 0.03539889881782965,
    "beat": true,
-   "earn_bump": NaN,
-   "reason_keys": NaN
+   "earn_bump": null,
+   "reason_keys": null
   },
   {
    "pick_date": "2026-12-02",
@@ -1912,8 +1912,8 @@
    "spy_ret": -0.018415881834812686,
    "excess": 0.06446554323436116,
    "beat": true,
-   "earn_bump": NaN,
-   "reason_keys": NaN
+   "earn_bump": null,
+   "reason_keys": null
   },
   {
    "pick_date": "2026-12-02",
@@ -1950,8 +1950,8 @@
    "spy_ret": -0.018415881834812686,
    "excess": -0.12127369687915635,
    "beat": false,
-   "earn_bump": NaN,
-   "reason_keys": NaN
+   "earn_bump": null,
+   "reason_keys": null
   },
   {
    "pick_date": "2026-12-01",
@@ -1988,8 +1988,8 @@
    "spy_ret": -0.019550793996084392,
    "excess": 0.07962626569419773,
    "beat": true,
-   "earn_bump": NaN,
-   "reason_keys": NaN
+   "earn_bump": null,
+   "reason_keys": null
   }
  ],
  "generated": "2026-12-18T11:15+00:00"

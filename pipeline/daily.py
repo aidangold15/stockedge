@@ -7,12 +7,13 @@
 Run:  python -m pipeline.daily              (real data)
       python -m pipeline.daily --synthetic  (fake data, to test the site)
 """
+import math
 import argparse, json
 from datetime import date, datetime, time, timezone, timedelta
 from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
-from . import config as C, model as M, stats as S, analysis as A
+from . import config as C, model as M, stats as S, analysis as A, portfolio as PF
 from .calendar import is_trading_day, next_trading_days
 
 LEDGER = C.DOCS_DATA / "picks_history.json"   # every pick ever made (the permanent public record)
@@ -40,14 +41,33 @@ def already_picked(day):
         return False
 
 
+def no_nan(o):
+    """NaN/inf are not valid JSON (browsers refuse the whole file): write them as null."""
+    if isinstance(o, float) and not math.isfinite(o):
+        return None
+    if isinstance(o, dict):
+        return {k: no_nan(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [no_nan(v) for v in o]
+    return o
+
+
 def grade_only(open_, close, why):
     """Grade picks whose 5 days are up and refresh results; make no new picks."""
     print(why)
     ledger = grade(load_ledger(), open_, close)
     LEDGER.write_text(json.dumps(ledger, indent=1, default=str))
     res = results(ledger); res["generated"] = datetime.now(timezone.utc).isoformat(timespec="minutes")
-    (C.DOCS_DATA / "results.json").write_text(json.dumps(res, indent=1, default=str))
+    (C.DOCS_DATA / "results.json").write_text(json.dumps(no_nan(res), indent=1, default=str))
+    write_portfolio(ledger, open_, close)
     print(f"Graded so far: {res['summary'].get('n_picks', 0)} -> {res['summary']['verdict']}")
+
+
+def write_portfolio(ledger, open_, close):
+    """Paper portfolio (derived % and $ only) and any weekly recap that is due."""
+    today = ny_now().date()
+    PF.write(ledger, open_, close, today)
+    PF.write_recaps(ledger, today)
 
 
 def load_ledger():
@@ -201,7 +221,11 @@ def main():
         print("Market closed today; nothing to do."); return
     if not a.synthetic and already_picked(today):
         if (ARCHIVE / f"{today}.json").exists():
-            print(f"Picks for {today} are already published (an earlier run made them); nothing to do."); return
+            print(f"Picks for {today} are already published (an earlier run made them); nothing to do.")
+            L = load_ledger(); PF.write_recaps(L, today)
+            if not PF.PORTFOLIO.exists():
+                PF.PORTFOLIO.write_text(json.dumps(PF.build_from_ledger(L, today), indent=1))
+            return
         return backfill(today, a.synthetic)
 
     I = load_inputs(today, a.synthetic)
@@ -259,9 +283,13 @@ def main():
               "calibration": cal, "earn_bump": float(C.EARN_BUMP), "picks": picks, "analysis": {p["ticker"]: ana[p["ticker"]] for p in picks}}
     write_analysis(latest, ana)
     res = results(ledger); res["generated"] = now
-    (C.DOCS_DATA / "results.json").write_text(json.dumps(res, indent=1, default=str))
+    (C.DOCS_DATA / "results.json").write_text(json.dumps(no_nan(res), indent=1, default=str))
     stocks = stock_stats(close, vol, last, cur, profiles, earn_cal or {})
     (C.DOCS_DATA / "stocks.json").write_text(json.dumps({"generated": now, "stocks": stocks}, default=str))
+    if a.synthetic:
+        PF.write(ledger, open_, close, today); PF.write_recaps(ledger, today)
+    else:
+        write_portfolio(ledger, open_, close)
     print(f"Picks for {entry_day}: {', '.join(p['ticker'] for p in picks)}")
     print(f"Graded so far: {res['summary'].get('n_picks', 0)} -> {res['summary']['verdict']}")
 

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>StockEdge · Research</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"></head>
+<body>
+<main>
+  <section class="hero">
+    <div class="kick">Research · every test we ran, including the ones that failed</div>
+    <h1 class="big">Nothing has beaten<br>the SPY line yet</h1>
+    <p class="lede" id="lede">We test every idea on ten years of prices before trusting it. So far none has passed: not the 5-day picks, and not any of the long-term ratings. This page shows each test and its result.</p>
+    <nav class="secnav" aria-label="Sections"><a href="#short">5-day picks: 10-year test</a><a href="#early">Early-exit rule</a><a href="#longterm">Long-term outlook</a><a href="#congress">Congress trades (planned)</a><a href="#how">How it works</a></nav>
+  </section>
+
+  <section class="secblock" id="short">
+    <h2 class="sec">5-day picks: the 10-year test</h2>
+    <div class="g2" style="margin-top:18px">
+      <div id="shortSum"></div>
+      <div><div class="kick">Is this edge meaningful?</div><div id="edge"></div></div>
+    </div>
+    <div class="tabs" id="btPick" style="margin-top:32px"><button data-v="long">10 years</button><button data-v="short">Last ~1.5 years</button></div>
+    <div id="btBody"></div>
+  </section>
+
+  <section class="secblock" id="early">
+    <h2 class="sec">Early-exit rule</h2>
+    <div id="earlyBody" class="prose"></div>
+  </section>
+
+  <section class="secblock prose" id="longterm">
+    <h2 class="sec">Long-term outlook (6–12 months)</h2>
+    <div class="empty" style="margin-top:14px"><div class="empty-t">No signal has passed the test yet.</div>
+      <div class="empty-s">We tested nine ways of rating stocks for the next 6–12 months on ten years of data. None beat SPY clearly enough, so the site shows no ratings. Showing ratings we couldn't back up would be guessing.</div></div>
+    <h3>What it would be</h3>
+    <p>Every S&amp;P 500 stock would get an outlook versus SPY for the next 6–12 months: <b>Strong</b> (top 20%), <b>Positive</b> (next 20%), <b>Neutral</b> (middle 40%) or <b>Weak</b> (bottom 20%), with its main reasons.
+      Ratings would be <b>relative to other S&amp;P 500 stocks</b>. They are not a prediction that a stock will go up, and not advice to buy or sell anything.</p>
+    <h3>How it was tested</h3>
+    <ul><li>Ten years of prices, including stocks that later left the S&amp;P 500, so the test doesn't only look at survivors.</li>
+      <li>Ideas are designed on 2016–2021, checked once on 2022–2023, and a final check on 2024 onwards is looked at only once, at the end.</li>
+      <li>An idea is adopted only if its top-rated stocks beat both SPY and an equal-weight S&amp;P 500 basket clearly (t ≥ 2), after trading costs, and then hold up in the final check.</li>
+      <li>Every idea tried is logged, including the ones that fail. At most ten are tried.</li></ul>
+    <h3>Results (Dec 8, 2026)</h3>
+    <p>2016–2023 prices for 749 stocks (97.4% of S&amp;P 500 member-days, including stocks that later left the index). Check years 2022–2023, after trading costs. "Top-rated" = the top 20% of S&amp;P 500 stocks on that idea.</p>
+    <div class="tblbox"><table><thead><tr><th>Idea</th><th>Held for</th><th class="num">Top-rated vs SPY, per month</th><th>Result</th></tr></thead><tbody>
+      <tr><td>Rose the most over the past year (momentum)</td><td class="nmc">12 months</td><td class="num">−0.23%</td><td>Failed</td></tr>
+      <tr><td>Rose the most over the past year (momentum)</td><td class="nmc">6 months</td><td class="num">+0.01%</td><td>Failed</td></tr>
+      <tr><td>Steadiest stocks (low volatility)</td><td class="nmc">12 months</td><td class="num">−0.34%</td><td>Failed</td></tr>
+      <tr><td>Steadiest stocks (low volatility)</td><td class="nmc">6 months</td><td class="num">−0.36%</td><td>Failed</td></tr>
+      <tr><td>Closest to their 52-week high</td><td class="nmc">12 months</td><td class="num">−0.32%</td><td>Failed</td></tr>
+      <tr><td>Closest to their 52-week high</td><td class="nmc">6 months</td><td class="num">−0.32%</td><td>Failed</td></tr>
+      <tr><td>All three combined</td><td class="nmc">12 months</td><td class="num">−0.53%</td><td>Failed</td></tr>
+      <tr><td>All three combined</td><td class="nmc">6 months</td><td class="num">−0.44%</td><td>Failed</td></tr>
+      <tr><td>Momentum, updated weekly</td><td class="nmc">6 months</td><td class="num">+0.01%</td><td>Failed</td></tr>
+      <tr><td>Most profitable companies (gross profit ÷ assets)</td><td class="nmc">12 months</td><td class="num">—</td><td class="mu">Not tested: the SEC's company data couldn't be downloaded from our servers</td></tr>
+    </tbody></table></div>
+    <p>To pass, an idea's top-rated stocks had to beat both SPY and an equal-weight S&amp;P 500 basket with a t-stat of 2 or more (roughly 95% confidence). None came close. In 2016–2021, most of these ideas actually trailed SPY by about 3–6% a year, during a decade when a handful of giant companies carried the index.</p>
+    <p><b>What this means:</b> simple, well-known rules based on prices didn't beat the S&amp;P 500 in this period. That's the normal finding. Beating the index after costs is hard, and most rules that look good over a year or two turn out to be luck.</p>
+  </section>
+
+  <section class="secblock prose" id="congress">
+    <h2 class="sec">Congress trades (planned, not run)</h2>
+    <p>Do stocks that members of Congress buy go on to beat SPY? The test is written down in advance, before looking at any result, so it can't be bent to fit:
+      every disclosed purchase of an S&amp;P 500 stock is added at the next open <b>after the trade was made public</b> (not when it was made, which nobody could have known) and held 3 or 6 months, against SPY and an equal-weight S&amp;P 500 basket, after costs.
+      Same rules as above: designed on 2020–21, checked once on 2022–23, a final check on 2024 onwards looked at once. It passes only at t ≥ 2 with at least 200 positions.</p>
+    <p>It hasn't been run. It needs the trade records from our Capitol Tape project in a form this site can read. <a href="https://github.com/aidangold15/stockedge/blob/main/research/congress_plan.md">Read the full plan</a>.</p>
+  </section>
+
+  <section class="secblock prose" id="how">
+    <h2 class="sec">How it works</h2>
+    <p class="sm2">StockEdge is a public, paper-only experiment. It never trades and gives no advice. It makes picks and then grades every one of them honestly against SPY.</p>
+    <h3>The three tabs</h3>
+    <ul><li><b>Today</b>: the 10 newest 5-day picks, one sentence each on why, and every S&amp;P 500 stock ranked.</li>
+      <li><b>Portfolio</b>: every pick is added with $1,000 of paper money at the open on its pick day and removed at the close 5 trading days later, compared with the same money in SPY. A recap is written every Friday.</li>
+      <li><b>Research</b>: this page. Click any stock anywhere for its own page: our record on it first, then a plain summary, then the details.</li></ul>
+    <h3>The 5-day picks</h3>
+    <p>Each weekday before the US market opens, the model ranks every S&amp;P 500 stock on a few price-based signals and lists the top 10. The signals:</p>
+    <ul><li><b>Strong 6-month rise</b> (skipping the latest month): it looked strong in our short 1.5-year backtest, but showed no effect over 10 years.</li>
+      <li><b>Near its 6-month high</b>, <b>fell behind the market last week</b>, <b>heavy trading</b>, <b>strong reaction to last earnings</b>: weights taken from published research, not tuned to our data; none has proven itself on its own over 10 years. (Reaction to last earnings could not be tested: the 10-year test had no earnings data.)</li></ul>
+    <p>Until Dec 3, 2026 the score also gave a small bonus to stocks reporting earnings within the five days. It was never tested on its own, so it was removed. Earnings dates are still shown, as context and as a risk.</p>
+    <h3>What the numbers mean</h3>
+    <ul><li><b>Expected edge</b>: how much the model expects a pick to beat SPY over five days, estimated from the last year of results. Honest numbers are small (around +0.3% to +0.5%). Tiers: Slight (0.2–0.4%), Moderate (0.4–0.6%), Larger (0.6%+).</li>
+      <li><b>Normal weekly swing</b>: how much the stock usually moves against SPY in a week. The edge is always shown next to it, because a +0.4% edge inside a ±6% weekly swing means any single pick is mostly luck.</li>
+      <li><b>Reasons</b> only count if they are big for that particular stock, judged against its own normal moves.</li>
+      <li><b>Proven / no proven effect / untested</b>: how each signal did on its own in our backtest.</li></ul>
+    <h3>Honesty rules</h3>
+    <ul><li>Picks are frozen when published: their scores, reasons and earnings dates never change afterwards. Nothing is deleted or re-picked.</li>
+      <li>Picks are never published after 9:30am New York time. Days with no picks are shown as missed, with the reason.</li>
+      <li>No verdict until about 12 independent weeks of results; picks on back-to-back days overlap, so the statistics account for that.</li>
+      <li>Free data only. Raw price data is never published. Analysts' ratings and news are shown for context and are never part of any score.</li></ul>
+    <p><b>Not financial advice. For tracking and education only. No brokerage is connected and no trades are placed.</b></p>
+  </section>
+</main>
+<script src="app.js"></script>
+<script>
+shell("Research", "Research");
+$("#edge").innerHTML = loadingBox(); $("#btBody").innerHTML = loadingBox("Loading the backtest…");
+let BTS = {}, loaded = false;
+
+(async () => {
+  const [BT, BT10, L, EE] = await Promise.all([load("backtest.json"), load("backtest_10y.json"), load("picks_latest.json"), load("early_exit.json")]);
+  demoBanner(BT, L);
+  BTNOW = BT10 || BT;
+  const bt = BTNOW, bs = bt?.summary;
+
+  // ---- 10-year summary, written from the data ----
+  $("#shortSum").innerHTML = bs ? `<div class="bignum ${bs.avg_excess > 0 ? "pos" : "neg"}">${pct(bs.avg_excess)}</div>
+      <div class="kick" style="margin-top:6px">per pick vs SPY, after costs · ${btName(bt)}</div>
+      <p class="sm2" style="margin-top:14px">${bs.n_picks.toLocaleString()} simulated picks, ${day(bt.period[0], { month: "short", year: "numeric" })} – ${day(bt.period[1], { month: "short", year: "numeric" })}, using only data available each day.
+        Picks ${bs.avg_excess < 0 ? "trailed" : "beat"} SPY by ${pct(Math.abs(bs.avg_excess), 2, false)} each and beat it ${(bs.win_rate * 100).toFixed(1)}% of the time (50% = a coin flip).
+        ${noEdge(bt) ? `<b>No edge vs SPY</b> (t = ${num(bs.t_stat)} ${tip("t")}, ${Math.round(bs.n_weeks)} independent weeks). That's why the picks are labelled an experiment, not for trading.` : `Not proven (t = ${num(bs.t_stat)}).`}</p>`
+    : emptyState("The 10-year test hasn't been run yet.");
+
+  const A = Object.values(L?.analysis || {});
+  if (A.length) {
+    const ex = avg(A.map(a => a.edge.expected)), sd = avg(A.map(a => a.edge.typical_week_sd));
+    $("#edge").innerHTML = `<div class="edgebox"><div class="big ${cls(ex)}">${pct(ex)} <span class="unit">average expected edge of the latest picks, over 5 days</span></div>
+      <p>A typical pick normally moves about <b>±${(sd * 100).toFixed(1)}%</b> against SPY in a week ${tip("noise")}, so the edge is about <b>1/${Math.round(sd / Math.abs(ex))}</b> of the normal swing. Any single pick, or any single week, is mostly luck.</p>
+      ${edgeBar(ex, [avg(A.map(a => a.edge.typical_range[0])), avg(A.map(a => a.edge.typical_range[1]))], 360)}
+      <div class="sm">Grey: a typical pick's usual 5-day range vs SPY · white line: SPY · orange: expected edge</div>
+      ${verdictPara()}</div>`;
+  } else $("#edge").innerHTML = verdictPara();
+
+  // ---- early-exit rule ----
+  const pre = `<p>The rule, written down on Dec 21, 2026 before any result: <b>if a pick falls 10% behind SPY during its 5 days, remove it at the next open</b> instead of waiting for day 5.
+    It's tested on the same 10 years of simulated picks. It is adopted only if it improves the average per pick with t ≥ 2.</p>`;
+  if (EE && !EE.synthetic) {
+    const im = EE.improvement || {}, wo = EE.without_rule || {}, wi = EE.with_rule || {};
+    $("#earlyBody").innerHTML = pre + `<div class="g2" style="margin-top:18px;max-width:none">
+      <div><div class="bignum ${im.avg_per_pick > 0 ? "pos" : "neg"}">${pct(im.avg_per_pick, 3)}</div><div class="kick" style="margin-top:6px">change per pick from the rule · t = ${num(im.t_stat)}</div>
+        <p class="sm2" style="margin-top:12px"><b>${EE.adopted ? "Adopted" : "Not adopted"}.</b> ${EE.adopted ? "It cleared t ≥ 2." : `It needed t ≥ 2${im.avg_per_pick > 0 ? "; a small gain this uncertain could easily be luck" : "; it didn't help"}.`}</p></div>
+      <div><table><tbody>
+        <tr><td>Without the rule</td><td class="num">${pct(wo.avg_excess)} per pick vs SPY</td></tr>
+        <tr><td>With the rule</td><td class="num">${pct(wi.avg_excess)} per pick vs SPY</td></tr>
+        <tr><td>Picks it removed early</td><td class="num">${(EE.fired_picks ?? 0).toLocaleString()} of ${(wo.n_picks ?? 0).toLocaleString()}</td></tr>
+        <tr><td>Independent weeks</td><td class="num">${num(im.n_weeks, 0)}</td></tr></tbody></table>
+        <p class="sm">Same 0.10% cost per pick either way. Removing at the next open means overnight gaps count against the rule, as they would in reality. No separate holdout years: this is one test, read once.</p></div></div>`;
+  } else $("#earlyBody").innerHTML = pre + `<p class="mu">Result pending: the test runs on the 10-year price data in GitHub's storage and appears here when it finishes.</p>`;
+
+  // ---- backtest tabs ----
+  BTS = { long: BT10, short: BT }; loaded = true;
+  const showBt = makeTabs($("#btPick"), v => { if (!loaded) return; setHashState({ bt: v === (BT10 ? "long" : "short") ? "" : v }); renderBt(BTS[v], v); flash($("#btBody")); });
+  const apply = () => { const h = hashState(); if (h.tab && $("#" + h.tab)) return; showBt(h.bt || (BT10 ? "long" : "short")); };
+  window.addEventListener("hashchange", apply); showBt(hashState().bt || (BT10 ? "long" : "short"));
+  const h = hashState(); if (h.bt) $("#short").scrollIntoView(); else if (h.tab && $("#" + h.tab)) $("#" + h.tab).scrollIntoView();
+})();
+
+function renderBt(bt, which) {
+  if (!bt) { $("#btBody").innerHTML = which === "long" ? emptyState("The 10-year simulation isn't available.", `See the <a href="#bt=short">last ~1.5 years</a>.`) : emptyState("The short simulation hasn't been run yet."); return; }
+  const s = bt.summary, fs = (bt.factors || []).filter(f => f.key !== "score"), mx = Math.max(...fs.filter(f => !(f.key === "pead" && bt.earnings_coverage === 0)).map(f => Math.abs(f.avg_excess_top10))) || 1, eq = bt.vs_equal_weight || {};
+  $("#btBody").innerHTML = `
+    <div class="kick">Paper profit (simulated) · $1,000 in every pick vs the same money in SPY · ${day(bt.period[0], { month: "short", year: "numeric" })} – ${day(bt.period[1], { month: "short", year: "numeric" })}</div><div id="btCurve"></div>
+    <div class="g2" style="margin-top:32px"><div><div class="kick">Which ideas worked on their own · extra return per pick vs SPY, before costs</div><div class="bars">
+      ${fs.map(f => { if (f.key === "pead" && bt.earnings_coverage === 0) return `<div class="b"><span>${esc(f.factor)}</span><div class="sm">Not testable: this test had no earnings data</div><span class="evt ev-untested">Untested</span></div>`;
+        const ev = f.t_stat >= 2 ? "proven" : f.t_stat >= 1 ? "weak" : "none", w = Math.abs(f.avg_excess_top10) / mx * 50;
+        return `<div class="b"><span>${esc(f.factor)}</span><div class="track"><i style="left:${f.avg_excess_top10 >= 0 ? 50 : 50 - w}%;width:${w}%;background:${ev === "proven" ? "var(--acc)" : f.avg_excess_top10 >= 0 ? "#6b6862" : "transparent"};${f.avg_excess_top10 < 0 && ev !== "proven" ? "outline:1px solid var(--trail);outline-offset:-1px" : ""}"></i><i style="left:50%;width:2px;background:var(--text)"></i></div>
+          <span><b class="m">${pct(f.avg_excess_top10)}</b> <span class="evt ev-${ev}">${EVID_TXT[ev]}</span></span></div>`; }).join("")}</div>
+      <p class="sm">Each idea tested alone: every day, the 10 S&amp;P 500 stocks ranked highest on that idea only. White line = SPY. "Proven" needs t ≥ 2.</p></div>
+    <div><div class="kick">Honesty checks</div>
+      <p class="sm2">Before costs, picks beat SPY by ${pct(bt.summary_gross?.avg_excess)} each; after a 0.10% cost per pick, ${pct(s.avg_excess)}.</p>
+      <p class="sm2">Against simply holding every S&amp;P 500 stock equally ${tip("ew")}, the edge is ${pct(eq.avg_edge)} per pick (t = ${num(eq.t_stat)}). If the edge were mostly this, it wouldn't be skill.</p>
+      ${(bt.halves || []).map(h => `<p class="sm2">${esc(h.period)}: ${pct(h.avg_excess)} per pick, t = ${num(h.t_stat)}.</p>`).join("")}
+      <details><summary>Statistics</summary><p class="sm">t = ${num(s.t_stat)} (overlap-adjusted), p = ${num(s.p_value, 3)}, ${num(s.n_weeks, 1)} independent weeks, ${s.n_picks.toLocaleString()} simulated picks, median ${pct(s.median_excess)} per pick.</p></details></div></div>`;
+  profitChart($("#btCurve"), bt.curve, bt.period?.[0]);
+}
+</script>
+</body></html>

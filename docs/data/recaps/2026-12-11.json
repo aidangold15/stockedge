@@ -1,0 +1,36 @@
+{
+ "friday": "2026-12-11",
+ "week": [
+  "2026-12-07",
+  "2026-12-11"
+ ],
+ "data_through": "2026-12-10",
+ "added": 30,
+ "added_days": [
+  "2026-12-09",
+  "2026-12-10",
+  "2026-12-11"
+ ],
+ "removed": 28,
+ "beat": 24,
+ "best": {
+  "ticker": "CRWD",
+  "pick_date": "2026-12-01",
+  "excess": 0.0861
+ },
+ "worst": {
+  "ticker": "HRL",
+  "pick_date": "2026-12-02",
+  "excess": -0.1213
+ },
+ "running": {
+  "n": 28,
+  "picks_profit": 390.87,
+  "spy_profit": -455.6,
+  "avg_ret": 0.014,
+  "avg_spy_ret": -0.0163
+ },
+ "text": "We added 30 picks this week (3 pick days). 28 picks were removed and checked: 24 of 28 beat SPY. Best: CRWD, beat SPY by 8.61%. Worst: HRL, trailed SPY by 12.13%. Running score: $1,000 in each of 28 removed picks made $391; the same money in SPY made \u2212$456.",
+ "written": "2026-12-21",
+ "note": "Written on Dec 21 from the permanent pick record (the recap job didn't exist yet)."
+}

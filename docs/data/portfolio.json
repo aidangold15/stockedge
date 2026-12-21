@@ -1,0 +1,629 @@
+{
+ "generated": "2026-12-21T05:28+00:00",
+ "as_of": "2026-12-17",
+ "stake": 1000,
+ "rule": "Each pick is added with $1,000 at the open on its pick day and removed at the close 5 trading days later.",
+ "series_kind": "removed",
+ "series": [
+  {
+   "date": "2026-12-01",
+   "picks": 0.0,
+   "spy": 0.0
+  },
+  {
+   "date": "2026-12-07",
+   "picks": 165.56,
+   "spy": -175.96
+  },
+  {
+   "date": "2026-12-08",
+   "picks": 187.19,
+   "spy": -341.7
+  },
+  {
+   "date": "2026-12-09",
+   "picks": 390.87,
+   "spy": -455.6
+  },
+  {
+   "date": "2026-12-15",
+   "picks": -53.21,
+   "spy": -921.52
+  },
+  {
+   "date": "2026-12-16",
+   "picks": -377.54,
+   "spy": -1225.3
+  },
+  {
+   "date": "2026-12-17",
+   "picks": -135.08,
+   "spy": -993.39
+  }
+ ],
+ "holding": [
+  {
+   "ticker": "VEEV",
+   "name": "Veeva Systems Inc.",
+   "pick_date": "2026-12-18",
+   "exit_date_planned": "2026-12-24",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "ULTA",
+   "name": "Ulta Beauty Inc",
+   "pick_date": "2026-12-18",
+   "exit_date_planned": "2026-12-24",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "TYL",
+   "name": "Tyler Technologies, Inc.",
+   "pick_date": "2026-12-18",
+   "exit_date_planned": "2026-12-24",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "PSX",
+   "name": "Phillips 66",
+   "pick_date": "2026-12-18",
+   "exit_date_planned": "2026-12-24",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "JKHY",
+   "name": "Jack Henry & Associates Inc",
+   "pick_date": "2026-12-18",
+   "exit_date_planned": "2026-12-24",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "GILD",
+   "name": "Gilead Sciences, Inc.",
+   "pick_date": "2026-12-18",
+   "exit_date_planned": "2026-12-24",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "DIS",
+   "name": "The Walt Disney Company",
+   "pick_date": "2026-12-18",
+   "exit_date_planned": "2026-12-24",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "BR",
+   "name": "Broadridge Financial Solutions Inc",
+   "pick_date": "2026-12-18",
+   "exit_date_planned": "2026-12-24",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "BMY",
+   "name": "Bristol-Myers Squibb Company",
+   "pick_date": "2026-12-18",
+   "exit_date_planned": "2026-12-24",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "ACN",
+   "name": "Accenture PLC",
+   "pick_date": "2026-12-18",
+   "exit_date_planned": "2026-12-24",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "ULTA",
+   "name": "Ulta Beauty Inc",
+   "pick_date": "2026-12-17",
+   "exit_date_planned": "2026-12-23",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "PFG",
+   "name": "Principal Financial Group Inc",
+   "pick_date": "2026-12-17",
+   "exit_date_planned": "2026-12-23",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "MRNA",
+   "name": "Moderna, Inc.",
+   "pick_date": "2026-12-17",
+   "exit_date_planned": "2026-12-23",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "MPC",
+   "name": "Marathon Petroleum Corporation",
+   "pick_date": "2026-12-17",
+   "exit_date_planned": "2026-12-23",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "MET",
+   "name": "MetLife, Inc.",
+   "pick_date": "2026-12-17",
+   "exit_date_planned": "2026-12-23",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "JKHY",
+   "name": "Jack Henry & Associates Inc",
+   "pick_date": "2026-12-17",
+   "exit_date_planned": "2026-12-23",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "BR",
+   "name": "Broadridge Financial Solutions Inc",
+   "pick_date": "2026-12-17",
+   "exit_date_planned": "2026-12-23",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "BMY",
+   "name": "Bristol-Myers Squibb Company",
+   "pick_date": "2026-12-17",
+   "exit_date_planned": "2026-12-23",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "APA",
+   "name": "APA Corporation",
+   "pick_date": "2026-12-17",
+   "exit_date_planned": "2026-12-23",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "ACN",
+   "name": "Accenture PLC",
+   "pick_date": "2026-12-17",
+   "exit_date_planned": "2026-12-23",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "VEEV",
+   "name": "Veeva Systems Inc.",
+   "pick_date": "2026-12-16",
+   "exit_date_planned": "2026-12-22",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "ULTA",
+   "name": "Ulta Beauty Inc",
+   "pick_date": "2026-12-16",
+   "exit_date_planned": "2026-12-22",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "PFG",
+   "name": "Principal Financial Group Inc",
+   "pick_date": "2026-12-16",
+   "exit_date_planned": "2026-12-22",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "PANW",
+   "name": "Palo Alto Networks, Inc.",
+   "pick_date": "2026-12-16",
+   "exit_date_planned": "2026-12-22",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "MRNA",
+   "name": "Moderna, Inc.",
+   "pick_date": "2026-12-16",
+   "exit_date_planned": "2026-12-22",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "MET",
+   "name": "MetLife, Inc.",
+   "pick_date": "2026-12-16",
+   "exit_date_planned": "2026-12-22",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "JKHY",
+   "name": "Jack Henry & Associates Inc",
+   "pick_date": "2026-12-16",
+   "exit_date_planned": "2026-12-22",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "FDS",
+   "name": "FactSet Research Systems Inc.",
+   "pick_date": "2026-12-16",
+   "exit_date_planned": "2026-12-22",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "BMY",
+   "name": "Bristol-Myers Squibb Company",
+   "pick_date": "2026-12-16",
+   "exit_date_planned": "2026-12-22",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "APA",
+   "name": "APA Corporation",
+   "pick_date": "2026-12-16",
+   "exit_date_planned": "2026-12-22",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "VEEV",
+   "name": "Veeva Systems Inc.",
+   "pick_date": "2026-12-15",
+   "exit_date_planned": "2026-12-21",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "ULTA",
+   "name": "Ulta Beauty Inc",
+   "pick_date": "2026-12-15",
+   "exit_date_planned": "2026-12-21",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "TGT",
+   "name": "Target Corp",
+   "pick_date": "2026-12-15",
+   "exit_date_planned": "2026-12-21",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "SWK",
+   "name": "Stanley Black & Decker, Inc.",
+   "pick_date": "2026-12-15",
+   "exit_date_planned": "2026-12-21",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "PANW",
+   "name": "Palo Alto Networks, Inc.",
+   "pick_date": "2026-12-15",
+   "exit_date_planned": "2026-12-21",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "MRNA",
+   "name": "Moderna, Inc.",
+   "pick_date": "2026-12-15",
+   "exit_date_planned": "2026-12-21",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "MPC",
+   "name": "Marathon Petroleum Corporation",
+   "pick_date": "2026-12-15",
+   "exit_date_planned": "2026-12-21",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "JKHY",
+   "name": "Jack Henry & Associates Inc",
+   "pick_date": "2026-12-15",
+   "exit_date_planned": "2026-12-21",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "CRL",
+   "name": "Charles River Laboratories International, Inc.",
+   "pick_date": "2026-12-15",
+   "exit_date_planned": "2026-12-21",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "BMY",
+   "name": "Bristol-Myers Squibb Company",
+   "pick_date": "2026-12-15",
+   "exit_date_planned": "2026-12-21",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "VEEV",
+   "name": "Veeva Systems Inc.",
+   "pick_date": "2026-12-14",
+   "exit_date_planned": "2026-12-18",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "ULTA",
+   "name": "Ulta Beauty Inc",
+   "pick_date": "2026-12-14",
+   "exit_date_planned": "2026-12-18",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "TGT",
+   "name": "Target Corp",
+   "pick_date": "2026-12-14",
+   "exit_date_planned": "2026-12-18",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "PFG",
+   "name": "Principal Financial Group Inc",
+   "pick_date": "2026-12-14",
+   "exit_date_planned": "2026-12-18",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "PANW",
+   "name": "Palo Alto Networks, Inc.",
+   "pick_date": "2026-12-14",
+   "exit_date_planned": "2026-12-18",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "OKTA",
+   "name": "Okta, Inc.",
+   "pick_date": "2026-12-14",
+   "exit_date_planned": "2026-12-18",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "MET",
+   "name": "MetLife, Inc.",
+   "pick_date": "2026-12-14",
+   "exit_date_planned": "2026-12-18",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "JKHY",
+   "name": "Jack Henry & Associates Inc",
+   "pick_date": "2026-12-14",
+   "exit_date_planned": "2026-12-18",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "CRWD",
+   "name": "CrowdStrike Holdings, Inc.",
+   "pick_date": "2026-12-14",
+   "exit_date_planned": "2026-12-18",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  },
+  {
+   "ticker": "CRL",
+   "name": "Charles River Laboratories International, Inc.",
+   "pick_date": "2026-12-14",
+   "exit_date_planned": "2026-12-18",
+   "days_held": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "note": ""
+  }
+ ],
+ "holding_summary": {
+  "n": 50,
+  "n_ahead": null,
+  "avg_excess": null
+ },
+ "unchecked": [
+  {
+   "ticker": "TECH",
+   "pick_date": "2026-12-01",
+   "exit_date_planned": "2026-12-07",
+   "why": "Price data for its entry or removal day is missing, so it can't be checked yet."
+  },
+  {
+   "ticker": "TECH",
+   "pick_date": "2026-12-02",
+   "exit_date_planned": "2026-12-08",
+   "why": "Price data for its entry or removal day is missing, so it can't be checked yet."
+  }
+ ],
+ "missed": [
+  {
+   "date": "2026-12-04",
+   "why": "GitHub started the job after the 9:30am open, and picks are never published after the open."
+  },
+  {
+   "date": "2026-12-07",
+   "why": "GitHub's timer didn't start the job."
+  },
+  {
+   "date": "2026-12-08",
+   "why": "GitHub's timer didn't start the job."
+  }
+ ]
+}

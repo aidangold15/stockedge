@@ -1,31 +1,7 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>StockEdge · How it works</title>
-<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"></head>
-<body>
-<main class="prose">
-  <p class="lede">StockEdge is a public, paper-only experiment. It never trades and gives no advice. It makes picks and then grades every one of them honestly against SPY.</p>
-  <h2>Experimental: 5-day picks</h2>
-  <p><b>Our 10-year test (Nov 2015 – Nov 2026, 749 past and present S&amp;P 500 stocks) found no edge vs SPY: picks trailed SPY by 0.09% each after costs (t = −1.32). The picks are kept running as a public experiment, not for trading.</b></p>
-  <p>Each weekday before the US market opens, the model ranks every S&amp;P 500 stock on a few price-based signals and lists the top 10. Each pick is "bought" at that day's open
-    and checked against SPY at the close five trading days later. The signals:</p>
-  <ul><li><b>Strong 6-month rise</b> (skipping the latest month) — it looked strong in our short 1.5-year backtest, but showed no effect over 10 years.</li>
-    <li><b>Near its 6-month high</b>, <b>fell behind the market last week</b>, <b>heavy trading</b>, <b>strong reaction to last earnings</b> — weights taken from published research, not tuned to our data; none has proven itself on its own over 10 years. (Reaction to last earnings could not be tested: the 10-year test had no earnings data.)</li></ul>
-  <p>Until Dec 3, 2026 the score also gave a small bonus to stocks reporting earnings within the five days. It was never tested on its own, so it was removed. Earnings dates are still shown, as context and as a risk.</p>
-  <h2>What the numbers mean</h2>
-  <ul><li><b>Expected edge</b>: how much the model expects a pick to beat SPY over five days, estimated from the last year of results. Honest numbers are small (around +0.3% to +0.5%).
-      Shown as tiers: Slight (0.2–0.4%), Moderate (0.4–0.6%), Larger (0.6%+).</li>
-    <li><b>Normal weekly swing</b>: how much the stock usually moves against SPY in a week. The edge is always shown next to it, because a +0.4% edge inside a ±6% weekly swing means any single pick is mostly luck.</li>
-    <li><b>Reasons</b> only count if they are big for that particular stock, judged against its own normal moves.</li>
-    <li><b>Proven / no proven effect / untested</b>: how each signal did on its own in our backtest.</li></ul>
-  <h2>Honesty rules</h2>
-  <ul><li>Picks are frozen when published: their scores, reasons and earnings dates never change afterwards. Nothing is deleted or re-picked.</li>
-    <li>Picks are never published after 9:30am New York time.</li>
-    <li>No verdict until about 12 independent weeks of results; picks on back-to-back days overlap, so the statistics account for that.</li>
-    <li>Free data only. Raw price data is never published. Analysts' ratings and news are shown for context and are never part of any score.</li></ul>
-  <h2>Long-term outlook</h2>
-  <p>A 6–12 month outlook for every S&amp;P 500 stock is being tested on ten years of data. See <a href="outlook.html">Long-term outlook</a> for how, and for its status.</p>
-  <p><b>Not financial advice. For tracking and education only. No brokerage is connected and no trades are placed.</b></p>
-</main>
-<script src="app.js"></script>
-<script>shell("How it works", "How it works", "");</script>
-</body></html>
+<html lang="en"><head><meta charset="utf-8"><title>StockEdge · moved</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="refresh" content="0; url=research.html#how">
+<script>location.replace("research.html#how");</script>
+<style>body{background:#111;color:#f2f0ea;font:16px sans-serif;padding:24px}a{color:#ff7a1a}</style></head>
+<body><p>This page moved: <a href="research.html#how">continue</a>.</p><p>Not financial advice · for tracking and education only.</p></body></html>

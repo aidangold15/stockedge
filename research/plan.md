@@ -105,3 +105,25 @@ basket on average, with t ≥ 1 vs SPY. If none holds up, the site shows no rati
 - Testing up to 10 variants raises the chance that one passes by luck; the holdout is the guard against that.
 - Some stocks that left the index (often after collapses) may be missing from Tiingo, which can flatter results; the
   data check reports how many.
+
+---
+
+# 5-day picks: early-exit rule (pre-registered Dec 21, 2026, before any result)
+
+Aidan asked for one test, not a change: would removing a 5-day pick early, once it has fallen 10% behind SPY, have helped?
+This is a single test on the existing 10-year 5-day backtest. It does not use the long-term plan's 10 slots, and the
+5-day model itself is unchanged. Aidan expects it not to help.
+
+- **Picks**: exactly the 10-year 5-day backtest's picks (27,610 picks, Nov 2015 – Nov 2026, same model, same days).
+- **Rule**: at the close of each of the first 4 trading days of a pick (day 1 = the day it was added), compare the
+  stock's return since the entry open with SPY's return since the entry open. If the stock is **10% or more behind
+  SPY**, it is removed at the **next day's open** (not at that close: we would only know the close after it happened).
+  Its result is then the stock's return from entry open to that open, minus SPY's return over the same window.
+  Otherwise it is removed at the day-5 close as usual. Same 0.10% cost per pick either way.
+- **Measure**: per pick, excess return vs SPY after costs, with the rule minus without it. Averaged per pick day and
+  tested with the same overlap-adjusted (Newey-West) t-stat as the backtest.
+- **Adopt only if**: the rule improves the average excess with **t ≥ 2** (overlap-adjusted). Otherwise it is reported
+  and not used. Also reported: how often the rule fires, the rule version's own result vs SPY, and win rate.
+- **Caveats**: the rule is checked on the whole 10 years at once (there is no separate holdout for it), so even a pass
+  would be weaker evidence than the long-term plan requires. Prices are daily: a pick that gaps down overnight is
+  removed at whatever the next open is.

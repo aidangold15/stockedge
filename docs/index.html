@@ -1,98 +1,122 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>StockEdge · Experimental: 5-day picks</title>
+<html lang="en"><head><meta charset="utf-8"><title>StockEdge · Today</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"></head>
 <body>
 <main>
-  <div class="kpis" id="kpis"></div>
-  <p class="lede" id="lede"></p>
-  <div id="empty"></div>
-  <div class="split" id="split">
-    <div class="panel list" id="list" role="listbox" aria-label="Experimental 5-day picks"></div>
-    <div class="panel det" id="det" aria-live="polite"></div>
-  </div>
-  <div class="legend" id="legend"><span><i class="ev ev-proven"></i>Proven in our backtest</span><span><i class="ev ev-none"></i>No proven effect yet</span><span><i class="ev ev-untested"></i>Untested</span>
-    <span>Click a pick (or use ↑ ↓) to see it here · Enter or double-click opens the full analysis</span></div>
+  <section class="hero" id="hero"><div class="loading"><span class="spin"></span>Loading today's picks…</div></section>
+  <div id="chartWrap"></div>
+  <div class="cards" id="cards" aria-label="Today's picks"></div>
+  <div class="honest" id="honest" hidden></div>
+
+  <section class="secblock" id="all">
+    <h2 class="sec">All S&amp;P 500 stocks</h2>
+    <p class="sm" id="allSub">Ranked each morning by the same short-term model. Click a column to sort and any row to open the stock. An orange edge marks today's picks.</p>
+    <div id="allEmpty"></div>
+    <div id="allList">
+      <div class="toolbar"><div class="filters" id="sectors" role="group" aria-label="Filter by sector"></div>
+        <input id="f" type="search" placeholder="Filter by ticker or name" autocomplete="off" aria-label="Filter the list by ticker or company name"></div>
+      <div class="count" id="count" aria-live="polite"></div>
+      <div class="tblbox"><table id="t"><thead><tr><th class="sort num">Rank <span id="h-rank"></span></th><th class="sort">Stock</th><th class="sort">Sector</th>
+        <th class="sort num">1 week</th><th class="sort num">1 month</th><th class="sort num">6 months</th><th class="sort">Next earnings</th></tr></thead>
+        <tbody><tr><td colspan="7"><span class="spin"></span>Loading stocks…</td></tr></tbody></table></div>
+      <div id="allMore"></div>
+      <div id="none" style="display:none;margin-top:10px"></div>
+    </div>
+  </section>
 </main>
 <script src="app.js"></script>
 <script>
-shell("Experimental: 5-day picks", "Experimental — 5-day picks", "Loading…");
-$("#list").innerHTML = loadingBox("Loading today's picks…");
-const PHRASE = { mom: "rose strongly over six months", rev5: "fell well behind SPY last week", hi126: "trade near their six-month high",
-  pead: "reacted strongly to their last earnings", relvol: "saw unusually heavy trading" };
+shell("Today", "Today");
+$("#h-rank").outerHTML = tip("rank");
 
 (async () => {
-  const [L, R, BT] = await Promise.all([load("picks_latest.json"), load("results.json"), currentBT()]);
-  BTNOW = BT;
-  $("main").insertAdjacentHTML("afterbegin", `<div class="empty" style="border-left-color:var(--warn);margin-bottom:16px"><div class="empty-t">Experimental — short-term test, not for trading.</div>
-    <div class="empty-s">${esc(experimentLine(BT))}</div></div>`);
-  demoBanner(L, R);
-  const s = R?.summary;
+  const [L, BT] = await Promise.all([load("picks_latest.json"), currentBT()]);
+  BTNOW = BT; demoBanner(L);
   if (!L || !L.picks?.length) {
-    setTitle("Experimental — 5-day picks", "short-term test, not for trading");
-    $("#empty").innerHTML = emptyState(`No picks yet — the next picks arrive ${nextRun().label}.`, `Ten picks are made each weekday before the US market opens. Meanwhile, see <a href="results.html">how the model did on past data</a>.`);
-    ["#split", "#legend", "#kpis"].forEach(x => $(x).remove()); return;
+    $("#hero").innerHTML = emptyState(`No picks yet — the next picks arrive ${nextRun().label}.`, `Ten picks are made each weekday before the US market opens. Meanwhile, see the <a href="portfolio.html">portfolio</a> and the <a href="research.html">research</a>.`);
+    return;
   }
-  const A = L.analysis || {};
-  const picks = L.picks.map(p => ({ ...p, a: A[p.ticker] }));
+  const A = L.analysis || {}, picks = L.picks.map(p => ({ ...p, a: A[p.ticker] }));
   const inWindow = p => p.earnings && p.earnings[0] && p.earnings[0] <= (L.exit_date || p.exit_date_planned);
-  setTitle("Experimental — 5-day picks", `latest picks ${day(L.pick_date)} · checked against SPY after the close ${day(L.exit_date)}`);
-
-  // ---- key numbers ----
-  const withA = picks.filter(p => p.a), exp = avg(picks.map(p => p.expected_excess).filter(x => x != null)), noise = withA.length ? avg(withA.map(p => p.a.edge.typical_week_sd)) : null;
-  const weeks = withA[0]?.a.edge.weeks_needed_at_backtest_edge;
-  const firstExit = s?.n_picks ? null : day(picks[0].exit_date_planned || L.exit_date);
-  $("#kpis").innerHTML = `
-    <a class="kpi" href="outlook.html"><div class="k">Long-term outlook</div><div class="v small">No signal passed</div><div class="s">9 ideas tested on 10 years of data; none beat SPY</div></a>
-    <div class="kpi"><div class="k">Expected edge per pick ${tip("expected")}</div><div class="v ${cls(exp)}">${pct(exp)}</div><div class="s">${noise ? `vs a normal week's swing of ±${(noise * 100).toFixed(1)}% ${tip("noise")}` : "vs SPY over 5 days"}</div></div>
-    <div class="kpi"><div class="k">Earnings this week</div><div class="v">${picks.filter(inWindow).length} of ${picks.length}</div><div class="s">expect bigger swings for those</div></div>
-    <a class="kpi" href="results.html"><div class="k">Track record</div><div class="v small">${s?.n_picks ? `${(s.win_rate * 100).toFixed(0)}% beat SPY` : "First results " + firstExit}</div>
-      <div class="s">${s?.n_picks ? `${s.n_picks} graded picks · ${esc(s.verdict)} · ` : ""}${BT ? `${btName(BT)}: ${noEdge(BT) ? "no edge vs SPY" : esc(BT.summary.verdict.toLowerCase()) + ", not proven"}` : ""}</div></a>`;
-
-  // ---- data-written opening paragraph ----
-  const n = k => picks.filter(p => (p.a?.reasons || []).some(r => r.key === k)).length;
-  const top = Object.keys(PHRASE).map(k => [k, n(k)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 2);
-  const ne = picks.filter(inWindow).length, bump = picks.some(p => p.earn_bump > 0);
-  $("#lede").innerHTML = (top.length ? `Today's list leans on ${top.length > 1 ? "two patterns" : "one pattern"}: ` + top.map(([k, c]) => `<b>${c} of ${picks.length}</b> ${PHRASE[k]}`).join(", and ") + ". " : "")
-    + (ne ? `${ne} report earnings before the list is checked on ${day(L.exit_date)}, so expect bigger swings than usual. ` : "")
-    + (exp != null && noise ? `The expected edge is small — about <b>${pct(exp)}</b> per stock against SPY, next to normal weekly swings of <b>±${(noise * 100).toFixed(1)}%</b> — so read this as a tracked experiment, not a forecast.` : "")
-    + (noEdge(BT) ? ` Our ${btName(BT)} found no edge for this model over SPY, so these picks are tracked to see what happens, not because they are expected to win.`
-       : weeks ? ` Even if the edge is real, telling it apart from luck takes about ${weeks} independent weeks (~${Math.round(weeks / 52)} years).` : "")
-    + (bump ? ` <span class="warn">These picks were made while the untested earnings bonus was still in the model; it was removed on Dec 3, 2026.</span>` : "");
-
-  // ---- pick list + detail panel ----
-  const mainWhy = p => (p.a?.reasons || []).find(r => r.key !== "earn_next") || (p.a?.reasons || [])[0];
-  $("#list").innerHTML = picks.map(p => `<div class="row" role="option" tabindex="-1" data-t="${esc(p.ticker)}" aria-selected="false">
-      <span class="rk">${p.rank}</span><span class="tk">${esc(p.ticker)}</span>
-      <span class="wy">${esc(mainWhy(p) ? SHORT[mainWhy(p).key] : (p.a ? "Mix of small signals" : (p.reasons?.[0] || "")))}${inWindow(p) ? ' <span class="earn">· earnings</span>' : ""}</span>
-      <span class="tier ${tierCls(p.a?.edge?.tier)}">${esc((p.a?.edge?.tier || "").replace(" edge", "")) || "—"}</span></div>`).join("");
   const href = p => `stock.html?t=${encodeURIComponent(p.ticker)}&d=${L.pick_date}`;
-  const detail = p => {
-    const a = p.a;
-    if (!a) return `<div class="hd"><span class="tk">${esc(p.ticker)}</span><span class="nm">${esc(p.name)}</span></div><p class="sm2">${(p.reasons || []).map(esc).join("<br>")}</p><a class="btn" href="${href(p)}">Full analysis →</a>`;
-    return `<div class="hd"><span class="tk">${esc(p.ticker)}</span><span class="nm">${esc(p.name)} · ${esc(p.sector)}</span><span class="tier ${tierCls(a.edge.tier)}" style="margin-left:auto">${esc(a.edge.tier)}</span></div>
-      <p class="sumy">${esc(a.summary)}</p>
-      <h2 class="ph" style="margin-top:14px">Why it's on the list</h2>${B.why(a)}
-      <h2 class="ph" style="margin-top:12px">Is this edge meaningful?</h2>${edgeBox(p.ticker, a.edge, { compact: true })}
-      <h2 class="ph" style="margin-top:12px">Risks this week</h2>${B.risks(a)}
-      <a class="btn" href="${href(p)}">Full analysis of ${esc(p.ticker)} →</a>`;
-  };
-  const rows = [...document.querySelectorAll("#list .row")];
-  const select = (t, focus) => {
-    const p = picks.find(x => x.ticker === t) || picks[0];
-    rows.forEach(r => { const on = r.dataset.t === p.ticker; r.classList.toggle("on", on); r.setAttribute("aria-selected", on); r.tabIndex = on ? 0 : -1; if (on && focus) r.focus(); });
-    $("#det").innerHTML = detail(p); flash($("#det")); setHashState({ t: p.ticker === picks[0].ticker ? "" : p.ticker });
-  };
-  rows.forEach((r, i) => {
-    r.onclick = () => select(r.dataset.t);
-    r.ondblclick = () => location.href = href(picks[i]);
-    r.onkeydown = e => {
-      const k = { ArrowDown: 1, ArrowUp: -1 }[e.key];
-      if (k) { e.preventDefault(); select(rows[(i + k + rows.length) % rows.length].dataset.t, true); }
-      else if (e.key === "Enter") location.href = href(picks[i]);
-    };
-  });
-  select(hashState().t);
-  window.addEventListener("hashchange", () => select(hashState().t));
+  const todayNY = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+  const n = picks.length, words = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"][n] || n;
+  const exp = avg(picks.map(p => p.a?.edge?.expected ?? p.expected_excess).filter(x => x != null));
+  const sds = picks.map(p => p.a?.edge?.typical_week_sd).filter(x => x != null), noise = sds.length ? avg(sds) : null;
+
+  $("#hero").innerHTML = `<div class="kick">${L.pick_date === todayNY ? "Today's picks" : "Latest picks"} · ${esc(day(L.pick_date, { weekday: "long", month: "short", day: "numeric" }))}</div>
+    <h1 class="big">${words} picks vs<br>the SPY line</h1>
+    <p class="lede">Added with $1,000 of paper money at the open on ${esc(day(L.pick_date))} · removed after the close on <b>${esc(day(L.exit_date))}</b>.
+      Above the line means beating SPY. That's the only question this site asks.</p>
+    <div class="kick acc" style="margin-top:12px">Experimental — short-term test, not for trading</div>`;
+
+  // ---- each pick's expected edge (orange) next to its normal weekly swing vs SPY (grey), on one scale ----
+  if (sds.length) {
+    const W = 1312, Hh = 380, Lc = 180, maxS = Math.max(...sds) * 100, k = 150 / maxS, w = W / n;
+    const cols = picks.map((p, i) => { const e = p.a?.edge || {}, s = (e.typical_week_sd || 0) * 100, ex = (e.expected ?? p.expected_excess ?? 0) * 100, cx = w * i + w / 2;
+      const bh = s * k, eh = Math.max(1.5, Math.abs(ex) * k);
+      return `<a href="${href(p)}" aria-label="${esc(p.ticker)}: expected ${pct(ex / 100)} vs SPY, normal weekly swing ±${s.toFixed(1)}%">
+        <rect x="${cx - 22}" y="${Lc - bh}" width="44" height="${2 * bh}" fill="#2e2e2e"/>
+        <rect x="${cx - 22}" y="${ex >= 0 ? Lc - eh : Lc}" width="44" height="${eh}" fill="#ff7a1a"/>
+        <text x="${cx}" y="${Lc - bh - 22}" text-anchor="middle" font-size="12" fill="#ff7a1a">${pct(ex / 100)}</text>
+        <text x="${cx}" y="${Lc - bh - 8}" text-anchor="middle" font-size="11" fill="#a3a09a">±${s.toFixed(1)}%</text>
+        <text x="${cx}" y="372" text-anchor="middle" style="font:900 22px var(--disp)" fill="#f2f0ea">${esc(p.ticker)}</text></a>`; }).join("");
+    $("#chartWrap").innerHTML = `<svg class="linechart desk" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Each pick's expected edge is a thin orange sliver next to its much larger normal weekly swing against SPY">
+      ${cols}<line x1="0" x2="${W}" y1="${Lc}" y2="${Lc}" stroke="#f2f0ea" stroke-width="2"/><text x="0" y="${Lc - 8}" font-size="12" fill="#f2f0ea">SPY</text></svg>
+      <div class="legend"><span><span class="mark w"></span>expected edge vs SPY over 5 days</span><span><span class="mark" style="background:#2e2e2e;border-color:#2e2e2e"></span>normal weekly swing vs SPY (one standard deviation)</span><span>same scale for both</span></div>`;
+    window._mini = p => { const e = p.a?.edge; if (!e?.typical_week_sd) return "";
+      const s = e.typical_week_sd * 100, ex = (e.expected || 0) * 100, k2 = 170 / maxS;
+      return `<svg class="mini" viewBox="0 0 358 16" width="100%" height="16" aria-hidden="true"><rect x="${179 - s * k2}" y="3" width="${2 * s * k2}" height="10" fill="#2e2e2e"/>
+        <rect x="${ex >= 0 ? 179 : 179 - Math.abs(ex) * k2}" y="3" width="${Math.max(2, Math.abs(ex) * k2)}" height="10" fill="#ff7a1a"/><line x1="179" x2="179" y1="0" y2="16" stroke="#f2f0ea" stroke-width="2"/></svg>`; };
+  }
+
+  // ---- one plain sentence per pick; click for the full analysis ----
+  $("#cards").innerHTML = picks.map(p => `<a class="card" href="${href(p)}">
+      <div class="top"><span class="tk">${p.rank} ${esc(p.ticker)}</span><span class="tier">${esc((p.a?.edge?.tier || "").replace(" edge", "")) || ""}${p.a?.edge?.expected != null ? " · " + pct(p.a.edge.expected) : ""}</span></div>
+      ${window._mini ? window._mini(p) : ""}
+      <p>${esc(whyLine(p.a, p))}</p>${inWindow(p) ? `<div class="earn">Reports earnings ${esc(day(p.earnings[0]))} — expect a bigger swing</div>` : ""}</a>`).join("");
+  const cards = [...document.querySelectorAll("#cards .card")];
+  cards.forEach((c, i) => c.addEventListener("keydown", e => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (d) { e.preventDefault(); cards[(i + d + cards.length) % cards.length].focus(); } }));
+
+  // ---- honesty paragraph, from the data ----
+  const bs = BT?.summary, bump = picks.some(p => p.earn_bump > 0);
+  $("#honest").hidden = false;
+  $("#honest").innerHTML = (exp != null && noise ? `The orange slivers are the model's whole case: <b class="m pos">${pct(exp)}</b> expected per pick against normal weekly swings of <b class="m">±${(noise * 100).toFixed(1)}%</b>. ` : "")
+    + (bs ? (noEdge(BT) ? `Over ${btName(BT) === "10-year test" ? "ten years" : "the backtest"} (${bs.n_picks.toLocaleString()} simulated picks) the slivers didn't show up: <b class="m">${pct(bs.avg_excess)}</b> per pick after costs. ` : `The ${btName(BT)} calls the model ${esc(bs.verdict.toLowerCase())}, not proven. `) : "")
+    + `This is an experiment, not a forecast. <a href="research.html#short">How it was tested</a>.`
+    + (bump ? `<div class="flagline">These picks were made while the untested earnings bonus was still in the model; it was removed on Dec 3, 2026.</div>` : "");
+})();
+
+// ---- all stocks (was the "All stocks" page) ----
+(async () => {
+  const st = await load("stocks.json");
+  const rows = Object.entries(st?.stocks || {}).sort((a, b) => (a[1].rank ?? 1e9) - (b[1].rank ?? 1e9));
+  if (!rows.length) { $("#allList").remove(); $("#allEmpty").innerHTML = emptyState(`No stock list yet — it arrives with the next daily run, ${nextRun().label}.`); return; }
+  $("#allSub").textContent = `${rows.length} stocks, ranked each morning by the same short-term model (prices as of the ${day(rows[0][1].as_of)} close). Click a column to sort and any row to open the stock. An orange edge marks today's picks.`;
+  $("#t tbody").innerHTML = rows.map(([t, s]) => `<tr class="${s.rank && s.rank <= 10 ? "top10" : ""}" data-href="stock.html?t=${encodeURIComponent(t)}" tabindex="0"
+      data-s="${esc(s.sector || "Other")}" data-q="${esc((t + " " + s.name).toLowerCase())}">
+    <td class="num" data-v="${s.rank ?? 9999}">${s.rank ?? "—"}</td><td data-v="${esc(t)}"><span class="tk">${esc(t)}</span> <span class="nmc">${esc(s.name)}</span></td>
+    <td class="nmc">${esc(s.sector)}</td>${["r1w", "r1m", "r6m"].map(k => `<td class="num" data-v="${s[k] ?? -9}">${pct(s[k], 1)}</td>`).join("")}
+    <td class="nmc" data-v="${s.next_earnings || "9"}">${s.next_earnings ? day(s.next_earnings) : "—"}</td></tr>`).join("");
+  const sortBy = sortable($("#t"), (col, dir) => { setHashState({ sort: col === 0 && dir === "1" ? "" : `${col}:${dir}` }); apply(false); });
+  const counts = {}; rows.forEach(([, s]) => counts[s.sector || "Other"] = (counts[s.sector || "Other"] || 0) + 1);
+  $("#sectors").innerHTML = `<button data-s="">All<span>${rows.length}</span></button>` + Object.keys(counts).sort().map(x => `<button data-s="${esc(x)}">${esc(x)}<span>${counts[x]}</span></button>`).join("");
+  let sector = "", showAll = false; const CAP = 50;
+  const apply = (save = true) => { const q = $("#f").value.trim().toLowerCase(), cap = showAll || sector || q ? 1e9 : CAP; let n = 0;
+    [...$("#t tbody").rows].forEach(r => { const ok = (!sector || r.dataset.s === sector) && r.dataset.q.includes(q) && n < cap; r.style.display = ok ? "" : "none"; n += ok; });
+    $("#count").textContent = n === rows.length ? `Showing all ${n} stocks` : `Showing ${n} of ${rows.length} stocks`;
+    $("#allMore").innerHTML = n === CAP && cap === CAP ? `<button class="more">Show all ${rows.length} stocks</button>` : "";
+    if ($("#allMore button")) $("#allMore button").onclick = () => { showAll = true; apply(false); };
+    $("#none").style.display = n ? "none" : ""; $("#none").innerHTML = emptyState("No stocks match.", `<a href="#" id="clr">Clear the filters</a>`);
+    if (!n) $("#clr").onclick = e => { e.preventDefault(); $("#f").value = ""; pick(""); };
+    if (save) setHashState({ sector, q: $("#f").value.trim() }); };
+  const pick = (v, save = true) => { sector = counts[v] ? v : ""; $("#sectors").querySelectorAll("button").forEach(x => { const on = x.dataset.s === sector; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); }); apply(save); flash($("#t tbody")); };
+  $("#sectors").onclick = e => { const b = e.target.closest("button"); if (b) pick(b.dataset.s); };
+  $("#f").oninput = () => apply(); $("#f").onkeydown = e => { if (e.key === "Escape" && $("#f").value) { e.stopPropagation(); $("#f").value = ""; apply(); } };
+  $("#sectors").addEventListener("wheel", e => { const el = e.currentTarget; if (el.scrollWidth > el.clientWidth && Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); el.scrollLeft += e.deltaY; } }, { passive: false });
+  const h = hashState(); $("#f").value = h.q || ""; if (h.sort) { const [c, d] = h.sort.split(":"); sortBy(+c, d); } pick(h.sector || "", false);
+  if (h.sector || h.q || h.sort || location.hash === "#all") setTimeout(() => $("#all").scrollIntoView(), 50);
 })();
 </script>
 </body></html>

@@ -1,0 +1,38 @@
+{
+ "friday": "2026-12-18",
+ "week": [
+  "2026-12-14",
+  "2026-12-18"
+ ],
+ "data_through": "2026-12-17",
+ "added": 50,
+ "added_days": [
+  "2026-12-14",
+  "2026-12-15",
+  "2026-12-16",
+  "2026-12-17",
+  "2026-12-18"
+ ],
+ "removed": 30,
+ "beat": 16,
+ "best": {
+  "ticker": "OKTA",
+  "pick_date": "2026-12-11",
+  "excess": 0.074
+ },
+ "worst": {
+  "ticker": "JKHY",
+  "pick_date": "2026-12-11",
+  "excess": -0.0947
+ },
+ "running": {
+  "n": 58,
+  "picks_profit": -135.08,
+  "spy_profit": -993.39,
+  "avg_ret": -0.0023,
+  "avg_spy_ret": -0.0171
+ },
+ "text": "We added 50 picks this week (5 pick days). 30 picks were removed and checked: 16 of 30 beat SPY. Best: OKTA, beat SPY by 7.40%. Worst: JKHY, trailed SPY by 9.47%. Running score: $1,000 in each of 58 removed picks made \u2212$135; the same money in SPY made \u2212$993.",
+ "written": "2026-12-21",
+ "note": "Written on Dec 21 from the permanent pick record (the recap job didn't exist yet)."
+}
