@@ -18,8 +18,13 @@ UA = {"User-Agent": "StockEdge/1.0 (personal research; GitHub Actions)"}
 
 
 def refresh(log=print):
-    r = requests.get(HIST_URL, headers=UA, timeout=60); r.raise_for_status()
-    HIST.write_bytes(r.content)
+    try:
+        r = requests.get(HIST_URL, headers=UA, timeout=60); r.raise_for_status()
+        HIST.write_bytes(r.content)
+    except Exception as e:  # upstream file moved/renamed: keep going on the cached copy
+        if not HIST.exists():
+            raise
+        log(f"universe: history download failed ({e}); using cached copy")
     try:
         cur = current_from_wikipedia()
         if len(cur) >= 480:
