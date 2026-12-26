@@ -61,7 +61,7 @@ function wl(h, { long = false } = {}) {
   if (h.status === "graded") return `<span class="wl ${h.excess > 0 ? "win" : "loss"}">${h.excess > 0 ? "WIN" : "LOSS"}</span>${long ? ` <span class="by">${beatTxt(h.excess)}</span>` : ""}`;
   if (h.status === "void") return `<span class="wl void">Not counted</span>${long ? ` <span class="by">the stock stopped trading</span>` : ""}`;
   const x = h.exit_date_planned, today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
-  return `<span class="wl pend">Pending · result ${x && x >= today ? esc(day(x, { weekday: "short", month: "short", day: "numeric" })) : "next morning"}</span>`;
+  return `<span class="wl pend">Pending · result ${x && x >= today ? esc(day(x, { weekday: "short", month: "short", day: "numeric" })) : "after the next run"}</span>`;
 }
 let _hist;
 const loadHist = () => (_hist ||= load("picks_history.json"));

@@ -23,6 +23,10 @@ MISSED_WHY = {
     "2026-12-04": "GitHub started the job after the 9:30am open, and picks are never published after the open.",
     "2026-12-07": "GitHub's timer didn't start the job.",
     "2026-12-08": "GitHub's timer didn't start the job.",
+    # Dec 22-24: the job crashed because fja05680/sp500 renamed its S&P 500 history file; fixed Dec 26 in universe.py.
+    "2026-12-22": "The job crashed: the S&P 500 membership list we download was renamed by its publisher (fixed Dec 26).",
+    "2026-12-23": "The job crashed: the S&P 500 membership list we download was renamed by its publisher (fixed Dec 26).",
+    "2026-12-24": "The job crashed: the S&P 500 membership list we download was renamed by its publisher (fixed Dec 26).",
 }
 
 

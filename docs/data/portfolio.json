@@ -661,6 +661,18 @@
   {
    "date": "2026-12-08",
    "why": "GitHub's timer didn't start the job."
+  },
+  {
+   "date": "2026-12-22",
+   "why": "The job crashed: the S&P 500 membership list we download was renamed by its publisher (fixed Dec 26)."
+  },
+  {
+   "date": "2026-12-23",
+   "why": "The job crashed: the S&P 500 membership list we download was renamed by its publisher (fixed Dec 26)."
+  },
+  {
+   "date": "2026-12-24",
+   "why": "The job crashed: the S&P 500 membership list we download was renamed by its publisher (fixed Dec 26)."
   }
  ]
 }

@@ -55,8 +55,11 @@ const short = d => day(d, { month: "short", day: "numeric" });
       const bar = g.slice().sort((a, b) => (b.excess ?? -9) - (a.excess ?? -9)).map(p => `<i class="${p.status === "graded" ? (p.excess > 0 ? "w" : "l") : "p"}"></i>`).join("");
       return `<a class="rr" href="#day-${d}"><span class="dd">${esc(short(d))}</span><span class="bar" aria-hidden="true">${bar}</span>
         ${done ? `<span class="m dr">${recTxt(dr)}</span><span class="tot"><span class="m">${W}–${Lo}</span></span>`
-          : `<span class="tot pd"><span class="long">Pending · result </span><span class="shortp">Result </span>${esc(short(g[0].exit_date_planned))}</span>`}</a>`; });
-    $("#over").innerHTML = `<div class="rr hd"><span>Picked</span><span>Picks</span><span>Day</span><span>Running</span></div>` + rows.reverse().join("");
+          : `<span class="tot pd">${g[0].exit_date_planned >= todayNY ? `<span class="long">Pending · result </span><span class="shortp">Result </span>${esc(short(g[0].exit_date_planned))}` : `<span class="long">Pending · result after the next morning run</span><span class="shortp">Next run</span>`}</span>`}</a>`; });
+    // days with no picks (missed), shown in date order among the pick days
+    const all = [...days.map((d, i) => [d, rows[i]]), ...(P.missed || []).map(m => [m.date, `<div class="rr miss" data-tip="${esc(m.why)}"><span class="dd">${esc(short(m.date))}</span>
+        <span class="tot pd">No picks · ${esc(m.why)}</span></div>`])].sort((x, y) => x[0].localeCompare(y[0]));
+    $("#over").innerHTML = `<div class="rr hd"><span>Picked</span><span>Picks</span><span>Day</span><span>Running</span></div>` + all.reverse().map(x => x[1]).join("");
     $("#overWrap").hidden = false;
   }
 
@@ -106,7 +109,7 @@ const short = d => day(d, { month: "short", day: "numeric" });
   const so = p => { const h = hold[p.pick_date + "|" + p.ticker]; return h?.excess == null ? "" : Math.abs(h.excess) < 0.0005 ? `<span class="by">so far level with the market</span>` : `<span class="by">so far ${h.excess > 0 ? "ahead of" : "behind"} the market by ${pct(Math.abs(h.excess), 1, false)}</span>`; };
   const order = { graded: 0, pending: 1, void: 2 };
   const grp = d => { const g = hist.filter(p => p.pick_date === d).sort((a, b) => order[a.status] - order[b.status] || (b.excess ?? 0) - (a.excess ?? 0) || a.rank - b.rank), dr = record(g), done = dr.w + dr.l;
-    return `<div class="daygrp" id="day-${d}"><h3>Picked ${esc(day(d))} · ${done ? `<span class="m">${recTxt(dr)}</span>` : `result ${esc(day(g[0].exit_date_planned))}`}</h3>
+    return `<div class="daygrp" id="day-${d}"><h3>Picked ${esc(day(d))} · ${done ? `<span class="m">${recTxt(dr)}</span>` : (g[0].exit_date_planned >= todayNY ? `result ${esc(day(g[0].exit_date_planned))}` : "result after the next morning run")}</h3>
       ${g.map(p => `<a class="prow3" href="stock.html?t=${encodeURIComponent(p.ticker)}&d=${p.pick_date}"><span class="tk">${esc(p.ticker)}</span>
         <span class="wlc">${wl(p)}</span><span class="txt">${p.status === "graded" ? `<span class="by">${beatTxt(p.excess)}</span>` : p.status === "void" ? `<span class="by">the stock stopped trading, so there's no result</span>` : so(p)}</span></a>`).join("")}</div>`; };
   const dd = days.slice().reverse(), SHOW = 5;

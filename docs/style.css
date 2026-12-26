@@ -287,3 +287,4 @@ details.more-d .summary{font-size:18px;color:var(--soft)}
 @media (max-width:760px){.tabsnav a{white-space:nowrap;letter-spacing:.5px;flex:1;text-align:center}}
 .rr .tot.pd{grid-column:3 / 5}.rr .shortp{display:none}
 @media (max-width:760px){.rr .long{display:none}.rr .shortp{display:inline}}
+.rr.miss .tot.pd{grid-column:2 / 5;color:var(--mu)}.rr.miss .dd{color:var(--mu)}
