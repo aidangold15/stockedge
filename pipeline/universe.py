@@ -10,7 +10,10 @@ import pandas as pd
 import requests
 from . import config as C
 
-HIST_URL = "https://raw.githubusercontent.com/fja05680/sp500/master/S%26P%20500%20Historical%20Components%20%26%20Changes%20(Updated).csv"
+HIST_URLS = [  # the source repo renamed this file on Dec 23, 2026; try the new name first, then the old one
+    "https://raw.githubusercontent.com/fja05680/sp500/master/S%26P%20500%20Historical%20Components.csv",
+    "https://raw.githubusercontent.com/fja05680/sp500/master/S%26P%20500%20Historical%20Components%20%26%20Changes%20(Updated).csv",
+]
 WIKI = "https://en.wikipedia.org/w/api.php"
 HIST = C.CACHE / "sp500_history.csv"
 CURRENT = C.CACHE / "sp500_current.json"
@@ -18,8 +21,18 @@ UA = {"User-Agent": "StockEdge/1.0 (personal research; GitHub Actions)"}
 
 
 def refresh(log=print):
-    r = requests.get(HIST_URL, headers=UA, timeout=60); r.raise_for_status()
-    HIST.write_bytes(r.content)
+    for url in HIST_URLS:
+        try:
+            r = requests.get(url, headers=UA, timeout=60)
+            if r.status_code == 200 and r.content[:12].startswith(b"date,tickers"):
+                HIST.write_bytes(r.content)
+                break
+        except requests.RequestException:
+            pass
+    else:
+        if not HIST.exists():
+            raise SystemExit("universe: S&P 500 history file not found at any known address and no saved copy")
+        log("universe: history download failed; using the last saved copy")
     try:
         cur = current_from_wikipedia()
         if len(cur) >= 480:
