@@ -17,35 +17,25 @@ async function load(name) {
     const t = await r.text(); try { return JSON.parse(t); } catch (e) { return JSON.parse(t.replace(/\bNaN\b|-?\bInfinity\b/g, "null")); } } catch (e) { return null; }
 }
 
-// ---------- page shell: 3 tabs (This week, Scoreboard, How it works), search, score line, footer ----------
-const NAV = [["index.html", "This week"], ["portfolio.html", "Scoreboard"], ["research.html", "How it works"]];
+// ---------- page shell: 3 tabs (Portfolio, History, About), search, disclaimer, footer ----------
+const NAV = [["index.html", "Portfolio"], ["portfolio.html", "History"], ["research.html", "About"]];
 function shell(active, title) {
   const main = $("main"); main.classList.add("wrap");
   document.body.insertAdjacentHTML("afterbegin", `<header><div class="wrap hdr"><a class="brand" href="index.html">StockEdge</a>
     <nav class="tabsnav" aria-label="Pages">${NAV.map(([h, t]) => `<a href="${h}" class="${t === active ? "on" : ""}"${t === active ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>
     <form class="search" role="search" autocomplete="off"><input name="q" placeholder="Search a stock  /" aria-label="Search for a stock by ticker or company name"
-      role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg" spellcheck="false"><div class="sugg" id="sugg" role="listbox" hidden></div></form></div>
-    <div class="score" id="score" aria-live="polite"><div class="wrap"><span class="lbl">Loading the score…</span></div></div>
-    <div class="wrap disc">${DISCLAIMER}</div></header>`);
+      role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg" spellcheck="false"><div class="sugg" id="sugg" role="listbox" hidden></div></form></div></header>
+    <div class="wrap"><div class="disc">${DISCLAIMER}</div></div>`);
   document.body.appendChild(main);
-  document.body.insertAdjacentHTML("beforeend", `<footer class="foot"><div class="wrap"><b>Not financial advice</b> · for tracking and education only · paper picks, no real trades, no brokerage.<br>
-    Prices: Massive (end of day) · 10-year test: Tiingo · Earnings dates, earnings surprises, analysts' ratings and company profiles: Finnhub ·
-    Charts &amp; news: TradingView widgets · S&amp;P 500 membership: fja05680/sp500, Wikipedia. Past performance, real or simulated, does not predict future results.</div></footer>`);
+  document.body.insertAdjacentHTML("beforeend", `<footer class="foot"><div class="wrap">Every weekday before the market opens, a simple model picks 10 S&amp;P 500 stocks; each gets $1,000 of paper money and is scored against the S&amp;P 500 after 5 trading days. <a href="research.html">About</a><br>
+    <b>Paper money only · not financial advice</b> · for tracking and education only · no brokerage, no real trades.<br>
+    Prices: Massive (end of day) · 10-year test: Tiingo · Earnings dates, analysts' ratings and company profiles: Finnhub · Charts &amp; news: TradingView widgets · S&amp;P 500 membership: fja05680/sp500, Wikipedia. Past performance, real or simulated, does not predict future results.</div></footer>`);
   if (title) document.title = "StockEdge · " + title;
-  initUX(); scoreLine();
+  initUX();
 }
 function setTitle(t) { document.title = "StockEdge · " + t; }
 function demoBanner(...ds) { if (ds.some(d => d && d.synthetic)) document.body.insertAdjacentHTML("afterbegin", `<div class="demo">DEMO DATA — fake random prices for testing the site. Not real stocks.</div>`); }
 
-// One line at the top of every page: "Since Dec 1 · Record 47–21 · too early to call it skill" + "10-year test found no edge"
-async function scoreLine() {
-  const [H, BT, R] = await Promise.all([loadHist(), currentBT(), load("results.json")]);
-  const el = $("#score .wrap"), first = (H || []).map(p => p.pick_date).sort()[0], r = record(H), n = r.w + r.l;
-  const bt = BT ? (noEdge(BT) ? "Paper picks · 10-year test found no edge" : `Paper picks · ${btName(BT)}: ${BT.summary.verdict.toLowerCase()}, not proven`) : "Paper picks";
-  const since = first ? "Since " + day(first, { month: "short", day: "numeric" }) + " · " : "";
-  if (!n) { el.innerHTML = `<span>${since}no pick has a result yet</span><span class="r">${bt}</span>`; return; }
-  el.innerHTML = `<span>${since}Record <b class="m">${r.w}–${r.l}</b> · ${callIt(R?.summary?.verdict)}</span><span class="r">${bt}</span>`;
-}
 // The record: a WIN is a pick that beat the S&P 500 over its 5 days, a LOSS one that trailed it. Picks that couldn't be checked don't count.
 // Backfilled picks (made later, by the same model, for days the job missed) never count in the main record.
 const isBF = p => !!p?.backfilled;
@@ -59,21 +49,24 @@ const callIt = v => ({ "Too early": "too early to call it skill", "Not beating S
 const btOdds = bt => { const w = bt?.summary?.win_rate; return w == null ? "" : Math.abs(w - 0.5) < 0.04 ? "about 50/50" : `about ${Math.round(w * 100)} wins in 100`; };
 // Distinct Monday-weeks with picks: "3 weeks in"
 const weeksIn = H => new Set(mainRec(H).map(p => { const d = new Date(p.pick_date + "T12:00:00"); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.toISOString().slice(0, 10); })).size;
-// WIN / LOSS / Pending badge for one pick from the ledger
+// Win / Loss / Pending pill for one pick from the ledger (backfilled picks get a dashed pill)
 function wl(h, { long = false } = {}) {
   if (!h) return "";
-  if (isBF(h)) { const t = h.status === "graded" ? (h.excess > 0 ? "WIN" : "LOSS") : h.status === "void" ? "Not counted" : "Pending";
-    return `<span class="wl bf" data-tip="${esc(h.backfill_note || "Backfilled")}. Not in the main record.">${t} · backfilled</span>${long && h.status === "graded" ? ` <span class="by">${beatTxt(h.excess)}</span>` : ""}`; }
-  if (h.status === "graded") return `<span class="wl ${h.excess > 0 ? "win" : "loss"}">${h.excess > 0 ? "WIN" : "LOSS"}</span>${long ? ` <span class="by">${beatTxt(h.excess)}</span>` : ""}`;
-  if (h.status === "void") return `<span class="wl void">Not counted</span>${long ? ` <span class="by">the stock stopped trading</span>` : ""}`;
-  const x = h.exit_date_planned, today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
-  return `<span class="wl pend">Pending · result ${x && x >= today ? esc(day(x, { weekday: "short", month: "short", day: "numeric" })) : "after the next run"}</span>`;
+  const bf = isBF(h), today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+  const bft = bf ? ` data-tip="${esc(h.backfill_note || "Backfilled")}. Not in the main record."` : "";
+  if (h.status === "graded") return `<span class="pill ${h.excess > 0 ? "win" : "loss"}${bf ? " bf" : ""}"${bft}>${h.excess > 0 ? "Win" : "Loss"}${bf ? " · backfilled" : ""}</span>${long ? `<span class="by">${beatTxt(h.excess)}</span>` : ""}`;
+  if (h.status === "void") return `<span class="pill void">Not counted</span>${long ? `<span class="by">the stock stopped trading</span>` : ""}`;
+  const x = h.exit_date_planned;
+  return `<span class="pill pend${bf ? " bf" : ""}"${bft}>Pending${bf ? " · backfilled" : ""}</span>${long ? `<span class="by">${resultWhen(x)}</span>` : ""}`;
 }
+const resultWhen = x => { const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+  return x && x >= today ? "Result " + esc(day(x)) : "Result after the next morning run"; };
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 let _hist;
 const loadHist = () => (_hist ||= load("picks_history.json"));
-// "beat the market by 3.2%" / "trailed the market by 1.1%", with a filled (beat) or hollow (trailed) mark
+// "beat the market by 3.2%" / "trailed the market by 1.1%"
 const beatTxt = (x, short) => x == null ? "—" : (x > 0 ? (short ? "beat by " : "beat the market by ") : (short ? "trailed by " : "trailed the market by ")) + pct(Math.abs(x), 1, false);
-const mark = x => `<span class="mark${x == null ? " h" : x > 0 ? " w" : ""}" aria-hidden="true"></span>`;
+
 
 // ---------- plain-English helpers ----------
 const SHORT = { mom: "Strong 6-month rise", hi126: "Near its 6-month high", rev5: "Fell behind the market last week",
@@ -158,10 +151,10 @@ function edgeBar(expected, range, w = 320) {
   const lo = -0.12, hi = 0.12, X = v => (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * w;
   const [a, b] = range, mid = X(0), ex = X(expected);
   return `<svg class="edgebar" width="${w}" height="44" viewBox="0 0 ${w} 44" role="img" aria-label="Usual 5-day move vs the S&P 500 from ${pct(a, 1)} to ${pct(b, 1)}; expected edge ${pct(expected)}">
-    <rect x="${X(a)}" y="8" width="${Math.max(1, X(b) - X(a))}" height="10" fill="#2e2e2e"/>
-    <line x1="${mid}" x2="${mid}" y1="3" y2="23" stroke="#f2f0ea" stroke-width="2"/>
-    <rect x="${ex - 1.5}" y="2" width="3" height="22" fill="#ff7a1a"/>
-    <text x="${X(a)}" y="40" font-size="14" fill="#a3a09a">${pct(a, 0)}</text><text x="${X(b)}" y="40" font-size="14" fill="#a3a09a" text-anchor="end">${pct(b, 0)}</text></svg>`;
+    <rect x="${X(a)}" y="8" width="${Math.max(1, X(b) - X(a))}" height="10" rx="3" style="fill:var(--soft-bg)"/>
+    <line x1="${mid}" x2="${mid}" y1="3" y2="23" stroke-width="2" style="stroke:var(--mkt)"/>
+    <rect x="${ex - 1.5}" y="2" width="3" height="22" style="fill:${expected >= 0 ? "var(--up)" : "var(--down)"}"/>
+    <text x="${X(a)}" y="40" font-size="14" style="fill:var(--mu)">${pct(a, 0)}</text><text x="${X(b)}" y="40" font-size="14" style="fill:var(--mu)" text-anchor="end">${pct(b, 0)}</text></svg>`;
 }
 function verdictPara() {
   const bt = BTNOW, s = bt?.summary; if (!s) return "";
@@ -179,7 +172,7 @@ function edgeBox(ticker, e, { compact = false } = {}) {
     <p>${esc(ticker)} normally moves about <b>±${(sd * 100).toFixed(1)}%</b> against the S&P 500 in a week ${tip("noise")}${compact ? "" : ` (in 8 of 10 weeks between ${pct(e.typical_range[0], 1)} and ${pct(e.typical_range[1], 1)})`}.
       The expected edge is about <b>1/${ratio}</b> of that normal swing, so any single week is mostly luck.</p>
     ${edgeBar(e.expected, e.typical_range, compact ? 300 : 340)}
-    <div class="sm">Grey: its usual 5-day range vs the S&P 500 · white line: the S&P 500 · orange: expected edge</div>
+    <div class="sm">Shaded: its usual 5-day range vs the S&amp;P 500 · grey line: the S&amp;P 500 · coloured mark: expected edge</div>
     ${verdictPara()}</div>`;
 }
 
@@ -270,39 +263,33 @@ function sortable(table, onSort) {
   return (col, dir) => { const th = table.rows[0].cells[col]; if (th && th.classList.contains("sort")) apply(th, String(dir)); };
 }
 
-// Profit chart with hover read-out. series = [{name, color, points:[{x, y}]}]; gap shades between the first two.
+// Profit chart with hover read-out. series = [{name, color (a CSS variable name), points:[{x, y}]}]; $0 is a dashed line.
 const CHARTS = new Map();
 function lineChart(el, series, opts = {}) { CHARTS.set(el, () => drawLineChart(el, series, opts)); if (el.offsetParent !== null) drawLineChart(el, series, opts); }
-function redrawCharts() { CHARTS.forEach((draw, el) => { if (el.offsetParent !== null && el.dataset.w != el.clientWidth) draw(); }); }
+function redrawCharts(force) { CHARTS.forEach((draw, el) => { if (el.offsetParent !== null && (force || el.dataset.w != el.clientWidth)) draw(); }); }
 window.addEventListener("resize", () => { clearTimeout(window._rz); window._rz = setTimeout(redrawCharts, 150); });
-function drawLineChart(el, series, { height = 250, yFmt = money, gap = false, yLabel = "" } = {}) {
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => redrawCharts(true));
+document.addEventListener("toggle", () => redrawCharts(), true);   // charts inside collapsed sections draw when opened
+function drawLineChart(el, series, { height = 260, yFmt = money } = {}) {
   el.dataset.w = el.clientWidth; el.classList.add("chart");
-  const W = el.clientWidth || 900, H = height, P = { l: yLabel ? 86 : 70, r: 16, t: 14, b: 26 };
+  const W = el.clientWidth || 900, H = height, P = { l: 64, r: 12, t: 12, b: 28 };
   const all = series.flatMap(s => s.points); if (!all.length) { el.innerHTML = `<div class="sm">No data yet.</div>`; return; }
   const xs = all.map(p => +new Date(p.x)), ys = all.map(p => p.y).concat([0]);
   const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
   const X = v => P.l + (W - P.l - P.r) * ((+new Date(v) - x0) / ((x1 - x0) || 1)), Y = v => H - P.b - (H - P.t - P.b) * ((v - y0) / ((y1 - y0) || 1));
-  const PX = series.map(s => s.points.map(p => X(p.x))), f = n => n.toFixed(1);
-  let shade = ""; const A = series[0]?.points, Bp = series[1]?.points;
-  if (gap && A && Bp && A.length === Bp.length) {
-    const path = { up: "", dn: "" }, add = (pts, up) => path[up ? "up" : "dn"] += "M" + pts.map(([x, y]) => f(x) + "," + f(y)).join("L") + "Z";
-    for (let i = 0; i < A.length - 1; i++) { const xa = PX[0][i], xb = PX[0][i + 1], a0 = Y(A[i].y), a1 = Y(A[i + 1].y), b0 = Y(Bp[i].y), b1 = Y(Bp[i + 1].y), d0 = A[i].y - Bp[i].y, d1 = A[i + 1].y - Bp[i + 1].y;
-      if ((d0 >= 0) === (d1 >= 0)) add([[xa, a0], [xb, a1], [xb, b1], [xa, b0]], d0 + d1 >= 0);
-      else { const t = d0 / (d0 - d1), xc = xa + (xb - xa) * t, yc = a0 + (a1 - a0) * t; add([[xa, a0], [xc, yc], [xa, b0]], d0 > 0); add([[xc, yc], [xb, a1], [xb, b1]], d1 > 0); } }
-    shade = `<path d="${path.up}" fill="var(--acc)" fill-opacity=".12"/><path d="${path.dn}" fill="#d6d3cc" fill-opacity=".08"/>`;
-  }
+  const PX = series.map(s => s.points.map(p => X(p.x))), f = n => n.toFixed(1), col = s => css(s.color) || s.color;
   const raw = (y1 - y0) / 4 || 1, mag = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(v => v >= raw);
   const ticks = []; for (let t = Math.ceil(y0 / step) * step; t <= y1 + 1e-9; t += step) ticks.push(Math.abs(t) < 1e-9 ? 0 : t);
-  const dates = [...Array(5)].map((_, i) => new Date(x0 + (x1 - x0) * i / 4));
+  const n = W < 500 ? 3 : 5, dates = [...Array(n)].map((_, i) => new Date(x0 + (x1 - x0) * i / (n - 1)));
   el.style.position = "relative";
-  el.innerHTML = `<svg width="${W}" height="${H}">${ticks.map(t => `<line x1="${P.l}" x2="${W - P.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="#232323"/><text x="${P.l - 8}" y="${Y(t) + 4}" text-anchor="end">${yFmt(t)}</text>`).join("")}
-    <line x1="${P.l}" x2="${W - P.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="#f2f0ea" stroke-width="1.5"/>
-    ${dates.map((d, i) => `<text x="${X(d)}" y="${H - 6}" text-anchor="${i === 0 ? "start" : i === 4 ? "end" : "middle"}">${d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: x1 - x0 > 3e10 ? "2-digit" : undefined })}</text>`).join("")}
-    ${yLabel ? `<text transform="translate(12 ${(P.t + H - P.b) / 2}) rotate(-90)" text-anchor="middle" style="fill:var(--soft)">${esc(yLabel)}</text>` : ""}${shade}
-    ${series.map((s, k) => `<polyline fill="none" stroke="${s.color}" stroke-width="2" points="${s.points.map((p, i) => f(PX[k][i]) + "," + f(Y(p.y))).join(" ")}"/>`).join("")}
-    <g class="cross" style="display:none"><line y1="${P.t}" y2="${H - P.b}" stroke="#77736d" stroke-dasharray="3 3"/>${series.map(s => `<circle r="3.5" fill="${s.color}"/>`).join("")}</g>
+  el.innerHTML = `<svg width="${W}" height="${H}" role="img" aria-label="${esc(series.map(s => s.name + " " + yFmt(s.points[s.points.length - 1]?.y)).join(", "))}">
+    ${ticks.map(t => `<line x1="${P.l}" x2="${W - P.r}" y1="${Y(t)}" y2="${Y(t)}" style="stroke:var(--line)"/><text x="${P.l - 8}" y="${Y(t) + 4}" text-anchor="end">${yFmt(t)}</text>`).join("")}
+    <line x1="${P.l}" x2="${W - P.r}" y1="${Y(0)}" y2="${Y(0)}" stroke-width="1.5" stroke-dasharray="5 4" style="stroke:var(--mkt-line)"/>
+    ${dates.map((d, i) => `<text x="${X(d)}" y="${H - 6}" text-anchor="${i === 0 ? "start" : i === n - 1 ? "end" : "middle"}">${d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: x1 - x0 > 3e10 ? "2-digit" : undefined })}</text>`).join("")}
+    ${series.map((s, k) => `<polyline fill="none" stroke="${col(s)}" stroke-width="${k ? 2 : 2.5}" stroke-linejoin="round" points="${s.points.map((p, i) => f(PX[k][i]) + "," + f(Y(p.y))).join(" ")}"/>`).join("")}
+    <g class="cross" style="display:none"><line y1="${P.t}" y2="${H - P.b}" stroke-dasharray="3 3" style="stroke:var(--mkt-line)"/>${series.map(s => `<circle r="4" fill="${col(s)}"/>`).join("")}</g>
     <rect x="${P.l}" y="0" width="${W - P.l - P.r}" height="${H}" fill="transparent"/></svg><div class="tip" style="display:none"></div>
-    <div class="legend">${series.map(s => `<span><span style="color:${s.color}">■</span>${esc(s.name)}</span>`).join("")}${shade ? `<span><span class="pos">▮</span>ahead of the market</span>` : ""}<span>white line = $0 profit · hover for exact values</span></div>`;
+    <div class="legend">${series.map(s => `<span><span class="sw-line" style="background:${col(s)}"></span>${esc(s.name)}</span>`).join("")}<span><span class="sw-dash"></span>$0</span><span>Hover for values</span></div>`;
   const svg = el.querySelector("svg"), g = svg.querySelector(".cross"), tp = el.querySelector(".tip");
   const near = (arr, mx) => { let lo = 0, hi = arr.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; arr[m] < mx ? lo = m : hi = m; } return Math.abs(arr[lo] - mx) <= Math.abs(arr[hi] - mx) ? lo : hi; };
   svg.onmouseleave = () => { g.style.display = tp.style.display = "none"; };
@@ -310,14 +297,14 @@ function drawLineChart(el, series, { height = 250, yFmt = money, gap = false, yL
     const idx = series.map((s, k) => near(PX[k], mx)), px = PX[0][idx[0]], vals = series.map((s, k) => s.points[idx[k]].y);
     g.style.display = tp.style.display = ""; g.querySelector("line").setAttribute("x1", px); g.querySelector("line").setAttribute("x2", px);
     g.querySelectorAll("circle").forEach((c, k) => { c.setAttribute("cx", PX[k][idx[k]]); c.setAttribute("cy", Y(vals[k])); });
-    tp.innerHTML = `<b>${day(String(series[0].points[idx[0]].x).slice(0, 10), { month: "short", day: "numeric", year: "numeric" })}</b>` + series.map((s, k) => `<div><span><span style="color:${s.color}">■</span> ${esc(s.name)}</span><span>${yFmt(vals[k])}</span></div>`).join("")
-      + (gap ? `<div>Gap<span class="${cls(vals[0] - vals[1])}">${smoney(vals[0] - vals[1])}</span></div>` : "");
-    const tw = tp.offsetWidth; tp.style.left = (px + 14 + tw > W ? px - 14 - tw : px + 14) + "px"; tp.style.top = P.t + "px"; };
+    tp.innerHTML = `<b>${day(String(series[0].points[idx[0]].x).slice(0, 10), { month: "short", day: "numeric", year: "numeric" })}</b>` + series.map((s, k) => `<div><span>${esc(s.name)}</span><span>${smoney(vals[k])}</span></div>`).join("");
+    const tw = tp.offsetWidth; tp.style.left = (px + 14 + tw > W ? Math.max(0, px - 14 - tw) : px + 14) + "px"; tp.style.top = P.t + "px"; };
 }
 function profitChart(el, curve, start, names = ["Our picks", "Same money in the S&P 500"]) {
   const pts = [...curve]; if (pts.length && start && start < pts[0].date) pts.unshift({ date: start, picks: 0, spy: 0 });
-  lineChart(el, [{ name: names[0], color: "#ff7a1a", points: pts.map(c => ({ x: c.date, y: c.picks })) },
-                 { name: names[1], color: "#8a867f", points: pts.map(c => ({ x: c.date, y: c.spy })) }], { gap: true, yLabel: "Profit ($)" });
+  const last = pts[pts.length - 1] || { picks: 0 };
+  lineChart(el, [{ name: names[0], color: last.picks >= 0 ? "--up" : "--down", points: pts.map(c => ({ x: c.date, y: c.picks })) },
+                 { name: names[1], color: "--mkt", points: pts.map(c => ({ x: c.date, y: c.spy })) }]);
 }
 
 // ---------- shared behaviour: tooltips, whole-row links, search suggestions, keyboard ----------

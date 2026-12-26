@@ -1,150 +1,82 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>StockEdge · Scoreboard</title>
+<html lang="en"><head><meta charset="utf-8"><title>StockEdge · History</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"></head>
 <body>
 <main>
-  <section class="hero" id="hero"><div class="loading"><span class="spin"></span>Loading the scoreboard…</div></section>
-  <section class="secblock" id="overWrap" hidden>
-    <h2 class="sec">The record over time</h2>
-    <p class="sm">Each pick day's wins and losses, and the running record after it.</p>
-    <div class="runrec" id="over"></div>
+  <section class="page-hd" id="hero"><div class="loading"><span class="spin"></span>Loading the history…</div></section>
+  <section class="card" id="recapWrap" hidden><div class="lbl" id="recapHd"></div><p style="margin-top:6px" id="recap"></p><div id="recapPast"></div></section>
+  <section class="sec" id="pastWrap" hidden>
+    <div class="sechd"><h2>Every pick, by day</h2><span class="sm">Newest first · Win = beat the S&amp;P 500 over its 5 trading days</span></div>
+    <div id="past"></div><div id="pastMore"></div>
   </section>
-  <section class="secblock" id="dotsWrap" hidden>
-    <div class="kick">Every finished pick, above or below the S&amp;P 500 line</div>
-    <div id="dots"></div>
-  </section>
-  <section class="secblock" id="recapWrap" hidden><div class="recap" id="recap"></div></section>
-  <section class="secblock" id="pastWrap" hidden>
-    <h2 class="sec">Every pick</h2><p class="sm">Grouped by the day it was picked. Click any stock for its page.</p>
-    <div class="rows2" id="past"></div><div id="pastMore"></div>
-  </section>
-  <section class="secblock" id="money" hidden>
-    <h2 class="sec" id="moneyHd"></h2>
-    <p class="sm2" id="moneySub" style="max-width:820px"></p>
-    <div id="curve"></div><div class="sm" id="curveNote"></div>
-  </section>
-  <section class="note" id="note" hidden></section>
+  <section class="sec" id="noteWrap" hidden><h2>Notes</h2><p class="sm2" id="note" style="margin-top:8px;line-height:1.7"></p></section>
 </main>
 <script src="app.js"></script>
 <script>
-shell("Scoreboard", "Scoreboard");
+shell("History", "History");
 const todayNY = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
 const short = d => day(d, { month: "short", day: "numeric" });
+const tkLink = x => `<a href="stock.html?t=${encodeURIComponent(x.ticker)}&d=${x.pick_date}">${esc(x.ticker)}</a>`;
 
 (async () => {
-  const [P0, R, H, RI, BT] = await Promise.all([load("portfolio.json"), load("results.json"), loadHist(), load("recaps/index.json"), currentBT()]);
+  const [P0, R, H, RI] = await Promise.all([load("portfolio.json"), load("results.json"), loadHist(), load("recaps/index.json")]);
   demoBanner(R, P0);
-  const hist = H || [], main = mainRec(hist), graded = main.filter(p => p.status === "graded"), r = record(hist), odds = btOdds(BT);
+  const hist = H || [], P = P0 || { holding: [], unchecked: [], missed: [] };
+  if (!hist.length) { $("#hero").innerHTML = emptyState("No picks yet.", `The history starts with the first picks, ${nextRun().label}.`); return; }
+  const main = mainRec(hist), r = record(hist), weeks = weeksIn(hist), pend = main.filter(p => p.status === "pending").length;
   const bfr = recordBF(hist), bfDays = [...new Set(hist.filter(isBF).map(p => p.pick_date))].sort();
-  // Without portfolio.json (first run), fall back to the pick record: profit counted when picks finish.
-  const P = P0 || { series_kind: "removed", series: [{ date: hist.map(p => p.pick_date).sort()[0], picks: 0, spy: 0 }, ...(R?.curve || [])], holding: [], unchecked: [], missed: [] };
-  if (!hist.length) { $("#hero").innerHTML = emptyState("No picks yet.", `The scoreboard starts with the first picks, ${nextRun().label}.`); return; }
-  const weeks = weeksIn(hist), pend = main.filter(p => p.status === "pending").length;
 
-  // ---- hero: the record ----
-  $("#hero").innerHTML = `<div class="kick">Scoreboard · 10 paper picks a day vs the S&amp;P 500 · <span class="acc">Experimental, not for trading</span></div>
-    <div class="record"><h1 class="big rec m">${recTxt(r)}</h1><span class="recl">wins vs losses</span></div>
-    <p class="lede">${weeks} week${weeks === 1 ? "" : "s"} in, ${callIt(R?.summary?.verdict)}.${odds ? ` Our 10-year test says expect ${odds}.` : ""}
-      ${pend ? `${pend} picks are still in play.` : ""}</p>
-    <p class="sm2 how1">A pick is a <b class="pos">WIN</b> if it beat the S&amp;P 500 over its 5 trading days, a <b>LOSS</b> if it trailed it. Short streaks are usually luck.</p>
-    ${bfDays.length ? `<p class="bfline">Backfilled days (${bfDays.map(d => esc(short(d))).join(", ")}; the job missed them, so the same model made these picks later using only data available that day; not in the record above): <b class="m">${bfr.w + bfr.l ? recTxt(bfr) : "pending"}</b></p>` : ""}`;
+  $("#hero").innerHTML = `<h1>History</h1><p class="sub">Every paper pick since ${esc(short(main.map(p => p.pick_date).sort()[0]))}, and how it did against the S&amp;P 500.</p>
+    <p class="recline">Record <b>${r.w} win${r.w === 1 ? "" : "s"}, ${r.l} loss${r.l === 1 ? "" : "es"}</b> · ${weeks} week${weeks === 1 ? "" : "s"} in, ${callIt(R?.summary?.verdict)}${pend ? ` · ${pend} picks still pending` : ""}</p>
+    ${bfDays.length ? `<p class="bfline">Backfilled days (${bfDays.map(d => esc(short(d))).join(", ")}): ${bfr.w + bfr.l ? `<b class="m">${recTxt(bfr)}</b>` : "<b>pending</b>"} · not in the record above</p>` : ""}`;
 
-  // ---- the record over time: each pick day, and the running total ----
-  const days = [...new Set(main.map(p => p.pick_date))].sort(), allDays = [...new Set(hist.map(p => p.pick_date))].sort();
-  if (graded.length) {
-    let W = 0, Lo = 0;
-    const rows = days.map(d => { const g = hist.filter(p => p.pick_date === d), dr = record(g), done = dr.w + dr.l; W += dr.w; Lo += dr.l;
-      const bar = g.slice().sort((a, b) => (b.excess ?? -9) - (a.excess ?? -9)).map(p => `<i class="${p.status === "graded" ? (p.excess > 0 ? "w" : "l") : "p"}"></i>`).join("");
-      return `<a class="rr" href="#day-${d}"><span class="dd">${esc(short(d))}</span><span class="bar" aria-hidden="true">${bar}</span>
-        ${done ? `<span class="m dr">${recTxt(dr)}</span><span class="tot"><span class="m">${W}–${Lo}</span></span>`
-          : `<span class="tot pd">${g[0].exit_date_planned >= todayNY ? `<span class="long">Pending · result </span><span class="shortp">Result </span>${esc(short(g[0].exit_date_planned))}` : `<span class="long">Pending · result after the next morning run</span><span class="shortp">Next run</span>`}</span>`}</a>`; });
-    // days with no picks (missed), shown in date order among the pick days
-    const all = [...days.map((d, i) => [d, rows[i]]), ...(P.missed || []).map(m => { const g = hist.filter(p => p.pick_date === m.date && isBF(p)), br = record(g, true);
-      return [m.date, g.length ? `<a class="rr miss bfm" href="#day-${m.date}" data-tip="${esc(m.why)}"><span class="dd">${esc(short(m.date))}</span>
-        <span class="bar" aria-hidden="true">${g.slice().sort((a, b) => (b.excess ?? -9) - (a.excess ?? -9)).map(p => `<i class="${p.status === "graded" ? (p.excess > 0 ? "w" : "l") : "p"} bf"></i>`).join("")}</span>
-        <span class="tot pd">Missed that morning · backfilled later: <span class="m">${br.w + br.l ? recTxt(br) : "pending"}</span> (not counted)</span></a>`
-      : `<div class="rr miss" data-tip="${esc(m.why)}"><span class="dd">${esc(short(m.date))}</span>
-        <span class="tot pd">No picks · ${esc(m.why)}</span></div>`]; })].sort((x, y) => x[0].localeCompare(y[0]));
-    $("#over").innerHTML = `<div class="rr hd"><span>Picked</span><span>Picks</span><span>Day</span><span>Running</span></div>` + all.reverse().map(x => x[1]).join("");
-    $("#overWrap").hidden = false;
-  }
-
-  // ---- dot field: each finished pick above/below the S&P 500 line, by pick day; missed days as empty columns ----
-  if (graded.length) {
-    const by = {}; graded.forEach(p => (by[p.pick_date] ||= []).push(p));
-    const lastDay = Object.keys(by).sort().pop();
-    let cols = [...Object.keys(by), ...(P.missed || []).map(m => m.date).filter(d => d <= lastDay)].sort();
-    const phone = innerWidth <= 760, LIMIT = phone ? 5 : 24, cut = cols.length > LIMIT; if (cut) cols = cols.slice(-LIMIT);
-    const W = phone ? 400 : 1312, Hh = 400, Lc = 200, w = W / cols.length, xs = graded.filter(p => cols.includes(p.pick_date)).map(p => Math.abs(p.excess) * 100);
-    const k = 150 / Math.max(10, ...xs), miss = Object.fromEntries((P.missed || []).map(m => [m.date, m.why]));
-    let svg = "", dots = "";
-    cols.forEach((d, i) => { const cx = w * i + w / 2, ps = (by[d] || []).sort((a, b) => a.rank - b.rank), bw = Math.min(120, w - 6);
-      svg += miss[d] ? `<rect x="${cx - bw / 2}" y="20" width="${bw}" height="340" fill="none" stroke="#77736d" stroke-dasharray="4 4" data-tip="${esc(day(d))}: no picks. ${esc(miss[d])}"/>`
-        : `<rect x="${cx - bw / 2}" y="20" width="${bw}" height="340" fill="#161616"/>`;
-      svg += `<text x="${cx}" y="388" text-anchor="middle" font-size="${phone ? 16 : 14}" fill="${miss[d] ? "#a3a09a" : "#f2f0ea"}">${esc(w < 80 && i > 0 && cols[i - 1].slice(0, 7) === d.slice(0, 7) ? String(+d.slice(8)) : short(d).toUpperCase())}${miss[d] && w > 110 ? " · MISSED" : ""}</text>`;
-      const per = Math.max(1, Math.min(5, Math.floor(bw / 22)));
-      ps.forEach((p, j) => { const x = cx - ((per - 1) * 22) / 2 + (j % per) * 22 + (Math.floor(j / per) % 2 ? 11 : 0), y = Lc - p.excess * 100 * k, up = p.excess > 0;
-        const lbl = `${esc(p.ticker)}, picked ${esc(day(p.pick_date))}: ${up ? "WIN" : "LOSS"}, ${beatTxt(p.excess)}`;
-        dots += `<a href="stock.html?t=${encodeURIComponent(p.ticker)}&d=${p.pick_date}" aria-label="${lbl}">
-          <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="${up ? "#ff7a1a" : "#111"}" stroke="${up ? "#ff7a1a" : "#d6d3cc"}" stroke-width="2" data-tip="${lbl}"/></a>`; }); });
-    $("#dots").innerHTML = `<svg class="linechart" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Each finished pick as a dot above (win) or below (loss) the S&amp;P 500 line">${svg}
-      <line x1="0" x2="${W}" y1="${Lc}" y2="${Lc}" stroke="#f2f0ea" stroke-width="2"/><text x="0" y="${Lc - 8}" font-size="14" fill="#f2f0ea">S&amp;P 500</text>${dots}</svg>
-      <div class="legend"><span><span class="mark w"></span>WIN</span><span><span class="mark"></span>LOSS</span><span>height = by how much it beat or trailed the market</span>${(P.missed || []).length ? "<span>dashed column = a day with no picks</span>" : ""}${cut ? `<span>showing the last ${LIMIT} pick days</span>` : ""}<span>hover a dot for details</span></div>`;
-    $("#dotsWrap").hidden = false;
-  }
-
-  // ---- weekly recap, written here from the recap's numbers ----
+  // ---- weekly recap, worded here from the recap's numbers (files are never rewritten) ----
   const ids = (RI?.recaps || []).slice(0, 12), recs = (await Promise.all(ids.map(d => load(`recaps/${d}.json`)))).filter(Boolean);
-  const name = x => `<a href="stock.html?t=${encodeURIComponent(x.ticker)}&d=${x.pick_date}">${esc(x.ticker)}</a>`;
   const recapText = c => { const sofar = record(hist.filter(p => p.status === "graded" && p.exit_date <= c.data_through));
-    if (!c.removed) return `This week: ${c.added} picks made, none finished yet.`;
-    return `This week: <b class="m">${c.beat}–${c.removed - c.beat}</b>.`
-      + (c.best ? ` Best: ${name(c.best)}, ${beatTxt(c.best.excess)}.` : "") + (c.worst && c.worst.excess < 0 ? ` Worst: ${name(c.worst)}, ${beatTxt(c.worst.excess)}.` : "")
+    if (!c.removed) return `${c.added} picks made, none finished yet.`;
+    return `<b class="m">${c.beat}–${c.removed - c.beat}</b> this week.`
+      + (c.best ? ` Best: ${tkLink(c.best)}, ${beatTxt(c.best.excess)}.` : "") + (c.worst && c.worst.excess < 0 ? ` Worst: ${tkLink(c.worst)}, ${beatTxt(c.worst.excess)}.` : "")
       + ` Record so far: <b class="m">${recTxt(sofar)}</b>.`
-      + (c.running?.n ? ` $1,000 per pick: we ${c.running.picks_profit < 0 ? "lost" : "made"} ${money(Math.abs(c.running.picks_profit))}, the market ${c.running.spy_profit < 0 ? "lost" : "made"} ${money(Math.abs(c.running.spy_profit))}.` : ""); };
-  const r0 = recs[0];
-  if (r0) {
-    $("#recap").innerHTML = `<div class="kick acc">Weekly recap · week ending ${esc(day(r0.friday, { weekday: "short", month: "short", day: "numeric" }))}</div><p class="recap-t">${recapText(r0)}</p>
-      ${r0.note ? `<div class="sm" style="margin-top:6px">${esc(r0.note)}</div>` : ""}
-      <div class="past">${recs.slice(1).map(c => `<details><summary>Week ending ${esc(short(c.friday))} · ${c.removed ? recTxt({ w: c.beat, l: c.removed - c.beat }) : "no results yet"}</summary><p>${recapText(c)}</p></details>`).join("")}</div>`;
+      + (c.running?.n ? ` $1,000 per pick: we ${c.running.picks_profit < 0 ? "lost" : "made"} ${money(Math.abs(c.running.picks_profit))}, the S&amp;P 500 ${c.running.spy_profit < 0 ? "lost" : "made"} ${money(Math.abs(c.running.spy_profit))}.` : ""); };
+  if (recs[0]) {
+    $("#recapHd").textContent = `Weekly recap · week ending ${day(recs[0].friday, { weekday: "short", month: "short", day: "numeric" })}`;
+    $("#recap").innerHTML = recapText(recs[0]) + (recs[0].note ? `<span class="sm" style="display:block;margin-top:4px">${esc(recs[0].note)}</span>` : "");
+    $("#recapPast").innerHTML = recs.length > 1 ? `<details style="margin-top:8px"><summary>Earlier weeks</summary>${recs.slice(1).map(c => `<p class="sm2" style="margin:6px 0"><b>Week ending ${esc(short(c.friday))}:</b> ${recapText(c)}</p>`).join("")}</details>` : "";
     $("#recapWrap").hidden = false;
   }
 
-  // ---- every pick, grouped by pick day (newest first), with WIN / LOSS / Pending ----
+  // ---- every pick, grouped by pick day (newest first); missed days shown in date order ----
   const hold = Object.fromEntries((P.holding || []).map(h => [h.pick_date + "|" + h.ticker, h]));
-  const so = p => { const h = hold[p.pick_date + "|" + p.ticker]; return h?.excess == null ? "" : Math.abs(h.excess) < 0.0005 ? `<span class="by">so far level with the market</span>` : `<span class="by">so far ${h.excess > 0 ? "ahead of" : "behind"} the market by ${pct(Math.abs(h.excess), 1, false)}</span>`; };
+  const so = p => { const h = hold[p.pick_date + "|" + p.ticker]; return h?.excess == null ? "" : `so far ${Math.abs(h.excess) < 0.0005 ? "level with" : h.excess > 0 ? "ahead of" : "behind"} the market${Math.abs(h.excess) < 0.0005 ? "" : " by " + pct(Math.abs(h.excess), 1, false)}`; };
   const order = { graded: 0, pending: 1, void: 2 };
-  const grp = d => { const g = hist.filter(p => p.pick_date === d).sort((a, b) => order[a.status] - order[b.status] || (b.excess ?? 0) - (a.excess ?? 0) || a.rank - b.rank), bf = g.every(isBF), dr = record(g, bf), done = dr.w + dr.l;
-    return `<div class="daygrp${bf ? " bfg" : ""}" id="day-${d}"><h3>Picked ${esc(day(d))} · ${bf ? `<span class="pos">backfilled, not in the record</span> · ` : ""}${done ? `<span class="m">${recTxt(dr)}</span>` : (g[0].exit_date_planned >= todayNY ? `result ${esc(day(g[0].exit_date_planned))}` : "result after the next morning run")}</h3>
-      ${g.map(p => `<a class="prow3" href="stock.html?t=${encodeURIComponent(p.ticker)}&d=${p.pick_date}"><span class="tk">${esc(p.ticker)}</span>
-        <span class="wlc">${wl(p)}</span><span class="txt">${p.status === "graded" ? `<span class="by">${beatTxt(p.excess)}</span>` : p.status === "void" ? `<span class="by">the stock stopped trading, so there's no result</span>` : so(p)}</span></a>`).join("")}
-      ${bf ? `<p class="sm" style="margin:6px 0 0">${esc(g[0].backfill_note || "Backfilled")}. The job missed this morning, so these were never published live.</p>` : ""}</div>`; };
-  const dd = allDays.slice().reverse(), SHOW = 5;
+  const missed = Object.fromEntries((P.missed || []).map(m => [m.date, m]));
+  const row = p => { const txt = p.status === "graded" ? beatTxt(p.excess) : p.status === "void" ? "the stock stopped trading, so there's no result" : [so(p), resultWhen(p.exit_date_planned)].filter(Boolean).join(" · ");
+    return `<a class="row wide" href="stock.html?t=${encodeURIComponent(p.ticker)}&d=${p.pick_date}"><span class="tk">${esc(p.ticker)}</span>
+      <span class="mid"><span class="why">${txt}</span></span><span class="rt">${wl(p)}</span></a>`; };
+  const grp = d => {
+    const g = hist.filter(p => p.pick_date === d).sort((a, b) => order[a.status] - order[b.status] || (b.excess ?? 0) - (a.excess ?? 0) || a.rank - b.rank);
+    const m = missed[d];
+    if (!g.length) return `<div class="missed" id="day-${d}"><b>${esc(day(d, { weekday: "short", month: "short", day: "numeric" }))}</b> No picks this day. ${esc(m.why)}</div>`;
+    const bf = g.every(isBF), dr = record(g, bf), done = dr.w + dr.l, open = g.filter(p => p.status === "pending").length;
+    return `<div class="day${bf ? " bfd" : ""}" id="day-${d}"><div class="dayhd"><h3>${esc(day(d, { weekday: "short", month: "short", day: "numeric" }))}</h3>
+        ${done ? `<span class="rec">${recTxt(dr)}</span>` : ""}${bf ? `<span class="tag">Backfilled · not in the record</span>` : ""}
+        <span class="sm">${g.length} picks · ${open ? resultWhen(g[0].exit_date_planned) : `finished ${esc(short(g[0].exit_date || g[0].exit_date_planned))}`}</span></div>
+      ${bf ? `<p class="sm" style="margin-bottom:8px">No picks were made that morning${m ? ` (${esc(m.why.replace(/\.$/, ""))})` : ""}. ${esc(g[0].backfill_note || "Backfilled")}; never published live.</p>` : ""}
+      <div class="card"><div class="list">${g.map(row).join("")}</div></div></div>`; };
+  const dd = [...new Set([...hist.map(p => p.pick_date), ...Object.keys(missed)])].sort().reverse(), SHOW = 6;
   const draw = all => { $("#past").innerHTML = (all ? dd : dd.slice(0, SHOW)).map(grp).join("");
-    $("#pastMore").innerHTML = !all && dd.length > SHOW ? `<button class="more">Show all ${dd.length} pick days (${hist.length} picks)</button>` : "";
+    $("#pastMore").innerHTML = !all && dd.length > SHOW ? `<button class="more">Show all ${dd.length} days (${hist.length} picks)</button>` : "";
     if (!all && dd.length > SHOW) $("#pastMore button").onclick = () => draw(true); };
   const want = location.hash.startsWith("#day-") ? location.hash.slice(5) : "";
   draw(!!want && !dd.slice(0, SHOW).includes(want)); $("#pastWrap").hidden = false;
   if (want) setTimeout(() => document.getElementById("day-" + want)?.scrollIntoView(), 60);
   window.addEventListener("hashchange", () => { const d = location.hash.slice(5); if (location.hash.startsWith("#day-") && !document.getElementById("day-" + d)) { draw(true); document.getElementById("day-" + d)?.scrollIntoView(); } });
 
-  // ---- the dollar view ----
-  const last = P.series[P.series.length - 1] || { picks: 0, spy: 0 }, gap = last.picks - last.spy;
-  const did = x => `${x < 0 ? "lost" : "made"} ${money(Math.abs(x))}`;
-  $("#moneyHd").innerHTML = `$1,000 per pick: we ${did(last.picks)}, the market ${did(last.spy)}`;
-  $("#moneySub").innerHTML = `${esc(P.rule || "Each pick is added with $1,000 of paper money at the open on its pick day and removed at the close 5 trading days later.")}
-    Compared with putting the same money in the S&amp;P 500 on the same days, we're <b class="${gap > 0 ? "pos" : ""}">${money(Math.abs(gap))} ${gap >= 0 ? "ahead" : "behind"}</b>.
-    Counted ${P.series_kind === "marked" ? `on the ${graded.length} finished picks plus the ones still in play, at the ${esc(day(P.as_of))} close` : `on the ${graded.length} finished picks`}. Paper money only.`;
-  if (P.series.length > 1) profitChart($("#curve"), P.series, null);
-  $("#curveNote").textContent = P.series_kind === "marked" ? "Picks still in play are counted at the latest close; their profit is final once they finish." : "Profit is counted when a pick finishes.";
-  $("#money").hidden = false;
-
-  // ---- honest notes: missed days, picks that couldn't be checked ----
-  const notes = [];
-  if ((P.missed || []).length) notes.push(`<b>Days with no picks:</b> ${P.missed.map(m => `${esc(day(m.date))} (${esc(m.why.replace(/\.$/, ""))})`).join("; ")}.`);
-  const groups = {}; (P.unchecked || []).forEach(u => (groups[u.why] ||= []).push(u));
-  Object.entries(groups).forEach(([why, us]) => notes.push(`<b>${us[0].void ? "Not counted" : "No result yet"}:</b> ${us.map(u => `<a href="stock.html?t=${encodeURIComponent(u.ticker)}&d=${u.pick_date}">${esc(u.ticker)}</a> (picked ${esc(day(u.pick_date))})`).join(", ")}. ${esc(why.replace(/\(\d{4}-\d\d-\d\d\)/, m => "(" + day(m.slice(1, -1)) + ")").replace(/after (\d{4}-\d\d-\d\d)/, (m, d) => "after " + day(d)).replace(/SPY/g, "the S&P 500"))}`));
-  if (notes.length) { $("#note").innerHTML = notes.join("<br>"); $("#note").hidden = false; }
+  // ---- notes: picks that couldn't be checked, and the rules ----
+  const notes = [], groups = {}; (P.unchecked || []).forEach(u => (groups[u.why] ||= []).push(u));
+  Object.entries(groups).forEach(([why, us]) => notes.push(`<b>${us[0].void ? "Not counted" : "No result yet"}:</b> ${us.map(u => `${tkLink(u)} (picked ${esc(short(u.pick_date))})`).join(", ")}. ${esc(why.replace(/\bSPY\b/g, "the S&P 500").replace(/\(\d{4}-\d\d-\d\d\)/, m => "(" + day(m.slice(1, -1)) + ")").replace(/after (\d{4}-\d\d-\d\d)/, (m, d) => "after " + day(d)))}`));
+  notes.push(`Each pick gets $1,000 of paper money at the open on its pick day and is removed at the close 5 trading days later. Missed days have no picks. Backfilled days were made later by the same model using only data available that day, and are kept out of the record.`);
+  $("#note").innerHTML = notes.join("<br>"); $("#noteWrap").hidden = false;
 })();
 </script>
 </body></html>

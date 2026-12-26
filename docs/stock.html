@@ -12,28 +12,22 @@ const P = new URLSearchParams(location.search), T = (P.get("t") || "").toUpperCa
 shell("", T || "Pick a stock");
 $("#body").innerHTML = loadingBox(`Loading ${esc(T)}…`);
 
-// Our record on this stock: each pick as a dot above (WIN) or below (LOSS) the S&P 500 line, then one line per pick.
+const DARK = matchMedia("(prefers-color-scheme: dark)").matches, short = d => day(d, { month: "short", day: "numeric" });
+// Our record on this stock first: "Our record on OKTA: 2–0", then one row per pick.
 function history(mine) {
-  if (!mine.length) return `<div class="kick">Our record on ${esc(T)}</div><p class="sm2" style="margin-top:8px"><b>Not picked yet.</b> The model has never put ${esc(T)} in its daily 10.</p>`;
-  const g = mine.filter(p => p.status === "graded"), r = record(mine), pend = mine.filter(p => p.status === "pending" && !isBF(p)).length;
-  const W = 640, H = 170, L = 85, n = mine.length, step = Math.min(56, (W - 40) / n), k = 70 / Math.max(0.05, ...g.map(p => Math.abs(p.excess)));
-  const what = p => p.status === "graded" ? `${p.excess > 0 ? "WIN" : "LOSS"}, ${beatTxt(p.excess)}` : p.status === "void" ? "not counted (the stock stopped trading)" : `pending, result ${p.exit_date_planned < todayNY ? "next morning" : day(p.exit_date_planned)}`;
-  const dots = mine.map((p, i) => { const x = 20 + step * i + step / 2, gr = p.status === "graded", y = gr ? L - p.excess * k : L, up = gr && p.excess > 0;
-    const t = `${day(p.pick_date)}: ${what(p)}${isBF(p) ? " (backfilled, not in the record)" : ""}`;
-    return `<a href="stock.html?t=${encodeURIComponent(T)}&d=${p.pick_date}" aria-label="${esc(t)}"><circle cx="${x}" cy="${y}" r="7" fill="${up && !isBF(p) ? "#ff7a1a" : "#111"}" stroke="${up ? "#ff7a1a" : "#d6d3cc"}" stroke-width="2"${gr && !isBF(p) ? "" : ' stroke-dasharray="3 3"'} data-tip="${esc(t)}"/></a>`; }).join("");
-  const rows = mine.slice().reverse().map(p => `<a class="histrow" href="stock.html?t=${encodeURIComponent(T)}&d=${p.pick_date}" style="color:inherit;text-decoration:none">
-      <span class="hd2">Picked ${esc(day(p.pick_date, { month: "short", day: "numeric" }))}</span>${wl(p, { long: true })}</a>`);
-  const SHOW = 5, list = rows.length > SHOW ? rows.slice(0, SHOW).join("") + `<details><summary>All ${rows.length} picks</summary>${rows.slice(SHOW).join("")}</details>` : rows.join("");
-  return `<div class="kick">Our record on ${esc(T)}</div>
-    <p class="sm2" style="margin:8px 0 4px">${r.w + r.l ? `<b class="m" style="font-size:22px">${recTxt(r)}</b> wins vs losses` : `<b>No result yet</b>`} · picked ${n} time${n > 1 ? "s" : ""}${pend ? ` · ${pend} pending` : ""}${mine.some(isBF) ? ` · ${mine.filter(isBF).length} backfilled, not counted` : ""}</p>
-    ${n > 1 ? `<svg class="linechart" viewBox="0 0 ${W} ${H}" style="max-width:${W}px" role="img" aria-label="Each pick of ${esc(T)} above (win) or below (loss) the S&amp;P 500 line">
-      <line x1="0" x2="${W}" y1="${L}" y2="${L}" stroke="#f2f0ea" stroke-width="2"/><text x="0" y="${L - 8}" font-size="14" fill="#f2f0ea">S&amp;P 500</text>${dots}</svg>` : ""}
-    <div>${list}</div>`;
+  if (!mine.length) return `<div class="card"><h2>Our record on ${esc(T)}</h2><p class="sm2" style="margin-top:6px">Not picked yet. The model has never put ${esc(T)} in its daily 10.</p></div>`;
+  const r = record(mine), n = mine.length, pend = mine.filter(p => p.status === "pending" && !isBF(p)).length, nbf = mine.filter(isBF).length;
+  const rows = mine.slice().reverse().map(p => `<a class="row wide" href="stock.html?t=${encodeURIComponent(T)}&d=${p.pick_date}"${p.pick_date === D ? ' aria-current="true"' : ""}><span class="tk" style="font-weight:600">${esc(short(p.pick_date))}</span>
+      <span class="mid"><span class="why">${p.status === "graded" ? beatTxt(p.excess) : p.status === "void" ? "the stock stopped trading, so there's no result" : resultWhen(p.exit_date_planned)}</span></span><span class="rt">${wl(p)}</span></a>`);
+  const SHOW = 5, list = rows.length > SHOW ? rows.slice(0, SHOW).join("") + `<details><summary>All ${rows.length} picks</summary><div class="list">${rows.slice(SHOW).join("")}</div></details>` : rows.join("");
+  return `<div class="card"><h2>Our record on ${esc(T)}: ${r.w + r.l ? `<span class="m">${recTxt(r)}</span>` : "no result yet"}</h2>
+    <p class="sm" style="margin:4px 0 8px">Picked ${n} time${n > 1 ? "s" : ""}${pend ? ` · ${pend} pending` : ""}${nbf ? ` · ${nbf} backfilled, not counted` : ""} · Win = beat the S&amp;P 500 over 5 trading days</p>
+    <div class="list">${list}</div></div>`;
 }
 
 (async () => {
   if (!T) {
-    $("#body").innerHTML = `<section class="hero">` + emptyState("Search for any S&P 500 stock by ticker or company name.", `Use the search box at the top (press <span class="kbd">/</span>), or <a href="index.html#all">browse all stocks</a>.`) + `</section>`; return;
+    $("#body").innerHTML = `<section>` + emptyState("Search for any S&P 500 stock by ticker or company name.", `Use the search box at the top (press <span class="kbd">/</span>), or <a href="index.html#all">browse all stocks</a>.`) + `</section>`; return;
   }
   const [st, hist, latest, today, arch] = await Promise.all([load("stocks.json"), loadHist(), load("picks_latest.json"),
     load(`analysis/${encodeURIComponent(T)}.json`), D ? load(`picks/${D}.json`) : null]);
@@ -47,12 +41,12 @@ function history(mine) {
   const name = info?.name || pickRec?.name || a?.ticker || T;
   setTitle(`${T} · ${name}`);
   const sym = tvSymbol(T, info?.exchange), mine = (hist || []).filter(p => p.ticker === T).sort((x, y) => x.pick_date.localeCompare(y.pick_date));
-  const head = `<section class="hero stockhd"><div><div class="kick">${esc([info?.sector, a ? `#${a.rank} of ${a.of} on ${day(a.signal_date)}` : ""].filter(Boolean).join(" · ") || "S&P 500")}</div>
-      <h1 class="tkbig">${esc(T)}</h1><div style="font-size:20px;margin-top:10px">${esc(name)}</div></div><div>${history(mine)}</div></section>`;
-  const chart = () => tvWidget($("#chart"), "symbol-overview", { symbols: [[name, sym + "|12M"]], chartOnly: false, width: "100%", height: "100%", colorTheme: "dark", isTransparent: true, chartType: "area", dateRanges: ["1m|1D", "3m|1D", "12m|1D", "60m|1W"] }, sym);
+  const head = `<section class="page-hd stockhd"><span class="tkbig">${esc(T)}</span><span class="nm">${esc(name)}</span>
+      <span class="meta">${esc([info?.sector, "S&P 500"].filter(Boolean).join(" · "))}</span></section><section>${history(mine)}</section>`;
+  const chart = () => tvWidget($("#chart"), "symbol-overview", { symbols: [[name, sym + "|12M"]], chartOnly: false, width: "100%", height: "100%", colorTheme: DARK ? "dark" : "light", isTransparent: true, chartType: "area", dateRanges: ["1m|1D", "3m|1D", "12m|1D", "60m|1W"] }, sym);
 
   if (!a) {
-    $("#body").innerHTML = head + `<section class="secblock">` + (st && !info ? emptyState(`${esc(T)} isn't in our S&P 500 list.`, `We only analyse S&P 500 stocks. <a href="index.html#all">Browse all stocks</a>.`)
+    $("#body").innerHTML = head + `<section class="sec">` + (st && !info ? emptyState(`${esc(T)} isn't in our S&P 500 list.`, `We only analyse S&P 500 stocks. <a href="index.html#all">Browse all stocks</a>.`)
       : emptyState(`No analysis for ${esc(T)} yet.`, `It's written each weekday morning with the picks (next: ${nextRun().label}). The chart below already works.`))
       + `<div class="chartbox" style="margin-top:16px" id="chart"></div></section>`;
     chart(); return;
@@ -60,36 +54,35 @@ function history(mine) {
   const isPick = !!pickRec, e = a.edge;
   const badge = isPick ? (pickRec.backfilled || frozenDay.backfilled ? `<span class="flag" style="border-style:dashed">${esc(pickRec.backfill_note || frozenDay.backfill_note || "Backfilled")} · not in the main record</span> `
     : `<span class="flag">${frozenDay === latest ? "In the latest picks" : "Picked " + day(pickRec.pick_date)} · frozen at publish time</span> `) : "";
+  const bfPick = isPick && (pickRec.backfilled || frozenDay.backfilled);
   $("#body").innerHTML = head + `
-  <section class="secblock"><div class="kick">${isPick ? "Why it was picked" : "Where the model ranks it"}</div>
-    <p class="lede" style="margin-top:8px">${isPick ? "" : `Not one of the day's picks: #${a.rank} of ${a.of} on ${esc(day(a.signal_date))}. `}${esc(whyLine(a))}</p>
-    ${isPick ? `<p class="sm" style="margin-top:8px">${badge}</p>` : ""}
-    <details class="more-d" style="margin-top:18px"><summary>The model's numbers for ${esc(T)}</summary>
-      <p class="summary" style="margin-top:12px">${esc(a.summary)}</p>
-      <div class="g2" style="margin-top:18px">
-        <div><div class="kick">${isPick ? "Each reason, and whether it held up in testing" : "What helps or hurts its rank"}</div>${B.why(a)}</div>
-        <div><div class="kick">Is this edge meaningful?</div>${edgeBox(T, e)}${isPick ? "" : `<p class="sm">${esc(T)} is not one of the day's picks; this is what the model would expect if it were.</p>`}</div>
-      </div></details>
+  <section class="sec"><h2>${isPick ? `Why it was picked on ${esc(short(pickRec.pick_date || frozenDay.pick_date))}` : "In plain words"}</h2>
+    <p class="lede" style="margin-top:8px">${isPick ? "" : `Not one of the day's picks: the model ranked it #${a.rank} of ${a.of} on ${esc(day(a.signal_date))}. `}${esc(whyLine(a))}</p>
+    ${isPick ? `<p style="margin-top:10px"><span class="flag${bfPick ? " bf" : ""}">${bfPick ? esc(pickRec.backfill_note || frozenDay.backfill_note || "Backfilled") + " · not in the main record" : "Frozen when published: later data never changes it"}</span></p>` : ""}
   </section>
-  <section class="secblock">
-    <h2 class="sec">Details</h2>
-    <div class="g3" style="margin-top:18px">
-      <div class="cell"><div class="kick">Performance vs the S&amp;P 500 &amp; sector</div>${B.perf(a)}</div>
-      <div class="cell"><div class="kick">Position &amp; volatility</div>${B.range(a)}<div class="kick" style="margin-top:16px">${isPick ? "Risks this week" : "Risk flags"}</div>${B.risks(a)}</div>
-      <div class="cell"><div class="kick">Earnings</div>${B.earnings(a)}</div>
-    </div>
-    <div class="g3" style="margin-top:32px">
-      <div class="cell"><div class="kick">Wall Street analysts (context, not scored)</div>${B.analysts(a)}</div>
-      <div class="cell" style="grid-column:span 2"><div class="kick">Where this comes from</div><p class="sm2">Every sentence on this page is written from data: our model's signals on ${day(a.signal_date)}, prices up to that close,
-        our backtest (${(a.backtest_used || []).map(d => day(d, { month: "short", year: "numeric" })).join(" – ")}), and Finnhub's earnings and analyst data.
-        ${isPick ? "Picks are frozen when published: later data never changes them." : ""} News headlines below are never part of any score.</p></div>
-    </div>
-    <div style="margin-top:32px"><details><summary>Every signal: value, rank, how much it moved the score, and its backtest record</summary><div class="tblbox">${B.details(a)}</div></details></div>
-  </section>
-  <section class="secblock g2"><div class="chartbox" id="chart"></div><div class="chartbox" id="news"></div></section>`;
+  <section class="sec"><h2>Chart</h2><div class="chartbox" id="chart" style="margin-top:10px"></div></section>
+  <section class="sec"><h2>Details</h2>
+    <details class="fold"><summary>The model's numbers for ${esc(T)} <span class="sm">score and reasons</span></summary><div class="inner">
+      <p class="sm2">${esc(a.summary)}</p>
+      <div class="grid2" style="margin-top:16px">
+        <div class="cell"><span class="lbl">${isPick ? "Each reason, and whether it held up in testing" : "What helps or hurts its rank"}</span>${B.why(a)}</div>
+        <div class="cell"><span class="lbl">Is this edge meaningful?</span>${edgeBox(T, e)}${isPick ? "" : `<p class="sm">${esc(T)} is not one of the day's picks; this is what the model would expect if it were.</p>`}</div>
+      </div>
+      <details style="margin-top:16px"><summary>Every signal: value, rank, how much it moved the score, and its backtest record</summary><div class="tblbox">${B.details(a)}</div></details>
+    </div></details>
+    <details class="fold"><summary>Performance, risks and earnings</summary><div class="inner"><div class="grid3">
+      <div class="cell"><span class="lbl">Performance vs the S&amp;P 500 &amp; sector</span>${B.perf(a)}</div>
+      <div class="cell"><span class="lbl">Position &amp; volatility</span>${B.range(a)}<span class="lbl" style="display:block;margin-top:16px">${isPick ? "Risks this week" : "Risk flags"}</span>${B.risks(a)}</div>
+      <div class="cell"><span class="lbl">Earnings</span>${B.earnings(a)}</div></div></div></details>
+    <details class="fold"><summary>Wall Street analysts and news <span class="sm">context only, never scored</span></summary><div class="inner">
+      <div class="grid2"><div class="cell"><span class="lbl">Analysts' ratings</span>${B.analysts(a)}</div><div class="chartbox" id="news"></div></div></div></details>
+    <p class="sm" style="margin-top:14px">Every sentence on this page is written from data: our model's signals on ${day(a.signal_date)}, prices up to that close,
+      our backtest (${(a.backtest_used || []).map(d => day(d, { month: "short", year: "numeric" })).join(" – ")}), and Finnhub's earnings and analyst data.
+      ${isPick ? "Picks are frozen when published." : ""} News headlines are never part of any score.</p>
+  </section>`;
   if (st?.synthetic) { $("#chart").innerHTML = $("#news").innerHTML = '<div class="widget-msg">Chart and news are not shown for demo data.</div>'; flash($("#body")); return; }
   chart();
-  tvWidget($("#news"), "timeline", { feedMode: "symbol", symbol: sym, colorTheme: "dark", isTransparent: true, displayMode: "regular", width: "100%", height: "100%" }, sym);
+  const nd = $("#news").closest("details"); nd.addEventListener("toggle", () => nd.open && !$("#news").dataset.on && ($("#news").dataset.on = 1) && tvWidget($("#news"), "timeline", { feedMode: "symbol", symbol: sym, colorTheme: DARK ? "dark" : "light", isTransparent: true, displayMode: "regular", width: "100%", height: "100%" }, sym));
   flash($("#body"));
 })();
 </script>
