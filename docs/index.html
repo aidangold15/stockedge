@@ -35,16 +35,18 @@ $("#h-rank").outerHTML = tip("rank");
 
   // ---- the record ----
   const days = [...new Set(hist.map(p => p.pick_date))].sort();
-  const box = d => { const g = hist.filter(p => p.pick_date === d), dr = record(g), done = dr.w + dr.l, pend = g.some(p => p.status === "pending");
-    return `<a class="dbox${done ? "" : " p"}" href="portfolio.html#day-${d}"><span class="dd">${esc(day(d, { month: "short", day: "numeric" }))}</span>
+  const box = d => { const g = hist.filter(p => p.pick_date === d), bf = g.every(isBF), dr = record(g, bf), done = dr.w + dr.l, pend = g.some(p => p.status === "pending");
+    return `<a class="dbox${done ? "" : " p"}${bf ? " bf" : ""}" href="portfolio.html#day-${d}"${bf ? ` data-tip="Backfilled: the job missed this day, so these picks were made later by the same model using only data available that day. Not in the main record."` : ""}><span class="dd">${esc(day(d, { month: "short", day: "numeric" }))}${bf ? " · backfilled" : ""}</span>
       <span class="dr m">${done ? recTxt(dr) : "Pending"}</span>${done && pend ? `<span class="dp">more pending</span>` : ""}</a>`; };
+  const bfr = recordBF(hist), bfDays = [...new Set(hist.filter(isBF).map(p => p.pick_date))].sort();
+  const bfLine = bfDays.length ? `<p class="bfline">Backfilled days (${bfDays.map(d => esc(day(d, { month: "short", day: "numeric" }))).join(", ")}; made later, not in the record above): <b class="m">${bfr.w + bfr.l ? recTxt(bfr) : "pending"}</b></p>` : "";
   const verdict = R?.summary?.verdict;
   $("#hero").innerHTML = `<div class="kick">Can 10 stock picks a week beat the S&amp;P 500?</div>
     ${r.w + r.l ? `<div class="record"><h1 class="big rec m">${recTxt(r)}</h1><span class="recl">wins vs losses</span></div>
     <p class="lede">${weeks} week${weeks === 1 ? "" : "s"} in, ${callIt(verdict)}.${odds ? ` Our 10-year test says expect ${odds}.` : ""}</p>`
     : `<h1 class="big s">No results yet</h1><p class="lede">Each pick gets a result after 5 trading days.${odds ? ` Our 10-year test says expect ${odds}.` : ""}</p>`}
     <p class="sm2 how1">A pick is a <b class="pos">WIN</b> if it beat the S&amp;P 500 over its 5 trading days, a <b>LOSS</b> if it trailed it. Paper picks, no real money.</p>
-    ${days.length ? `<div class="dboxes" aria-label="Record for each pick day">${days.map(box).join("")}</div>` : ""}`;
+    ${days.length ? `<div class="dboxes" aria-label="Record for each pick day">${days.map(box).join("")}</div>` : ""}${bfLine}`;
 
   if (!L || !L.picks?.length) {
     $("#plist").innerHTML = emptyState(`No picks yet — the next picks arrive ${nextRun().label}.`, `Ten picks are made each weekday before the US market opens.`);

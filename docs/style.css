@@ -288,3 +288,8 @@ details.more-d .summary{font-size:18px;color:var(--soft)}
 .rr .tot.pd{grid-column:3 / 5}.rr .shortp{display:none}
 @media (max-width:760px){.rr .long{display:none}.rr .shortp{display:inline}}
 .rr.miss .tot.pd{grid-column:2 / 5;color:var(--mu)}.rr.miss .dd{color:var(--mu)}
+.wl.bf{border:2px dashed var(--acc);color:var(--acc);background:transparent;font-weight:600;letter-spacing:.3px}
+.dbox.bf{border-style:dashed}.dbox.bf .dd{color:var(--mu)}
+.bfline{margin-top:10px;color:var(--mu);font-size:15px}.bfline b{color:var(--soft)}
+.rr .bar i.bf{border-style:dashed}.rr .bar i.w.bf{background:transparent;border-color:var(--acc)}
+.rr.bfm .tot.pd{grid-column:3 / 5}

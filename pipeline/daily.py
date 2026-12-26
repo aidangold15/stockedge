@@ -128,8 +128,13 @@ def mark_stopped_trading(ledger, close):
         print(f"void: {t} picked {p['pick_date']} (stock stopped trading)")
 
 
+def main_record(ledger):
+    """The live record: every pick except backfilled ones (made later for missed days; shown separately, never in the headline numbers)."""
+    return [p for p in ledger if not p.get("backfilled")]
+
+
 def results(ledger):
-    g = pd.DataFrame([p for p in ledger if p.get("status") == "graded"])
+    g = pd.DataFrame([p for p in main_record(ledger) if p.get("status") == "graded"])
     if len(g) == 0:
         return {"summary": {"n_picks": 0, "verdict": "Too early"}, "curve": [], "recent": []}
     g["signal_date"] = g["pick_date"]   # one cohort per pick day
@@ -205,7 +210,7 @@ def build_analysis(I, feats, signal_day, cal, frozen, ledger):
     """Full analysis for every stock on signal_day; picks use their frozen published values."""
     names = {t: (I["profiles"].get(t) or {}).get("name") or I["cur"].get(t, {}).get("name", t) for t in I["cur"]}
     return A.analyse_all(feats, I["close"].loc[:signal_day], signal_day, {t: m.get("sector") for t, m in I["cur"].items()},
-                         set(I["cur"]), load_bt(), lambda sc: M.apply_calibration(cal, sc), I["earn_cal"] or {}, I["earn"], ledger,
+                         set(I["cur"]), load_bt(), lambda sc: M.apply_calibration(cal, sc), I["earn_cal"] or {}, I["earn"], main_record(ledger),
                          finnhub=I["finnhub"], extra_for=set(frozen), frozen=frozen, names=names)
 
 

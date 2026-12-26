@@ -34,8 +34,15 @@ def _f(x, d=4):
     return None if x is None or not np.isfinite(x) else round(float(x), d)
 
 
+def main_only(ledger):
+    """Backfilled picks (made later for missed days) never count in the portfolio, the recaps or the missed-day test."""
+    return [p for p in ledger if not p.get("backfilled")]
+
+
 def missed_days(ledger, today):
-    """Trading days from the first pick day to today with no picks published."""
+    """Trading days from the first pick day to today with no picks published that morning (backfilled days still count as missed)."""
+    bf = {p["pick_date"] for p in ledger if p.get("backfilled")}
+    ledger = main_only(ledger)
     days = sorted({p["pick_date"] for p in ledger})
     if not days:
         return []
@@ -45,7 +52,7 @@ def missed_days(ledger, today):
     for d in trading_days(days[0], end):
         s = str(d)
         if s not in have and s < str(today):
-            out.append({"date": s, "why": MISSED_WHY.get(s, "No picks were published that day.")})
+            out.append({"date": s, "why": MISSED_WHY.get(s, "No picks were published that day."), **({"backfilled": True} if s in bf else {})})
         elif s == str(today) and s not in have:
             pass   # today: picks may still be coming
     return out
@@ -60,7 +67,7 @@ def build(ledger, open_, close, today):
     spy_v = pd.Series(0.0, idx)
     first = None
     holding, unchecked = [], []
-    for p in ledger:
+    for p in main_only(ledger):
         e = pd.Timestamp(p["entry_date"])
         if e not in pos:
             if p.get("status") != "graded" and e > last:
@@ -118,6 +125,7 @@ def build(ledger, open_, close, today):
 def build_from_ledger(ledger, today):
     """Same file without prices (used when no prices are loaded): profit counted only when picks are removed,
     and no 'vs SPY so far' for picks still held."""
+    full, ledger = ledger, main_only(ledger)
     graded = [p for p in ledger if p.get("status") == "graded"]
     as_of = max((p["exit_date"] for p in graded), default=None)
     by = {}
@@ -144,7 +152,7 @@ def build_from_ledger(ledger, today):
             "series_kind": "removed", "series": series,
             "holding": sorted(holding, key=lambda h: (h["pick_date"], h["ticker"]), reverse=True),
             "holding_summary": {"n": len(holding), "n_ahead": None, "avg_excess": None},
-            "unchecked": unchecked, "missed": missed_days(ledger, today)}
+            "unchecked": unchecked, "missed": missed_days(full, today)}
 
 
 def write(ledger, open_, close, today):
@@ -167,6 +175,7 @@ def _money(x):
 def recap(ledger, friday):
     """Recap for the week ending `friday`: picks added Mon-Fri, picks removed (graded) with exit dates from the
     previous Friday to Thursday (what Friday morning's run knows), and the running score up to Thursday's close."""
+    ledger = main_only(ledger)
     fri = date.fromisoformat(str(friday))
     mon, prev_fri, thu = fri - timedelta(days=4), fri - timedelta(days=7), fri - timedelta(days=1)
     added = [p for p in ledger if str(mon) <= p["pick_date"] <= str(fri)]
@@ -200,6 +209,7 @@ def recap(ledger, friday):
 
 def write_recaps(ledger, today):
     """Write any missing recap for a Friday on or before today (from the first pick week on). Never overwrites one."""
+    ledger = main_only(ledger)
     if not ledger:
         return
     RECAPS.mkdir(exist_ok=True)

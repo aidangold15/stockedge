@@ -47,17 +47,23 @@ async function scoreLine() {
   el.innerHTML = `<span>${since}Record <b class="m">${r.w}–${r.l}</b> · ${callIt(R?.summary?.verdict)}</span><span class="r">${bt}</span>`;
 }
 // The record: a WIN is a pick that beat the S&P 500 over its 5 days, a LOSS one that trailed it. Picks that couldn't be checked don't count.
-const record = H => { const g = (H || []).filter(p => p.status === "graded"); const w = g.filter(p => p.excess > 0).length; return { w, l: g.length - w }; };
+// Backfilled picks (made later, by the same model, for days the job missed) never count in the main record.
+const isBF = p => !!p?.backfilled;
+const mainRec = H => (H || []).filter(p => !isBF(p));
+const recordBF = H => record((H || []).filter(isBF), true);
+const record = (H, bf) => { const g = (H || []).filter(p => p.status === "graded" && (bf || !isBF(p))); const w = g.filter(p => p.excess > 0).length; return { w, l: g.length - w }; };
 const recTxt = r => `${r.w}–${r.l}`;
 // What the record means, from the pre-set verdict rules (12 independent weeks needed, overlap-adjusted)
 const callIt = v => ({ "Too early": "too early to call it skill", "Not beating SPY": "no sign of skill so far", Promising: "a hint of skill, not proven", Working: "holding up so far" }[v] || "too early to call it skill");
 // Our 10-year test in plain words: "about 50/50"
 const btOdds = bt => { const w = bt?.summary?.win_rate; return w == null ? "" : Math.abs(w - 0.5) < 0.04 ? "about 50/50" : `about ${Math.round(w * 100)} wins in 100`; };
 // Distinct Monday-weeks with picks: "3 weeks in"
-const weeksIn = H => new Set((H || []).map(p => { const d = new Date(p.pick_date + "T12:00:00"); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.toISOString().slice(0, 10); })).size;
+const weeksIn = H => new Set(mainRec(H).map(p => { const d = new Date(p.pick_date + "T12:00:00"); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.toISOString().slice(0, 10); })).size;
 // WIN / LOSS / Pending badge for one pick from the ledger
 function wl(h, { long = false } = {}) {
   if (!h) return "";
+  if (isBF(h)) { const t = h.status === "graded" ? (h.excess > 0 ? "WIN" : "LOSS") : h.status === "void" ? "Not counted" : "Pending";
+    return `<span class="wl bf" data-tip="${esc(h.backfill_note || "Backfilled")}. Not in the main record.">${t} · backfilled</span>${long && h.status === "graded" ? ` <span class="by">${beatTxt(h.excess)}</span>` : ""}`; }
   if (h.status === "graded") return `<span class="wl ${h.excess > 0 ? "win" : "loss"}">${h.excess > 0 ? "WIN" : "LOSS"}</span>${long ? ` <span class="by">${beatTxt(h.excess)}</span>` : ""}`;
   if (h.status === "void") return `<span class="wl void">Not counted</span>${long ? ` <span class="by">the stock stopped trading</span>` : ""}`;
   const x = h.exit_date_planned, today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
