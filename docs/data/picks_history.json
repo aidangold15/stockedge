@@ -4294,5 +4294,933 @@
    "rev5",
    "mom"
   ]
+ },
+ {
+  "pick_date": "2026-12-22",
+  "signal_date": "2026-12-21",
+  "entry_date": "2026-12-22",
+  "exit_date_planned": "2026-12-29",
+  "ticker": "ULTA",
+  "name": "Ulta Beauty Inc",
+  "sector": "Consumer Discretionary",
+  "rank": 1,
+  "score": 0.934,
+  "expected_excess": 0.0033,
+  "confidence": 0.523,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": null,
+  "status": "pending",
+  "backfilled": true,
+  "backfill_note": "Backfilled Dec 26: made by the same model using only data available that day",
+  "reasons": [
+   "Strong 6-month trend: +37.0% (excluding the last month), higher than 94% of S&P 500 stocks",
+   "Fell behind SPY last week: -8.1% vs SPY, 1.7\u00d7 its normal weekly gap (short-term bounce candidate)",
+   "Strong reaction to its last earnings: beat SPY by +6.0%",
+   "Heavy trading: volume 1.6\u00d7 its usual level"
+  ],
+  "reason_keys": [
+   "mom",
+   "rev5",
+   "pead",
+   "relvol"
+  ]
+ },
+ {
+  "pick_date": "2026-12-22",
+  "signal_date": "2026-12-21",
+  "entry_date": "2026-12-22",
+  "exit_date_planned": "2026-12-29",
+  "ticker": "HAS",
+  "name": "Hasbro, Inc",
+  "sector": "Consumer Discretionary",
+  "rank": 2,
+  "score": 0.91,
+  "expected_excess": 0.0032,
+  "confidence": 0.522,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": null,
+  "status": "pending",
+  "backfilled": true,
+  "backfill_note": "Backfilled Dec 26: made by the same model using only data available that day",
+  "reasons": [
+   "Fell behind SPY last week: -15.6% vs SPY, 3.0\u00d7 its normal weekly gap (short-term bounce candidate)",
+   "Strong 6-month trend: +38.4% (excluding the last month), higher than 95% of S&P 500 stocks"
+  ],
+  "reason_keys": [
+   "rev5",
+   "mom"
+  ]
+ },
+ {
+  "pick_date": "2026-12-22",
+  "signal_date": "2026-12-21",
+  "entry_date": "2026-12-22",
+  "exit_date_planned": "2026-12-29",
+  "ticker": "ACN",
+  "name": "Accenture PLC",
+  "sector": "Information Technology",
+  "rank": 3,
+  "score": 0.865,
+  "expected_excess": 0.0031,
+  "confidence": 0.521,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": null,
+  "status": "pending",
+  "backfilled": true,
+  "backfill_note": "Backfilled Dec 26: made by the same model using only data available that day",
+  "reasons": [
+   "Strong 6-month trend: +72.1% (excluding the last month), higher than 99% of S&P 500 stocks",
+   "Fell behind SPY last week: -11.4% vs SPY, 1.6\u00d7 its normal weekly gap (short-term bounce candidate)",
+   "Heavy trading: volume 1.7\u00d7 its usual level"
+  ],
+  "reason_keys": [
+   "mom",
+   "rev5",
+   "relvol"
+  ]
+ },
+ {
+  "pick_date": "2026-12-22",
+  "signal_date": "2026-12-21",
+  "entry_date": "2026-12-22",
+  "exit_date_planned": "2026-12-29",
+  "ticker": "BR",
+  "name": "Broadridge Financial Solutions, Inc.",
+  "sector": "Industrials",
+  "rank": 4,
+  "score": 0.818,
+  "expected_excess": 0.003,
+  "confidence": 0.519,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": null,
+  "status": "pending",
+  "backfilled": true,
+  "backfill_note": "Backfilled Dec 26: made by the same model using only data available that day",
+  "reasons": [
+   "Strong 6-month trend: +33.5% (excluding the last month), higher than 93% of S&P 500 stocks",
+   "Within 2.4% of its 6-month high",
+   "Heavy trading: volume 1.6\u00d7 its usual level",
+   "Fell behind SPY last week: -5.7% vs SPY, 1.2\u00d7 its normal weekly gap (short-term bounce candidate)"
+  ],
+  "reason_keys": [
+   "mom",
+   "hi126",
+   "relvol",
+   "rev5"
+  ]
+ },
+ {
+  "pick_date": "2026-12-22",
+  "signal_date": "2026-12-21",
+  "entry_date": "2026-12-22",
+  "exit_date_planned": "2026-12-29",
+  "ticker": "PTC",
+  "name": "PTC Inc.",
+  "sector": "Information Technology",
+  "rank": 5,
+  "score": 0.814,
+  "expected_excess": 0.003,
+  "confidence": 0.519,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": null,
+  "status": "pending",
+  "backfilled": true,
+  "backfill_note": "Backfilled Dec 26: made by the same model using only data available that day",
+  "reasons": [
+   "Strong 6-month trend: +74.2% (excluding the last month), higher than 99% of S&P 500 stocks",
+   "At its 6-month high"
+  ],
+  "reason_keys": [
+   "mom",
+   "hi126"
+  ]
+ },
+ {
+  "pick_date": "2026-12-22",
+  "signal_date": "2026-12-21",
+  "entry_date": "2026-12-22",
+  "exit_date_planned": "2026-12-29",
+  "ticker": "DIS",
+  "name": "The Walt Disney Company",
+  "sector": "Communication Services",
+  "rank": 6,
+  "score": 0.804,
+  "expected_excess": 0.0029,
+  "confidence": 0.519,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": null,
+  "status": "pending",
+  "backfilled": true,
+  "backfill_note": "Backfilled Dec 26: made by the same model using only data available that day",
+  "reasons": [
+   "Within 1.8% of its 6-month high",
+   "Fell behind SPY last week: -6.0% vs SPY, 1.8\u00d7 its normal weekly gap (short-term bounce candidate)",
+   "Strong reaction to its last earnings: beat SPY by +6.0%",
+   "Heavy trading: volume 1.6\u00d7 its usual level",
+   "Strong 6-month trend: +16.2% (excluding the last month), higher than 77% of S&P 500 stocks"
+  ],
+  "reason_keys": [
+   "hi126",
+   "rev5",
+   "pead",
+   "relvol",
+   "mom"
+  ]
+ },
+ {
+  "pick_date": "2026-12-22",
+  "signal_date": "2026-12-21",
+  "entry_date": "2026-12-22",
+  "exit_date_planned": "2026-12-29",
+  "ticker": "TYL",
+  "name": "Tyler Technologies, Inc.",
+  "sector": "Information Technology",
+  "rank": 7,
+  "score": 0.803,
+  "expected_excess": 0.0029,
+  "confidence": 0.519,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": null,
+  "status": "pending",
+  "backfilled": true,
+  "backfill_note": "Backfilled Dec 26: made by the same model using only data available that day",
+  "reasons": [
+   "Strong 6-month trend: +44.8% (excluding the last month), higher than 97% of S&P 500 stocks",
+   "Fell behind SPY last week: -6.6% vs SPY, 1.0\u00d7 its normal weekly gap (short-term bounce candidate)"
+  ],
+  "reason_keys": [
+   "mom",
+   "rev5"
+  ]
+ },
+ {
+  "pick_date": "2026-12-22",
+  "signal_date": "2026-12-21",
+  "entry_date": "2026-12-22",
+  "exit_date_planned": "2026-12-29",
+  "ticker": "KR",
+  "name": "Kroger Co",
+  "sector": "Consumer Staples",
+  "rank": 8,
+  "score": 0.766,
+  "expected_excess": 0.0028,
+  "confidence": 0.518,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": null,
+  "status": "pending",
+  "backfilled": true,
+  "backfill_note": "Backfilled Dec 26: made by the same model using only data available that day",
+  "reasons": [
+   "Strong reaction to its last earnings: beat SPY by +7.5%",
+   "Fell behind SPY last week: -6.3% vs SPY, 1.3\u00d7 its normal weekly gap (short-term bounce candidate)",
+   "Strong 6-month trend: +19.1% (excluding the last month), higher than 80% of S&P 500 stocks"
+  ],
+  "reason_keys": [
+   "pead",
+   "rev5",
+   "mom"
+  ]
+ },
+ {
+  "pick_date": "2026-12-22",
+  "signal_date": "2026-12-21",
+  "entry_date": "2026-12-22",
+  "exit_date_planned": "2026-12-29",
+  "ticker": "MTD",
+  "name": "Mettler-Toledo International Inc.",
+  "sector": "Health Care",
+  "rank": 9,
+  "score": 0.728,
+  "expected_excess": 0.0027,
+  "confidence": 0.516,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": null,
+  "status": "pending",
+  "backfilled": true,
+  "backfill_note": "Backfilled Dec 26: made by the same model using only data available that day",
+  "reasons": [
+   "Strong 6-month trend: +47.5% (excluding the last month), higher than 98% of S&P 500 stocks"
+  ],
+  "reason_keys": [
+   "mom"
+  ]
+ },
+ {
+  "pick_date": "2026-12-22",
+  "signal_date": "2026-12-21",
+  "entry_date": "2026-12-22",
+  "exit_date_planned": "2026-12-29",
+  "ticker": "HLT",
+  "name": "Hilton Worldwide Holdings Inc.",
+  "sector": "Consumer Discretionary",
+  "rank": 10,
+  "score": 0.705,
+  "expected_excess": 0.0027,
+  "confidence": 0.516,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": null,
+  "status": "pending",
+  "backfilled": true,
+  "backfill_note": "Backfilled Dec 26: made by the same model using only data available that day",
+  "reasons": [
+   "Heavy trading: volume 2.9\u00d7 its usual level",
+   "Fell behind SPY last week: -7.4% vs SPY, 2.3\u00d7 its normal weekly gap (short-term bounce candidate)"
+  ],
+  "reason_keys": [
+   "relvol",
+   "rev5"
+  ]
+ },
+ {
+  "pick_date": "2026-12-23",
+  "signal_date": "2026-12-22",
+  "entry_date": "2026-12-23",
+  "exit_date_planned": "2026-12-30",
+  "ticker": "HAS",
+  "name": "Hasbro, Inc",
+  "sector": "Consumer Discretionary",
+  "rank": 1,
+  "score": 1.002,
+  "expected_excess": 0.0034,
+  "confidence": 0.524,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": null,
+  "status": "pending",
+  "backfilled": true,
+  "backfill_note": "Backfilled Dec 26: made by the same model using only data available that day",
+  "reasons": [
+   "Fell behind SPY last week: -13.2% vs SPY, 2.5\u00d7 its normal weekly gap (short-term bounce candidate)",
+   "Strong 6-month trend: +35.0% (excluding the last month), higher than 94% of S&P 500 stocks"
+  ],
+  "reason_keys": [
+   "rev5",
+   "mom"
+  ]
+ },
+ {
+  "pick_date": "2026-12-23",
+  "signal_date": "2026-12-22",
+  "entry_date": "2026-12-23",
+  "exit_date_planned": "2026-12-30",
+  "ticker": "PTC",
+  "name": "PTC Inc.",
+  "sector": "Information Technology",
+  "rank": 2,
+  "score": 0.89,
+  "expected_excess": 0.0031,
+  "confidence": 0.521,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": null,
+  "status": "pending",
+  "backfilled": true,
+  "backfill_note": "Backfilled Dec 26: made by the same model using only data available that day",
+  "reasons": [
+   "Strong 6-month trend: +72.8% (excluding the last month), higher than 100% of S&P 500 stocks",
+   "At its 6-month high"
+  ],
+  "reason_keys": [
+   "mom",
+   "hi126"
+  ]
+ },
+ {
+  "pick_date": "2026-12-23",
+  "signal_date": "2026-12-22",
+  "entry_date": "2026-12-23",
+  "exit_date_planned": "2026-12-30",
+  "ticker": "TSN",
+  "name": "Tyson Foods Inc",
+  "sector": "Consumer Staples",
+  "rank": 3,
+  "score": 0.885,
+  "expected_excess": 0.0031,
+  "confidence": 0.521,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": null,
+  "status": "pending",
+  "backfilled": true,
+  "backfill_note": "Backfilled Dec 26: made by the same model using only data available that day",
+  "reasons": [
+   "Fell behind SPY last week: -7.7% vs SPY, 1.7\u00d7 its normal weekly gap (short-term bounce candidate)",
+   "Strong reaction to its last earnings: beat SPY by +10.7%",
+   "Strong 6-month trend: +12.6% (excluding the last month), higher than 76% of S&P 500 stocks"
+  ],
+  "reason_keys": [
+   "rev5",
+   "pead",
+   "mom"
+  ]
+ },
+ {
+  "pick_date": "2026-12-23",
+  "signal_date": "2026-12-22",
+  "entry_date": "2026-12-23",
+  "exit_date_planned": "2026-12-30",
+  "ticker": "ACN",
+  "name": "Accenture PLC",
+  "sector": "Information Technology",
+  "rank": 4,
+  "score": 0.867,
+  "expected_excess": 0.0031,
+  "confidence": 0.52,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": null,
+  "status": "pending",
+  "backfilled": true,
+  "backfill_note": "Backfilled Dec 26: made by the same model using only data available that day",
+  "reasons": [
+   "Strong 6-month trend: +71.2% (excluding the last month), higher than 99% of S&P 500 stocks",
+   "Fell behind SPY last week: -7.6% vs SPY, 1.0\u00d7 its normal weekly gap (short-term bounce candidate)",
+   "Heavy trading: volume 1.7\u00d7 its usual level"
+  ],
+  "reason_keys": [
+   "mom",
+   "rev5",
+   "relvol"
+  ]
+ },
+ {
+  "pick_date": "2026-12-23",
+  "signal_date": "2026-12-22",
+  "entry_date": "2026-12-23",
+  "exit_date_planned": "2026-12-30",
+  "ticker": "DIS",
+  "name": "The Walt Disney Company",
+  "sector": "Communication Services",
+  "rank": 5,
+  "score": 0.789,
+  "expected_excess": 0.0028,
+  "confidence": 0.517,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": null,
+  "status": "pending",
+  "backfilled": true,
+  "backfill_note": "Backfilled Dec 26: made by the same model using only data available that day",
+  "reasons": [
+   "Within 0.8% of its 6-month high",
+   "Strong 6-month trend: +16.7% (excluding the last month), higher than 79% of S&P 500 stocks",
+   "Strong reaction to its last earnings: beat SPY by +6.0%",
+   "Fell behind SPY last week: -4.0% vs SPY, 1.2\u00d7 its normal weekly gap (short-term bounce candidate)"
+  ],
+  "reason_keys": [
+   "hi126",
+   "mom",
+   "pead",
+   "rev5"
+  ]
+ },
+ {
+  "pick_date": "2026-12-23",
+  "signal_date": "2026-12-22",
+  "entry_date": "2026-12-23",
+  "exit_date_planned": "2026-12-30",
+  "ticker": "BR",
+  "name": "Broadridge Financial Solutions, Inc.",
+  "sector": "Industrials",
+  "rank": 6,
+  "score": 0.743,
+  "expected_excess": 0.0027,
+  "confidence": 0.516,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": null,
+  "status": "pending",
+  "backfilled": true,
+  "backfill_note": "Backfilled Dec 26: made by the same model using only data available that day",
+  "reasons": [
+   "Strong 6-month trend: +29.5% (excluding the last month), higher than 92% of S&P 500 stocks",
+   "At its 6-month high",
+   "Heavy trading: volume 1.6\u00d7 its usual level"
+  ],
+  "reason_keys": [
+   "mom",
+   "hi126",
+   "relvol"
+  ]
+ },
+ {
+  "pick_date": "2026-12-23",
+  "signal_date": "2026-12-22",
+  "entry_date": "2026-12-23",
+  "exit_date_planned": "2026-12-30",
+  "ticker": "ULTA",
+  "name": "Ulta Beauty Inc",
+  "sector": "Consumer Discretionary",
+  "rank": 7,
+  "score": 0.717,
+  "expected_excess": 0.0026,
+  "confidence": 0.515,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": null,
+  "status": "pending",
+  "backfilled": true,
+  "backfill_note": "Backfilled Dec 26: made by the same model using only data available that day",
+  "reasons": [
+   "Strong 6-month trend: +28.6% (excluding the last month), higher than 92% of S&P 500 stocks",
+   "Strong reaction to its last earnings: beat SPY by +6.0%"
+  ],
+  "reason_keys": [
+   "mom",
+   "pead"
+  ]
+ },
+ {
+  "pick_date": "2026-12-23",
+  "signal_date": "2026-12-22",
+  "entry_date": "2026-12-23",
+  "exit_date_planned": "2026-12-30",
+  "ticker": "HLT",
+  "name": "Hilton Worldwide Holdings Inc.",
+  "sector": "Consumer Discretionary",
+  "rank": 8,
+  "score": 0.717,
+  "expected_excess": 0.0026,
+  "confidence": 0.515,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": null,
+  "status": "pending",
+  "backfilled": true,
+  "backfill_note": "Backfilled Dec 26: made by the same model using only data available that day",
+  "reasons": [
+   "Heavy trading: volume 2.9\u00d7 its usual level",
+   "Fell behind SPY last week: -6.0% vs SPY, 1.8\u00d7 its normal weekly gap (short-term bounce candidate)"
+  ],
+  "reason_keys": [
+   "relvol",
+   "rev5"
+  ]
+ },
+ {
+  "pick_date": "2026-12-23",
+  "signal_date": "2026-12-22",
+  "entry_date": "2026-12-23",
+  "exit_date_planned": "2026-12-30",
+  "ticker": "TYL",
+  "name": "Tyler Technologies, Inc.",
+  "sector": "Information Technology",
+  "rank": 9,
+  "score": 0.715,
+  "expected_excess": 0.0026,
+  "confidence": 0.515,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": null,
+  "status": "pending",
+  "backfilled": true,
+  "backfill_note": "Backfilled Dec 26: made by the same model using only data available that day",
+  "reasons": [
+   "Strong 6-month trend: +41.4% (excluding the last month), higher than 97% of S&P 500 stocks"
+  ],
+  "reason_keys": [
+   "mom"
+  ]
+ },
+ {
+  "pick_date": "2026-12-23",
+  "signal_date": "2026-12-22",
+  "entry_date": "2026-12-23",
+  "exit_date_planned": "2026-12-30",
+  "ticker": "KMB",
+  "name": "Kimberly-Clark Corporation",
+  "sector": "Consumer Staples",
+  "rank": 10,
+  "score": 0.713,
+  "expected_excess": 0.0026,
+  "confidence": 0.515,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": null,
+  "status": "pending",
+  "backfilled": true,
+  "backfill_note": "Backfilled Dec 26: made by the same model using only data available that day",
+  "reasons": [
+   "Heavy trading: volume 3.0\u00d7 its usual level",
+   "Fell behind SPY last week: -8.2% vs SPY, 2.2\u00d7 its normal weekly gap (short-term bounce candidate)"
+  ],
+  "reason_keys": [
+   "relvol",
+   "rev5"
+  ]
+ },
+ {
+  "pick_date": "2026-12-24",
+  "signal_date": "2026-12-23",
+  "entry_date": "2026-12-24",
+  "exit_date_planned": "2026-12-31",
+  "ticker": "HAS",
+  "name": "Hasbro, Inc",
+  "sector": "Consumer Discretionary",
+  "rank": 1,
+  "score": 1.086,
+  "expected_excess": 0.0037,
+  "confidence": 0.527,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": null,
+  "status": "pending",
+  "backfilled": true,
+  "backfill_note": "Backfilled Dec 26: made by the same model using only data available that day",
+  "reasons": [
+   "Fell behind SPY last week: -14.4% vs SPY, 2.7\u00d7 its normal weekly gap (short-term bounce candidate)",
+   "Strong 6-month trend: +33.8% (excluding the last month), higher than 93% of S&P 500 stocks"
+  ],
+  "reason_keys": [
+   "rev5",
+   "mom"
+  ]
+ },
+ {
+  "pick_date": "2026-12-24",
+  "signal_date": "2026-12-23",
+  "entry_date": "2026-12-24",
+  "exit_date_planned": "2026-12-31",
+  "ticker": "PTC",
+  "name": "PTC Inc.",
+  "sector": "Information Technology",
+  "rank": 2,
+  "score": 0.914,
+  "expected_excess": 0.0032,
+  "confidence": 0.521,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": null,
+  "status": "pending",
+  "backfilled": true,
+  "backfill_note": "Backfilled Dec 26: made by the same model using only data available that day",
+  "reasons": [
+   "Strong 6-month trend: +74.1% (excluding the last month), higher than 99% of S&P 500 stocks",
+   "At its 6-month high"
+  ],
+  "reason_keys": [
+   "mom",
+   "hi126"
+  ]
+ },
+ {
+  "pick_date": "2026-12-24",
+  "signal_date": "2026-12-23",
+  "entry_date": "2026-12-24",
+  "exit_date_planned": "2026-12-31",
+  "ticker": "ULTA",
+  "name": "Ulta Beauty Inc",
+  "sector": "Consumer Discretionary",
+  "rank": 3,
+  "score": 0.879,
+  "expected_excess": 0.0031,
+  "confidence": 0.52,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": null,
+  "status": "pending",
+  "backfilled": true,
+  "backfill_note": "Backfilled Dec 26: made by the same model using only data available that day",
+  "reasons": [
+   "Fell behind SPY last week: -6.4% vs SPY, 1.3\u00d7 its normal weekly gap (short-term bounce candidate)",
+   "Strong 6-month trend: +28.7% (excluding the last month), higher than 89% of S&P 500 stocks",
+   "Strong reaction to its last earnings: beat SPY by +6.0%"
+  ],
+  "reason_keys": [
+   "rev5",
+   "mom",
+   "pead"
+  ]
+ },
+ {
+  "pick_date": "2026-12-24",
+  "signal_date": "2026-12-23",
+  "entry_date": "2026-12-24",
+  "exit_date_planned": "2026-12-31",
+  "ticker": "SNPS",
+  "name": "Synopsys, Inc.",
+  "sector": "Information Technology",
+  "rank": 4,
+  "score": 0.861,
+  "expected_excess": 0.003,
+  "confidence": 0.52,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": null,
+  "status": "pending",
+  "backfilled": true,
+  "backfill_note": "Backfilled Dec 26: made by the same model using only data available that day",
+  "reasons": [
+   "Fell behind SPY last week: -11.9% vs SPY, 2.0\u00d7 its normal weekly gap (short-term bounce candidate)",
+   "Strong reaction to its last earnings: beat SPY by +13.0%"
+  ],
+  "reason_keys": [
+   "rev5",
+   "pead"
+  ]
+ },
+ {
+  "pick_date": "2026-12-24",
+  "signal_date": "2026-12-23",
+  "entry_date": "2026-12-24",
+  "exit_date_planned": "2026-12-31",
+  "ticker": "TSN",
+  "name": "Tyson Foods Inc",
+  "sector": "Consumer Staples",
+  "rank": 5,
+  "score": 0.83,
+  "expected_excess": 0.003,
+  "confidence": 0.519,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": null,
+  "status": "pending",
+  "backfilled": true,
+  "backfill_note": "Backfilled Dec 26: made by the same model using only data available that day",
+  "reasons": [
+   "Strong reaction to its last earnings: beat SPY by +10.7%",
+   "Fell behind SPY last week: -5.9% vs SPY, 1.3\u00d7 its normal weekly gap (short-term bounce candidate)"
+  ],
+  "reason_keys": [
+   "pead",
+   "rev5"
+  ]
+ },
+ {
+  "pick_date": "2026-12-24",
+  "signal_date": "2026-12-23",
+  "entry_date": "2026-12-24",
+  "exit_date_planned": "2026-12-31",
+  "ticker": "TYL",
+  "name": "Tyler Technologies, Inc.",
+  "sector": "Information Technology",
+  "rank": 6,
+  "score": 0.786,
+  "expected_excess": 0.0028,
+  "confidence": 0.517,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": null,
+  "status": "pending",
+  "backfilled": true,
+  "backfill_note": "Backfilled Dec 26: made by the same model using only data available that day",
+  "reasons": [
+   "Strong 6-month trend: +44.7% (excluding the last month), higher than 97% of S&P 500 stocks"
+  ],
+  "reason_keys": [
+   "mom"
+  ]
+ },
+ {
+  "pick_date": "2026-12-24",
+  "signal_date": "2026-12-23",
+  "entry_date": "2026-12-24",
+  "exit_date_planned": "2026-12-31",
+  "ticker": "CPAY",
+  "name": "Corpay, Inc.",
+  "sector": "Financials",
+  "rank": 7,
+  "score": 0.777,
+  "expected_excess": 0.0028,
+  "confidence": 0.517,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": null,
+  "status": "pending",
+  "backfilled": true,
+  "backfill_note": "Backfilled Dec 26: made by the same model using only data available that day",
+  "reasons": [
+   "Strong 6-month trend: +34.9% (excluding the last month), higher than 94% of S&P 500 stocks",
+   "Within 1.2% of its 6-month high",
+   "Heavy trading: volume 1.6\u00d7 its usual level"
+  ],
+  "reason_keys": [
+   "mom",
+   "hi126",
+   "relvol"
+  ]
+ },
+ {
+  "pick_date": "2026-12-24",
+  "signal_date": "2026-12-23",
+  "entry_date": "2026-12-24",
+  "exit_date_planned": "2026-12-31",
+  "ticker": "BR",
+  "name": "Broadridge Financial Solutions, Inc.",
+  "sector": "Industrials",
+  "rank": 8,
+  "score": 0.758,
+  "expected_excess": 0.0028,
+  "confidence": 0.516,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": null,
+  "status": "pending",
+  "backfilled": true,
+  "backfill_note": "Backfilled Dec 26: made by the same model using only data available that day",
+  "reasons": [
+   "Strong 6-month trend: +33.4% (excluding the last month), higher than 92% of S&P 500 stocks",
+   "At its 6-month high"
+  ],
+  "reason_keys": [
+   "mom",
+   "hi126"
+  ]
+ },
+ {
+  "pick_date": "2026-12-24",
+  "signal_date": "2026-12-23",
+  "entry_date": "2026-12-24",
+  "exit_date_planned": "2026-12-31",
+  "ticker": "KR",
+  "name": "Kroger Co",
+  "sector": "Consumer Staples",
+  "rank": 9,
+  "score": 0.757,
+  "expected_excess": 0.0028,
+  "confidence": 0.516,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": null,
+  "status": "pending",
+  "backfilled": true,
+  "backfill_note": "Backfilled Dec 26: made by the same model using only data available that day",
+  "reasons": [
+   "Strong reaction to its last earnings: beat SPY by +7.5%",
+   "Strong 6-month trend: +16.2% (excluding the last month), higher than 77% of S&P 500 stocks"
+  ],
+  "reason_keys": [
+   "pead",
+   "mom"
+  ]
+ },
+ {
+  "pick_date": "2026-12-24",
+  "signal_date": "2026-12-23",
+  "entry_date": "2026-12-24",
+  "exit_date_planned": "2026-12-31",
+  "ticker": "LH",
+  "name": "Labcorp Holdings Inc.",
+  "sector": "Health Care",
+  "rank": 10,
+  "score": 0.741,
+  "expected_excess": 0.0027,
+  "confidence": 0.516,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": null,
+  "status": "pending",
+  "backfilled": true,
+  "backfill_note": "Backfilled Dec 26: made by the same model using only data available that day",
+  "reasons": [
+   "Strong 6-month trend: +39.9% (excluding the last month), higher than 97% of S&P 500 stocks",
+   "Fell behind SPY last week: -5.5% vs SPY, 1.4\u00d7 its normal weekly gap (short-term bounce candidate)",
+   "Within 1.7% of its 6-month high"
+  ],
+  "reason_keys": [
+   "mom",
+   "rev5",
+   "hi126"
+  ]
  }
 ]
