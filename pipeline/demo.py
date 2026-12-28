@@ -2,7 +2,7 @@
 Never run in the GitHub workflow. Output is marked "synthetic": true and the site shows a big DEMO banner.
 It runs the real daily job (python -m pipeline.daily --synthetic) on fake prices, after building a fake graded history."""
 import json, sys
-from . import config as C, model as M, daily as D
+from . import config as C, model as M, daily as D, holdings as HD
 from .backtest import synthetic
 
 
@@ -38,6 +38,22 @@ def main():
         p.write_text(json.dumps(latest, indent=1, default=float))
     for name in ("results.json", "stocks.json"):
         f = C.DOCS_DATA / name; d = json.loads(f.read_text()); d["synthetic"] = True; f.write_text(json.dumps(d, default=str))
+    # fake paper portfolio: run the real add/sell rule over the last 30 fake days
+    idx = close.index
+    HD.ACTIVITY.write_text(json.dumps({"start": str(idx[-30].date()), "rule": HD.RULE, "decided_days": [], "events": []}))
+    names = {t: f"Fake Co {t}" for t in close.columns}
+    for k in range(-31, -1):
+        s, e = idx[k], idx[k + 1]
+        last = feats.xs(s, level="date").copy()
+        last["rank"] = last["score"].rank(ascending=False, method="first").astype(int)
+        ana = {t: {"reasons": [{"text": x} for x in M.reasons(r)]} for t, r in last[last["rank"] <= 15].iterrows()}
+        HD.update(e.date(), s, last, close.loc[:s], open_.loc[:s], list(close.columns[members.loc[s].values]), names,
+                  {t: "Test" for t in close.columns}, ana, {}, True, log=lambda *a: None)
+    s = idx[-1]
+    last = feats.xs(s, level="date").copy(); last["rank"] = last["score"].rank(ascending=False, method="first").astype(int)
+    HD.update(s.date(), s, last, close, open_, list(close.columns[members.loc[s].values]), names, {}, {}, {}, False)
+    for f in (HD.HOLDINGS, HD.ACTIVITY):
+        d = json.loads(f.read_text()); d["synthetic"] = True; f.write_text(json.dumps(d, indent=1))
     print("demo data written:", len(json.loads(D.LEDGER.read_text())), "picks")
 
 

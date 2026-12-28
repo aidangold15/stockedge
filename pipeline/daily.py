@@ -1,7 +1,8 @@
 """Daily job (runs before the US open on trading days; GitHub starts it at 10:40, 11:10 and 11:40 UTC in case one start is missed):
   1. download yesterday's prices
-  2. grade every pick whose 5 days are up
-  3. make today's 10 picks -- only before 9:30am New York time, and only once per day
+  2. grade every 5-day pick whose 5 days are up (the 5-day picks stopped after Dec 28, 2026; the last ones finish Jan 5)
+  3. paper portfolio (from Dec 29, 2026, pipeline/holdings.py): sell / add at today's open -- decided only before
+     9:30am New York time and only once per day -- then value everything at the latest close
   4. write the JSON files the website reads
 
 Run:  python -m pipeline.daily              (real data)
@@ -13,7 +14,7 @@ from datetime import date, datetime, time, timezone, timedelta
 from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
-from . import config as C, model as M, stats as S, analysis as A, portfolio as PF
+from . import config as C, model as M, stats as S, analysis as A, portfolio as PF, holdings as HD
 from .calendar import is_trading_day, next_trading_days
 
 LEDGER = C.DOCS_DATA / "picks_history.json"   # every pick ever made (the permanent public record)
@@ -244,6 +245,51 @@ def backfill(today, synthetic):
     print(f"Added analysis for the {len(frozen)} picks of {latest['pick_date']} (picks themselves unchanged).")
 
 
+def portfolio_day(I, synthetic):
+    """From Dec 29, 2026: no new 5-day picks. Grade the remaining ones, run the paper portfolio's add/sell rule
+    (only before 9:30am New York time, once per day), refresh every stock's analysis and the stock list."""
+    open_, close, vol, members, earn, cur = I["open_"], I["close"], I["vol"], I["members"], I["earn"], I["cur"]
+    profiles, earn_cal, window, today = I["profiles"], I["earn_cal"], I["window"], I["today"]
+    signal_day, entry_day = close.index[-1], window[0]
+    decide = True
+    if not synthetic and too_late():
+        print(f"It is {ny_now():%H:%M} in New York, at or after the 9:30 open: no adds or sales today, valuing only."); decide = False
+    elif not synthetic and entry_day != today:
+        print(f"Latest prices are from {signal_day.date()}, too old to decide for {today}: valuing only."); decide = False
+    upcoming = {t for t, (d, hour) in earn_cal.items() if pd.Timestamp(d).date() in window} if earn_cal else None
+    feats = M.build_features(open_, close, vol, members, earn, upcoming_last=upcoming)
+    last = feats.xs(signal_day, level="date").copy()
+    last["rank"] = last["score"].rank(ascending=False, method="first").astype(int)
+    real = M.realized(open_, close)
+    hist = feats[["score"]].join(real["excess"], how="inner").dropna()
+    hd = hist.index.get_level_values("date")
+    cal = M.fit_calibration(hist[hd >= hd.max() - pd.Timedelta(days=365)]["score"], hist[hd >= hd.max() - pd.Timedelta(days=365)]["excess"]) if len(hist) else None
+    ledger = grade(load_ledger(), open_, close)
+    LEDGER.write_text(json.dumps(ledger, indent=1, default=str))
+    ana = build_analysis(I, feats, signal_day, cal, {}, ledger)
+    ANALYSIS.mkdir(exist_ok=True)
+    for t, x in ana.items():
+        (ANALYSIS / f"{t}.json").write_text(json.dumps(x, separators=(",", ":"), default=float))
+    earn_next = {}
+    if not synthetic:   # next earnings date for the "why we added it" text (Finnhub calendar, ~6 weeks ahead)
+        from . import data_finnhub as F
+        try:
+            earn_next = {t: d for t, (d, _) in F.earnings_calendar(today, today + timedelta(days=45)).items()}
+        except Exception as e:
+            print(f"earnings calendar failed: {e}")
+    names = {t: (profiles.get(t) or {}).get("name") or cur.get(t, {}).get("name", t) for t in cur}
+    sectors = {t: m.get("sector", "") for t, m in cur.items()}
+    members_last = [t for t in members.columns[members.iloc[-1].values] if t != C.BENCH]
+    HD.update(entry_day, signal_day, last, close, open_, members_last, names, sectors, ana, earn_next, decide)
+    now = datetime.now(timezone.utc).isoformat(timespec="minutes")
+    res = results(ledger); res["generated"] = now
+    (C.DOCS_DATA / "results.json").write_text(json.dumps(no_nan(res), indent=1, default=str))
+    stocks = stock_stats(close, vol, last, cur, profiles, {t: (d, "") for t, d in earn_next.items()} or earn_cal or {})
+    (C.DOCS_DATA / "stocks.json").write_text(json.dumps({"generated": now, "stocks": stocks}, default=str))
+    PF.write(ledger, open_, close, ny_now().date() if not synthetic else today); PF.write_recaps(ledger, ny_now().date() if not synthetic else today)
+    print(f"Graded 5-day picks so far: {res['summary'].get('n_picks', 0)}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--synthetic", action="store_true")
@@ -252,7 +298,7 @@ def main():
     today = ny_now().date()   # the US market's date, not the server's
     if not a.synthetic and not a.force and not is_trading_day(today):
         print("Market closed today; nothing to do."); return
-    if not a.synthetic and already_picked(today):
+    if not a.synthetic and str(today) < HD.START and already_picked(today):
         if (ARCHIVE / f"{today}.json").exists():
             print(f"Picks for {today} are already published (an earlier run made them); nothing to do.")
             L = load_ledger(); PF.write_recaps(L, today)
@@ -266,6 +312,8 @@ def main():
     profiles, earn_cal, rec, window, today = I["profiles"], I["earn_cal"], I["rec"], I["window"], I["today"]
     signal_day = close.index[-1]
     entry_day = window[0]
+    if str(entry_day) >= HD.START:
+        return portfolio_day(I, a.synthetic)
     if not a.synthetic and too_late():
         return grade_only(open_, close, f"It is {ny_now():%H:%M} in New York, at or after the 9:30 open: no picks today, grading only.")
     if not a.synthetic and entry_day != today:

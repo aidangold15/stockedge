@@ -3,21 +3,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"></head>
 <body>
 <main>
-  <section class="page-hd" id="hero"><div class="loading"><span class="spin"></span>Loading the portfolio…</div></section>
-  <section class="card" id="chartCard" hidden><div id="curve"></div></section>
+  <section class="card hero" id="hero"><div class="loading"><span class="spin"></span>Loading the portfolio…</div></section>
   <section class="grid2 sec" id="cols" hidden>
-    <div class="card"><div class="sechd"><h2 id="holdHd">Holding now</h2></div><div class="list" id="hold"></div><div id="holdMore"></div></div>
-    <div class="card"><div class="sechd"><h2>Just finished</h2><span class="sm" id="justSub"></span></div><div class="list" id="just"></div></div>
+    <div><div class="sechd"><h2 id="holdHd">Holdings</h2></div><div class="card"><div class="list" id="hold"></div><div id="holdMore"></div></div></div>
+    <div><div class="sechd"><h2>Recent activity</h2><a class="sm" href="portfolio.html">See all</a></div><div class="card act"><div class="list" id="feed"></div></div></div>
   </section>
-  <section class="sec" id="today" hidden>
-    <div class="sechd"><h2 id="todayHd">Today's picks</h2><span class="sm" id="todaySub"></span></div>
-    <div class="card"><div class="list" id="plist"></div></div>
-  </section>
+  <p class="honest" id="honest">An experiment. In a 10-year test, this kind of model didn't reliably beat the market.</p>
 
   <details class="fold sec" id="all">
-    <summary>All S&amp;P 500 stocks <span class="sm" id="allCount"></span></summary>
+    <summary>All S&amp;P 500 stocks <span class="sm">ranked by our model</span></summary>
     <div class="inner">
-    <p class="sm" id="allSub">Ranked each morning by the same short-term model. Click a column to sort and any row to open the stock.</p>
+    <p class="sm" id="allSub">Ranked each morning by the model. Click a column to sort and any row to open the stock.</p>
     <div id="allEmpty"></div>
     <div id="allList">
       <div class="toolbar"><div class="filters" id="sectors" role="group" aria-label="Filter by sector"></div>
@@ -34,71 +30,73 @@
 <script src="app.js"></script>
 <script>
 shell("Portfolio", "Portfolio");
+TIPS.rank = "Where the stock ranks today among all S&P 500 stocks on the model's score. The portfolio adds from the top 15 and sells below 75.";
 $("#h-rank").outerHTML = tip("rank");
-const todayNY = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
-const short = d => day(d, { month: "short", day: "numeric" });
-const vs = x => x == null ? `<span class="mu">—</span>` : `<span class="m ${x > 0 ? "up" : x < 0 ? "down" : "mu"}">${pct(x, 1)}</span>`;
+const usd = x => "$" + Math.round(x).toLocaleString();
+const sgn = x => (x >= 0 ? "+" : "−") + "$" + Math.abs(Math.round(x)).toLocaleString();
+const pctF = x => (x >= 0 ? "+" : "−") + Math.abs(x * 100).toFixed(1) + "%";
 
 (async () => {
-  const [P, R, H, L, BT] = await Promise.all([load("portfolio.json"), load("results.json"), loadHist(), load("picks_latest.json"), currentBT()]);
-  BTNOW = BT; demoBanner(R, L, P);
-  const hist = H || [], main = mainRec(hist), r = record(hist), weeks = weeksIn(hist);
-  const first = main.map(p => p.pick_date).sort()[0];
-  if (!hist.length) { $("#hero").innerHTML = emptyState("No picks yet.", `The first picks arrive ${nextRun().label}.`); return; }
-
-  // ---- headline: profit vs the same money in the S&P 500 ----
-  const series = P?.series?.length ? P.series : [];
-  const last = series[series.length - 1] || { picks: 0, spy: 0 };
-  const n = r.w + r.l;
-  $("#hero").innerHTML = `<h1>Our paper portfolio</h1><p class="sub">$1,000 into each pick since ${esc(short(first))}</p>
-    <div class="hero-num ${last.picks >= 0 ? "up" : "down"}">${smoney(last.picks)}</div>
-    <p class="hero-vs">vs <span class="m">${smoney(last.spy)}</span> if the same money sat in the S&amp;P 500</p>
-    <p class="recline">${n ? `Record <b>${r.w} win${r.w === 1 ? "" : "s"}, ${r.l} loss${r.l === 1 ? "" : "es"}</b> · ` : "No results yet · "}${weeks} week${weeks === 1 ? "" : "s"} in, ${callIt(R?.summary?.verdict)}</p>
-    ${P?.series_kind === "marked" ? `<p class="sm" style="margin-top:4px">Picks still held are counted at the ${esc(day(P.as_of))} close.</p>` : ""}`;
-  if (series.length > 1) { $("#chartCard").hidden = false; profitChart($("#curve"), series, null); }
-
-  // ---- holding now ----
-  const holding = (P?.holding || []).slice().sort((a, b) => (b.excess != null) - (a.excess != null) || (b.excess ?? 0) - (a.excess ?? 0)), HOLD_SHOW = 8;
-  const hrow = h => `<a class="row" href="stock.html?t=${encodeURIComponent(h.ticker)}&d=${h.pick_date}"><span class="tk">${esc(h.ticker)}</span>
-      <span class="mid"><span class="nm">since ${esc(short(h.pick_date))}</span></span><span class="rt">${h.excess == null ? `<span class="mu">no check yet</span><span class="by">first check after its first close</span>` : `${vs(h.excess)}<span class="by">vs the market so far</span>`}</span></a>`;
-  const drawHold = all => { $("#hold").innerHTML = holding.length ? (all ? holding : holding.slice(0, HOLD_SHOW)).map(hrow).join("") : `<p class="sm">Nothing held right now.</p>`;
-    $("#holdMore").innerHTML = !all && holding.length > HOLD_SHOW ? `<button class="more">See all ${holding.length}</button>` : "";
-    if ($("#holdMore button")) $("#holdMore button").onclick = () => drawHold(true); };
-  $("#holdHd").textContent = `Holding now · ${holding.length} stock${holding.length === 1 ? "" : "s"}`;
-  drawHold(false);
-
-  // ---- just finished: the latest pick day with results ----
-  const gd = main.filter(p => p.status === "graded").map(p => p.pick_date).sort().pop();
-  if (gd) {
-    const g = main.filter(p => p.pick_date === gd && p.status === "graded").sort((a, b) => b.excess - a.excess);
-    $("#justSub").innerHTML = `picked ${esc(short(gd))} · <a href="portfolio.html#day-${gd}">${recTxt(record(g))}</a>`;
-    $("#just").innerHTML = g.map(p => `<a class="row" href="stock.html?t=${encodeURIComponent(p.ticker)}&d=${p.pick_date}"><span class="tk">${esc(p.ticker)}</span>
-      <span class="mid">${wl(p)}</span><span class="rt">${vs(p.excess)}<span class="by">${p.excess > 0 ? "beat" : "trailed"} the market</span></span></a>`).join("");
-  } else $("#just").innerHTML = `<p class="sm">The first results arrive 5 trading days after the first picks.</p>`;
-  $("#cols").hidden = false;
-
-  // ---- today's picks ----
-  if (L?.picks?.length) {
-    const A = L.analysis || {}, isToday = L.pick_date === todayNY;
-    $("#todayHd").textContent = isToday ? "Today's picks" : "Latest picks";
-    $("#todaySub").innerHTML = `${esc(day(L.pick_date, { weekday: "long", month: "short", day: "numeric" }))} · result ${esc(day(L.exit_date))} · experimental, not for trading`;
-    const inWindow = p => p.earnings && p.earnings[0] && p.earnings[0] <= (L.exit_date || p.exit_date_planned);
-    const rec = Object.fromEntries(hist.filter(h => h.pick_date === L.pick_date).map(h => [h.ticker, h]));
-    $("#plist").innerHTML = L.picks.map(p => { const a = A[p.ticker], h = rec[p.ticker];
-      return `<a class="row wide" href="stock.html?t=${encodeURIComponent(p.ticker)}&d=${L.pick_date}"><span class="tk">${esc(p.ticker)}</span>
-        <span class="mid"><span class="nm">${esc(a?.name || p.name || "")}</span><span class="why" style="display:block">${esc(whyLine(a, p))}</span>${inWindow(p) ? `<span class="earn">Reports earnings ${esc(day(p.earnings[0]))}: expect a bigger swing.</span>` : ""}</span>
-        <span class="rt">${h ? wl(h) : `<span class="pill pend">Pending</span>`}</span></a>`; }).join("");
-    $("#today").hidden = false;
+  const [HO, AC, T] = await Promise.all([load("holdings.json"), load("activity.json"), load("holdings_test.json")]);
+  demoBanner(HO, AC);
+  if (T && !T.synthetic) $("#honest").innerHTML = `An experiment. In a 10-year test, this rule made ${pctF(T.annual_return)} a year against ${pctF(T.annual_spy)} for the S&amp;P 500: it didn't reliably beat the market. <a href="research.html">How it works</a>`;
+  if (!HO) {
+    $("#hero").innerHTML = `<span class="lbl">Paper portfolio</span><div class="hero-num">$15,000</div>
+      <p class="hero-sub">The portfolio starts ${esc(day(AC?.start || "2026-12-29", { weekday: "long", month: "long", day: "numeric" }))}: the first 15 stocks are added at that morning's open.</p>`;
+    return;
   }
+  const S = HO.series || [], start = HO.invested;
+  // ---- big value, gain, chart with time pills and the S&P 500 comparison ----
+  $("#hero").innerHTML = `<span class="lbl" id="hLbl">Paper portfolio value</span>
+    <div class="hero-num" id="hVal">${usd(HO.value)}</div>
+    <div class="hero-gain" id="hGain"></div>
+    <p class="hero-sub" id="hSub"></p>
+    <div class="chartwrap"><div id="chart"></div>
+      <div class="chartctl"><div class="pills" role="group" aria-label="Time range">${["1W", "1M", "3M", "All"].map(k => `<button data-k="${k}" aria-pressed="${k === "All"}" class="${k === "All" ? "on" : ""}">${k}</button>`).join("")}</div>
+        <button class="toggle" id="cmp" aria-pressed="false"><span class="dot"></span>Compare to S&amp;P 500</button></div></div>`;
+  let range = "All", compare = false;
+  const rangePts = () => { if (range === "All" || S.length < 2) return S; const days = { "1W": 7, "1M": 31, "3M": 92 }[range];
+    const cut = new Date(new Date(S[S.length - 1].date + "T12:00:00") - days * 864e5).toISOString().slice(0, 10);
+    const p = S.filter(x => x.date >= cut); return p.length >= 2 ? p : S.slice(-2); };
+  const show = (pt, first) => {   // headline: latest value, or the scrubbed day
+    const pts = rangePts(), cur = pt || S[S.length - 1] || { value: HO.value, spy: HO.spy_value, date: HO.as_of };
+    const ref = range === "All" ? { value: start, spy: start } : pts[0], gain = cur.value - ref.value, g = gain / ref.value;
+    if (first) countUp($("#hVal"), cur.value, usd, start); else $("#hVal").textContent = usd(cur.value);
+    $("#hLbl").textContent = pt ? `Value at the close, ${day(pt.date, { month: "long", day: "numeric", year: "numeric" })}` : "Paper portfolio value";
+    $("#hGain").innerHTML = `<span class="${cls(gain)}">${sgn(gain)} (${pctF(g)})</span> <span class="when">${range === "All" ? "all time" : { "1W": "past week", "1M": "past month", "3M": "past 3 months" }[range]}</span>`;
+    const sg = cur.spy - ref.spy;
+    $("#hSub").innerHTML = S.length ? `The same money in the S&amp;P 500: ${usd(cur.spy)} (${pctF(sg / ref.spy)})` : `Started ${esc(day(HO.start, { month: "long", day: "numeric" }))} with $${start.toLocaleString()} of paper money. The first value comes after its first close.`;
+  };
+  const drawChart = () => S.length ? areaChart($("#chart"), rangePts(), { compare, onScrub: pt => show(pt) })
+    : ($("#chart").innerHTML = `<div class="empty-chart">The chart starts after the portfolio's first close.</div>`);
+  show(null, true); drawChart();
+  document.querySelectorAll(".pills button").forEach(b => b.onclick = () => { range = b.dataset.k;
+    document.querySelectorAll(".pills button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); show(null); drawChart(); });
+  $("#cmp").onclick = () => { compare = !compare; $("#cmp").setAttribute("aria-pressed", compare); drawChart(); };
+
+  // ---- holdings ----
+  const H = (HO.holdings || []).slice().sort((a, b) => (b.ret ?? -9) - (a.ret ?? -9)), SHOW = 8;
+  $("#holdHd").textContent = `Holdings · ${H.length}`;
+  const hrow = h => `<a class="row" href="stock.html?t=${encodeURIComponent(h.ticker)}">${avatar(h.ticker)}
+      <span class="mid"><span class="nm">${esc(h.name)}</span><span class="sub">${esc(h.ticker)} · ${h.ret == null || !h.days_held ? "added " + esc(shortDay(h.added)) : plural(h.days_held, "day") + " held"}</span></span>
+      <span class="rt">${h.ret == null ? `<span class="sm">new</span>` : pctSpan(h.ret)}<span class="by">${h.ret == null ? "first value after the close" : "since added"}</span></span></a>`;
+  const drawHold = all => { $("#hold").innerHTML = H.length ? (all ? H : H.slice(0, SHOW)).map(hrow).join("") : `<p class="sm">Nothing held yet.</p>`;
+    $("#holdMore").innerHTML = !all && H.length > SHOW ? `<button class="more">Show all ${H.length}</button>` : "";
+    if ($("#holdMore button")) $("#holdMore button").onclick = () => drawHold(true); };
+  drawHold(false);
+  // ---- recent activity ----
+  const ev = AC?.events || [];
+  $("#feed").innerHTML = ev.length ? ev.slice(0, 6).map(e => actRow(e)).join("") : `<p class="sm">No activity yet. The first adds happen ${esc(day(AC?.start || HO.start))} at the open.</p>`;
+  $("#cols").hidden = false;
 })();
 
 // ---- all stocks (was the "All stocks" page) ----
 (async () => {
-  const st = await load("stocks.json");
+  const [st, HO2] = await Promise.all([load("stocks.json"), load("holdings.json")]); const held = new Set((HO2?.holdings || []).map(h => h.ticker));
   const rows = Object.entries(st?.stocks || {}).sort((a, b) => (a[1].rank ?? 1e9) - (b[1].rank ?? 1e9));
   if (!rows.length) { $("#allList").remove(); $("#allEmpty").innerHTML = emptyState(`No stock list yet — it arrives with the next daily run, ${nextRun().label}.`); return; }
-  $("#allSub").textContent = `${rows.length} stocks, ranked each morning by the same short-term model (prices as of the ${day(rows[0][1].as_of)} close). Click a column to sort and any row to open the stock. A green edge marks the latest picks.`;
-  $("#t tbody").innerHTML = rows.map(([t, s]) => `<tr class="${s.rank && s.rank <= 10 ? "top10" : ""}" data-href="stock.html?t=${encodeURIComponent(t)}" tabindex="0"
+  $("#allSub").textContent = `${rows.length} stocks, ranked each morning by the model (prices as of the ${day(rows[0][1].as_of)} close). Click a column to sort and any row to open the stock. A green edge marks the stocks we hold.`;
+  $("#t tbody").innerHTML = rows.map(([t, s]) => `<tr class="${held.has(t) ? "top10" : ""}" data-href="stock.html?t=${encodeURIComponent(t)}" tabindex="0"
       data-s="${esc(s.sector || "Other")}" data-q="${esc((t + " " + s.name).toLowerCase())}">
     <td class="num" data-v="${s.rank ?? 9999}">${s.rank ?? "—"}</td><td data-v="${esc(t)}"><span class="tk">${esc(t)}</span> <span class="nmc">${esc(s.name)}</span></td>
     <td class="nmc">${esc(s.sector)}</td>${["r1w", "r1m", "r6m"].map(k => `<td class="num" data-v="${s[k] ?? -9}">${pct(s[k], 1)}</td>`).join("")}

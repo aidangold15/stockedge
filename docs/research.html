@@ -1,17 +1,19 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>StockEdge · How it works</title>
+<html lang="en"><head><meta charset="utf-8"><title>StockEdge · About</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"></head>
 <body>
 <main>
   <section class="page-hd">
-    <h1>About StockEdge</h1>
+    <h1>How it works</h1>
     <div class="lead3" id="lead3">
-      <p><b>What we do:</b> every weekday before the market opens, a simple model picks 10 S&amp;P 500 stocks, and each one gets $1,000 of paper money for 5 trading days.</p>
-      <p><b>How we score it:</b> a pick is a <span class="pill win">Win</span> if it beat the S&amp;P 500 over those 5 days and a <span class="pill loss">Loss</span> if it trailed it; every result is kept, good or bad.</p>
-      <p id="lead3c"><b>What 10 years of testing found:</b> run on ten years of past prices, the same model won about half the time, no better than a coin flip, so this is a public experiment, not advice.</p>
+      <p><b>A paper portfolio, run by a simple model.</b> Every weekday before the market opens, the model ranks all S&amp;P 500 stocks on a few price signals: how strongly each has risen over six months, how close it is to its six-month high, last week's pullback, unusual trading volume and its reaction to its last earnings report.</p>
+      <p><b>When it adds a stock:</b> the portfolio has 15 slots of $1,000 in paper money. When a slot is open, it adds the highest-ranked stock it doesn't own, as long as that stock is in the model's top 15. The reason is written down at that moment, from the model's own numbers, and never changed.</p>
+      <p><b>When it sells:</b> it holds a stock until the stock falls out of the model's top 75 (the wide gap stops it from flipping in and out every day), or the stock leaves the S&amp;P 500 or stops trading. Each sale says why, how many days it was held and what it returned. Adds and sales happen at the day's opening price, with a 0.10% cost each.</p>
+      <p><b>Paper money only.</b> No brokerage is connected and no real trades are made. Not financial advice; for tracking and education only.</p>
     </div>
   </section>
-  <section class="sec"><div class="sechd"><h2>The research, in detail</h2><span class="sm">Every test we ran, including the ones that failed</span></div>
+  <section class="card sec result" id="testCard"><span class="lbl">The 10-year test of this exact rule</span><div id="testBody" class="loading"><span class="spin"></span>Loading…</div></section>
+  <section class="sec"><div class="sechd"><h2>Older research</h2><span class="sm">Every test we ran, including the ones that failed</span></div>
   <details class="fold" id="short"><summary>5-day picks: the 10-year test <span class="sm">the main test behind the picks</span></summary><div class="inner">
     <div class="grid2" style="margin-top:18px">
       <div id="shortSum"></div>
@@ -64,11 +66,11 @@
   <details class="fold" id="how"><summary>How the site works, and our honesty rules</summary><div class="inner prose">
     <p class="sm2">StockEdge is a public, paper-only experiment. It never trades and gives no advice. It makes picks and then scores every one of them honestly against the S&amp;P 500. (In the tests above, "SPY" is the fund that tracks the S&amp;P 500, which is what we measure against.)</p>
     <h3>The pages</h3>
-    <ul><li><b>Portfolio</b>: the paper profit against the same money in the S&amp;P 500, the record, what's held now, the latest finished day and today's 10 picks. Every S&amp;P 500 stock is listed at the bottom.</li>
-      <li><b>History</b>: every pick by day, with Win or Loss and by how much, missed days and the weekly recap.</li>
-      <li><b>About</b>: this page. Click any stock anywhere for its own page: our record on it first, then the details.</li></ul>
-    <h3>The 5-day picks</h3>
-    <p>Each weekday before the US market opens, the model ranks every S&amp;P 500 stock on a few price-based signals and lists the top 10. The signals:</p>
+    <ul><li><b>Portfolio</b>: the paper portfolio's value and chart (with the S&amp;P 500 to compare), every holding and the latest adds and sales with their reasons. Every S&amp;P 500 stock is listed at the bottom.</li>
+      <li><b>History</b>: every add and sale, then the earlier 5-day experiment (Dec 1 – Dec 28) with every pick and result, unchanged.</li>
+      <li><b>About</b>: this page. Click any stock anywhere for its own page: why we own it (or sold it) first, then our history with it and the details.</li></ul>
+    <h3>The model, and the 5-day picks it made until Dec 28</h3>
+    <p>Each weekday before the US market opens, the model ranks every S&amp;P 500 stock on a few price-based signals. From Dec 1 to Dec 28, 2026 it published its top 10 as 5-day picks; since Dec 29 the same ranking drives the paper portfolio. The signals:</p>
     <ul><li><b>Strong 6-month rise</b> (skipping the latest month): it looked strong in our short 1.5-year backtest, but showed no effect over 10 years.</li>
       <li><b>Near its 6-month high</b>, <b>fell behind the market last week</b>, <b>heavy trading</b>, <b>strong reaction to last earnings</b>: weights taken from published research, not tuned to our data; none has proven itself on its own over 10 years. (Reaction to last earnings could not be tested: the 10-year test had no earnings data.)</li></ul>
     <p>Until Dec 3, 2026 the score also gave a small bonus to stocks reporting earnings within the five days. It was never tested on its own, so it was removed. Earnings dates are still shown, as context and as a risk.</p>
@@ -78,8 +80,8 @@
       <li><b>Reasons</b> only count if they are big for that particular stock, judged against its own normal moves.</li>
       <li><b>Proven / no proven effect / untested</b>: how each signal did on its own in our backtest.</li></ul>
     <h3>Honesty rules</h3>
-    <ul><li>Picks are frozen when published: their scores, reasons and earnings dates never change afterwards. Nothing is deleted or re-picked.</li>
-      <li>Picks are never published after 9:30am New York time. Days with no picks are shown as missed, with the reason.</li>
+    <ul><li>Every add and sale, and every past pick, is frozen when published: its reason never changes afterwards. Nothing is deleted or redone.</li>
+      <li>Adds and sales are decided only before 9:30am New York time, from the previous close. A morning the job misses simply has no trades.</li>
       <li>No verdict until about 12 independent weeks of results; picks on back-to-back days overlap, so the statistics account for that.</li>
       <li>Free data only. Raw price data is never published. Analysts' ratings and news are shown for context and are never part of any score.</li></ul>
     <p><b>Not financial advice. For tracking and education only. No brokerage is connected and no trades are placed.</b></p>
@@ -97,7 +99,25 @@ let BTS = {}, loaded = false;
   demoBanner(BT, L);
   BTNOW = BT10 || BT;
   const bt = BTNOW, bs = bt?.summary;
-  if (bs && btName(bt) === "10-year test") $("#lead3c").innerHTML = `<b>What 10 years of testing found:</b> run on ten years of past prices (${bs.n_picks.toLocaleString()} picks), the same model won ${Math.round(bs.win_rate * 100)}% of the time${noEdge(bt) ? ", no better than a coin flip, so this is a public experiment, not advice." : `; that isn't proven yet, so this is a public experiment, not advice.`}`;
+  // ---- the portfolio rule's 10-year test, in plain words ----
+  const T = await load("holdings_test.json"), pf = x => (x >= 0 ? "+" : "−") + Math.abs(x * 100).toFixed(1) + "%";
+  $("#testBody").classList.remove("loading");
+  $("#testBody").innerHTML = T ? `<p class="big" style="margin-top:6px">${pf(T.annual_return)} a year, against ${pf(T.annual_spy)} for the S&amp;P 500.</p>
+      <p class="lede" style="margin-top:10px">Run once on ten years of past prices (${esc(day(T.period[0], { month: "short", year: "numeric" }))} – ${esc(day(T.period[1], { month: "short", year: "numeric" }))}), with costs, using only data available each day,
+        the rule ${T.beats_spy ? "beat the S&amp;P 500 clearly enough to count" : "<b>didn't reliably beat the market</b>"}. It traded a lot: on average a stock was held about ${Math.round(T.avg_days_held)} trading days, and the whole portfolio turned over about ${Math.round(T.turnover_per_year)} times a year.
+        Its worst stretch left it ${pf(Math.abs(T.worst_stretch_vs_spy)).slice(1)} behind the S&amp;P 500. So the live portfolio is an experiment we track honestly, not a strategy to copy.</p>
+      <details style="margin-top:12px"><summary>The numbers</summary><div class="tblbox"><table><tbody>
+        <tr><td>Per year: portfolio / S&amp;P 500 (SPY) / equal-weight S&amp;P basket</td><td class="num">${pf(T.annual_return)} / ${pf(T.annual_spy)} / ${pf(T.annual_equal_weight)}</td></tr>
+        <tr><td>Versus SPY, per year (overlap-adjusted t)</td><td class="num">${pf(T.annual_vs_spy)} (t = ${num(T.t_stat_vs_spy)})</td></tr>
+        <tr><td>Versus the equal-weight basket, per year (t)</td><td class="num">${pf(T.annual_vs_equal_weight)} (t = ${num(T.t_stat_vs_equal_weight)})</td></tr>
+        <tr><td>Sales, per year · turnover</td><td class="num">${T.sales.toLocaleString()}, ${Math.round(T.sales_per_year)} · ${num(T.turnover_per_year, 1)}× a year</td></tr>
+        <tr><td>Average / median days held (trading days)</td><td class="num">${num(T.avg_days_held, 1)} / ${num(T.median_days_held, 0)}</td></tr>
+        <tr><td>Each holding vs SPY after costs · share that beat SPY</td><td class="num">${pf(T.per_holding_vs_spy)} · ${Math.round(T.share_beat_spy * 100)}%</td></tr>
+        <tr><td>Worst stretch behind SPY · largest fall (SPY's)</td><td class="num">${pf(T.worst_stretch_vs_spy)} · ${pf(T.max_drawdown)} (${pf(T.max_drawdown_spy)})</td></tr>
+        <tr><td>Independent periods (about)</td><td class="num">${Math.round(T.independent_periods)}</td></tr>
+        ${T.by_year.map(y => `<tr><td>${y.year}: portfolio / SPY</td><td class="num">${pf(y.portfolio)} / ${pf(y.spy)}</td></tr>`).join("")}
+      </tbody></table></div><p class="sm">Rule written down before the test (Dec 28, 2026) and not changed after it. One test over all ten years, no separate holdout. 0.10% per add and sale; equal weight across holdings. Prices adjusted for splits and dividends.</p></details>`
+    : `<p class="lede" style="margin-top:6px">The test hasn't been run yet.</p>`;
 
   // ---- 10-year summary, written from the data ----
   $("#shortSum").innerHTML = bs ? `<div class="bignum ${bs.avg_excess > 0 ? "pos" : "neg"}">${pct(bs.avg_excess)}</div>

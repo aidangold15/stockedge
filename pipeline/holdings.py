@@ -254,7 +254,8 @@ def why_add(rank, of, signal_day, a, earn_next):
     if not texts:
         sig = sorted((s for s in (a or {}).get("signals", []) if (s.get("contribution") or 0) > 0), key=lambda s: -s["contribution"])
         texts = [s["sentence"] for s in sig[:2] if s.get("sentence")]
-    parts += [t.rstrip(".") + "." for t in texts]
+    plain = lambda t: t.replace(" (short-term bounce candidate)", "").replace("SPY", "the S&P 500").replace("the the S&P", "the S&P")
+    parts += [plain(t).rstrip(".") + "." for t in texts]
     if earn_next:
         parts.append(f"Next earnings report: {fmt_day(earn_next)}.")
     return " ".join(parts)

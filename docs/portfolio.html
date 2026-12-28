@@ -3,13 +3,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"></head>
 <body>
 <main>
-  <section class="page-hd" id="hero"><div class="loading"><span class="spin"></span>Loading the history…</div></section>
-  <section class="card" id="recapWrap" hidden><div class="lbl" id="recapHd"></div><p style="margin-top:6px" id="recap"></p><div id="recapPast"></div></section>
+  <section class="page-hd"><h1>History</h1><p class="sub">Every add and sale the paper portfolio has made, with the reason for each. Below: the earlier 5-day experiment.</p></section>
+  <section id="actWrap"><div class="card act"><div class="list" id="acts"><div class="loading"><span class="spin"></span>Loading…</div></div><div id="actMore"></div></div></section>
+
+  <section class="sec" id="past5">
+    <h2>Past picks (5-day experiment, Dec 1 – Dec 28)</h2>
+    <p class="sub sm2" style="margin-top:6px">Before the portfolio, the model made 10 picks every weekday and scored each against the S&amp;P 500 after 5 trading days. Every pick and result is kept here exactly as published.</p>
+    <div id="hero" style="margin-top:10px"><div class="loading"><span class="spin"></span>Loading the past picks…</div></div>
+  </section>
+  <section class="card sec" id="recapWrap" hidden><div class="lbl" id="recapHd"></div><p style="margin-top:6px" id="recap"></p><div id="recapPast"></div></section>
   <section class="sec" id="pastWrap" hidden>
-    <div class="sechd"><h2>Every pick, by day</h2><span class="sm">Newest first · Win = beat the S&amp;P 500 over its 5 trading days</span></div>
+    <div class="sechd"><h3>Every pick, by day</h3><span class="sm">Newest first · Win = beat the S&amp;P 500 over its 5 trading days</span></div>
     <div id="past"></div><div id="pastMore"></div>
   </section>
-  <section class="sec" id="noteWrap" hidden><h2>Notes</h2><p class="sm2" id="note" style="margin-top:8px;line-height:1.7"></p></section>
+  <section class="sec" id="noteWrap" hidden><h3>Notes on the past picks</h3><p class="sm2" id="note" style="margin-top:8px;line-height:1.7"></p></section>
 </main>
 <script src="app.js"></script>
 <script>
@@ -17,6 +24,19 @@ shell("History", "History");
 const todayNY = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
 const short = d => day(d, { month: "short", day: "numeric" });
 const tkLink = x => `<a href="stock.html?t=${encodeURIComponent(x.ticker)}&d=${x.pick_date}">${esc(x.ticker)}</a>`;
+
+// ---- the portfolio's activity: every add and sale, grouped by day, newest first ----
+(async () => {
+  const AC = await load("activity.json"); demoBanner(AC);
+  const ev = AC?.events || [];
+  if (!ev.length) { $("#acts").innerHTML = `<p class="sm" style="padding:6px">No adds or sales yet. The portfolio starts ${esc(day(AC?.start || "2026-12-29", { weekday: "long", month: "long", day: "numeric" }))} at the open.</p>`; return; }
+  const days = [...new Set(ev.map(e => e.date))], SHOW = 10;
+  const draw = all => { $("#acts").innerHTML = (all ? days : days.slice(0, SHOW)).map(d => { const g = ev.filter(e => e.date === d), a = g.filter(e => e.type === "add").length, s = g.length - a;
+      return `<div class="datehd" id="act-${d}">${esc(day(d, { weekday: "long", month: "long", day: "numeric" }))} · ${[a ? plural(a, "add") : "", s ? plural(s, "sale") : ""].filter(Boolean).join(", ")}</div>` + g.map(e => actRow(e, { showDate: false })).join(""); }).join("");
+    $("#actMore").innerHTML = !all && days.length > SHOW ? `<button class="more">Show all ${days.length} days</button>` : "";
+    if ($("#actMore button")) $("#actMore button").onclick = () => draw(true); };
+  draw(false);
+})();
 
 (async () => {
   const [P0, R, H, RI] = await Promise.all([load("portfolio.json"), load("results.json"), loadHist(), load("recaps/index.json")]);
@@ -26,8 +46,7 @@ const tkLink = x => `<a href="stock.html?t=${encodeURIComponent(x.ticker)}&d=${x
   const main = mainRec(hist), r = record(hist), weeks = weeksIn(hist), pend = main.filter(p => p.status === "pending").length;
   const bfr = recordBF(hist), bfDays = [...new Set(hist.filter(isBF).map(p => p.pick_date))].sort();
 
-  $("#hero").innerHTML = `<h1>History</h1><p class="sub">Every paper pick since ${esc(short(main.map(p => p.pick_date).sort()[0]))}, and how it did against the S&amp;P 500.</p>
-    <p class="recline">Record <b>${r.w} win${r.w === 1 ? "" : "s"}, ${r.l} loss${r.l === 1 ? "" : "es"}</b> · ${weeks} week${weeks === 1 ? "" : "s"} in, ${callIt(R?.summary?.verdict)}${pend ? ` · ${pend} picks still pending` : ""}</p>
+  $("#hero").innerHTML = `<p class="recline">Record <b>${r.w} win${r.w === 1 ? "" : "s"}, ${r.l} loss${r.l === 1 ? "" : "es"}</b> · ${weeks} week${weeks === 1 ? "" : "s"} in, ${callIt(R?.summary?.verdict)}${pend ? ` · ${pend} picks still pending` : ""}</p>
     ${bfDays.length ? `<p class="bfline">Backfilled days (${bfDays.map(d => esc(short(d))).join(", ")}): ${bfr.w + bfr.l ? `<b class="m">${recTxt(bfr)}</b>` : "<b>pending</b>"} · not in the record above</p>` : ""}`;
 
   // ---- weekly recap, worded here from the recap's numbers (files are never rewritten) ----
@@ -51,7 +70,7 @@ const tkLink = x => `<a href="stock.html?t=${encodeURIComponent(x.ticker)}&d=${x
   const order = { graded: 0, pending: 1, void: 2 };
   const missed = Object.fromEntries((P.missed || []).map(m => [m.date, m]));
   const row = p => { const txt = p.status === "graded" ? beatTxt(p.excess) : p.status === "void" ? "the stock stopped trading, so there's no result" : [so(p), resultWhen(p.exit_date_planned)].filter(Boolean).join(" · ");
-    return `<a class="row wide" href="stock.html?t=${encodeURIComponent(p.ticker)}&d=${p.pick_date}"><span class="tk">${esc(p.ticker)}</span>
+    return `<a class="row plain" href="stock.html?t=${encodeURIComponent(p.ticker)}&d=${p.pick_date}"><span class="tk">${esc(p.ticker)}</span>
       <span class="mid"><span class="why">${txt}</span></span><span class="rt">${wl(p)}</span></a>`; };
   const grp = d => {
     const g = hist.filter(p => p.pick_date === d).sort((a, b) => order[a.status] - order[b.status] || (b.excess ?? 0) - (a.excess ?? 0) || a.rank - b.rank);
@@ -63,7 +82,7 @@ const tkLink = x => `<a href="stock.html?t=${encodeURIComponent(x.ticker)}&d=${x
         <span class="sm">${g.length} picks · ${open ? resultWhen(g[0].exit_date_planned) : `finished ${esc(short(g[0].exit_date || g[0].exit_date_planned))}`}</span></div>
       ${bf ? `<p class="sm" style="margin-bottom:8px">No picks were made that morning${m ? ` (${esc(m.why.replace(/\.$/, ""))})` : ""}. ${esc(g[0].backfill_note || "Backfilled")}; never published live.</p>` : ""}
       <div class="card"><div class="list">${g.map(row).join("")}</div></div></div>`; };
-  const dd = [...new Set([...hist.map(p => p.pick_date), ...Object.keys(missed)])].sort().reverse(), SHOW = 6;
+  const dd = [...new Set([...hist.map(p => p.pick_date), ...Object.keys(missed)])].sort().reverse(), SHOW = 3;
   const draw = all => { $("#past").innerHTML = (all ? dd : dd.slice(0, SHOW)).map(grp).join("");
     $("#pastMore").innerHTML = !all && dd.length > SHOW ? `<button class="more">Show all ${dd.length} days (${hist.length} picks)</button>` : "";
     if (!all && dd.length > SHOW) $("#pastMore button").onclick = () => draw(true); };

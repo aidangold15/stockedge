@@ -1,5 +1,5 @@
 // Shared code for every page. Plain JavaScript, no libraries. Every sentence shown is built from the data files.
-const DISCLAIMER = "Not financial advice · for tracking and education only · paper picks, no real trades";
+const DISCLAIMER = "Not financial advice · for tracking and education only · paper money, no real trades";
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -27,14 +27,14 @@ function shell(active, title) {
       role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg" spellcheck="false"><div class="sugg" id="sugg" role="listbox" hidden></div></form></div></header>
     <div class="wrap"><div class="disc">${DISCLAIMER}</div></div>`);
   document.body.appendChild(main);
-  document.body.insertAdjacentHTML("beforeend", `<footer class="foot"><div class="wrap">Every weekday before the market opens, a simple model picks 10 S&amp;P 500 stocks; each gets $1,000 of paper money and is scored against the S&amp;P 500 after 5 trading days. <a href="research.html">About</a><br>
-    <b>Paper money only · not financial advice</b> · for tracking and education only · no brokerage, no real trades.<br>
+  document.body.insertAdjacentHTML("beforeend", `<footer class="foot"><div class="wrap">Every weekday before the market opens, a simple model ranks the S&amp;P 500. The paper portfolio adds its top-ranked stocks ($1,000 each, 15 slots) and sells a stock once it falls out of the top 75. <a href="research.html">How it works</a><br>
+    <b>Not financial advice · for tracking and education only</b> · paper money, no brokerage, no real trades.<br>
     Prices: Massive (end of day) · 10-year test: Tiingo · Earnings dates, analysts' ratings and company profiles: Finnhub · Charts &amp; news: TradingView widgets · S&amp;P 500 membership: fja05680/sp500, Wikipedia. Past performance, real or simulated, does not predict future results.</div></footer>`);
   if (title) document.title = "StockEdge · " + title;
   initUX();
 }
 function setTitle(t) { document.title = "StockEdge · " + t; }
-function demoBanner(...ds) { if (ds.some(d => d && d.synthetic)) document.body.insertAdjacentHTML("afterbegin", `<div class="demo">DEMO DATA — fake random prices for testing the site. Not real stocks.</div>`); }
+function demoBanner(...ds) { if (!document.querySelector(".demo") && ds.some(d => d && d.synthetic)) document.body.insertAdjacentHTML("afterbegin", `<div class="demo">DEMO DATA — fake random prices for testing the site. Not real stocks.</div>`); }
 
 // The record: a WIN is a pick that beat the S&P 500 over its 5 days, a LOSS one that trailed it. Picks that couldn't be checked don't count.
 // Backfilled picks (made later, by the same model, for days the job missed) never count in the main record.
@@ -305,6 +305,67 @@ function profitChart(el, curve, start, names = ["Our picks", "Same money in the 
   const last = pts[pts.length - 1] || { picks: 0 };
   lineChart(el, [{ name: names[0], color: last.picks >= 0 ? "--up" : "--down", points: pts.map(c => ({ x: c.date, y: c.picks })) },
                  { name: names[1], color: "--mkt", points: pts.map(c => ({ x: c.date, y: c.spy })) }]);
+}
+
+// ---------- portfolio helpers ----------
+const nyToday = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+const shortDay = d => day(d, { month: "short", day: "numeric" });
+const hue = t => { let h = 0; for (const c of String(t)) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
+// Coloured circle with the ticker's initials (no fetched logos)
+const avatar = t => `<span class="av" style="--h:${hue(t)}" aria-hidden="true">${esc(String(t).replace(/[^A-Z0-9]/gi, "").slice(0, 2).toUpperCase())}</span>`;
+const pctTxt = (x, d = 1) => x == null || !isFinite(x) ? "—" : (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x * 100).toFixed(d) + "%";
+const pctSpan = (x, d = 1) => `<span class="${cls(x)}">${pctTxt(x, d)}</span>`;
+const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+// One add or sale in the activity feed
+function actRow(e, { showDate = true } = {}) {
+  const href = `stock.html?t=${encodeURIComponent(e.ticker)}`;
+  const res = e.type === "sell" ? (e.ret != null ? `${pctSpan(e.ret)} <span class="sm">in ${plural(e.days_held, "day")}</span>` : `<span class="sm">result after the next morning run</span>`) : "";
+  return `<a class="row" href="${href}">${avatar(e.ticker)}<span class="mid"><span class="head"><span class="badge ${e.type}">${e.type === "add" ? "Added" : "Sold"}</span>
+      <b>${esc(e.ticker)}</b><span class="sm">${esc(e.name || "")}${showDate ? " · " + esc(shortDay(e.date)) : ""}</span><span class="res">${res}</span></span>
+      <span class="why">${esc(e.why || "")}</span></span></a>`;
+}
+// Count a number up smoothly (respects reduced motion)
+function countUp(el, to, fmt, from) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || from == null) { el.textContent = fmt(to); return; }
+  const t0 = performance.now(), dur = 900;
+  const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - (1 - k) ** 3; el.textContent = fmt(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+// Smooth area chart of the portfolio's value. pts = [{date, value, spy}]. Scrubbing calls onScrub(point | null).
+function areaChart(el, pts, { compare = false, onScrub = () => {}, base = null } = {}) {
+  const draw = (anim) => {
+    const W = el.clientWidth || 800, H = W < 500 ? 200 : 260, P = { l: 4, r: W < 500 ? 46 : 60, t: 14, b: 26 };
+    if (pts.length < 2) { el.innerHTML = `<div class="empty-chart">The chart starts after the first two closes.</div>`; return; }
+    const vals = pts.flatMap(p => compare ? [p.value, p.spy] : [p.value]).concat(base != null ? [base] : []);
+    let y0 = Math.min(...vals), y1 = Math.max(...vals); const pad = (y1 - y0) * 0.12 || y1 * 0.01; y0 -= pad; y1 += pad;
+    const X = i => P.l + (W - P.l - P.r) * i / (pts.length - 1), Y = v => P.t + (H - P.t - P.b) * (1 - (v - y0) / (y1 - y0));
+    const up = pts[pts.length - 1].value >= pts[0].value, col = up ? "var(--up)" : "var(--down)";
+    const path = k => pts.map((p, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(p[k]).toFixed(1)}`).join("");
+    const line = path("value"), area = line + `L${X(pts.length - 1).toFixed(1)},${H - P.b}L${P.l},${H - P.b}Z`;
+    const ticks = [y0 + (y1 - y0) * .2, y0 + (y1 - y0) * .5, y0 + (y1 - y0) * .8];
+    const n = W < 500 ? 3 : 4;
+    el.innerHTML = `<svg width="${W}" height="${H}" role="img" aria-label="Portfolio value from ${esc(shortDay(pts[0].date))} to ${esc(shortDay(pts[pts.length - 1].date))}: ${money(pts[0].value)} to ${money(pts[pts.length - 1].value)}">
+      ${ticks.map(t => `<line x1="${P.l}" x2="${W - P.r}" y1="${Y(t)}" y2="${Y(t)}" style="stroke:var(--line)" stroke-dasharray="2 4"/><text x="${W - P.r + 8}" y="${Y(t) + 4}">${money(t)}</text>`).join("")}
+      ${[...Array(n)].map((_, i) => { const k = Math.round(i * (pts.length - 1) / (n - 1)); return `<text x="${X(k)}" y="${H - 6}" text-anchor="${i === 0 ? "start" : i === n - 1 ? "end" : "middle"}">${esc(shortDay(pts[k].date))}</text>`; }).join("")}
+      <path d="${area}" style="fill:${col};fill-opacity:.09" class="${anim ? "fillin" : ""}"/>
+      ${compare ? `<path class="spy" d="${path("spy")}"/>` : ""}
+      <path class="ln ${anim ? "draw" : ""}" d="${line}" style="stroke:${col}"/>
+      <g class="cur" style="display:none"><line y1="${P.t}" y2="${H - P.b}" style="stroke:var(--line2)"/><circle r="5" style="fill:${col};stroke:var(--card);stroke-width:2"/>${compare ? `<circle class="c2" r="4" style="fill:var(--mkt-line)"/>` : ""}</g>
+      <rect x="0" y="0" width="${W}" height="${H}" fill="transparent"/></svg>`;
+    const svg = el.querySelector("svg"), ln = svg.querySelector(".ln"), g = svg.querySelector(".cur");
+    if (anim) { const L = ln.getTotalLength(); ln.style.strokeDasharray = L; ln.style.setProperty("--len", L); }
+    const move = e => { const r = svg.getBoundingClientRect(), x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+      const i = Math.max(0, Math.min(pts.length - 1, Math.round((x - P.l) / (W - P.l - P.r) * (pts.length - 1))));
+      g.style.display = ""; g.querySelector("line").setAttribute("x1", X(i)); g.querySelector("line").setAttribute("x2", X(i));
+      const c = g.querySelector("circle"); c.setAttribute("cx", X(i)); c.setAttribute("cy", Y(pts[i].value));
+      const c2 = g.querySelector(".c2"); if (c2) { c2.setAttribute("cx", X(i)); c2.setAttribute("cy", Y(pts[i].spy)); }
+      onScrub(pts[i]); };
+    const leave = () => { g.style.display = "none"; onScrub(null); };
+    svg.addEventListener("pointermove", move); svg.addEventListener("pointerdown", move); svg.addEventListener("pointerleave", leave);
+    svg.addEventListener("touchmove", move, { passive: true }); svg.addEventListener("touchend", leave);
+  };
+  el.classList.add("area"); draw(true);
+  CHARTS.set(el, () => draw(false)); el.dataset.w = el.clientWidth;
 }
 
 // ---------- shared behaviour: tooltips, whole-row links, search suggestions, keyboard ----------
