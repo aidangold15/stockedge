@@ -251,8 +251,10 @@ def portfolio_day(I, synthetic):
     open_, close, vol, members, earn, cur = I["open_"], I["close"], I["vol"], I["members"], I["earn"], I["cur"]
     profiles, earn_cal, window, today = I["profiles"], I["earn_cal"], I["window"], I["today"]
     signal_day, entry_day = close.index[-1], window[0]
-    decide = True
-    if not synthetic and too_late():
+    decide = str(entry_day) >= HD.START
+    if not decide:
+        print(f"{entry_day} is before {HD.START}: valuing only.")
+    elif not synthetic and too_late():
         print(f"It is {ny_now():%H:%M} in New York, at or after the 9:30 open: no adds or sales today, valuing only."); decide = False
     elif not synthetic and entry_day != today:
         print(f"Latest prices are from {signal_day.date()}, too old to decide for {today}: valuing only."); decide = False
@@ -280,7 +282,7 @@ def portfolio_day(I, synthetic):
     names = {t: (profiles.get(t) or {}).get("name") or cur.get(t, {}).get("name", t) for t in cur}
     sectors = {t: m.get("sector", "") for t, m in cur.items()}
     members_last = [t for t in members.columns[members.iloc[-1].values] if t != C.BENCH]
-    HD.update(entry_day, signal_day, last, close, open_, members_last, names, sectors, ana, earn_next, decide)
+    HD.update(entry_day, signal_day, last, close, open_, members_last, names, sectors, ana, earn_next, decide, ledger=ledger)
     now = datetime.now(timezone.utc).isoformat(timespec="minutes")
     res = results(ledger); res["generated"] = now
     (C.DOCS_DATA / "results.json").write_text(json.dumps(no_nan(res), indent=1, default=str))
@@ -298,7 +300,7 @@ def main():
     today = ny_now().date()   # the US market's date, not the server's
     if not a.synthetic and not a.force and not is_trading_day(today):
         print("Market closed today; nothing to do."); return
-    if not a.synthetic and str(today) < HD.START and already_picked(today):
+    if not a.synthetic and str(today) < HD.LAST_PICK and already_picked(today):
         if (ARCHIVE / f"{today}.json").exists():
             print(f"Picks for {today} are already published (an earlier run made them); nothing to do.")
             L = load_ledger(); PF.write_recaps(L, today)
@@ -312,7 +314,8 @@ def main():
     profiles, earn_cal, rec, window, today = I["profiles"], I["earn_cal"], I["rec"], I["window"], I["today"]
     signal_day = close.index[-1]
     entry_day = window[0]
-    if str(entry_day) >= HD.START:
+    # From Dec 28 (the last 5-day picks are already made) the paper portfolio runs: valuing every run, deciding from Dec 29
+    if str(entry_day) >= HD.START or (str(I["today"]) >= HD.LAST_PICK and any(p["pick_date"] == HD.LAST_PICK for p in load_ledger())):
         return portfolio_day(I, a.synthetic)
     if not a.synthetic and too_late():
         return grade_only(open_, close, f"It is {ny_now():%H:%M} in New York, at or after the 9:30 open: no picks today, grading only.")

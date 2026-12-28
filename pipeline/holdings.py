@@ -22,7 +22,7 @@ ADD_MAX_RANK = 15
 SELL_RANK = 75
 STAKE = 1000.0
 COST = 0.0010
-START_CASH = SLOTS * STAKE
+START_CASH = SLOTS * STAKE   # used by the 10-year test
 STOPPED_DAYS = 3
 START = "2026-12-29"   # first morning the portfolio runs (the 5-day picks stopped after Dec 28)
 HOLDINGS = C.DOCS_DATA / "holdings.json"
@@ -233,18 +233,65 @@ Tested once on Tiingo prices {r['period'][0]} to {r['period'][1]} ({r['days']} t
 
 
 # ---------- live portfolio ----------
+LAST_PICK = "2026-12-28"   # last day of the 5-day picks; they are the portfolio's history from Dec 1
+HIST_START = "2026-12-01"
+
+
 def load_activity():
-    return json.loads(ACTIVITY.read_text()) if ACTIVITY.exists() else {"start": START, "rule": RULE, "decided_days": [], "events": []}
+    a = json.loads(ACTIVITY.read_text()) if ACTIVITY.exists() else {}
+    return {"start": HIST_START, "rule": RULE, "decided_days": [], "events": [], **a}
+
+
+def counted(e):
+    """Backfilled and void (stopped-trading) picks are shown but kept out of the money."""
+    return not e.get("backfilled") and not e.get("void")
+
+
+def _plain(t):
+    return t.replace(" (short-term bounce candidate)", "").replace("SPY", "the S&P 500").replace("the the S&P", "the S&P")
+
+
+def pick_events(ledger):
+    """The 5-day picks of Dec 1 - Dec 28 as portfolio trades, built only from their frozen, published record.
+    Finished picks were sold at the close 5 trading days later (the rule then); open ones stay holdings."""
+    ev = []
+    for p in ledger or []:
+        if not HIST_START <= p["pick_date"] <= LAST_PICK:
+            continue
+        t, lot = p["ticker"], f"p:{p['pick_date']}:{p['ticker']}"
+        flags = {"backfilled": True} if p.get("backfilled") else {"void": True} if p.get("status") == "void" else {}
+        why = f"Ranked {ordinal(p['rank'])} by our model that morning, one of the day's picks." if p.get("rank") else "One of the day's picks."
+        why += "".join(" " + _plain(r).rstrip(".") + "." for r in p.get("reasons", []))
+        if p.get("backfilled"):
+            why += " Backfilled later (not picked live), so it is not in the money."
+        ev.append({"type": "add", "date": p["pick_date"], "ticker": t, "name": p.get("name", t), "sector": p.get("sector", ""),
+                   "rank": p.get("rank"), "why": why, "source": "pick", "lot": lot, **flags})
+        planned = p.get("exit_date_planned")
+        if p.get("status") == "void":
+            ev.append({"type": "sell", "date": planned, "ticker": t, "name": p.get("name", t), "added": p["pick_date"], "reason": "void",
+                       "why": _plain(p.get("void_reason") or "Its stock stopped trading, so there is no result.") , "source": "pick", "lot": lot,
+                       "days_held": None, "ret": None, "spy_ret": None, **flags})
+        elif (planned and planned <= LAST_PICK) or (p.get("backfilled") and p.get("status") == "graded"):
+            d = p.get("exit_date") or planned
+            graded = p.get("status") == "graded"
+            ev.append({"type": "sell", "date": d, "ticker": t, "name": p.get("name", t), "added": p["pick_date"], "reason": "5day",
+                       "why": "Sold after 5 trading days (our rule until Dec 28).", "source": "pick", "lot": lot,
+                       "days_held": (date.fromisoformat(d) - date.fromisoformat(p["pick_date"])).days,
+                       "ret": p["ret"] if graded else None, "spy_ret": p["spy_ret"] if graded else None, **flags})
+    return ev
+
+
+def open_lots(events):
+    """Counted lots added and not sold: {lot: add event}."""
+    sold = {e["lot"] for e in events if e["type"] == "sell"}
+    return {e["lot"]: e for e in events if e["type"] == "add" and counted(e) and e["lot"] not in sold}
 
 
 def positions(events):
-    """Current holdings: each add without a later sale. {ticker: add event}."""
+    """Current holdings by ticker: {ticker: [add events of its open lots]} (oldest first)."""
     out = {}
-    for e in sorted(events, key=lambda e: (e["date"], e["type"] != "sell")):   # sales of a day before that day's adds
-        if e["type"] == "add":
-            out[e["ticker"]] = e
-        elif e["type"] == "sell":
-            out.pop(e["ticker"], None)
+    for e in sorted(open_lots(events).values(), key=lambda e: e["date"]):
+        out.setdefault(e["ticker"], []).append(e)
     return out
 
 
@@ -285,13 +332,16 @@ def _px(df, d, t):
         return None
 
 
-def update(entry_day, signal_day, feats_last, close, open_, members_last, names, sectors, ana, earn_next, decide_today, log=print):
+def update(entry_day, signal_day, feats_last, close, open_, members_last, names, sectors, ana, earn_next, decide_today,
+           log=print, ledger=None):
     """Run the rule for entry_day (if allowed and not already done), then value everything at the latest close.
-    feats_last: the signal day's feature frame (index = ticker) with 'score', 'rank' and z_ columns."""
+    feats_last: the signal day's feature frame (index = ticker) with 'score', 'rank' and z_ columns.
+    ledger: the 5-day pick record; its Dec 1 - Dec 28 picks are the portfolio's history (rebuilt from the frozen record each run)."""
     act = load_activity()
-    ev = act["events"]
+    rule_ev = [e for e in act["events"] if e.get("source") == "rule"]
+    ev = pick_events(ledger) + rule_ev
     entry = str(entry_day)
-    if decide_today and entry >= act.get("start", START) and entry not in act["decided_days"]:
+    if decide_today and entry >= START and entry not in act["decided_days"]:
         owned = positions(ev)
         ranks = feats_last["rank"].to_dict()
         of = int(len(feats_last))
@@ -299,24 +349,26 @@ def update(entry_day, signal_day, feats_last, close, open_, members_last, names,
         stopped = {t for t in owned if t not in close.columns or not np.isfinite(close[t].iloc[max(0, i - STOPPED_DAYS + 1):i + 1].values).any()}
         sells, adds = decide(owned, ranks, set(members_last), stopped)
         z = lambda t: {k: (float(feats_last.at[t, "z_" + k]) if t in feats_last.index else None) for k in C.FACTORS}
+        new = []
         for t, reason in sells:
-            add = owned[t]
             rk = ranks.get(t)
-            ev.append({"type": "sell", "date": entry, "signal_date": str(signal_day.date()), "ticker": t, "name": add.get("name", t),
-                       "sector": add.get("sector", ""), "added": add["date"], "rank_added": add["rank"], "reason": reason,
-                       "rank": None if rk is None else int(rk), "of": of,
-                       "why": why_sell(reason, add, rk or 0, of, z(t)),
-                       "days_held": (date.fromisoformat(entry) - date.fromisoformat(add["date"])).days, "ret": None, "spy_ret": None})
+            for add in owned[t]:
+                new.append({"type": "sell", "date": entry, "signal_date": str(signal_day.date()), "ticker": t, "name": add.get("name", t),
+                            "sector": add.get("sector", ""), "added": add["date"], "rank_added": add.get("rank"), "reason": reason,
+                            "rank": None if rk is None else int(rk), "of": of, "source": "rule", "lot": add["lot"],
+                            "why": why_sell(reason, add, rk or 0, of, z(t)),
+                            "days_held": (date.fromisoformat(entry) - date.fromisoformat(add["date"])).days, "ret": None, "spy_ret": None})
         for t in adds:
             r = int(ranks[t])
-            ev.append({"type": "add", "date": entry, "signal_date": str(signal_day.date()), "ticker": t, "name": names.get(t, t),
-                       "sector": sectors.get(t, ""), "rank": r, "of": of, "why": why_add(r, of, signal_day, ana.get(t), earn_next.get(t)),
-                       "signals": {k: round(v, 3) for k, v in z(t).items() if v is not None}})
+            new.append({"type": "add", "date": entry, "signal_date": str(signal_day.date()), "ticker": t, "name": names.get(t, t),
+                        "sector": sectors.get(t, ""), "rank": r, "of": of, "why": why_add(r, of, signal_day, ana.get(t), earn_next.get(t)),
+                        "signals": {k: round(v, 3) for k, v in z(t).items() if v is not None}, "source": "rule", "lot": f"r:{entry}:{t}"})
+        rule_ev += new; ev += new
         act["decided_days"].append(entry)
         log(f"Portfolio {entry}: sold {', '.join(t for t, _ in sells) or 'nothing'}; added {', '.join(adds) or 'nothing'}")
 
-    # results of sales once both opens are known (derived % only; never changed once filled)
-    for e in ev:
+    # results of rule sales once both opens are known (derived % only; never changed once filled)
+    for e in rule_ev:
         if e["type"] == "sell" and e.get("ret") is None:
             a0, a1 = _px(open_, pd.Timestamp(e["added"]), e["ticker"]), _px(open_, pd.Timestamp(e["date"]), e["ticker"])
             if e["reason"] == "stopped":
@@ -325,58 +377,111 @@ def update(entry_day, signal_day, feats_last, close, open_, members_last, names,
             s0, s1 = _px(open_, pd.Timestamp(e["added"]), C.BENCH), _px(open_, pd.Timestamp(e["date"]), C.BENCH)
             if a0 and a1 and s0 and s1:
                 e["ret"], e["spy_ret"] = round(a1 / a0 - 1, 5), round(s1 / s0 - 1, 5)
-    act["events"] = sorted(ev, key=lambda e: (e["date"], e["type"] == "add", e["ticker"]), reverse=True)
+    key = lambda e: (e["date"], e["type"] == "add", e["ticker"])
+    act["events"] = sorted(ev, key=key, reverse=True)
+    act["start"], act["rule"] = HIST_START, RULE
     act["generated"] = datetime.now(timezone.utc).isoformat(timespec="minutes")
     ACTIVITY.write_text(json.dumps(act, indent=1))
-    HOLDINGS.write_text(json.dumps(value(act, close, open_, feats_last), indent=1))
+    out = value(act, close, open_, feats_last)
+    out["record_5day"] = record_5day(ledger)
+    HOLDINGS.write_text(json.dumps(out, indent=1))
+
+
+def record_5day(ledger):
+    g = [p for p in ledger or [] if p.get("status") == "graded" and not p.get("backfilled") and p["pick_date"] <= LAST_PICK]
+    return {"wins": sum(bool(p.get("beat")) for p in g), "losses": sum(not p.get("beat") for p in g),
+            "pending": sum(p.get("status") == "pending" and not p.get("backfilled") and p["pick_date"] <= LAST_PICK for p in ledger or [])}
+
+
+def _lot_curves(add, sell, idx, close, open_):
+    """Daily value of one $1,000 lot and of the same $1,000 in SPY over the same days (None before it is priced)."""
+    t, e = add["ticker"], pd.Timestamp(add["date"])
+    if e not in idx:
+        return None, None
+    o0, s0 = _px(open_, e, t), _px(open_, e, C.BENCH)
+    fac_in = (1 - COST) if add.get("source") == "rule" else 1.0
+    i = idx.get_loc(e)
+    rule_sale = sell is not None and sell["reason"] != "5day"
+    if sell is None:
+        j = len(idx) - 1
+    else:
+        sd = pd.Timestamp(sell["date"])
+        j = int(idx.searchsorted(sd)) - (1 if rule_sale else 0)   # a rule sale happens at the open: marks run to the day before
+        j = min(max(j, i - (1 if rule_sale else 0)), len(idx) - 1)
+    seg = idx[i:j + 1]
+    cf = close.ffill()
+    a = (cf[t].loc[seg] / o0) if (t in cf.columns and o0) else pd.Series(1.0, seg)
+    b = (cf[C.BENCH].loc[seg] / s0) if s0 else pd.Series(1.0, seg)
+    a, b = STAKE * fac_in * a.fillna(1.0), STAKE * b.fillna(1.0)
+    if sell is not None and sell.get("ret") is not None:
+        fac_out = (1 - COST) if rule_sale else 1.0
+        fa, fb = STAKE * fac_in * (1 + sell["ret"]) * fac_out, STAKE * (1 + sell["spy_ret"])
+        k = int(idx.searchsorted(pd.Timestamp(sell["date"])))
+        if not rule_sale and len(seg):
+            a.iloc[-1], b.iloc[-1] = fa, fb   # the graded 5-day result is the official one
+        rest = idx[k if rule_sale else k + 1:]
+        a = pd.concat([a, pd.Series(fa, rest)]); b = pd.concat([b, pd.Series(fb, rest)])
+    a, b = a[~a.index.duplicated()].reindex(idx[i:]).ffill(), b[~b.index.duplicated()].reindex(idx[i:]).ffill()
+    return a, b
 
 
 def value(act, close, open_, feats_last):
-    """Value series at each close since the start (cash + holdings), vs the same $15,000 in the S&P 500. $ and % only."""
-    ev = sorted(act["events"], key=lambda e: e["date"])
-    start = pd.Timestamp(act.get("start", START))
-    idx = close.index[close.index >= start]
-    cf = close.ffill()
-    series = []
-    s0 = _px(open_, start, C.BENCH)
+    """Value at each close since Dec 1: the starting paper money plus the gain on every counted lot, vs the same
+    money in the S&P 500 over the same days. $ and % only."""
+    ev = act["events"]
+    lots = {}
+    for e in ev:
+        if counted(e):
+            lots.setdefault(e["lot"], {})[e["type"]] = e
+    idx = close.index[close.index >= pd.Timestamp(HIST_START)]
+    # starting money = $1,000 for each stock held on the busiest day (adds at the open, 5-day sales at the close)
+    peak = 0
     for d in idx:
-        cash, held = START_CASH, 0.0
-        ok = True
-        for e in ev:
-            if pd.Timestamp(e["date"]) > d:
-                break
-            if e["type"] == "add":
-                cash -= STAKE
-            elif e["type"] == "sell":
-                if e.get("ret") is None:
-                    ok = False; break
-                cash += STAKE * (1 - COST) * (1 + e["ret"]) * (1 - COST)
-        if not ok:
-            break
-        for t, a in positions([e for e in ev if pd.Timestamp(e["date"]) <= d]).items():
-            o0, c1 = _px(open_, pd.Timestamp(a["date"]), t), _px(cf, d, t)
-            if not o0 or not c1:
-                ok = False; break
-            held += STAKE * (1 - COST) * c1 / o0
-        if not ok or not s0:
-            break
-        series.append({"date": str(d.date()), "value": round(cash + held, 2), "spy": round(START_CASH * _px(cf, d, C.BENCH) / s0, 2)})
+        n = 0
+        for L in lots.values():
+            a, s = L.get("add"), L.get("sell")
+            if a is None or pd.Timestamp(a["date"]) > d:
+                continue
+            if s is not None and (pd.Timestamp(s["date"]) < d or (pd.Timestamp(s["date"]) == d and s["reason"] != "5day")):
+                continue
+            n += 1
+        peak = max(peak, n)
+    cap = STAKE * max(peak, SLOTS)
+    gain, sgain = pd.Series(0.0, idx), pd.Series(0.0, idx)
+    first = None
+    for L in lots.values():
+        if "add" not in L:
+            continue
+        a, b = _lot_curves(L["add"], L.get("sell"), idx, close, open_)
+        if a is None:
+            continue
+        first = a.index[0] if first is None or a.index[0] < first else first
+        gain.loc[a.index] += a - STAKE
+        sgain.loc[b.index] += b - STAKE
+    series = [{"date": str(d.date()), "value": round(cap + float(gain[d]), 2), "spy": round(cap + float(sgain[d]), 2)}
+              for d in idx if first is not None and d >= first]
     last = close.index[-1]
+    cf = close.ffill()
     rows = []
-    for t, a in sorted(positions(ev).items(), key=lambda kv: kv[1]["date"]):
-        o0, c1 = _px(open_, pd.Timestamp(a["date"]), t), _px(cf, last, t)
-        so, sc = _px(open_, pd.Timestamp(a["date"]), C.BENCH), _px(cf, last, C.BENCH)
-        priced = bool(o0 and c1 and pd.Timestamp(a["date"]) <= last)
+    for t, adds in sorted(positions(ev).items(), key=lambda kv: kv[1][0]["date"]):
+        priced = [(x, _px(open_, pd.Timestamp(x["date"]), t), _px(open_, pd.Timestamp(x["date"]), C.BENCH)) for x in adds
+                  if pd.Timestamp(x["date"]) <= last]
+        priced = [(x, o, so) for x, o, so in priced if o and so]
+        c1, sc = _px(cf, last, t), _px(cf, last, C.BENCH)
+        ret = round(sum(c1 / o for _, o, _ in priced) / len(priced) - 1, 5) if priced and c1 else None
+        spy = round(sum(sc / so for _, _, so in priced) / len(priced) - 1, 5) if priced and sc else None
         rk = feats_last["rank"].get(t) if feats_last is not None and t in feats_last.index else None
-        rows.append({"ticker": t, "name": a.get("name", t), "sector": a.get("sector", ""), "added": a["date"], "why": a["why"],
-                     "rank_added": a["rank"], "rank_now": None if rk is None else int(rk), "of_now": None if feats_last is None else int(len(feats_last)),
-                     "days_held": (last.date() - date.fromisoformat(a["date"])).days if priced else 0,
-                     "ret": round(c1 / o0 - 1, 5) if priced else None, "spy_ret": round(sc / so - 1, 5) if priced and so and sc else None})
-    v = series[-1] if series else {"value": START_CASH, "spy": START_CASH, "date": None}
-    return {"generated": datetime.now(timezone.utc).isoformat(timespec="minutes"), "start": str(start.date()), "rule": RULE,
-            "slots": SLOTS, "stake": STAKE, "invested": START_CASH, "as_of": str(last.date()),
-            "value": v["value"], "gain": round(v["value"] - START_CASH, 2), "gain_pct": round(v["value"] / START_CASH - 1, 5),
-            "spy_value": v["spy"], "spy_gain": round(v["spy"] - START_CASH, 2), "series": series, "holdings": rows}
+        a0 = adds[0]
+        rows.append({"ticker": t, "name": a0.get("name", t), "sector": a0.get("sector", ""), "added": a0["date"], "why": a0["why"],
+                     "lots": len(adds), "source": a0.get("source"), "rank_added": a0.get("rank"),
+                     "rank_now": None if rk is None else int(rk), "of_now": None if feats_last is None else int(len(feats_last)),
+                     "days_held": (last.date() - date.fromisoformat(a0["date"])).days if ret is not None else 0,
+                     "ret": ret, "spy_ret": spy})
+    v = series[-1] if series else {"value": cap, "spy": cap, "date": None}
+    return {"generated": datetime.now(timezone.utc).isoformat(timespec="minutes"), "start": HIST_START, "rule": RULE,
+            "slots": SLOTS, "stake": STAKE, "invested": cap, "as_of": str(last.date()),
+            "value": v["value"], "gain": round(v["value"] - cap, 2), "gain_pct": round(v["value"] / cap - 1, 5),
+            "spy_value": v["spy"], "spy_gain": round(v["spy"] - cap, 2), "series": series, "holdings": rows}
 
 
 def main():
