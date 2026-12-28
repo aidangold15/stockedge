@@ -1,19 +1,26 @@
 {
  "summary": {
-  "n_picks": 68,
-  "n_days": 7,
-  "n_weeks": 1.4,
-  "win_rate": 0.6617647058823529,
-  "avg_excess": 0.016345324362255463,
-  "median_excess": 0.027856830611876215,
-  "avg_ret": 0.00586030374246167,
-  "avg_spy_ret": -0.010485020619793796,
-  "t_stat": 3.0435718062068435,
+  "n_picks": 108,
+  "n_days": 11,
+  "n_weeks": 2.2,
+  "win_rate": 0.6388888888888888,
+  "avg_excess": 0.0106275942288073,
+  "median_excess": 0.017035134045775613,
+  "avg_ret": 0.019838723617979042,
+  "avg_spy_ret": 0.00921112938917174,
+  "t_stat": 2.1848385754052573,
   "p_value": null,
-  "non_overlapping": [],
-  "paper_invested": 68000,
-  "paper_profit_picks": 398.5006544873935,
-  "paper_profit_spy": -712.9814021459779,
+  "non_overlapping": [
+   {
+    "offset": 0,
+    "n": 3,
+    "mean_excess": 0.014271430646244525,
+    "t": 1.2028807780481228
+   }
+  ],
+  "paper_invested": 108000,
+  "paper_profit_picks": 2142.582150741736,
+  "paper_profit_spy": 994.801974030548,
   "verdict": "Too early"
  },
  "curve": [
@@ -51,9 +58,1587 @@
    "date": "2026-12-18",
    "picks": 398.5,
    "spy": -712.98
+  },
+  {
+   "date": "2026-12-21",
+   "picks": 741.73,
+   "spy": -280.41
+  },
+  {
+   "date": "2026-12-22",
+   "picks": 1441.62,
+   "spy": 251.46
+  },
+  {
+   "date": "2026-12-23",
+   "picks": 1780.03,
+   "spy": 670.38
+  },
+  {
+   "date": "2026-12-24",
+   "picks": 2142.58,
+   "spy": 994.8
   }
  ],
  "recent": [
+  {
+   "pick_date": "2026-12-18",
+   "signal_date": "2026-12-18",
+   "entry_date": "2026-12-18",
+   "exit_date_planned": "2026-12-24",
+   "ticker": "ACN",
+   "name": "Accenture PLC",
+   "sector": "Information Technology",
+   "rank": 1,
+   "score": 1.097,
+   "expected_excess": 0.0047,
+   "confidence": 0.537,
+   "reasons": [
+    "Strong 6-month trend: +87.0% (excluding the last month), higher than 99% of S&P 500 stocks",
+    "Fell behind SPY last week: -13.1% vs SPY, 1.8\u00d7 its normal weekly gap (short-term bounce candidate)"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 16,
+    "hold": 16,
+    "sell": 0,
+    "net_change": -2
+   },
+   "status": "graded",
+   "exit_date": "2026-12-24",
+   "ret": 0.030867579908675724,
+   "spy_ret": 0.03244208265338866,
+   "excess": -0.0015745027447129356,
+   "beat": false,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "mom",
+    "rev5"
+   ]
+  },
+  {
+   "pick_date": "2026-12-18",
+   "signal_date": "2026-12-18",
+   "entry_date": "2026-12-18",
+   "exit_date_planned": "2026-12-24",
+   "ticker": "ULTA",
+   "name": "Ulta Beauty Inc",
+   "sector": "Consumer Discretionary",
+   "rank": 2,
+   "score": 0.914,
+   "expected_excess": 0.004,
+   "confidence": 0.53,
+   "reasons": [
+    "Strong 6-month trend: +40.4% (excluding the last month), higher than 95% of S&P 500 stocks",
+    "Heavy trading: volume 1.6\u00d7 its usual level",
+    "Strong reaction to its last earnings: beat SPY by +6.0%"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 25,
+    "hold": 10,
+    "sell": 0,
+    "net_change": 0
+   },
+   "status": "graded",
+   "exit_date": "2026-12-24",
+   "ret": -0.021785657243251877,
+   "spy_ret": 0.03244208265338866,
+   "excess": -0.05422773989664054,
+   "beat": false,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "mom",
+    "relvol",
+    "pead"
+   ]
+  },
+  {
+   "pick_date": "2026-12-18",
+   "signal_date": "2026-12-18",
+   "entry_date": "2026-12-18",
+   "exit_date_planned": "2026-12-24",
+   "ticker": "GILD",
+   "name": "Gilead Sciences, Inc.",
+   "sector": "Health Care",
+   "rank": 3,
+   "score": 0.804,
+   "expected_excess": 0.0037,
+   "confidence": 0.526,
+   "reasons": [
+    "Fell behind SPY last week: -11.0% vs SPY, 2.8\u00d7 its normal weekly gap (short-term bounce candidate)",
+    "Strong 6-month trend: +37.6% (excluding the last month), higher than 94% of S&P 500 stocks"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 31,
+    "hold": 6,
+    "sell": 0,
+    "net_change": 1
+   },
+   "status": "graded",
+   "exit_date": "2026-12-24",
+   "ret": 0.053538024898406755,
+   "spy_ret": 0.03244208265338866,
+   "excess": 0.021095942245018096,
+   "beat": true,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "rev5",
+    "mom"
+   ]
+  },
+  {
+   "pick_date": "2026-12-18",
+   "signal_date": "2026-12-18",
+   "entry_date": "2026-12-18",
+   "exit_date_planned": "2026-12-24",
+   "ticker": "JKHY",
+   "name": "Jack Henry & Associates Inc",
+   "sector": "Financials",
+   "rank": 4,
+   "score": 0.794,
+   "expected_excess": 0.0036,
+   "confidence": 0.525,
+   "reasons": [
+    "Strong 6-month trend: +39.2% (excluding the last month), higher than 94% of S&P 500 stocks",
+    "Fell behind SPY last week: -9.9% vs SPY, 2.0\u00d7 its normal weekly gap (short-term bounce candidate)",
+    "Heavy trading: volume 1.7\u00d7 its usual level"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 20,
+    "hold": 6,
+    "sell": 1,
+    "net_change": 0
+   },
+   "status": "graded",
+   "exit_date": "2026-12-24",
+   "ret": 0.0559212713611279,
+   "spy_ret": 0.03244208265338866,
+   "excess": 0.02347918870773924,
+   "beat": true,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "mom",
+    "rev5",
+    "relvol"
+   ]
+  },
+  {
+   "pick_date": "2026-12-18",
+   "signal_date": "2026-12-18",
+   "entry_date": "2026-12-18",
+   "exit_date_planned": "2026-12-24",
+   "ticker": "BR",
+   "name": "Broadridge Financial Solutions Inc",
+   "sector": "Industrials",
+   "rank": 5,
+   "score": 0.781,
+   "expected_excess": 0.0036,
+   "confidence": 0.525,
+   "reasons": [
+    "Strong 6-month trend: +37.0% (excluding the last month), higher than 93% of S&P 500 stocks"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 12,
+    "hold": 6,
+    "sell": 0,
+    "net_change": -1
+   },
+   "status": "graded",
+   "exit_date": "2026-12-24",
+   "ret": 0.03275871048382917,
+   "spy_ret": 0.03244208265338866,
+   "excess": 0.0003166278304405079,
+   "beat": true,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "mom"
+   ]
+  },
+  {
+   "pick_date": "2026-12-18",
+   "signal_date": "2026-12-18",
+   "entry_date": "2026-12-18",
+   "exit_date_planned": "2026-12-24",
+   "ticker": "TYL",
+   "name": "Tyler Technologies, Inc.",
+   "sector": "Information Technology",
+   "rank": 6,
+   "score": 0.721,
+   "expected_excess": 0.0034,
+   "confidence": 0.523,
+   "reasons": [
+    "Strong 6-month trend: +46.8% (excluding the last month), higher than 96% of S&P 500 stocks",
+    "Fell behind SPY last week: -6.7% vs SPY, 1.0\u00d7 its normal weekly gap (short-term bounce candidate)"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 23,
+    "hold": 5,
+    "sell": 0,
+    "net_change": 0
+   },
+   "status": "graded",
+   "exit_date": "2026-12-24",
+   "ret": 0.015811159650516382,
+   "spy_ret": 0.03244208265338866,
+   "excess": -0.016630923002872278,
+   "beat": false,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "mom",
+    "rev5"
+   ]
+  },
+  {
+   "pick_date": "2026-12-18",
+   "signal_date": "2026-12-18",
+   "entry_date": "2026-12-18",
+   "exit_date_planned": "2026-12-24",
+   "ticker": "BMY",
+   "name": "Bristol-Myers Squibb Company",
+   "sector": "Health Care",
+   "rank": 7,
+   "score": 0.717,
+   "expected_excess": 0.0034,
+   "confidence": 0.522,
+   "reasons": [
+    "Fell behind SPY last week: -13.8% vs SPY, 3.4\u00d7 its normal weekly gap (short-term bounce candidate)",
+    "Heavy trading: volume 1.9\u00d7 its usual level"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 14,
+    "hold": 19,
+    "sell": 1,
+    "net_change": 0
+   },
+   "status": "graded",
+   "exit_date": "2026-12-24",
+   "ret": 0.0445306725794532,
+   "spy_ret": 0.03244208265338866,
+   "excess": 0.012088589926064541,
+   "beat": true,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "rev5",
+    "relvol"
+   ]
+  },
+  {
+   "pick_date": "2026-12-18",
+   "signal_date": "2026-12-18",
+   "entry_date": "2026-12-18",
+   "exit_date_planned": "2026-12-24",
+   "ticker": "DIS",
+   "name": "The Walt Disney Company",
+   "sector": "Communication Services",
+   "rank": 8,
+   "score": 0.714,
+   "expected_excess": 0.0034,
+   "confidence": 0.522,
+   "reasons": [
+    "Fell behind SPY last week: -6.8% vs SPY, 2.1\u00d7 its normal weekly gap (short-term bounce candidate)",
+    "Strong reaction to its last earnings: beat SPY by +6.0%"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 34,
+    "hold": 4,
+    "sell": 1,
+    "net_change": 0
+   },
+   "status": "graded",
+   "exit_date": "2026-12-24",
+   "ret": 0.07434563229265212,
+   "spy_ret": 0.03244208265338866,
+   "excess": 0.04190354963926346,
+   "beat": true,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "rev5",
+    "pead"
+   ]
+  },
+  {
+   "pick_date": "2026-12-18",
+   "signal_date": "2026-12-18",
+   "entry_date": "2026-12-18",
+   "exit_date_planned": "2026-12-24",
+   "ticker": "VEEV",
+   "name": "Veeva Systems Inc.",
+   "sector": "Health Care",
+   "rank": 9,
+   "score": 0.704,
+   "expected_excess": 0.0033,
+   "confidence": 0.522,
+   "reasons": [
+    "Strong 6-month trend: +88.1% (excluding the last month), higher than 100% of S&P 500 stocks"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 26,
+    "hold": 9,
+    "sell": 1,
+    "net_change": 0
+   },
+   "status": "graded",
+   "exit_date": "2026-12-24",
+   "ret": 0.0384135033872004,
+   "spy_ret": 0.03244208265338866,
+   "excess": 0.005971420733811739,
+   "beat": true,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "mom"
+   ]
+  },
+  {
+   "pick_date": "2026-12-18",
+   "signal_date": "2026-12-18",
+   "entry_date": "2026-12-18",
+   "exit_date_planned": "2026-12-24",
+   "ticker": "PSX",
+   "name": "Phillips 66",
+   "sector": "Energy",
+   "rank": 10,
+   "score": 0.704,
+   "expected_excess": 0.0033,
+   "confidence": 0.522,
+   "reasons": [
+    "Strong 6-month trend: +54.6% (excluding the last month), higher than 98% of S&P 500 stocks",
+    "Heavy trading: volume 1.6\u00d7 its usual level"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 14,
+    "hold": 11,
+    "sell": 0,
+    "net_change": 0
+   },
+   "status": "graded",
+   "exit_date": "2026-12-24",
+   "ret": 0.03814881734559794,
+   "spy_ret": 0.03244208265338866,
+   "excess": 0.005706734692209281,
+   "beat": true,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "mom",
+    "relvol"
+   ]
+  },
+  {
+   "pick_date": "2026-12-17",
+   "signal_date": "2026-12-17",
+   "entry_date": "2026-12-17",
+   "exit_date_planned": "2026-12-23",
+   "ticker": "ULTA",
+   "name": "Ulta Beauty Inc",
+   "sector": "Consumer Discretionary",
+   "rank": 1,
+   "score": 0.972,
+   "expected_excess": 0.0045,
+   "confidence": 0.535,
+   "reasons": [
+    "Strong 6-month trend: +44.7% (excluding the last month), higher than 95% of S&P 500 stocks",
+    "Heavy trading: volume 1.6\u00d7 its usual level",
+    "Strong reaction to its last earnings: beat SPY by +6.0%"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 25,
+    "hold": 10,
+    "sell": 0,
+    "net_change": 0
+   },
+   "status": "graded",
+   "exit_date": "2026-12-23",
+   "ret": -0.009084883852508052,
+   "spy_ret": 0.04189187272134043,
+   "excess": -0.05097675657384848,
+   "beat": false,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "mom",
+    "relvol",
+    "pead"
+   ]
+  },
+  {
+   "pick_date": "2026-12-17",
+   "signal_date": "2026-12-17",
+   "entry_date": "2026-12-17",
+   "exit_date_planned": "2026-12-23",
+   "ticker": "MET",
+   "name": "MetLife, Inc.",
+   "sector": "Financials",
+   "rank": 2,
+   "score": 0.801,
+   "expected_excess": 0.0039,
+   "confidence": 0.528,
+   "reasons": [
+    "Fell behind SPY last week: -9.2% vs SPY, 3.0\u00d7 its normal weekly gap (short-term bounce candidate)",
+    "Heavy trading: volume 1.7\u00d7 its usual level",
+    "Strong 6-month trend: +18.2% (excluding the last month), higher than 74% of S&P 500 stocks"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 19,
+    "hold": 6,
+    "sell": 0,
+    "net_change": 1
+   },
+   "status": "graded",
+   "exit_date": "2026-12-23",
+   "ret": 0.052576962988585274,
+   "spy_ret": 0.04189187272134043,
+   "excess": 0.010685090267244846,
+   "beat": true,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "rev5",
+    "relvol",
+    "mom"
+   ]
+  },
+  {
+   "pick_date": "2026-12-17",
+   "signal_date": "2026-12-17",
+   "entry_date": "2026-12-17",
+   "exit_date_planned": "2026-12-23",
+   "ticker": "BMY",
+   "name": "Bristol-Myers Squibb Company",
+   "sector": "Health Care",
+   "rank": 3,
+   "score": 0.768,
+   "expected_excess": 0.0038,
+   "confidence": 0.527,
+   "reasons": [
+    "Fell behind SPY last week: -10.3% vs SPY, 2.5\u00d7 its normal weekly gap (short-term bounce candidate)",
+    "Heavy trading: volume 1.8\u00d7 its usual level"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 14,
+    "hold": 19,
+    "sell": 1,
+    "net_change": 0
+   },
+   "status": "graded",
+   "exit_date": "2026-12-23",
+   "ret": 0.0555032925682033,
+   "spy_ret": 0.04189187272134043,
+   "excess": 0.013611419846862871,
+   "beat": true,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "rev5",
+    "relvol"
+   ]
+  },
+  {
+   "pick_date": "2026-12-17",
+   "signal_date": "2026-12-17",
+   "entry_date": "2026-12-17",
+   "exit_date_planned": "2026-12-23",
+   "ticker": "JKHY",
+   "name": "Jack Henry & Associates Inc",
+   "sector": "Financials",
+   "rank": 4,
+   "score": 0.743,
+   "expected_excess": 0.0037,
+   "confidence": 0.526,
+   "reasons": [
+    "Strong 6-month trend: +44.0% (excluding the last month), higher than 95% of S&P 500 stocks",
+    "Heavy trading: volume 1.6\u00d7 its usual level"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 20,
+    "hold": 6,
+    "sell": 1,
+    "net_change": 0
+   },
+   "status": "graded",
+   "exit_date": "2026-12-23",
+   "ret": 0.06016315431679131,
+   "spy_ret": 0.04189187272134043,
+   "excess": 0.018271281595450883,
+   "beat": true,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "mom",
+    "relvol"
+   ]
+  },
+  {
+   "pick_date": "2026-12-17",
+   "signal_date": "2026-12-17",
+   "entry_date": "2026-12-17",
+   "exit_date_planned": "2026-12-23",
+   "ticker": "APA",
+   "name": "APA Corporation",
+   "sector": "Energy",
+   "rank": 5,
+   "score": 0.741,
+   "expected_excess": 0.0037,
+   "confidence": 0.526,
+   "reasons": [
+    "Fell behind SPY last week: -11.3% vs SPY, 1.6\u00d7 its normal weekly gap (short-term bounce candidate)",
+    "Strong 6-month trend: +39.4% (excluding the last month), higher than 93% of S&P 500 stocks"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 13,
+    "hold": 18,
+    "sell": 3,
+    "net_change": 0
+   },
+   "status": "graded",
+   "exit_date": "2026-12-23",
+   "ret": 0.07139175257731978,
+   "spy_ret": 0.04189187272134043,
+   "excess": 0.02949987985597935,
+   "beat": true,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "rev5",
+    "mom"
+   ]
+  },
+  {
+   "pick_date": "2026-12-17",
+   "signal_date": "2026-12-17",
+   "entry_date": "2026-12-17",
+   "exit_date_planned": "2026-12-23",
+   "ticker": "ACN",
+   "name": "Accenture PLC",
+   "sector": "Information Technology",
+   "rank": 6,
+   "score": 0.732,
+   "expected_excess": 0.0037,
+   "confidence": 0.526,
+   "reasons": [
+    "Strong 6-month trend: +58.8% (excluding the last month), higher than 99% of S&P 500 stocks"
+   ],
+   "earnings": [
+    "2026-12-17",
+    "bmo"
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 16,
+    "hold": 16,
+    "sell": 0,
+    "net_change": -2
+   },
+   "status": "graded",
+   "exit_date": "2026-12-23",
+   "ret": -0.014178151556514584,
+   "spy_ret": 0.04189187272134043,
+   "excess": -0.05607002427785501,
+   "beat": false,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "mom"
+   ]
+  },
+  {
+   "pick_date": "2026-12-17",
+   "signal_date": "2026-12-17",
+   "entry_date": "2026-12-17",
+   "exit_date_planned": "2026-12-23",
+   "ticker": "MPC",
+   "name": "Marathon Petroleum Corporation",
+   "sector": "Energy",
+   "rank": 7,
+   "score": 0.715,
+   "expected_excess": 0.0036,
+   "confidence": 0.525,
+   "reasons": [
+    "Strong 6-month trend: +64.4% (excluding the last month), higher than 99% of S&P 500 stocks",
+    "Heavy trading: volume 1.9\u00d7 its usual level"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 12,
+    "hold": 11,
+    "sell": 0,
+    "net_change": -2
+   },
+   "status": "graded",
+   "exit_date": "2026-12-23",
+   "ret": 0.0655895757859064,
+   "spy_ret": 0.04189187272134043,
+   "excess": 0.023697703064565978,
+   "beat": true,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "mom",
+    "relvol"
+   ]
+  },
+  {
+   "pick_date": "2026-12-17",
+   "signal_date": "2026-12-17",
+   "entry_date": "2026-12-17",
+   "exit_date_planned": "2026-12-23",
+   "ticker": "BR",
+   "name": "Broadridge Financial Solutions Inc",
+   "sector": "Industrials",
+   "rank": 8,
+   "score": 0.703,
+   "expected_excess": 0.0036,
+   "confidence": 0.524,
+   "reasons": [
+    "Strong 6-month trend: +39.8% (excluding the last month), higher than 93% of S&P 500 stocks",
+    "Within 2.9% of its 6-month high",
+    "Heavy trading: volume 1.7\u00d7 its usual level"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 12,
+    "hold": 6,
+    "sell": 0,
+    "net_change": -1
+   },
+   "status": "graded",
+   "exit_date": "2026-12-23",
+   "ret": 0.03755398714842517,
+   "spy_ret": 0.04189187272134043,
+   "excess": -0.0043378855729152566,
+   "beat": false,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "mom",
+    "hi126",
+    "relvol"
+   ]
+  },
+  {
+   "pick_date": "2026-12-17",
+   "signal_date": "2026-12-17",
+   "entry_date": "2026-12-17",
+   "exit_date_planned": "2026-12-23",
+   "ticker": "PFG",
+   "name": "Principal Financial Group Inc",
+   "sector": "Financials",
+   "rank": 9,
+   "score": 0.703,
+   "expected_excess": 0.0036,
+   "confidence": 0.524,
+   "reasons": [
+    "Fell behind SPY last week: -10.1% vs SPY, 3.2\u00d7 its normal weekly gap (short-term bounce candidate)",
+    "Heavy trading: volume 2.6\u00d7 its usual level"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 2,
+    "hold": 13,
+    "sell": 8,
+    "net_change": -1
+   },
+   "status": "graded",
+   "exit_date": "2026-12-23",
+   "ret": 0.05733722060252666,
+   "spy_ret": 0.04189187272134043,
+   "excess": 0.015445347881186233,
+   "beat": true,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "rev5",
+    "relvol"
+   ]
+  },
+  {
+   "pick_date": "2026-12-17",
+   "signal_date": "2026-12-17",
+   "entry_date": "2026-12-17",
+   "exit_date_planned": "2026-12-23",
+   "ticker": "MRNA",
+   "name": "Moderna, Inc.",
+   "sector": "Health Care",
+   "rank": 10,
+   "score": 0.7,
+   "expected_excess": 0.0036,
+   "confidence": 0.524,
+   "reasons": [
+    "Strong 6-month trend: +248.3% (excluding the last month), higher than 100% of S&P 500 stocks"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 5,
+    "hold": 17,
+    "sell": 8,
+    "net_change": -9
+   },
+   "status": "graded",
+   "exit_date": "2026-12-23",
+   "ret": -0.03844393592677342,
+   "spy_ret": 0.04189187272134043,
+   "excess": -0.08033580864811385,
+   "beat": false,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "mom"
+   ]
+  },
+  {
+   "pick_date": "2026-12-16",
+   "signal_date": "2026-12-16",
+   "entry_date": "2026-12-16",
+   "exit_date_planned": "2026-12-22",
+   "ticker": "ULTA",
+   "name": "Ulta Beauty Inc",
+   "sector": "Consumer Discretionary",
+   "rank": 1,
+   "score": 1.094,
+   "expected_excess": 0.0052,
+   "confidence": 0.542,
+   "reasons": [
+    "Strong 6-month trend: +42.5% (excluding the last month), higher than 96% of S&P 500 stocks",
+    "Heavy trading: volume 1.6\u00d7 its usual level",
+    "Strong reaction to its last earnings: beat SPY by +6.0%"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 25,
+    "hold": 10,
+    "sell": 0,
+    "net_change": 0
+   },
+   "status": "graded",
+   "exit_date": "2026-12-22",
+   "ret": 0.02548433670214556,
+   "spy_ret": 0.053186876716288634,
+   "excess": -0.027702540014143073,
+   "beat": false,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "mom",
+    "relvol",
+    "pead"
+   ]
+  },
+  {
+   "pick_date": "2026-12-16",
+   "signal_date": "2026-12-16",
+   "entry_date": "2026-12-16",
+   "exit_date_planned": "2026-12-22",
+   "ticker": "PANW",
+   "name": "Palo Alto Networks, Inc.",
+   "sector": "Information Technology",
+   "rank": 2,
+   "score": 0.917,
+   "expected_excess": 0.0045,
+   "confidence": 0.535,
+   "reasons": [
+    "Strong reaction to its last earnings: beat SPY by +17.7%"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 49,
+    "hold": 11,
+    "sell": 1,
+    "net_change": 1
+   },
+   "status": "graded",
+   "exit_date": "2026-12-22",
+   "ret": 0.09645844456308961,
+   "spy_ret": 0.053186876716288634,
+   "excess": 0.04327156784680097,
+   "beat": true,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "pead"
+   ]
+  },
+  {
+   "pick_date": "2026-12-16",
+   "signal_date": "2026-12-16",
+   "entry_date": "2026-12-16",
+   "exit_date_planned": "2026-12-22",
+   "ticker": "MET",
+   "name": "MetLife, Inc.",
+   "sector": "Financials",
+   "rank": 3,
+   "score": 0.89,
+   "expected_excess": 0.0044,
+   "confidence": 0.534,
+   "reasons": [
+    "Fell behind SPY last week: -9.4% vs SPY, 3.1\u00d7 its normal weekly gap (short-term bounce candidate)",
+    "Heavy trading: volume 1.7\u00d7 its usual level",
+    "Strong 6-month trend: +17.4% (excluding the last month), higher than 76% of S&P 500 stocks"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 19,
+    "hold": 6,
+    "sell": 0,
+    "net_change": 1
+   },
+   "status": "graded",
+   "exit_date": "2026-12-22",
+   "ret": 0.05498482372169056,
+   "spy_ret": 0.053186876716288634,
+   "excess": 0.001797947005401923,
+   "beat": true,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "rev5",
+    "relvol",
+    "mom"
+   ]
+  },
+  {
+   "pick_date": "2026-12-16",
+   "signal_date": "2026-12-16",
+   "entry_date": "2026-12-16",
+   "exit_date_planned": "2026-12-22",
+   "ticker": "MRNA",
+   "name": "Moderna, Inc.",
+   "sector": "Health Care",
+   "rank": 4,
+   "score": 0.876,
+   "expected_excess": 0.0044,
+   "confidence": 0.534,
+   "reasons": [
+    "Strong 6-month trend: +303.2% (excluding the last month), higher than 100% of S&P 500 stocks"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 5,
+    "hold": 17,
+    "sell": 8,
+    "net_change": -9
+   },
+   "status": "graded",
+   "exit_date": "2026-12-22",
+   "ret": 0.13910401388984073,
+   "spy_ret": 0.053186876716288634,
+   "excess": 0.0859171371735521,
+   "beat": true,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "mom"
+   ]
+  },
+  {
+   "pick_date": "2026-12-16",
+   "signal_date": "2026-12-16",
+   "entry_date": "2026-12-16",
+   "exit_date_planned": "2026-12-22",
+   "ticker": "BMY",
+   "name": "Bristol-Myers Squibb Company",
+   "sector": "Health Care",
+   "rank": 5,
+   "score": 0.789,
+   "expected_excess": 0.004,
+   "confidence": 0.53,
+   "reasons": [
+    "Fell behind SPY last week: -8.9% vs SPY, 2.2\u00d7 its normal weekly gap (short-term bounce candidate)",
+    "Heavy trading: volume 1.8\u00d7 its usual level"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 14,
+    "hold": 19,
+    "sell": 1,
+    "net_change": 0
+   },
+   "status": "graded",
+   "exit_date": "2026-12-22",
+   "ret": 0.05933484504913067,
+   "spy_ret": 0.053186876716288634,
+   "excess": 0.006147968332842035,
+   "beat": true,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "rev5",
+    "relvol"
+   ]
+  },
+  {
+   "pick_date": "2026-12-16",
+   "signal_date": "2026-12-16",
+   "entry_date": "2026-12-16",
+   "exit_date_planned": "2026-12-22",
+   "ticker": "APA",
+   "name": "APA Corporation",
+   "sector": "Energy",
+   "rank": 6,
+   "score": 0.765,
+   "expected_excess": 0.004,
+   "confidence": 0.529,
+   "reasons": [
+    "Fell behind SPY last week: -9.9% vs SPY, 1.5\u00d7 its normal weekly gap (short-term bounce candidate)",
+    "Strong 6-month trend: +41.4% (excluding the last month), higher than 95% of S&P 500 stocks"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 13,
+    "hold": 18,
+    "sell": 3,
+    "net_change": 0
+   },
+   "status": "graded",
+   "exit_date": "2026-12-22",
+   "ret": 0.08300602251898415,
+   "spy_ret": 0.053186876716288634,
+   "excess": 0.029819145802695513,
+   "beat": true,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "rev5",
+    "mom"
+   ]
+  },
+  {
+   "pick_date": "2026-12-16",
+   "signal_date": "2026-12-16",
+   "entry_date": "2026-12-16",
+   "exit_date_planned": "2026-12-22",
+   "ticker": "VEEV",
+   "name": "Veeva Systems Inc.",
+   "sector": "Health Care",
+   "rank": 7,
+   "score": 0.763,
+   "expected_excess": 0.0039,
+   "confidence": 0.529,
+   "reasons": [
+    "Strong 6-month trend: +84.6% (excluding the last month), higher than 100% of S&P 500 stocks"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 26,
+    "hold": 9,
+    "sell": 1,
+    "net_change": 0
+   },
+   "status": "graded",
+   "exit_date": "2026-12-22",
+   "ret": 0.051593644679826633,
+   "spy_ret": 0.053186876716288634,
+   "excess": -0.001593232036462,
+   "beat": false,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "mom"
+   ]
+  },
+  {
+   "pick_date": "2026-12-16",
+   "signal_date": "2026-12-16",
+   "entry_date": "2026-12-16",
+   "exit_date_planned": "2026-12-22",
+   "ticker": "JKHY",
+   "name": "Jack Henry & Associates Inc",
+   "sector": "Financials",
+   "rank": 8,
+   "score": 0.762,
+   "expected_excess": 0.0039,
+   "confidence": 0.529,
+   "reasons": [
+    "Fell behind SPY last week: -5.7% vs SPY, 1.2\u00d7 its normal weekly gap (short-term bounce candidate)",
+    "Strong 6-month trend: +37.4% (excluding the last month), higher than 94% of S&P 500 stocks"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 20,
+    "hold": 6,
+    "sell": 1,
+    "net_change": 0
+   },
+   "status": "graded",
+   "exit_date": "2026-12-22",
+   "ret": 0.07789032483409009,
+   "spy_ret": 0.053186876716288634,
+   "excess": 0.024703448117801452,
+   "beat": true,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "rev5",
+    "mom"
+   ]
+  },
+  {
+   "pick_date": "2026-12-16",
+   "signal_date": "2026-12-16",
+   "entry_date": "2026-12-16",
+   "exit_date_planned": "2026-12-22",
+   "ticker": "PFG",
+   "name": "Principal Financial Group Inc",
+   "sector": "Financials",
+   "rank": 9,
+   "score": 0.761,
+   "expected_excess": 0.0039,
+   "confidence": 0.529,
+   "reasons": [
+    "Fell behind SPY last week: -9.1% vs SPY, 2.9\u00d7 its normal weekly gap (short-term bounce candidate)",
+    "Heavy trading: volume 2.5\u00d7 its usual level"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 2,
+    "hold": 13,
+    "sell": 8,
+    "net_change": -1
+   },
+   "status": "graded",
+   "exit_date": "2026-12-22",
+   "ret": 0.044144433729776056,
+   "spy_ret": 0.053186876716288634,
+   "excess": -0.009042442986512578,
+   "beat": false,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "rev5",
+    "relvol"
+   ]
+  },
+  {
+   "pick_date": "2026-12-16",
+   "signal_date": "2026-12-16",
+   "entry_date": "2026-12-16",
+   "exit_date_planned": "2026-12-22",
+   "ticker": "FDS",
+   "name": "FactSet Research Systems Inc.",
+   "sector": "Financials",
+   "rank": 10,
+   "score": 0.754,
+   "expected_excess": 0.0039,
+   "confidence": 0.529,
+   "reasons": [
+    "Fell behind SPY last week: -8.9% vs SPY, 1.3\u00d7 its normal weekly gap (short-term bounce candidate)",
+    "Strong 6-month trend: +40.0% (excluding the last month), higher than 94% of S&P 500 stocks"
+   ],
+   "earnings": [
+    "2026-12-17",
+    "bmo"
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 4,
+    "hold": 12,
+    "sell": 11,
+    "net_change": 0
+   },
+   "status": "graded",
+   "exit_date": "2026-12-22",
+   "ret": 0.06788766788766809,
+   "spy_ret": 0.053186876716288634,
+   "excess": 0.014700791171379457,
+   "beat": true,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "rev5",
+    "mom"
+   ]
+  },
+  {
+   "pick_date": "2026-12-15",
+   "signal_date": "2026-12-15",
+   "entry_date": "2026-12-15",
+   "exit_date_planned": "2026-12-21",
+   "ticker": "JKHY",
+   "name": "Jack Henry & Associates Inc",
+   "sector": "Financials",
+   "rank": 1,
+   "score": 1.015,
+   "expected_excess": 0.005,
+   "confidence": 0.54,
+   "reasons": [
+    "Fell behind SPY last week: -8.5% vs SPY, 1.7\u00d7 its normal weekly gap (short-term bounce candidate)",
+    "Heavy trading: volume 1.7\u00d7 its usual level",
+    "Strong 6-month trend: +35.0% (excluding the last month), higher than 94% of S&P 500 stocks"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 20,
+    "hold": 6,
+    "sell": 1,
+    "net_change": 0
+   },
+   "status": "graded",
+   "exit_date": "2026-12-21",
+   "ret": -0.0015831134564642246,
+   "spy_ret": 0.043257505526634876,
+   "excess": -0.0448406189830991,
+   "beat": false,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "rev5",
+    "relvol",
+    "mom"
+   ]
+  },
+  {
+   "pick_date": "2026-12-15",
+   "signal_date": "2026-12-15",
+   "entry_date": "2026-12-15",
+   "exit_date_planned": "2026-12-21",
+   "ticker": "PANW",
+   "name": "Palo Alto Networks, Inc.",
+   "sector": "Information Technology",
+   "rank": 2,
+   "score": 0.947,
+   "expected_excess": 0.0047,
+   "confidence": 0.537,
+   "reasons": [
+    "Strong reaction to its last earnings: beat SPY by +17.7%"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 49,
+    "hold": 11,
+    "sell": 1,
+    "net_change": 1
+   },
+   "status": "graded",
+   "exit_date": "2026-12-21",
+   "ret": 0.13087636843010264,
+   "spy_ret": 0.043257505526634876,
+   "excess": 0.08761886290346776,
+   "beat": true,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "pead"
+   ]
+  },
+  {
+   "pick_date": "2026-12-15",
+   "signal_date": "2026-12-15",
+   "entry_date": "2026-12-15",
+   "exit_date_planned": "2026-12-21",
+   "ticker": "BMY",
+   "name": "Bristol-Myers Squibb Company",
+   "sector": "Health Care",
+   "rank": 3,
+   "score": 0.912,
+   "expected_excess": 0.0046,
+   "confidence": 0.536,
+   "reasons": [
+    "Fell behind SPY last week: -11.9% vs SPY, 3.0\u00d7 its normal weekly gap (short-term bounce candidate)",
+    "Heavy trading: volume 1.6\u00d7 its usual level"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 14,
+    "hold": 19,
+    "sell": 1,
+    "net_change": 0
+   },
+   "status": "graded",
+   "exit_date": "2026-12-21",
+   "ret": 0.028408042796532085,
+   "spy_ret": 0.043257505526634876,
+   "excess": -0.014849462730102791,
+   "beat": false,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "rev5",
+    "relvol"
+   ]
+  },
+  {
+   "pick_date": "2026-12-15",
+   "signal_date": "2026-12-15",
+   "entry_date": "2026-12-15",
+   "exit_date_planned": "2026-12-21",
+   "ticker": "CRL",
+   "name": "Charles River Laboratories International, Inc.",
+   "sector": "Health Care",
+   "rank": 4,
+   "score": 0.906,
+   "expected_excess": 0.0046,
+   "confidence": 0.536,
+   "reasons": [
+    "Strong 6-month trend: +80.8% (excluding the last month), higher than 99% of S&P 500 stocks"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 17,
+    "hold": 5,
+    "sell": 0,
+    "net_change": 0
+   },
+   "status": "graded",
+   "exit_date": "2026-12-21",
+   "ret": 0.08129729729729718,
+   "spy_ret": 0.043257505526634876,
+   "excess": 0.0380397917706623,
+   "beat": true,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "mom"
+   ]
+  },
+  {
+   "pick_date": "2026-12-15",
+   "signal_date": "2026-12-15",
+   "entry_date": "2026-12-15",
+   "exit_date_planned": "2026-12-21",
+   "ticker": "VEEV",
+   "name": "Veeva Systems Inc.",
+   "sector": "Health Care",
+   "rank": 5,
+   "score": 0.863,
+   "expected_excess": 0.0044,
+   "confidence": 0.534,
+   "reasons": [
+    "Strong 6-month trend: +86.5% (excluding the last month), higher than 100% of S&P 500 stocks"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 26,
+    "hold": 9,
+    "sell": 1,
+    "net_change": 0
+   },
+   "status": "graded",
+   "exit_date": "2026-12-21",
+   "ret": 0.009800608313619508,
+   "spy_ret": 0.043257505526634876,
+   "excess": -0.03345689721301537,
+   "beat": false,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "mom"
+   ]
+  },
+  {
+   "pick_date": "2026-12-15",
+   "signal_date": "2026-12-15",
+   "entry_date": "2026-12-15",
+   "exit_date_planned": "2026-12-21",
+   "ticker": "MRNA",
+   "name": "Moderna, Inc.",
+   "sector": "Health Care",
+   "rank": 6,
+   "score": 0.844,
+   "expected_excess": 0.0043,
+   "confidence": 0.533,
+   "reasons": [
+    "Strong 6-month trend: +343.8% (excluding the last month), higher than 100% of S&P 500 stocks"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 5,
+    "hold": 17,
+    "sell": 8,
+    "net_change": -9
+   },
+   "status": "graded",
+   "exit_date": "2026-12-21",
+   "ret": 0.0619920456510461,
+   "spy_ret": 0.043257505526634876,
+   "excess": 0.018734540124411225,
+   "beat": true,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "mom"
+   ]
+  },
+  {
+   "pick_date": "2026-12-15",
+   "signal_date": "2026-12-15",
+   "entry_date": "2026-12-15",
+   "exit_date_planned": "2026-12-21",
+   "ticker": "ULTA",
+   "name": "Ulta Beauty Inc",
+   "sector": "Consumer Discretionary",
+   "rank": 7,
+   "score": 0.841,
+   "expected_excess": 0.0043,
+   "confidence": 0.533,
+   "reasons": [
+    "Strong 6-month trend: +38.0% (excluding the last month), higher than 95% of S&P 500 stocks",
+    "Heavy trading: volume 1.5\u00d7 its usual level",
+    "Strong reaction to its last earnings: beat SPY by +6.0%"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 25,
+    "hold": 10,
+    "sell": 0,
+    "net_change": 0
+   },
+   "status": "graded",
+   "exit_date": "2026-12-21",
+   "ret": -0.03089139669054719,
+   "spy_ret": 0.043257505526634876,
+   "excess": -0.07414890221718207,
+   "beat": false,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "mom",
+    "relvol",
+    "pead"
+   ]
+  },
+  {
+   "pick_date": "2026-12-15",
+   "signal_date": "2026-12-15",
+   "entry_date": "2026-12-15",
+   "exit_date_planned": "2026-12-21",
+   "ticker": "SWK",
+   "name": "Stanley Black & Decker, Inc.",
+   "sector": "Industrials",
+   "rank": 8,
+   "score": 0.808,
+   "expected_excess": 0.0042,
+   "confidence": 0.532,
+   "reasons": [
+    "Fell behind SPY last week: -7.4% vs SPY, 1.5\u00d7 its normal weekly gap (short-term bounce candidate)",
+    "Strong 6-month trend: +33.3% (excluding the last month), higher than 93% of S&P 500 stocks"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 7,
+    "hold": 14,
+    "sell": 0,
+    "net_change": -1
+   },
+   "status": "graded",
+   "exit_date": "2026-12-21",
+   "ret": 0.017749668468836077,
+   "spy_ret": 0.043257505526634876,
+   "excess": -0.0255078370577988,
+   "beat": false,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "rev5",
+    "mom"
+   ]
+  },
+  {
+   "pick_date": "2026-12-15",
+   "signal_date": "2026-12-15",
+   "entry_date": "2026-12-15",
+   "exit_date_planned": "2026-12-21",
+   "ticker": "TGT",
+   "name": "Target Corp",
+   "sector": "Consumer Staples",
+   "rank": 9,
+   "score": 0.789,
+   "expected_excess": 0.0041,
+   "confidence": 0.531,
+   "reasons": [
+    "Fell behind SPY last week: -5.6% vs SPY, 1.2\u00d7 its normal weekly gap (short-term bounce candidate)",
+    "Strong reaction to its last earnings: beat SPY by +7.7%",
+    "Strong 6-month trend: +20.8% (excluding the last month), higher than 81% of S&P 500 stocks"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 17,
+    "hold": 24,
+    "sell": 3,
+    "net_change": 1
+   },
+   "status": "graded",
+   "exit_date": "2026-12-21",
+   "ret": -0.026837021640787495,
+   "spy_ret": 0.043257505526634876,
+   "excess": -0.07009452716742237,
+   "beat": false,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "rev5",
+    "pead",
+    "mom"
+   ]
+  },
+  {
+   "pick_date": "2026-12-15",
+   "signal_date": "2026-12-15",
+   "entry_date": "2026-12-15",
+   "exit_date_planned": "2026-12-21",
+   "ticker": "MPC",
+   "name": "Marathon Petroleum Corporation",
+   "sector": "Energy",
+   "rank": 10,
+   "score": 0.784,
+   "expected_excess": 0.0041,
+   "confidence": 0.531,
+   "reasons": [
+    "Strong 6-month trend: +64.6% (excluding the last month), higher than 99% of S&P 500 stocks",
+    "Heavy trading: volume 1.7\u00d7 its usual level"
+   ],
+   "earnings": [
+    null,
+    null
+   ],
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 12,
+    "hold": 11,
+    "sell": 0,
+    "net_change": -2
+   },
+   "status": "graded",
+   "exit_date": "2026-12-21",
+   "ret": 0.07242175019229635,
+   "spy_ret": 0.043257505526634876,
+   "excess": 0.029164244665661476,
+   "beat": true,
+   "earn_bump": 0.0,
+   "reason_keys": [
+    "mom",
+    "relvol"
+   ]
+  },
   {
    "pick_date": "2026-12-14",
    "signal_date": "2026-12-14",
@@ -443,1529 +2028,7 @@
    "reason_keys": [
     "rev5"
    ]
-  },
-  {
-   "pick_date": "2026-12-11",
-   "signal_date": "2026-12-11",
-   "entry_date": "2026-12-11",
-   "exit_date_planned": "2026-12-17",
-   "ticker": "CRL",
-   "name": "Charles River Laboratories International, Inc.",
-   "sector": "Health Care",
-   "rank": 1,
-   "score": 1.082,
-   "expected_excess": 0.0054,
-   "confidence": 0.543,
-   "reasons": [
-    "Strong 6-month trend: +83.9% (excluding the last month), higher than 99% of S&P 500 stocks"
-   ],
-   "earnings": [
-    null,
-    null
-   ],
-   "analysts": {
-    "period": "2026-12-01",
-    "buy": 17,
-    "hold": 5,
-    "sell": 0,
-    "net_change": 0
-   },
-   "status": "graded",
-   "exit_date": "2026-12-17",
-   "ret": 0.04101938043644138,
-   "spy_ret": 0.023191622559899816,
-   "excess": 0.01782775787654156,
-   "beat": true,
-   "earn_bump": 0.0,
-   "reason_keys": [
-    "mom"
-   ]
-  },
-  {
-   "pick_date": "2026-12-11",
-   "signal_date": "2026-12-11",
-   "entry_date": "2026-12-11",
-   "exit_date_planned": "2026-12-17",
-   "ticker": "CRWD",
-   "name": "CrowdStrike Holdings, Inc.",
-   "sector": "Information Technology",
-   "rank": 2,
-   "score": 1.007,
-   "expected_excess": 0.0051,
-   "confidence": 0.54,
-   "reasons": [
-    "Fell behind SPY last week: -8.8% vs SPY, 1.0\u00d7 its normal weekly gap (short-term bounce candidate)",
-    "Strong reaction to its last earnings: beat SPY by +8.7%",
-    "Strong 6-month trend: +30.6% (excluding the last month), higher than 90% of S&P 500 stocks"
-   ],
-   "earnings": [
-    null,
-    null
-   ],
-   "analysts": {
-    "period": "2026-12-01",
-    "buy": 45,
-    "hold": 11,
-    "sell": 2,
-    "net_change": 0
-   },
-   "status": "graded",
-   "exit_date": "2026-12-17",
-   "ret": 0.034719539933908417,
-   "spy_ret": 0.023191622559899816,
-   "excess": 0.0115279173740086,
-   "beat": true,
-   "earn_bump": 0.0,
-   "reason_keys": [
-    "rev5",
-    "pead",
-    "mom"
-   ]
-  },
-  {
-   "pick_date": "2026-12-11",
-   "signal_date": "2026-12-11",
-   "entry_date": "2026-12-11",
-   "exit_date_planned": "2026-12-17",
-   "ticker": "PANW",
-   "name": "Palo Alto Networks, Inc.",
-   "sector": "Information Technology",
-   "rank": 3,
-   "score": 1.0,
-   "expected_excess": 0.0051,
-   "confidence": 0.54,
-   "reasons": [
-    "Strong reaction to its last earnings: beat SPY by +17.7%"
-   ],
-   "earnings": [
-    null,
-    null
-   ],
-   "analysts": {
-    "period": "2026-12-01",
-    "buy": 49,
-    "hold": 11,
-    "sell": 1,
-    "net_change": 1
-   },
-   "status": "graded",
-   "exit_date": "2026-12-17",
-   "ret": 0.05666666666666664,
-   "spy_ret": 0.023191622559899816,
-   "excess": 0.03347504410676683,
-   "beat": true,
-   "earn_bump": 0.0,
-   "reason_keys": [
-    "pead"
-   ]
-  },
-  {
-   "pick_date": "2026-12-11",
-   "signal_date": "2026-12-11",
-   "entry_date": "2026-12-11",
-   "exit_date_planned": "2026-12-17",
-   "ticker": "OKTA",
-   "name": "Okta, Inc.",
-   "sector": "Information Technology",
-   "rank": 4,
-   "score": 0.92,
-   "expected_excess": 0.0048,
-   "confidence": 0.537,
-   "reasons": [
-    "Fell behind SPY last week: -10.6% vs SPY, 1.0\u00d7 its normal weekly gap (short-term bounce candidate)",
-    "Strong 6-month trend: +51.8% (excluding the last month), higher than 98% of S&P 500 stocks"
-   ],
-   "earnings": [
-    null,
-    null
-   ],
-   "analysts": {
-    "period": "2026-12-01",
-    "buy": 41,
-    "hold": 10,
-    "sell": 0,
-    "net_change": 0
-   },
-   "status": "graded",
-   "exit_date": "2026-12-17",
-   "ret": 0.09714845562831953,
-   "spy_ret": 0.023191622559899816,
-   "excess": 0.07395683306841971,
-   "beat": true,
-   "earn_bump": 0.0,
-   "reason_keys": [
-    "rev5",
-    "mom"
-   ]
-  },
-  {
-   "pick_date": "2026-12-11",
-   "signal_date": "2026-12-11",
-   "entry_date": "2026-12-11",
-   "exit_date_planned": "2026-12-17",
-   "ticker": "ULTA",
-   "name": "Ulta Beauty Inc",
-   "sector": "Consumer Discretionary",
-   "rank": 5,
-   "score": 0.712,
-   "expected_excess": 0.004,
-   "confidence": 0.529,
-   "reasons": [
-    "Heavy trading: volume 1.6\u00d7 its usual level",
-    "Strong 6-month trend: +39.5% (excluding the last month), higher than 94% of S&P 500 stocks",
-    "Strong reaction to its last earnings: beat SPY by +6.0%"
-   ],
-   "earnings": [
-    null,
-    null
-   ],
-   "analysts": {
-    "period": "2026-12-01",
-    "buy": 25,
-    "hold": 10,
-    "sell": 0,
-    "net_change": 0
-   },
-   "status": "graded",
-   "exit_date": "2026-12-17",
-   "ret": -0.015055027076815608,
-   "spy_ret": 0.023191622559899816,
-   "excess": -0.038246649636715424,
-   "beat": false,
-   "earn_bump": 0.0,
-   "reason_keys": [
-    "relvol",
-    "mom",
-    "pead"
-   ]
-  },
-  {
-   "pick_date": "2026-12-11",
-   "signal_date": "2026-12-11",
-   "entry_date": "2026-12-11",
-   "exit_date_planned": "2026-12-17",
-   "ticker": "TSLA",
-   "name": "Tesla Inc",
-   "sector": "Consumer Discretionary",
-   "rank": 6,
-   "score": 0.686,
-   "expected_excess": 0.0039,
-   "confidence": 0.528,
-   "reasons": [
-    "Fell behind SPY last week: -13.3% vs SPY, 2.4\u00d7 its normal weekly gap (short-term bounce candidate)"
-   ],
-   "earnings": [
-    null,
-    null
-   ],
-   "analysts": {
-    "period": "2026-12-01",
-    "buy": 30,
-    "hold": 23,
-    "sell": 1,
-    "net_change": 2
-   },
-   "status": "graded",
-   "exit_date": "2026-12-17",
-   "ret": 0.08735758487074197,
-   "spy_ret": 0.023191622559899816,
-   "excess": 0.06416596231084215,
-   "beat": true,
-   "earn_bump": 0.0,
-   "reason_keys": [
-    "rev5"
-   ]
-  },
-  {
-   "pick_date": "2026-12-11",
-   "signal_date": "2026-12-11",
-   "entry_date": "2026-12-11",
-   "exit_date_planned": "2026-12-17",
-   "ticker": "VEEV",
-   "name": "Veeva Systems Inc.",
-   "sector": "Health Care",
-   "rank": 7,
-   "score": 0.682,
-   "expected_excess": 0.0039,
-   "confidence": 0.528,
-   "reasons": [
-    "Strong 6-month trend: +89.1% (excluding the last month), higher than 100% of S&P 500 stocks"
-   ],
-   "earnings": [
-    null,
-    null
-   ],
-   "analysts": {
-    "period": "2026-12-01",
-    "buy": 26,
-    "hold": 9,
-    "sell": 1,
-    "net_change": 0
-   },
-   "status": "graded",
-   "exit_date": "2026-12-17",
-   "ret": -0.016962962962962957,
-   "spy_ret": 0.023191622559899816,
-   "excess": -0.040154585522862773,
-   "beat": false,
-   "earn_bump": 0.0,
-   "reason_keys": [
-    "mom"
-   ]
-  },
-  {
-   "pick_date": "2026-12-11",
-   "signal_date": "2026-12-11",
-   "entry_date": "2026-12-11",
-   "exit_date_planned": "2026-12-17",
-   "ticker": "JKHY",
-   "name": "Jack Henry & Associates Inc",
-   "sector": "Financials",
-   "rank": 8,
-   "score": 0.659,
-   "expected_excess": 0.0038,
-   "confidence": 0.527,
-   "reasons": [
-    "Strong 6-month trend: +39.1% (excluding the last month), higher than 94% of S&P 500 stocks"
-   ],
-   "earnings": [
-    null,
-    null
-   ],
-   "analysts": {
-    "period": "2026-12-01",
-    "buy": 20,
-    "hold": 6,
-    "sell": 1,
-    "net_change": 0
-   },
-   "status": "graded",
-   "exit_date": "2026-12-17",
-   "ret": -0.07154835103409718,
-   "spy_ret": 0.023191622559899816,
-   "excess": -0.094739973593997,
-   "beat": false,
-   "earn_bump": 0.0,
-   "reason_keys": [
-    "mom"
-   ]
-  },
-  {
-   "pick_date": "2026-12-11",
-   "signal_date": "2026-12-11",
-   "entry_date": "2026-12-11",
-   "exit_date_planned": "2026-12-17",
-   "ticker": "TGT",
-   "name": "Target Corp",
-   "sector": "Consumer Staples",
-   "rank": 9,
-   "score": 0.63,
-   "expected_excess": 0.0037,
-   "confidence": 0.526,
-   "reasons": [
-    "Strong reaction to its last earnings: beat SPY by +7.7%",
-    "Strong 6-month trend: +22.0% (excluding the last month), higher than 81% of S&P 500 stocks"
-   ],
-   "earnings": [
-    null,
-    null
-   ],
-   "analysts": {
-    "period": "2026-12-01",
-    "buy": 17,
-    "hold": 24,
-    "sell": 3,
-    "net_change": 1
-   },
-   "status": "graded",
-   "exit_date": "2026-12-17",
-   "ret": -0.01294380935099504,
-   "spy_ret": 0.023191622559899816,
-   "excess": -0.036135431910894855,
-   "beat": false,
-   "earn_bump": 0.0,
-   "reason_keys": [
-    "pead",
-    "mom"
-   ]
-  },
-  {
-   "pick_date": "2026-12-11",
-   "signal_date": "2026-12-11",
-   "entry_date": "2026-12-11",
-   "exit_date_planned": "2026-12-17",
-   "ticker": "EMR",
-   "name": "Emerson Electric Co",
-   "sector": "Industrials",
-   "rank": 10,
-   "score": 0.609,
-   "expected_excess": 0.0036,
-   "confidence": 0.525,
-   "reasons": [
-    "Fell behind SPY last week: -5.0% vs SPY, 1.5\u00d7 its normal weekly gap (short-term bounce candidate)"
-   ],
-   "earnings": [
-    null,
-    null
-   ],
-   "analysts": {
-    "period": "2026-12-01",
-    "buy": 24,
-    "hold": 10,
-    "sell": 1,
-    "net_change": 0
-   },
-   "status": "graded",
-   "exit_date": "2026-12-17",
-   "ret": 0.04206188264538491,
-   "spy_ret": 0.023191622559899816,
-   "excess": 0.01887026008548509,
-   "beat": true,
-   "earn_bump": 0.0,
-   "reason_keys": [
-    "rev5"
-   ]
-  },
-  {
-   "pick_date": "2026-12-10",
-   "signal_date": "2026-12-10",
-   "entry_date": "2026-12-10",
-   "exit_date_planned": "2026-12-16",
-   "ticker": "CRL",
-   "name": "Charles River Laboratories International, Inc.",
-   "sector": "Health Care",
-   "rank": 1,
-   "score": 1.136,
-   "expected_excess": 0.0053,
-   "confidence": 0.542,
-   "reasons": [
-    "Strong 6-month trend: +89.7% (excluding the last month), higher than 100% of S&P 500 stocks"
-   ],
-   "earnings": [
-    null,
-    null
-   ],
-   "analysts": {
-    "period": "2026-12-01",
-    "buy": 17,
-    "hold": 5,
-    "sell": 0,
-    "net_change": 0
-   },
-   "status": "graded",
-   "exit_date": "2026-12-16",
-   "ret": -0.000707964601769917,
-   "spy_ret": -0.030377736921276988,
-   "excess": 0.02966977231950707,
-   "beat": true,
-   "earn_bump": 0.0,
-   "reason_keys": [
-    "mom"
-   ]
-  },
-  {
-   "pick_date": "2026-12-10",
-   "signal_date": "2026-12-10",
-   "entry_date": "2026-12-10",
-   "exit_date_planned": "2026-12-16",
-   "ticker": "JKHY",
-   "name": "Jack Henry & Associates Inc",
-   "sector": "Financials",
-   "rank": 2,
-   "score": 0.952,
-   "expected_excess": 0.0046,
-   "confidence": 0.535,
-   "reasons": [
-    "Fell behind SPY last week: -8.4% vs SPY, 1.7\u00d7 its normal weekly gap (short-term bounce candidate)",
-    "Strong 6-month trend: +34.2% (excluding the last month), higher than 92% of S&P 500 stocks"
-   ],
-   "earnings": [
-    null,
-    null
-   ],
-   "analysts": {
-    "period": "2026-12-01",
-    "buy": 20,
-    "hold": 6,
-    "sell": 1,
-    "net_change": 0
-   },
-   "status": "graded",
-   "exit_date": "2026-12-16",
-   "ret": -0.07599900410805438,
-   "spy_ret": -0.030377736921276988,
-   "excess": -0.04562126718677739,
-   "beat": false,
-   "earn_bump": 0.0,
-   "reason_keys": [
-    "rev5",
-    "mom"
-   ]
-  },
-  {
-   "pick_date": "2026-12-10",
-   "signal_date": "2026-12-10",
-   "entry_date": "2026-12-10",
-   "exit_date_planned": "2026-12-16",
-   "ticker": "ULTA",
-   "name": "Ulta Beauty Inc",
-   "sector": "Consumer Discretionary",
-   "rank": 3,
-   "score": 0.806,
-   "expected_excess": 0.0041,
-   "confidence": 0.53,
-   "reasons": [
-    "Heavy trading: volume 1.7\u00d7 its usual level",
-    "Strong 6-month trend: +41.3% (excluding the last month), higher than 95% of S&P 500 stocks",
-    "Within 2.4% of its 6-month high",
-    "Strong reaction to its last earnings: beat SPY by +6.0%"
-   ],
-   "earnings": [
-    null,
-    null
-   ],
-   "analysts": {
-    "period": "2026-12-01",
-    "buy": 25,
-    "hold": 10,
-    "sell": 0,
-    "net_change": 0
-   },
-   "status": "graded",
-   "exit_date": "2026-12-16",
-   "ret": -0.04993932318468797,
-   "spy_ret": -0.030377736921276988,
-   "excess": -0.01956158626341098,
-   "beat": false,
-   "earn_bump": 0.0,
-   "reason_keys": [
-    "relvol",
-    "mom",
-    "hi126",
-    "pead"
-   ]
-  },
-  {
-   "pick_date": "2026-12-10",
-   "signal_date": "2026-12-10",
-   "entry_date": "2026-12-10",
-   "exit_date_planned": "2026-12-16",
-   "ticker": "VEEV",
-   "name": "Veeva Systems Inc.",
-   "sector": "Health Care",
-   "rank": 4,
-   "score": 0.75,
-   "expected_excess": 0.0039,
-   "confidence": 0.528,
-   "reasons": [
-    "Strong 6-month trend: +87.1% (excluding the last month), higher than 99% of S&P 500 stocks"
-   ],
-   "earnings": [
-    null,
-    null
-   ],
-   "analysts": {
-    "period": "2026-12-01",
-    "buy": 26,
-    "hold": 9,
-    "sell": 1,
-    "net_change": 0
-   },
-   "status": "graded",
-   "exit_date": "2026-12-16",
-   "ret": -0.025180251070526682,
-   "spy_ret": -0.030377736921276988,
-   "excess": 0.005197485850750305,
-   "beat": true,
-   "earn_bump": 0.0,
-   "reason_keys": [
-    "mom"
-   ]
-  },
-  {
-   "pick_date": "2026-12-10",
-   "signal_date": "2026-12-10",
-   "entry_date": "2026-12-10",
-   "exit_date_planned": "2026-12-16",
-   "ticker": "DXCM",
-   "name": "Dexcom Inc",
-   "sector": "Health Care",
-   "rank": 5,
-   "score": 0.732,
-   "expected_excess": 0.0039,
-   "confidence": 0.527,
-   "reasons": [
-    "Fell behind SPY last week: -6.6% vs SPY, 1.2\u00d7 its normal weekly gap (short-term bounce candidate)",
-    "Heavy trading: volume 1.9\u00d7 its usual level"
-   ],
-   "earnings": [
-    null,
-    null
-   ],
-   "analysts": {
-    "period": "2026-12-01",
-    "buy": 32,
-    "hold": 4,
-    "sell": 0,
-    "net_change": 0
-   },
-   "status": "graded",
-   "exit_date": "2026-12-16",
-   "ret": 0.01215311626697857,
-   "spy_ret": -0.030377736921276988,
-   "excess": 0.04253085318825556,
-   "beat": true,
-   "earn_bump": 0.0,
-   "reason_keys": [
-    "rev5",
-    "relvol"
-   ]
-  },
-  {
-   "pick_date": "2026-12-10",
-   "signal_date": "2026-12-10",
-   "entry_date": "2026-12-10",
-   "exit_date_planned": "2026-12-16",
-   "ticker": "TSLA",
-   "name": "Tesla Inc",
-   "sector": "Consumer Discretionary",
-   "rank": 6,
-   "score": 0.66,
-   "expected_excess": 0.0036,
-   "confidence": 0.525,
-   "reasons": [
-    "Fell behind SPY last week: -15.9% vs SPY, 2.9\u00d7 its normal weekly gap (short-term bounce candidate)"
-   ],
-   "earnings": [
-    null,
-    null
-   ],
-   "analysts": {
-    "period": "2026-12-01",
-    "buy": 30,
-    "hold": 23,
-    "sell": 1,
-    "net_change": 2
-   },
-   "status": "graded",
-   "exit_date": "2026-12-16",
-   "ret": 0.04083940508739037,
-   "spy_ret": -0.030377736921276988,
-   "excess": 0.07121714200866736,
-   "beat": true,
-   "earn_bump": 0.0,
-   "reason_keys": [
-    "rev5"
-   ]
-  },
-  {
-   "pick_date": "2026-12-10",
-   "signal_date": "2026-12-10",
-   "entry_date": "2026-12-10",
-   "exit_date_planned": "2026-12-16",
-   "ticker": "SWK",
-   "name": "Stanley Black & Decker, Inc.",
-   "sector": "Industrials",
-   "rank": 7,
-   "score": 0.65,
-   "expected_excess": 0.0036,
-   "confidence": 0.524,
-   "reasons": [
-    "Strong 6-month trend: +52.4% (excluding the last month), higher than 98% of S&P 500 stocks"
-   ],
-   "earnings": [
-    null,
-    null
-   ],
-   "analysts": {
-    "period": "2026-12-01",
-    "buy": 7,
-    "hold": 14,
-    "sell": 0,
-    "net_change": -1
-   },
-   "status": "graded",
-   "exit_date": "2026-12-16",
-   "ret": -0.08510839723563379,
-   "spy_ret": -0.030377736921276988,
-   "excess": -0.054730660314356805,
-   "beat": false,
-   "earn_bump": 0.0,
-   "reason_keys": [
-    "mom"
-   ]
-  },
-  {
-   "pick_date": "2026-12-10",
-   "signal_date": "2026-12-10",
-   "entry_date": "2026-12-10",
-   "exit_date_planned": "2026-12-16",
-   "ticker": "TGT",
-   "name": "Target Corp",
-   "sector": "Consumer Staples",
-   "rank": 8,
-   "score": 0.622,
-   "expected_excess": 0.0035,
-   "confidence": 0.523,
-   "reasons": [
-    "Strong reaction to its last earnings: beat SPY by +7.7%",
-    "Strong 6-month trend: +29.6% (excluding the last month), higher than 88% of S&P 500 stocks"
-   ],
-   "earnings": [
-    null,
-    null
-   ],
-   "analysts": {
-    "period": "2026-12-01",
-    "buy": 17,
-    "hold": 24,
-    "sell": 3,
-    "net_change": 1
-   },
-   "status": "graded",
-   "exit_date": "2026-12-16",
-   "ret": -0.021867469879518042,
-   "spy_ret": -0.030377736921276988,
-   "excess": 0.008510267041758945,
-   "beat": true,
-   "earn_bump": 0.0,
-   "reason_keys": [
-    "pead",
-    "mom"
-   ]
-  },
-  {
-   "pick_date": "2026-12-10",
-   "signal_date": "2026-12-10",
-   "entry_date": "2026-12-10",
-   "exit_date_planned": "2026-12-16",
-   "ticker": "ALLE",
-   "name": "Allegion PLC",
-   "sector": "Industrials",
-   "rank": 9,
-   "score": 0.603,
-   "expected_excess": 0.0034,
-   "confidence": 0.523,
-   "reasons": [
-    "Strong 6-month trend: +47.3% (excluding the last month), higher than 96% of S&P 500 stocks",
-    "Within 2.1% of its 6-month high"
-   ],
-   "earnings": [
-    null,
-    null
-   ],
-   "analysts": {
-    "period": "2026-12-01",
-    "buy": 13,
-    "hold": 5,
-    "sell": 0,
-    "net_change": 0
-   },
-   "status": "graded",
-   "exit_date": "2026-12-16",
-   "ret": -0.040185966974830234,
-   "spy_ret": -0.030377736921276988,
-   "excess": -0.009808230053553246,
-   "beat": false,
-   "earn_bump": 0.0,
-   "reason_keys": [
-    "mom",
-    "hi126"
-   ]
-  },
-  {
-   "pick_date": "2026-12-10",
-   "signal_date": "2026-12-10",
-   "entry_date": "2026-12-10",
-   "exit_date_planned": "2026-12-16",
-   "ticker": "FISV",
-   "name": "Fiserv Inc",
-   "sector": "Financials",
-   "rank": 10,
-   "score": 0.584,
-   "expected_excess": 0.0033,
-   "confidence": 0.522,
-   "reasons": [
-    "Fell behind SPY last week: -7.9% vs SPY, 1.3\u00d7 its normal weekly gap (short-term bounce candidate)"
-   ],
-   "earnings": [
-    null,
-    null
-   ],
-   "analysts": {
-    "period": "2026-12-01",
-    "buy": 14,
-    "hold": 30,
-    "sell": 3,
-    "net_change": 4
-   },
-   "status": "graded",
-   "exit_date": "2026-12-16",
-   "ret": -0.07833740831295843,
-   "spy_ret": -0.030377736921276988,
-   "excess": -0.04795967139168145,
-   "beat": false,
-   "earn_bump": 0.0,
-   "reason_keys": [
-    "rev5"
-   ]
-  },
-  {
-   "pick_date": "2026-12-09",
-   "signal_date": "2026-12-09",
-   "entry_date": "2026-12-09",
-   "exit_date_planned": "2026-12-15",
-   "ticker": "CRL",
-   "name": "Charles River Laboratories International, Inc.",
-   "sector": "Health Care",
-   "rank": 1,
-   "score": 0.837,
-   "expected_excess": 0.004,
-   "confidence": 0.527,
-   "reasons": [
-    "Strong 6-month trend: +77.8% (excluding the last month), higher than 99% of S&P 500 stocks"
-   ],
-   "earnings": [
-    null,
-    null
-   ],
-   "analysts": {
-    "period": "2026-12-01",
-    "buy": 17,
-    "hold": 5,
-    "sell": 0,
-    "net_change": 0
-   },
-   "status": "graded",
-   "exit_date": "2026-12-15",
-   "ret": -0.05540198788449091,
-   "spy_ret": -0.04659245105369547,
-   "excess": -0.00880953683079544,
-   "beat": false,
-   "earn_bump": 0.0,
-   "reason_keys": [
-    "mom"
-   ]
-  },
-  {
-   "pick_date": "2026-12-09",
-   "signal_date": "2026-12-09",
-   "entry_date": "2026-12-09",
-   "exit_date_planned": "2026-12-15",
-   "ticker": "ULTA",
-   "name": "Ulta Beauty Inc",
-   "sector": "Consumer Discretionary",
-   "rank": 2,
-   "score": 0.772,
-   "expected_excess": 0.0037,
-   "confidence": 0.525,
-   "reasons": [
-    "Heavy trading: volume 1.7\u00d7 its usual level",
-    "Strong 6-month trend: +34.9% (excluding the last month), higher than 94% of S&P 500 stocks",
-    "Within 1.7% of its 6-month high",
-    "Strong reaction to its last earnings: beat SPY by +6.0%"
-   ],
-   "earnings": [
-    null,
-    null
-   ],
-   "analysts": {
-    "period": "2026-12-01",
-    "buy": 25,
-    "hold": 10,
-    "sell": 0,
-    "net_change": 0
-   },
-   "status": "graded",
-   "exit_date": "2026-12-15",
-   "ret": -0.09610046764217817,
-   "spy_ret": -0.04659245105369547,
-   "excess": -0.049508016588482695,
-   "beat": false,
-   "earn_bump": 0.0,
-   "reason_keys": [
-    "relvol",
-    "mom",
-    "hi126",
-    "pead"
-   ]
-  },
-  {
-   "pick_date": "2026-12-09",
-   "signal_date": "2026-12-09",
-   "entry_date": "2026-12-09",
-   "exit_date_planned": "2026-12-15",
-   "ticker": "JKHY",
-   "name": "Jack Henry & Associates Inc",
-   "sector": "Financials",
-   "rank": 3,
-   "score": 0.766,
-   "expected_excess": 0.0037,
-   "confidence": 0.525,
-   "reasons": [
-    "Fell behind SPY last week: -5.7% vs SPY, 1.2\u00d7 its normal weekly gap (short-term bounce candidate)",
-    "Strong 6-month trend: +36.0% (excluding the last month), higher than 94% of S&P 500 stocks"
-   ],
-   "earnings": [
-    null,
-    null
-   ],
-   "analysts": {
-    "period": "2026-12-01",
-    "buy": 20,
-    "hold": 6,
-    "sell": 1,
-    "net_change": 0
-   },
-   "status": "graded",
-   "exit_date": "2026-12-15",
-   "ret": -0.11312908946370692,
-   "spy_ret": -0.04659245105369547,
-   "excess": -0.06653663841001145,
-   "beat": false,
-   "earn_bump": 0.0,
-   "reason_keys": [
-    "rev5",
-    "mom"
-   ]
-  },
-  {
-   "pick_date": "2026-12-09",
-   "signal_date": "2026-12-09",
-   "entry_date": "2026-12-09",
-   "exit_date_planned": "2026-12-15",
-   "ticker": "VEEV",
-   "name": "Veeva Systems Inc.",
-   "sector": "Health Care",
-   "rank": 4,
-   "score": 0.654,
-   "expected_excess": 0.0034,
-   "confidence": 0.521,
-   "reasons": [
-    "Strong 6-month trend: +81.1% (excluding the last month), higher than 100% of S&P 500 stocks"
-   ],
-   "earnings": [
-    null,
-    null
-   ],
-   "analysts": {
-    "period": "2026-12-01",
-    "buy": 26,
-    "hold": 9,
-    "sell": 1,
-    "net_change": 0
-   },
-   "status": "graded",
-   "exit_date": "2026-12-15",
-   "ret": -0.05826111867077266,
-   "spy_ret": -0.04659245105369547,
-   "excess": -0.011668667617077189,
-   "beat": false,
-   "earn_bump": 0.0,
-   "reason_keys": [
-    "mom"
-   ]
-  },
-  {
-   "pick_date": "2026-12-09",
-   "signal_date": "2026-12-09",
-   "entry_date": "2026-12-09",
-   "exit_date_planned": "2026-12-15",
-   "ticker": "DG",
-   "name": "Dollar General Corp",
-   "sector": "Consumer Staples",
-   "rank": 5,
-   "score": 0.618,
-   "expected_excess": 0.0032,
-   "confidence": 0.52,
-   "reasons": [
-    "Heavy trading: volume 1.6\u00d7 its usual level",
-    "Strong 6-month trend: +22.3% (excluding the last month), higher than 85% of S&P 500 stocks"
-   ],
-   "earnings": [
-    null,
-    null
-   ],
-   "analysts": {
-    "period": "2026-12-01",
-    "buy": 22,
-    "hold": 18,
-    "sell": 1,
-    "net_change": 2
-   },
-   "status": "graded",
-   "exit_date": "2026-12-15",
-   "ret": 0.00860104388737759,
-   "spy_ret": -0.04659245105369547,
-   "excess": 0.05519349494107306,
-   "beat": true,
-   "earn_bump": 0.0,
-   "reason_keys": [
-    "relvol",
-    "mom"
-   ]
-  },
-  {
-   "pick_date": "2026-12-09",
-   "signal_date": "2026-12-09",
-   "entry_date": "2026-12-09",
-   "exit_date_planned": "2026-12-15",
-   "ticker": "DXCM",
-   "name": "Dexcom Inc",
-   "sector": "Health Care",
-   "rank": 6,
-   "score": 0.612,
-   "expected_excess": 0.0032,
-   "confidence": 0.52,
-   "reasons": [
-    "Heavy trading: volume 1.8\u00d7 its usual level",
-    "Fell behind SPY last week: -6.0% vs SPY, 1.1\u00d7 its normal weekly gap (short-term bounce candidate)"
-   ],
-   "earnings": [
-    null,
-    null
-   ],
-   "analysts": {
-    "period": "2026-12-01",
-    "buy": 32,
-    "hold": 4,
-    "sell": 0,
-    "net_change": 0
-   },
-   "status": "graded",
-   "exit_date": "2026-12-15",
-   "ret": -0.017660609163040686,
-   "spy_ret": -0.04659245105369547,
-   "excess": 0.028931841890654786,
-   "beat": true,
-   "earn_bump": 0.0,
-   "reason_keys": [
-    "relvol",
-    "rev5"
-   ]
-  },
-  {
-   "pick_date": "2026-12-09",
-   "signal_date": "2026-12-09",
-   "entry_date": "2026-12-09",
-   "exit_date_planned": "2026-12-15",
-   "ticker": "GDDY",
-   "name": "GoDaddy Inc.",
-   "sector": "Information Technology",
-   "rank": 7,
-   "score": 0.605,
-   "expected_excess": 0.0032,
-   "confidence": 0.52,
-   "reasons": [
-    "Heavy trading: volume 2.3\u00d7 its usual level",
-    "Strong 6-month trend: +40.2% (excluding the last month), higher than 96% of S&P 500 stocks"
-   ],
-   "earnings": [
-    null,
-    null
-   ],
-   "analysts": {
-    "period": "2026-12-01",
-    "buy": 13,
-    "hold": 11,
-    "sell": 1,
-    "net_change": 0
-   },
-   "status": "graded",
-   "exit_date": "2026-12-15",
-   "ret": -0.015209498577175906,
-   "spy_ret": -0.04659245105369547,
-   "excess": 0.031382952476519566,
-   "beat": true,
-   "earn_bump": 0.0,
-   "reason_keys": [
-    "relvol",
-    "mom"
-   ]
-  },
-  {
-   "pick_date": "2026-12-09",
-   "signal_date": "2026-12-09",
-   "entry_date": "2026-12-09",
-   "exit_date_planned": "2026-12-15",
-   "ticker": "GILD",
-   "name": "Gilead Sciences, Inc.",
-   "sector": "Health Care",
-   "rank": 8,
-   "score": 0.584,
-   "expected_excess": 0.0031,
-   "confidence": 0.519,
-   "reasons": [
-    "Strong 6-month trend: +33.0% (excluding the last month), higher than 92% of S&P 500 stocks"
-   ],
-   "earnings": [
-    null,
-    null
-   ],
-   "analysts": {
-    "period": "2026-12-01",
-    "buy": 31,
-    "hold": 6,
-    "sell": 0,
-    "net_change": 1
-   },
-   "status": "graded",
-   "exit_date": "2026-12-15",
-   "ret": -0.096689284043051,
-   "spy_ret": -0.04659245105369547,
-   "excess": -0.05009683298935552,
-   "beat": false,
-   "earn_bump": 0.0,
-   "reason_keys": [
-    "mom"
-   ]
-  },
-  {
-   "pick_date": "2026-12-09",
-   "signal_date": "2026-12-09",
-   "entry_date": "2026-12-09",
-   "exit_date_planned": "2026-12-15",
-   "ticker": "TSLA",
-   "name": "Tesla Inc",
-   "sector": "Consumer Discretionary",
-   "rank": 9,
-   "score": 0.58,
-   "expected_excess": 0.0031,
-   "confidence": 0.519,
-   "reasons": [
-    "Fell behind SPY last week: -12.1% vs SPY, 2.3\u00d7 its normal weekly gap (short-term bounce candidate)"
-   ],
-   "earnings": [
-    null,
-    null
-   ],
-   "analysts": {
-    "period": "2026-12-01",
-    "buy": 30,
-    "hold": 23,
-    "sell": 1,
-    "net_change": 2
-   },
-   "status": "graded",
-   "exit_date": "2026-12-15",
-   "ret": 0.018368907738302243,
-   "spy_ret": -0.04659245105369547,
-   "excess": 0.06496135879199771,
-   "beat": true,
-   "earn_bump": 0.0,
-   "reason_keys": [
-    "rev5"
-   ]
-  },
-  {
-   "pick_date": "2026-12-09",
-   "signal_date": "2026-12-09",
-   "entry_date": "2026-12-09",
-   "exit_date_planned": "2026-12-15",
-   "ticker": "TSCO",
-   "name": "Tractor Supply Company",
-   "sector": "Consumer Discretionary",
-   "rank": 10,
-   "score": 0.573,
-   "expected_excess": 0.0031,
-   "confidence": 0.519,
-   "reasons": [
-    "Fell behind SPY last week: -7.4% vs SPY, 1.4\u00d7 its normal weekly gap (short-term bounce candidate)",
-    "Strong 6-month trend: +21.3% (excluding the last month), higher than 83% of S&P 500 stocks"
-   ],
-   "earnings": [
-    null,
-    null
-   ],
-   "analysts": {
-    "period": "2026-12-01",
-    "buy": 19,
-    "hold": 19,
-    "sell": 0,
-    "net_change": -1
-   },
-   "status": "graded",
-   "exit_date": "2026-12-15",
-   "ret": -0.01859799713876986,
-   "spy_ret": -0.04659245105369547,
-   "excess": 0.02799445391492561,
-   "beat": true,
-   "earn_bump": 0.0,
-   "reason_keys": [
-    "rev5",
-    "mom"
-   ]
-  },
-  {
-   "pick_date": "2026-12-03",
-   "signal_date": "2026-12-03",
-   "entry_date": "2026-12-03",
-   "exit_date_planned": "2026-12-09",
-   "ticker": "DG",
-   "name": "Dollar General Corp",
-   "sector": "Consumer Staples",
-   "rank": 1,
-   "score": 1.271,
-   "expected_excess": 0.0043,
-   "confidence": 0.53,
-   "reasons": [
-    "Pulled back -3.8% last week (short-term bounce candidate)",
-    "Earnings report due within the 5-day window",
-    "Momentum: up +29% over 6 months (excl. last month)"
-   ],
-   "earnings": [
-    "2026-12-03",
-    "bmo"
-   ],
-   "analysts": {
-    "period": "2026-12-01",
-    "buy": 22,
-    "hold": 18,
-    "sell": 1,
-    "net_change": 2
-   },
-   "status": "graded",
-   "exit_date": "2026-12-09",
-   "ret": 0.06282061400047345,
-   "spy_ret": -0.011389987723366524,
-   "excess": 0.07421060172383998,
-   "beat": true,
-   "earn_bump": null,
-   "reason_keys": null
-  },
-  {
-   "pick_date": "2026-12-03",
-   "signal_date": "2026-12-03",
-   "entry_date": "2026-12-03",
-   "exit_date_planned": "2026-12-09",
-   "ticker": "VEEV",
-   "name": "Veeva Systems Inc.",
-   "sector": "Health Care",
-   "rank": 2,
-   "score": 1.161,
-   "expected_excess": 0.004,
-   "confidence": 0.527,
-   "reasons": [
-    "Momentum: up +72% over 6 months (excl. last month)",
-    "Earnings report due within the 5-day window",
-    "Pulled back -0.5% last week (short-term bounce candidate)"
-   ],
-   "earnings": [
-    "2026-12-03",
-    "amc"
-   ],
-   "analysts": {
-    "period": "2026-12-01",
-    "buy": 26,
-    "hold": 9,
-    "sell": 1,
-    "net_change": 0
-   },
-   "status": "graded",
-   "exit_date": "2026-12-09",
-   "ret": 0.03873345367027681,
-   "spy_ret": -0.011389987723366524,
-   "excess": 0.05012344139364333,
-   "beat": true,
-   "earn_bump": null,
-   "reason_keys": null
-  },
-  {
-   "pick_date": "2026-12-03",
-   "signal_date": "2026-12-03",
-   "entry_date": "2026-12-03",
-   "exit_date_planned": "2026-12-09",
-   "ticker": "ULTA",
-   "name": "Ulta Beauty Inc",
-   "sector": "Consumer Discretionary",
-   "rank": 3,
-   "score": 1.109,
-   "expected_excess": 0.0039,
-   "confidence": 0.526,
-   "reasons": [
-    "Momentum: up +35% over 6 months (excl. last month)",
-    "Earnings report due within the 5-day window",
-    "Trading 2.4% below its 6-month high"
-   ],
-   "earnings": [
-    "2026-12-03",
-    "amc"
-   ],
-   "analysts": {
-    "period": "2026-12-01",
-    "buy": 25,
-    "hold": 10,
-    "sell": 0,
-    "net_change": 0
-   },
-   "status": "graded",
-   "exit_date": "2026-12-09",
-   "ret": 0.022486751930876903,
-   "spy_ret": -0.011389987723366524,
-   "excess": 0.033876739654243426,
-   "beat": true,
-   "earn_bump": null,
-   "reason_keys": null
-  },
-  {
-   "pick_date": "2026-12-03",
-   "signal_date": "2026-12-03",
-   "entry_date": "2026-12-03",
-   "exit_date_planned": "2026-12-09",
-   "ticker": "BF.B",
-   "name": "Brown-Forman Corporation",
-   "sector": "Consumer Staples",
-   "rank": 4,
-   "score": 1.062,
-   "expected_excess": 0.0037,
-   "confidence": 0.525,
-   "reasons": [
-    "Pulled back -2.6% last week (short-term bounce candidate)",
-    "Earnings report due within the 5-day window",
-    "Momentum: up +21% over 6 months (excl. last month)"
-   ],
-   "earnings": [
-    "2026-12-03",
-    "bmo"
-   ],
-   "analysts": {
-    "period": "2026-12-01",
-    "buy": 1,
-    "hold": 15,
-    "sell": 7,
-    "net_change": 0
-   },
-   "status": "graded",
-   "exit_date": "2026-12-09",
-   "ret": 0.026959914863426748,
-   "spy_ret": -0.011389987723366524,
-   "excess": 0.03834990258679327,
-   "beat": true,
-   "earn_bump": null,
-   "reason_keys": null
-  },
-  {
-   "pick_date": "2026-12-03",
-   "signal_date": "2026-12-03",
-   "entry_date": "2026-12-03",
-   "exit_date_planned": "2026-12-09",
-   "ticker": "KR",
-   "name": "Kroger Co",
-   "sector": "Consumer Staples",
-   "rank": 5,
-   "score": 0.94,
-   "expected_excess": 0.0034,
-   "confidence": 0.521,
-   "reasons": [
-    "Pulled back -4.5% last week (short-term bounce candidate)",
-    "Earnings report due within the 5-day window",
-    "Trading 5.6% below its 6-month high"
-   ],
-   "earnings": [
-    "2026-12-03",
-    "bmo"
-   ],
-   "analysts": {
-    "period": "2026-12-01",
-    "buy": 22,
-    "hold": 12,
-    "sell": 0,
-    "net_change": 1
-   },
-   "status": "graded",
-   "exit_date": "2026-12-09",
-   "ret": 0.043664777079822414,
-   "spy_ret": -0.011389987723366524,
-   "excess": 0.05505476480318894,
-   "beat": true,
-   "earn_bump": null,
-   "reason_keys": null
-  },
-  {
-   "pick_date": "2026-12-03",
-   "signal_date": "2026-12-03",
-   "entry_date": "2026-12-03",
-   "exit_date_planned": "2026-12-09",
-   "ticker": "DLTR",
-   "name": "Dollar Tree Inc",
-   "sector": "Consumer Staples",
-   "rank": 6,
-   "score": 0.839,
-   "expected_excess": 0.0032,
-   "confidence": 0.519,
-   "reasons": [
-    "Pulled back -4.5% last week (short-term bounce candidate)",
-    "Beat SPY by +6.4% on its last earnings report",
-    "Trading 4.5% below its 6-month high"
-   ],
-   "earnings": [
-    null,
-    null
-   ],
-   "analysts": {
-    "period": "2026-12-01",
-    "buy": 16,
-    "hold": 17,
-    "sell": 4,
-    "net_change": 0
-   },
-   "status": "graded",
-   "exit_date": "2026-12-09",
-   "ret": 0.004892165644594604,
-   "spy_ret": -0.011389987723366524,
-   "excess": 0.016282153367961127,
-   "beat": true,
-   "earn_bump": null,
-   "reason_keys": null
-  },
-  {
-   "pick_date": "2026-12-03",
-   "signal_date": "2026-12-03",
-   "entry_date": "2026-12-03",
-   "exit_date_planned": "2026-12-09",
-   "ticker": "VRTX",
-   "name": "Vertex Pharmaceuticals Incorporated",
-   "sector": "Health Care",
-   "rank": 7,
-   "score": 0.836,
-   "expected_excess": 0.0032,
-   "confidence": 0.519,
-   "reasons": [
-    "Pulled back -4.3% last week (short-term bounce candidate)",
-    "Momentum: up +29% over 6 months (excl. last month)",
-    "Unusual volume: 1.4x its normal level"
-   ],
-   "earnings": [
-    null,
-    null
-   ],
-   "analysts": {
-    "period": "2026-12-01",
-    "buy": 32,
-    "hold": 6,
-    "sell": 1,
-    "net_change": 0
-   },
-   "status": "graded",
-   "exit_date": "2026-12-09",
-   "ret": 0.008273857220058689,
-   "spy_ret": -0.011389987723366524,
-   "excess": 0.019663844943425213,
-   "beat": true,
-   "earn_bump": null,
-   "reason_keys": null
-  },
-  {
-   "pick_date": "2026-12-03",
-   "signal_date": "2026-12-03",
-   "entry_date": "2026-12-03",
-   "exit_date_planned": "2026-12-09",
-   "ticker": "ABBV",
-   "name": "AbbVie Inc.",
-   "sector": "Health Care",
-   "rank": 8,
-   "score": 0.827,
-   "expected_excess": 0.0032,
-   "confidence": 0.518,
-   "reasons": [
-    "Pulled back -4.7% last week (short-term bounce candidate)",
-    "Momentum: up +33% over 6 months (excl. last month)",
-    "Trading 4.7% below its 6-month high"
-   ],
-   "earnings": [
-    null,
-    null
-   ],
-   "analysts": {
-    "period": "2026-12-01",
-    "buy": 31,
-    "hold": 7,
-    "sell": 0,
-    "net_change": 0
-   },
-   "status": "graded",
-   "exit_date": "2026-12-09",
-   "ret": 0.019441919015315667,
-   "spy_ret": -0.011389987723366524,
-   "excess": 0.03083190673868219,
-   "beat": true,
-   "earn_bump": null,
-   "reason_keys": null
-  },
-  {
-   "pick_date": "2026-12-03",
-   "signal_date": "2026-12-03",
-   "entry_date": "2026-12-03",
-   "exit_date_planned": "2026-12-09",
-   "ticker": "WST",
-   "name": "West Pharmaceutical Services, Inc.",
-   "sector": "Health Care",
-   "rank": 9,
-   "score": 0.823,
-   "expected_excess": 0.0031,
-   "confidence": 0.518,
-   "reasons": [
-    "Pulled back -6.2% last week (short-term bounce candidate)",
-    "Unusual volume: 1.6x its normal level",
-    "Momentum: up +29% over 6 months (excl. last month)"
-   ],
-   "earnings": [
-    null,
-    null
-   ],
-   "analysts": {
-    "period": "2026-12-01",
-    "buy": 20,
-    "hold": 1,
-    "sell": 0,
-    "net_change": 0
-   },
-   "status": "graded",
-   "exit_date": "2026-12-09",
-   "ret": -0.0015237989693578369,
-   "spy_ret": -0.011389987723366524,
-   "excess": 0.009866188754008687,
-   "beat": true,
-   "earn_bump": null,
-   "reason_keys": null
-  },
-  {
-   "pick_date": "2026-12-03",
-   "signal_date": "2026-12-03",
-   "entry_date": "2026-12-03",
-   "exit_date_planned": "2026-12-09",
-   "ticker": "AZO",
-   "name": "AutoZone, Inc.",
-   "sector": "Consumer Discretionary",
-   "rank": 10,
-   "score": 0.818,
-   "expected_excess": 0.0031,
-   "confidence": 0.518,
-   "reasons": [
-    "Pulled back -5.4% last week (short-term bounce candidate)",
-    "Earnings report due within the 5-day window",
-    "Trading 6.7% below its 6-month high"
-   ],
-   "earnings": [
-    "2026-12-08",
-    "bmo"
-   ],
-   "analysts": {
-    "period": "2026-12-01",
-    "buy": 27,
-    "hold": 7,
-    "sell": 0,
-    "net_change": 0
-   },
-   "status": "graded",
-   "exit_date": "2026-12-09",
-   "ret": -0.02206349206349212,
-   "spy_ret": -0.011389987723366524,
-   "excess": -0.010673504340125595,
-   "beat": false,
-   "earn_bump": null,
-   "reason_keys": null
   }
  ],
- "generated": "2026-12-21T11:13+00:00"
+ "generated": "2026-12-28T11:15+00:00"
 }

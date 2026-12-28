@@ -2607,7 +2607,7 @@
    "sell": 1,
    "net_change": 0
   },
-  "status": "pending",
+  "status": "graded",
   "reasons": [
    "Fell behind SPY last week: -8.5% vs SPY, 1.7\u00d7 its normal weekly gap (short-term bounce candidate)",
    "Heavy trading: volume 1.7\u00d7 its usual level",
@@ -2617,7 +2617,12 @@
    "rev5",
    "relvol",
    "mom"
-  ]
+  ],
+  "exit_date": "2026-12-21",
+  "ret": -0.0015831134564642246,
+  "spy_ret": 0.043257505526634876,
+  "excess": -0.0448406189830991,
+  "beat": false
  },
  {
   "pick_date": "2026-12-15",
@@ -2643,13 +2648,18 @@
    "sell": 1,
    "net_change": 1
   },
-  "status": "pending",
+  "status": "graded",
   "reasons": [
    "Strong reaction to its last earnings: beat SPY by +17.7%"
   ],
   "reason_keys": [
    "pead"
-  ]
+  ],
+  "exit_date": "2026-12-21",
+  "ret": 0.13087636843010264,
+  "spy_ret": 0.043257505526634876,
+  "excess": 0.08761886290346776,
+  "beat": true
  },
  {
   "pick_date": "2026-12-15",
@@ -2675,7 +2685,7 @@
    "sell": 1,
    "net_change": 0
   },
-  "status": "pending",
+  "status": "graded",
   "reasons": [
    "Fell behind SPY last week: -11.9% vs SPY, 3.0\u00d7 its normal weekly gap (short-term bounce candidate)",
    "Heavy trading: volume 1.6\u00d7 its usual level"
@@ -2683,7 +2693,12 @@
   "reason_keys": [
    "rev5",
    "relvol"
-  ]
+  ],
+  "exit_date": "2026-12-21",
+  "ret": 0.028408042796532085,
+  "spy_ret": 0.043257505526634876,
+  "excess": -0.014849462730102791,
+  "beat": false
  },
  {
   "pick_date": "2026-12-15",
@@ -2709,13 +2724,18 @@
    "sell": 0,
    "net_change": 0
   },
-  "status": "pending",
+  "status": "graded",
   "reasons": [
    "Strong 6-month trend: +80.8% (excluding the last month), higher than 99% of S&P 500 stocks"
   ],
   "reason_keys": [
    "mom"
-  ]
+  ],
+  "exit_date": "2026-12-21",
+  "ret": 0.08129729729729718,
+  "spy_ret": 0.043257505526634876,
+  "excess": 0.0380397917706623,
+  "beat": true
  },
  {
   "pick_date": "2026-12-15",
@@ -2741,13 +2761,18 @@
    "sell": 1,
    "net_change": 0
   },
-  "status": "pending",
+  "status": "graded",
   "reasons": [
    "Strong 6-month trend: +86.5% (excluding the last month), higher than 100% of S&P 500 stocks"
   ],
   "reason_keys": [
    "mom"
-  ]
+  ],
+  "exit_date": "2026-12-21",
+  "ret": 0.009800608313619508,
+  "spy_ret": 0.043257505526634876,
+  "excess": -0.03345689721301537,
+  "beat": false
  },
  {
   "pick_date": "2026-12-15",
@@ -2773,13 +2798,18 @@
    "sell": 8,
    "net_change": -9
   },
-  "status": "pending",
+  "status": "graded",
   "reasons": [
    "Strong 6-month trend: +343.8% (excluding the last month), higher than 100% of S&P 500 stocks"
   ],
   "reason_keys": [
    "mom"
-  ]
+  ],
+  "exit_date": "2026-12-21",
+  "ret": 0.0619920456510461,
+  "spy_ret": 0.043257505526634876,
+  "excess": 0.018734540124411225,
+  "beat": true
  },
  {
   "pick_date": "2026-12-15",
@@ -2805,7 +2835,7 @@
    "sell": 0,
    "net_change": 0
   },
-  "status": "pending",
+  "status": "graded",
   "reasons": [
    "Strong 6-month trend: +38.0% (excluding the last month), higher than 95% of S&P 500 stocks",
    "Heavy trading: volume 1.5\u00d7 its usual level",
@@ -2815,7 +2845,12 @@
    "mom",
    "relvol",
    "pead"
-  ]
+  ],
+  "exit_date": "2026-12-21",
+  "ret": -0.03089139669054719,
+  "spy_ret": 0.043257505526634876,
+  "excess": -0.07414890221718207,
+  "beat": false
  },
  {
   "pick_date": "2026-12-15",
@@ -2841,7 +2876,7 @@
    "sell": 0,
    "net_change": -1
   },
-  "status": "pending",
+  "status": "graded",
   "reasons": [
    "Fell behind SPY last week: -7.4% vs SPY, 1.5\u00d7 its normal weekly gap (short-term bounce candidate)",
    "Strong 6-month trend: +33.3% (excluding the last month), higher than 93% of S&P 500 stocks"
@@ -2849,7 +2884,12 @@
   "reason_keys": [
    "rev5",
    "mom"
-  ]
+  ],
+  "exit_date": "2026-12-21",
+  "ret": 0.017749668468836077,
+  "spy_ret": 0.043257505526634876,
+  "excess": -0.0255078370577988,
+  "beat": false
  },
  {
   "pick_date": "2026-12-15",
@@ -2875,7 +2915,7 @@
    "sell": 3,
    "net_change": 1
   },
-  "status": "pending",
+  "status": "graded",
   "reasons": [
    "Fell behind SPY last week: -5.6% vs SPY, 1.2\u00d7 its normal weekly gap (short-term bounce candidate)",
    "Strong reaction to its last earnings: beat SPY by +7.7%",
@@ -2885,7 +2925,12 @@
    "rev5",
    "pead",
    "mom"
-  ]
+  ],
+  "exit_date": "2026-12-21",
+  "ret": -0.026837021640787495,
+  "spy_ret": 0.043257505526634876,
+  "excess": -0.07009452716742237,
+  "beat": false
  },
  {
   "pick_date": "2026-12-15",
@@ -2911,7 +2956,7 @@
    "sell": 0,
    "net_change": -2
   },
-  "status": "pending",
+  "status": "graded",
   "reasons": [
    "Strong 6-month trend: +64.6% (excluding the last month), higher than 99% of S&P 500 stocks",
    "Heavy trading: volume 1.7\u00d7 its usual level"
@@ -2919,7 +2964,12 @@
   "reason_keys": [
    "mom",
    "relvol"
-  ]
+  ],
+  "exit_date": "2026-12-21",
+  "ret": 0.07242175019229635,
+  "spy_ret": 0.043257505526634876,
+  "excess": 0.029164244665661476,
+  "beat": true
  },
  {
   "pick_date": "2026-12-16",
@@ -2945,7 +2995,7 @@
    "sell": 0,
    "net_change": 0
   },
-  "status": "pending",
+  "status": "graded",
   "reasons": [
    "Strong 6-month trend: +42.5% (excluding the last month), higher than 96% of S&P 500 stocks",
    "Heavy trading: volume 1.6\u00d7 its usual level",
@@ -2955,7 +3005,12 @@
    "mom",
    "relvol",
    "pead"
-  ]
+  ],
+  "exit_date": "2026-12-22",
+  "ret": 0.02548433670214556,
+  "spy_ret": 0.053186876716288634,
+  "excess": -0.027702540014143073,
+  "beat": false
  },
  {
   "pick_date": "2026-12-16",
@@ -2981,13 +3036,18 @@
    "sell": 1,
    "net_change": 1
   },
-  "status": "pending",
+  "status": "graded",
   "reasons": [
    "Strong reaction to its last earnings: beat SPY by +17.7%"
   ],
   "reason_keys": [
    "pead"
-  ]
+  ],
+  "exit_date": "2026-12-22",
+  "ret": 0.09645844456308961,
+  "spy_ret": 0.053186876716288634,
+  "excess": 0.04327156784680097,
+  "beat": true
  },
  {
   "pick_date": "2026-12-16",
@@ -3013,7 +3073,7 @@
    "sell": 0,
    "net_change": 1
   },
-  "status": "pending",
+  "status": "graded",
   "reasons": [
    "Fell behind SPY last week: -9.4% vs SPY, 3.1\u00d7 its normal weekly gap (short-term bounce candidate)",
    "Heavy trading: volume 1.7\u00d7 its usual level",
@@ -3023,7 +3083,12 @@
    "rev5",
    "relvol",
    "mom"
-  ]
+  ],
+  "exit_date": "2026-12-22",
+  "ret": 0.05498482372169056,
+  "spy_ret": 0.053186876716288634,
+  "excess": 0.001797947005401923,
+  "beat": true
  },
  {
   "pick_date": "2026-12-16",
@@ -3049,13 +3114,18 @@
    "sell": 8,
    "net_change": -9
   },
-  "status": "pending",
+  "status": "graded",
   "reasons": [
    "Strong 6-month trend: +303.2% (excluding the last month), higher than 100% of S&P 500 stocks"
   ],
   "reason_keys": [
    "mom"
-  ]
+  ],
+  "exit_date": "2026-12-22",
+  "ret": 0.13910401388984073,
+  "spy_ret": 0.053186876716288634,
+  "excess": 0.0859171371735521,
+  "beat": true
  },
  {
   "pick_date": "2026-12-16",
@@ -3081,7 +3151,7 @@
    "sell": 1,
    "net_change": 0
   },
-  "status": "pending",
+  "status": "graded",
   "reasons": [
    "Fell behind SPY last week: -8.9% vs SPY, 2.2\u00d7 its normal weekly gap (short-term bounce candidate)",
    "Heavy trading: volume 1.8\u00d7 its usual level"
@@ -3089,7 +3159,12 @@
   "reason_keys": [
    "rev5",
    "relvol"
-  ]
+  ],
+  "exit_date": "2026-12-22",
+  "ret": 0.05933484504913067,
+  "spy_ret": 0.053186876716288634,
+  "excess": 0.006147968332842035,
+  "beat": true
  },
  {
   "pick_date": "2026-12-16",
@@ -3115,7 +3190,7 @@
    "sell": 3,
    "net_change": 0
   },
-  "status": "pending",
+  "status": "graded",
   "reasons": [
    "Fell behind SPY last week: -9.9% vs SPY, 1.5\u00d7 its normal weekly gap (short-term bounce candidate)",
    "Strong 6-month trend: +41.4% (excluding the last month), higher than 95% of S&P 500 stocks"
@@ -3123,7 +3198,12 @@
   "reason_keys": [
    "rev5",
    "mom"
-  ]
+  ],
+  "exit_date": "2026-12-22",
+  "ret": 0.08300602251898415,
+  "spy_ret": 0.053186876716288634,
+  "excess": 0.029819145802695513,
+  "beat": true
  },
  {
   "pick_date": "2026-12-16",
@@ -3149,13 +3229,18 @@
    "sell": 1,
    "net_change": 0
   },
-  "status": "pending",
+  "status": "graded",
   "reasons": [
    "Strong 6-month trend: +84.6% (excluding the last month), higher than 100% of S&P 500 stocks"
   ],
   "reason_keys": [
    "mom"
-  ]
+  ],
+  "exit_date": "2026-12-22",
+  "ret": 0.051593644679826633,
+  "spy_ret": 0.053186876716288634,
+  "excess": -0.001593232036462,
+  "beat": false
  },
  {
   "pick_date": "2026-12-16",
@@ -3181,7 +3266,7 @@
    "sell": 1,
    "net_change": 0
   },
-  "status": "pending",
+  "status": "graded",
   "reasons": [
    "Fell behind SPY last week: -5.7% vs SPY, 1.2\u00d7 its normal weekly gap (short-term bounce candidate)",
    "Strong 6-month trend: +37.4% (excluding the last month), higher than 94% of S&P 500 stocks"
@@ -3189,7 +3274,12 @@
   "reason_keys": [
    "rev5",
    "mom"
-  ]
+  ],
+  "exit_date": "2026-12-22",
+  "ret": 0.07789032483409009,
+  "spy_ret": 0.053186876716288634,
+  "excess": 0.024703448117801452,
+  "beat": true
  },
  {
   "pick_date": "2026-12-16",
@@ -3215,7 +3305,7 @@
    "sell": 8,
    "net_change": -1
   },
-  "status": "pending",
+  "status": "graded",
   "reasons": [
    "Fell behind SPY last week: -9.1% vs SPY, 2.9\u00d7 its normal weekly gap (short-term bounce candidate)",
    "Heavy trading: volume 2.5\u00d7 its usual level"
@@ -3223,7 +3313,12 @@
   "reason_keys": [
    "rev5",
    "relvol"
-  ]
+  ],
+  "exit_date": "2026-12-22",
+  "ret": 0.044144433729776056,
+  "spy_ret": 0.053186876716288634,
+  "excess": -0.009042442986512578,
+  "beat": false
  },
  {
   "pick_date": "2026-12-16",
@@ -3249,7 +3344,7 @@
    "sell": 11,
    "net_change": 0
   },
-  "status": "pending",
+  "status": "graded",
   "reasons": [
    "Fell behind SPY last week: -8.9% vs SPY, 1.3\u00d7 its normal weekly gap (short-term bounce candidate)",
    "Strong 6-month trend: +40.0% (excluding the last month), higher than 94% of S&P 500 stocks"
@@ -3257,7 +3352,12 @@
   "reason_keys": [
    "rev5",
    "mom"
-  ]
+  ],
+  "exit_date": "2026-12-22",
+  "ret": 0.06788766788766809,
+  "spy_ret": 0.053186876716288634,
+  "excess": 0.014700791171379457,
+  "beat": true
  },
  {
   "pick_date": "2026-12-17",
@@ -3283,7 +3383,7 @@
    "sell": 0,
    "net_change": 0
   },
-  "status": "pending",
+  "status": "graded",
   "reasons": [
    "Strong 6-month trend: +44.7% (excluding the last month), higher than 95% of S&P 500 stocks",
    "Heavy trading: volume 1.6\u00d7 its usual level",
@@ -3293,7 +3393,12 @@
    "mom",
    "relvol",
    "pead"
-  ]
+  ],
+  "exit_date": "2026-12-23",
+  "ret": -0.009084883852508052,
+  "spy_ret": 0.04189187272134043,
+  "excess": -0.05097675657384848,
+  "beat": false
  },
  {
   "pick_date": "2026-12-17",
@@ -3319,7 +3424,7 @@
    "sell": 0,
    "net_change": 1
   },
-  "status": "pending",
+  "status": "graded",
   "reasons": [
    "Fell behind SPY last week: -9.2% vs SPY, 3.0\u00d7 its normal weekly gap (short-term bounce candidate)",
    "Heavy trading: volume 1.7\u00d7 its usual level",
@@ -3329,7 +3434,12 @@
    "rev5",
    "relvol",
    "mom"
-  ]
+  ],
+  "exit_date": "2026-12-23",
+  "ret": 0.052576962988585274,
+  "spy_ret": 0.04189187272134043,
+  "excess": 0.010685090267244846,
+  "beat": true
  },
  {
   "pick_date": "2026-12-17",
@@ -3355,7 +3465,7 @@
    "sell": 1,
    "net_change": 0
   },
-  "status": "pending",
+  "status": "graded",
   "reasons": [
    "Fell behind SPY last week: -10.3% vs SPY, 2.5\u00d7 its normal weekly gap (short-term bounce candidate)",
    "Heavy trading: volume 1.8\u00d7 its usual level"
@@ -3363,7 +3473,12 @@
   "reason_keys": [
    "rev5",
    "relvol"
-  ]
+  ],
+  "exit_date": "2026-12-23",
+  "ret": 0.0555032925682033,
+  "spy_ret": 0.04189187272134043,
+  "excess": 0.013611419846862871,
+  "beat": true
  },
  {
   "pick_date": "2026-12-17",
@@ -3389,7 +3504,7 @@
    "sell": 1,
    "net_change": 0
   },
-  "status": "pending",
+  "status": "graded",
   "reasons": [
    "Strong 6-month trend: +44.0% (excluding the last month), higher than 95% of S&P 500 stocks",
    "Heavy trading: volume 1.6\u00d7 its usual level"
@@ -3397,7 +3512,12 @@
   "reason_keys": [
    "mom",
    "relvol"
-  ]
+  ],
+  "exit_date": "2026-12-23",
+  "ret": 0.06016315431679131,
+  "spy_ret": 0.04189187272134043,
+  "excess": 0.018271281595450883,
+  "beat": true
  },
  {
   "pick_date": "2026-12-17",
@@ -3423,7 +3543,7 @@
    "sell": 3,
    "net_change": 0
   },
-  "status": "pending",
+  "status": "graded",
   "reasons": [
    "Fell behind SPY last week: -11.3% vs SPY, 1.6\u00d7 its normal weekly gap (short-term bounce candidate)",
    "Strong 6-month trend: +39.4% (excluding the last month), higher than 93% of S&P 500 stocks"
@@ -3431,7 +3551,12 @@
   "reason_keys": [
    "rev5",
    "mom"
-  ]
+  ],
+  "exit_date": "2026-12-23",
+  "ret": 0.07139175257731978,
+  "spy_ret": 0.04189187272134043,
+  "excess": 0.02949987985597935,
+  "beat": true
  },
  {
   "pick_date": "2026-12-17",
@@ -3457,13 +3582,18 @@
    "sell": 0,
    "net_change": -2
   },
-  "status": "pending",
+  "status": "graded",
   "reasons": [
    "Strong 6-month trend: +58.8% (excluding the last month), higher than 99% of S&P 500 stocks"
   ],
   "reason_keys": [
    "mom"
-  ]
+  ],
+  "exit_date": "2026-12-23",
+  "ret": -0.014178151556514584,
+  "spy_ret": 0.04189187272134043,
+  "excess": -0.05607002427785501,
+  "beat": false
  },
  {
   "pick_date": "2026-12-17",
@@ -3489,7 +3619,7 @@
    "sell": 0,
    "net_change": -2
   },
-  "status": "pending",
+  "status": "graded",
   "reasons": [
    "Strong 6-month trend: +64.4% (excluding the last month), higher than 99% of S&P 500 stocks",
    "Heavy trading: volume 1.9\u00d7 its usual level"
@@ -3497,7 +3627,12 @@
   "reason_keys": [
    "mom",
    "relvol"
-  ]
+  ],
+  "exit_date": "2026-12-23",
+  "ret": 0.0655895757859064,
+  "spy_ret": 0.04189187272134043,
+  "excess": 0.023697703064565978,
+  "beat": true
  },
  {
   "pick_date": "2026-12-17",
@@ -3523,7 +3658,7 @@
    "sell": 0,
    "net_change": -1
   },
-  "status": "pending",
+  "status": "graded",
   "reasons": [
    "Strong 6-month trend: +39.8% (excluding the last month), higher than 93% of S&P 500 stocks",
    "Within 2.9% of its 6-month high",
@@ -3533,7 +3668,12 @@
    "mom",
    "hi126",
    "relvol"
-  ]
+  ],
+  "exit_date": "2026-12-23",
+  "ret": 0.03755398714842517,
+  "spy_ret": 0.04189187272134043,
+  "excess": -0.0043378855729152566,
+  "beat": false
  },
  {
   "pick_date": "2026-12-17",
@@ -3559,7 +3699,7 @@
    "sell": 8,
    "net_change": -1
   },
-  "status": "pending",
+  "status": "graded",
   "reasons": [
    "Fell behind SPY last week: -10.1% vs SPY, 3.2\u00d7 its normal weekly gap (short-term bounce candidate)",
    "Heavy trading: volume 2.6\u00d7 its usual level"
@@ -3567,7 +3707,12 @@
   "reason_keys": [
    "rev5",
    "relvol"
-  ]
+  ],
+  "exit_date": "2026-12-23",
+  "ret": 0.05733722060252666,
+  "spy_ret": 0.04189187272134043,
+  "excess": 0.015445347881186233,
+  "beat": true
  },
  {
   "pick_date": "2026-12-17",
@@ -3593,13 +3738,18 @@
    "sell": 8,
    "net_change": -9
   },
-  "status": "pending",
+  "status": "graded",
   "reasons": [
    "Strong 6-month trend: +248.3% (excluding the last month), higher than 100% of S&P 500 stocks"
   ],
   "reason_keys": [
    "mom"
-  ]
+  ],
+  "exit_date": "2026-12-23",
+  "ret": -0.03844393592677342,
+  "spy_ret": 0.04189187272134043,
+  "excess": -0.08033580864811385,
+  "beat": false
  },
  {
   "pick_date": "2026-12-18",
@@ -3625,7 +3775,7 @@
    "sell": 0,
    "net_change": -2
   },
-  "status": "pending",
+  "status": "graded",
   "reasons": [
    "Strong 6-month trend: +87.0% (excluding the last month), higher than 99% of S&P 500 stocks",
    "Fell behind SPY last week: -13.1% vs SPY, 1.8\u00d7 its normal weekly gap (short-term bounce candidate)"
@@ -3633,7 +3783,12 @@
   "reason_keys": [
    "mom",
    "rev5"
-  ]
+  ],
+  "exit_date": "2026-12-24",
+  "ret": 0.030867579908675724,
+  "spy_ret": 0.03244208265338866,
+  "excess": -0.0015745027447129356,
+  "beat": false
  },
  {
   "pick_date": "2026-12-18",
@@ -3659,7 +3814,7 @@
    "sell": 0,
    "net_change": 0
   },
-  "status": "pending",
+  "status": "graded",
   "reasons": [
    "Strong 6-month trend: +40.4% (excluding the last month), higher than 95% of S&P 500 stocks",
    "Heavy trading: volume 1.6\u00d7 its usual level",
@@ -3669,7 +3824,12 @@
    "mom",
    "relvol",
    "pead"
-  ]
+  ],
+  "exit_date": "2026-12-24",
+  "ret": -0.021785657243251877,
+  "spy_ret": 0.03244208265338866,
+  "excess": -0.05422773989664054,
+  "beat": false
  },
  {
   "pick_date": "2026-12-18",
@@ -3695,7 +3855,7 @@
    "sell": 0,
    "net_change": 1
   },
-  "status": "pending",
+  "status": "graded",
   "reasons": [
    "Fell behind SPY last week: -11.0% vs SPY, 2.8\u00d7 its normal weekly gap (short-term bounce candidate)",
    "Strong 6-month trend: +37.6% (excluding the last month), higher than 94% of S&P 500 stocks"
@@ -3703,7 +3863,12 @@
   "reason_keys": [
    "rev5",
    "mom"
-  ]
+  ],
+  "exit_date": "2026-12-24",
+  "ret": 0.053538024898406755,
+  "spy_ret": 0.03244208265338866,
+  "excess": 0.021095942245018096,
+  "beat": true
  },
  {
   "pick_date": "2026-12-18",
@@ -3729,7 +3894,7 @@
    "sell": 1,
    "net_change": 0
   },
-  "status": "pending",
+  "status": "graded",
   "reasons": [
    "Strong 6-month trend: +39.2% (excluding the last month), higher than 94% of S&P 500 stocks",
    "Fell behind SPY last week: -9.9% vs SPY, 2.0\u00d7 its normal weekly gap (short-term bounce candidate)",
@@ -3739,7 +3904,12 @@
    "mom",
    "rev5",
    "relvol"
-  ]
+  ],
+  "exit_date": "2026-12-24",
+  "ret": 0.0559212713611279,
+  "spy_ret": 0.03244208265338866,
+  "excess": 0.02347918870773924,
+  "beat": true
  },
  {
   "pick_date": "2026-12-18",
@@ -3765,13 +3935,18 @@
    "sell": 0,
    "net_change": -1
   },
-  "status": "pending",
+  "status": "graded",
   "reasons": [
    "Strong 6-month trend: +37.0% (excluding the last month), higher than 93% of S&P 500 stocks"
   ],
   "reason_keys": [
    "mom"
-  ]
+  ],
+  "exit_date": "2026-12-24",
+  "ret": 0.03275871048382917,
+  "spy_ret": 0.03244208265338866,
+  "excess": 0.0003166278304405079,
+  "beat": true
  },
  {
   "pick_date": "2026-12-18",
@@ -3797,7 +3972,7 @@
    "sell": 0,
    "net_change": 0
   },
-  "status": "pending",
+  "status": "graded",
   "reasons": [
    "Strong 6-month trend: +46.8% (excluding the last month), higher than 96% of S&P 500 stocks",
    "Fell behind SPY last week: -6.7% vs SPY, 1.0\u00d7 its normal weekly gap (short-term bounce candidate)"
@@ -3805,7 +3980,12 @@
   "reason_keys": [
    "mom",
    "rev5"
-  ]
+  ],
+  "exit_date": "2026-12-24",
+  "ret": 0.015811159650516382,
+  "spy_ret": 0.03244208265338866,
+  "excess": -0.016630923002872278,
+  "beat": false
  },
  {
   "pick_date": "2026-12-18",
@@ -3831,7 +4011,7 @@
    "sell": 1,
    "net_change": 0
   },
-  "status": "pending",
+  "status": "graded",
   "reasons": [
    "Fell behind SPY last week: -13.8% vs SPY, 3.4\u00d7 its normal weekly gap (short-term bounce candidate)",
    "Heavy trading: volume 1.9\u00d7 its usual level"
@@ -3839,7 +4019,12 @@
   "reason_keys": [
    "rev5",
    "relvol"
-  ]
+  ],
+  "exit_date": "2026-12-24",
+  "ret": 0.0445306725794532,
+  "spy_ret": 0.03244208265338866,
+  "excess": 0.012088589926064541,
+  "beat": true
  },
  {
   "pick_date": "2026-12-18",
@@ -3865,7 +4050,7 @@
    "sell": 1,
    "net_change": 0
   },
-  "status": "pending",
+  "status": "graded",
   "reasons": [
    "Fell behind SPY last week: -6.8% vs SPY, 2.1\u00d7 its normal weekly gap (short-term bounce candidate)",
    "Strong reaction to its last earnings: beat SPY by +6.0%"
@@ -3873,7 +4058,12 @@
   "reason_keys": [
    "rev5",
    "pead"
-  ]
+  ],
+  "exit_date": "2026-12-24",
+  "ret": 0.07434563229265212,
+  "spy_ret": 0.03244208265338866,
+  "excess": 0.04190354963926346,
+  "beat": true
  },
  {
   "pick_date": "2026-12-18",
@@ -3899,13 +4089,18 @@
    "sell": 1,
    "net_change": 0
   },
-  "status": "pending",
+  "status": "graded",
   "reasons": [
    "Strong 6-month trend: +88.1% (excluding the last month), higher than 100% of S&P 500 stocks"
   ],
   "reason_keys": [
    "mom"
-  ]
+  ],
+  "exit_date": "2026-12-24",
+  "ret": 0.0384135033872004,
+  "spy_ret": 0.03244208265338866,
+  "excess": 0.005971420733811739,
+  "beat": true
  },
  {
   "pick_date": "2026-12-18",
@@ -3931,7 +4126,7 @@
    "sell": 0,
    "net_change": 0
   },
-  "status": "pending",
+  "status": "graded",
   "reasons": [
    "Strong 6-month trend: +54.6% (excluding the last month), higher than 98% of S&P 500 stocks",
    "Heavy trading: volume 1.6\u00d7 its usual level"
@@ -3939,7 +4134,12 @@
   "reason_keys": [
    "mom",
    "relvol"
-  ]
+  ],
+  "exit_date": "2026-12-24",
+  "ret": 0.03814881734559794,
+  "spy_ret": 0.03244208265338866,
+  "excess": 0.005706734692209281,
+  "beat": true
  },
  {
   "pick_date": "2026-12-21",
@@ -5221,6 +5421,348 @@
    "mom",
    "rev5",
    "hi126"
+  ]
+ },
+ {
+  "pick_date": "2026-12-28",
+  "signal_date": "2026-12-24",
+  "entry_date": "2026-12-28",
+  "exit_date_planned": "2027-01-04",
+  "ticker": "HAS",
+  "name": "Hasbro, Inc",
+  "sector": "Consumer Discretionary",
+  "rank": 1,
+  "score": 1.0,
+  "expected_excess": 0.0035,
+  "confidence": 0.524,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": {
+   "period": "2026-12-01",
+   "buy": 16,
+   "hold": 3,
+   "sell": 0,
+   "net_change": 0
+  },
+  "status": "pending",
+  "reasons": [
+   "Fell behind SPY last week: -9.6% vs SPY, 1.8\u00d7 its normal weekly gap (short-term bounce candidate)",
+   "Strong 6-month trend: +31.5% (excluding the last month), higher than 92% of S&P 500 stocks"
+  ],
+  "reason_keys": [
+   "rev5",
+   "mom"
+  ]
+ },
+ {
+  "pick_date": "2026-12-28",
+  "signal_date": "2026-12-24",
+  "entry_date": "2026-12-28",
+  "exit_date_planned": "2027-01-04",
+  "ticker": "SNPS",
+  "name": "Synopsys, Inc.",
+  "sector": "Information Technology",
+  "rank": 2,
+  "score": 0.912,
+  "expected_excess": 0.0032,
+  "confidence": 0.521,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": {
+   "period": "2026-12-01",
+   "buy": 29,
+   "hold": 2,
+   "sell": 0,
+   "net_change": 1
+  },
+  "status": "pending",
+  "reasons": [
+   "Fell behind SPY last week: -13.2% vs SPY, 2.2\u00d7 its normal weekly gap (short-term bounce candidate)",
+   "Strong reaction to its last earnings: beat SPY by +13.0%"
+  ],
+  "reason_keys": [
+   "rev5",
+   "pead"
+  ]
+ },
+ {
+  "pick_date": "2026-12-28",
+  "signal_date": "2026-12-24",
+  "entry_date": "2026-12-28",
+  "exit_date_planned": "2027-01-04",
+  "ticker": "ULTA",
+  "name": "Ulta Beauty Inc",
+  "sector": "Consumer Discretionary",
+  "rank": 3,
+  "score": 0.899,
+  "expected_excess": 0.0032,
+  "confidence": 0.52,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": {
+   "period": "2026-12-01",
+   "buy": 25,
+   "hold": 10,
+   "sell": 0,
+   "net_change": 0
+  },
+  "status": "pending",
+  "reasons": [
+   "Strong 6-month trend: +31.2% (excluding the last month), higher than 91% of S&P 500 stocks",
+   "Strong reaction to its last earnings: beat SPY by +6.0%"
+  ],
+  "reason_keys": [
+   "mom",
+   "pead"
+  ]
+ },
+ {
+  "pick_date": "2026-12-28",
+  "signal_date": "2026-12-24",
+  "entry_date": "2026-12-28",
+  "exit_date_planned": "2027-01-04",
+  "ticker": "TGT",
+  "name": "Target Corp",
+  "sector": "Consumer Staples",
+  "rank": 4,
+  "score": 0.872,
+  "expected_excess": 0.0031,
+  "confidence": 0.52,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": {
+   "period": "2026-12-01",
+   "buy": 17,
+   "hold": 24,
+   "sell": 3,
+   "net_change": 1
+  },
+  "status": "pending",
+  "reasons": [
+   "Fell behind SPY last week: -6.1% vs SPY, 1.3\u00d7 its normal weekly gap (short-term bounce candidate)",
+   "Strong 6-month trend: +25.4% (excluding the last month), higher than 87% of S&P 500 stocks",
+   "Strong reaction to its last earnings: beat SPY by +7.7%"
+  ],
+  "reason_keys": [
+   "rev5",
+   "mom",
+   "pead"
+  ]
+ },
+ {
+  "pick_date": "2026-12-28",
+  "signal_date": "2026-12-24",
+  "entry_date": "2026-12-28",
+  "exit_date_planned": "2027-01-04",
+  "ticker": "PTC",
+  "name": "PTC Inc.",
+  "sector": "Information Technology",
+  "rank": 5,
+  "score": 0.843,
+  "expected_excess": 0.003,
+  "confidence": 0.519,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": {
+   "period": "2026-12-01",
+   "buy": 5,
+   "hold": 18,
+   "sell": 0,
+   "net_change": -1
+  },
+  "status": "pending",
+  "reasons": [
+   "Strong 6-month trend: +69.4% (excluding the last month), higher than 99% of S&P 500 stocks",
+   "At its 6-month high"
+  ],
+  "reason_keys": [
+   "mom",
+   "hi126"
+  ]
+ },
+ {
+  "pick_date": "2026-12-28",
+  "signal_date": "2026-12-24",
+  "entry_date": "2026-12-28",
+  "exit_date_planned": "2027-01-04",
+  "ticker": "CPAY",
+  "name": "Corpay, Inc.",
+  "sector": "Financials",
+  "rank": 6,
+  "score": 0.786,
+  "expected_excess": 0.0029,
+  "confidence": 0.517,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": {
+   "period": "2026-12-01",
+   "buy": 20,
+   "hold": 4,
+   "sell": 0,
+   "net_change": 0
+  },
+  "status": "pending",
+  "reasons": [
+   "Strong 6-month trend: +34.7% (excluding the last month), higher than 94% of S&P 500 stocks",
+   "At its 6-month high"
+  ],
+  "reason_keys": [
+   "mom",
+   "hi126"
+  ]
+ },
+ {
+  "pick_date": "2026-12-28",
+  "signal_date": "2026-12-24",
+  "entry_date": "2026-12-28",
+  "exit_date_planned": "2027-01-04",
+  "ticker": "A",
+  "name": "Agilent Technologies, Inc.",
+  "sector": "Health Care",
+  "rank": 7,
+  "score": 0.741,
+  "expected_excess": 0.0027,
+  "confidence": 0.515,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": {
+   "period": "2026-12-01",
+   "buy": 23,
+   "hold": 7,
+   "sell": 0,
+   "net_change": 1
+  },
+  "status": "pending",
+  "reasons": [
+   "Strong 6-month trend: +34.9% (excluding the last month), higher than 94% of S&P 500 stocks",
+   "Within 0.8% of its 6-month high"
+  ],
+  "reason_keys": [
+   "mom",
+   "hi126"
+  ]
+ },
+ {
+  "pick_date": "2026-12-28",
+  "signal_date": "2026-12-24",
+  "entry_date": "2026-12-28",
+  "exit_date_planned": "2027-01-04",
+  "ticker": "DG",
+  "name": "Dollar General Corp",
+  "sector": "Consumer Staples",
+  "rank": 8,
+  "score": 0.728,
+  "expected_excess": 0.0027,
+  "confidence": 0.515,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": {
+   "period": "2026-12-01",
+   "buy": 22,
+   "hold": 18,
+   "sell": 1,
+   "net_change": 2
+  },
+  "status": "pending",
+  "reasons": [
+   "Within 1.5% of its 6-month high",
+   "Strong 6-month trend: +16.0% (excluding the last month), higher than 77% of S&P 500 stocks"
+  ],
+  "reason_keys": [
+   "hi126",
+   "mom"
+  ]
+ },
+ {
+  "pick_date": "2026-12-28",
+  "signal_date": "2026-12-24",
+  "entry_date": "2026-12-28",
+  "exit_date_planned": "2027-01-04",
+  "ticker": "LH",
+  "name": "Labcorp Holdings Inc.",
+  "sector": "Health Care",
+  "rank": 9,
+  "score": 0.713,
+  "expected_excess": 0.0027,
+  "confidence": 0.515,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": {
+   "period": "2026-12-01",
+   "buy": 21,
+   "hold": 6,
+   "sell": 0,
+   "net_change": 0
+  },
+  "status": "pending",
+  "reasons": [
+   "Strong 6-month trend: +38.6% (excluding the last month), higher than 96% of S&P 500 stocks",
+   "Within 1.3% of its 6-month high"
+  ],
+  "reason_keys": [
+   "mom",
+   "hi126"
+  ]
+ },
+ {
+  "pick_date": "2026-12-28",
+  "signal_date": "2026-12-24",
+  "entry_date": "2026-12-28",
+  "exit_date_planned": "2027-01-04",
+  "ticker": "DLTR",
+  "name": "Dollar Tree Inc",
+  "sector": "Consumer Staples",
+  "rank": 10,
+  "score": 0.696,
+  "expected_excess": 0.0026,
+  "confidence": 0.514,
+  "earnings": [
+   null,
+   null
+  ],
+  "earn_bump": 0.0,
+  "analysts": {
+   "period": "2026-12-01",
+   "buy": 16,
+   "hold": 17,
+   "sell": 4,
+   "net_change": 0
+  },
+  "status": "pending",
+  "reasons": [
+   "Strong 6-month trend: +24.9% (excluding the last month), higher than 87% of S&P 500 stocks",
+   "Strong reaction to its last earnings: beat SPY by +6.4%"
+  ],
+  "reason_keys": [
+   "mom",
+   "pead"
   ]
  }
 ]

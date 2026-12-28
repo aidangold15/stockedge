@@ -1,0 +1,3464 @@
+{
+ "generated": "2026-12-28T11:15+00:00",
+ "pick_date": "2026-12-28",
+ "signal_date": "2026-12-24",
+ "exit_date": "2027-01-04",
+ "calibration": {
+  "a": 0.0006623366402455921,
+  "b": 0.002814722212313666,
+  "l0": -0.032066253619829496,
+  "l1": 0.1263190566165844,
+  "n": 125625
+ },
+ "earn_bump": 0.0,
+ "picks": [
+  {
+   "pick_date": "2026-12-28",
+   "signal_date": "2026-12-24",
+   "entry_date": "2026-12-28",
+   "exit_date_planned": "2027-01-04",
+   "ticker": "HAS",
+   "name": "Hasbro, Inc",
+   "sector": "Consumer Discretionary",
+   "rank": 1,
+   "score": 1.0,
+   "expected_excess": 0.0035,
+   "confidence": 0.524,
+   "earnings": [
+    null,
+    null
+   ],
+   "earn_bump": 0.0,
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 16,
+    "hold": 3,
+    "sell": 0,
+    "net_change": 0
+   },
+   "status": "pending",
+   "reasons": [
+    "Fell behind SPY last week: -9.6% vs SPY, 1.8\u00d7 its normal weekly gap (short-term bounce candidate)",
+    "Strong 6-month trend: +31.5% (excluding the last month), higher than 92% of S&P 500 stocks"
+   ],
+   "reason_keys": [
+    "rev5",
+    "mom"
+   ]
+  },
+  {
+   "pick_date": "2026-12-28",
+   "signal_date": "2026-12-24",
+   "entry_date": "2026-12-28",
+   "exit_date_planned": "2027-01-04",
+   "ticker": "SNPS",
+   "name": "Synopsys, Inc.",
+   "sector": "Information Technology",
+   "rank": 2,
+   "score": 0.912,
+   "expected_excess": 0.0032,
+   "confidence": 0.521,
+   "earnings": [
+    null,
+    null
+   ],
+   "earn_bump": 0.0,
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 29,
+    "hold": 2,
+    "sell": 0,
+    "net_change": 1
+   },
+   "status": "pending",
+   "reasons": [
+    "Fell behind SPY last week: -13.2% vs SPY, 2.2\u00d7 its normal weekly gap (short-term bounce candidate)",
+    "Strong reaction to its last earnings: beat SPY by +13.0%"
+   ],
+   "reason_keys": [
+    "rev5",
+    "pead"
+   ]
+  },
+  {
+   "pick_date": "2026-12-28",
+   "signal_date": "2026-12-24",
+   "entry_date": "2026-12-28",
+   "exit_date_planned": "2027-01-04",
+   "ticker": "ULTA",
+   "name": "Ulta Beauty Inc",
+   "sector": "Consumer Discretionary",
+   "rank": 3,
+   "score": 0.899,
+   "expected_excess": 0.0032,
+   "confidence": 0.52,
+   "earnings": [
+    null,
+    null
+   ],
+   "earn_bump": 0.0,
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 25,
+    "hold": 10,
+    "sell": 0,
+    "net_change": 0
+   },
+   "status": "pending",
+   "reasons": [
+    "Strong 6-month trend: +31.2% (excluding the last month), higher than 91% of S&P 500 stocks",
+    "Strong reaction to its last earnings: beat SPY by +6.0%"
+   ],
+   "reason_keys": [
+    "mom",
+    "pead"
+   ]
+  },
+  {
+   "pick_date": "2026-12-28",
+   "signal_date": "2026-12-24",
+   "entry_date": "2026-12-28",
+   "exit_date_planned": "2027-01-04",
+   "ticker": "TGT",
+   "name": "Target Corp",
+   "sector": "Consumer Staples",
+   "rank": 4,
+   "score": 0.872,
+   "expected_excess": 0.0031,
+   "confidence": 0.52,
+   "earnings": [
+    null,
+    null
+   ],
+   "earn_bump": 0.0,
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 17,
+    "hold": 24,
+    "sell": 3,
+    "net_change": 1
+   },
+   "status": "pending",
+   "reasons": [
+    "Fell behind SPY last week: -6.1% vs SPY, 1.3\u00d7 its normal weekly gap (short-term bounce candidate)",
+    "Strong 6-month trend: +25.4% (excluding the last month), higher than 87% of S&P 500 stocks",
+    "Strong reaction to its last earnings: beat SPY by +7.7%"
+   ],
+   "reason_keys": [
+    "rev5",
+    "mom",
+    "pead"
+   ]
+  },
+  {
+   "pick_date": "2026-12-28",
+   "signal_date": "2026-12-24",
+   "entry_date": "2026-12-28",
+   "exit_date_planned": "2027-01-04",
+   "ticker": "PTC",
+   "name": "PTC Inc.",
+   "sector": "Information Technology",
+   "rank": 5,
+   "score": 0.843,
+   "expected_excess": 0.003,
+   "confidence": 0.519,
+   "earnings": [
+    null,
+    null
+   ],
+   "earn_bump": 0.0,
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 5,
+    "hold": 18,
+    "sell": 0,
+    "net_change": -1
+   },
+   "status": "pending",
+   "reasons": [
+    "Strong 6-month trend: +69.4% (excluding the last month), higher than 99% of S&P 500 stocks",
+    "At its 6-month high"
+   ],
+   "reason_keys": [
+    "mom",
+    "hi126"
+   ]
+  },
+  {
+   "pick_date": "2026-12-28",
+   "signal_date": "2026-12-24",
+   "entry_date": "2026-12-28",
+   "exit_date_planned": "2027-01-04",
+   "ticker": "CPAY",
+   "name": "Corpay, Inc.",
+   "sector": "Financials",
+   "rank": 6,
+   "score": 0.786,
+   "expected_excess": 0.0029,
+   "confidence": 0.517,
+   "earnings": [
+    null,
+    null
+   ],
+   "earn_bump": 0.0,
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 20,
+    "hold": 4,
+    "sell": 0,
+    "net_change": 0
+   },
+   "status": "pending",
+   "reasons": [
+    "Strong 6-month trend: +34.7% (excluding the last month), higher than 94% of S&P 500 stocks",
+    "At its 6-month high"
+   ],
+   "reason_keys": [
+    "mom",
+    "hi126"
+   ]
+  },
+  {
+   "pick_date": "2026-12-28",
+   "signal_date": "2026-12-24",
+   "entry_date": "2026-12-28",
+   "exit_date_planned": "2027-01-04",
+   "ticker": "A",
+   "name": "Agilent Technologies, Inc.",
+   "sector": "Health Care",
+   "rank": 7,
+   "score": 0.741,
+   "expected_excess": 0.0027,
+   "confidence": 0.515,
+   "earnings": [
+    null,
+    null
+   ],
+   "earn_bump": 0.0,
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 23,
+    "hold": 7,
+    "sell": 0,
+    "net_change": 1
+   },
+   "status": "pending",
+   "reasons": [
+    "Strong 6-month trend: +34.9% (excluding the last month), higher than 94% of S&P 500 stocks",
+    "Within 0.8% of its 6-month high"
+   ],
+   "reason_keys": [
+    "mom",
+    "hi126"
+   ]
+  },
+  {
+   "pick_date": "2026-12-28",
+   "signal_date": "2026-12-24",
+   "entry_date": "2026-12-28",
+   "exit_date_planned": "2027-01-04",
+   "ticker": "DG",
+   "name": "Dollar General Corp",
+   "sector": "Consumer Staples",
+   "rank": 8,
+   "score": 0.728,
+   "expected_excess": 0.0027,
+   "confidence": 0.515,
+   "earnings": [
+    null,
+    null
+   ],
+   "earn_bump": 0.0,
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 22,
+    "hold": 18,
+    "sell": 1,
+    "net_change": 2
+   },
+   "status": "pending",
+   "reasons": [
+    "Within 1.5% of its 6-month high",
+    "Strong 6-month trend: +16.0% (excluding the last month), higher than 77% of S&P 500 stocks"
+   ],
+   "reason_keys": [
+    "hi126",
+    "mom"
+   ]
+  },
+  {
+   "pick_date": "2026-12-28",
+   "signal_date": "2026-12-24",
+   "entry_date": "2026-12-28",
+   "exit_date_planned": "2027-01-04",
+   "ticker": "LH",
+   "name": "Labcorp Holdings Inc.",
+   "sector": "Health Care",
+   "rank": 9,
+   "score": 0.713,
+   "expected_excess": 0.0027,
+   "confidence": 0.515,
+   "earnings": [
+    null,
+    null
+   ],
+   "earn_bump": 0.0,
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 21,
+    "hold": 6,
+    "sell": 0,
+    "net_change": 0
+   },
+   "status": "pending",
+   "reasons": [
+    "Strong 6-month trend: +38.6% (excluding the last month), higher than 96% of S&P 500 stocks",
+    "Within 1.3% of its 6-month high"
+   ],
+   "reason_keys": [
+    "mom",
+    "hi126"
+   ]
+  },
+  {
+   "pick_date": "2026-12-28",
+   "signal_date": "2026-12-24",
+   "entry_date": "2026-12-28",
+   "exit_date_planned": "2027-01-04",
+   "ticker": "DLTR",
+   "name": "Dollar Tree Inc",
+   "sector": "Consumer Staples",
+   "rank": 10,
+   "score": 0.696,
+   "expected_excess": 0.0026,
+   "confidence": 0.514,
+   "earnings": [
+    null,
+    null
+   ],
+   "earn_bump": 0.0,
+   "analysts": {
+    "period": "2026-12-01",
+    "buy": 16,
+    "hold": 17,
+    "sell": 4,
+    "net_change": 0
+   },
+   "status": "pending",
+   "reasons": [
+    "Strong 6-month trend: +24.9% (excluding the last month), higher than 87% of S&P 500 stocks",
+    "Strong reaction to its last earnings: beat SPY by +6.4%"
+   ],
+   "reason_keys": [
+    "mom",
+    "pead"
+   ]
+  }
+ ],
+ "analysis": {
+  "HAS": {
+   "ticker": "HAS",
+   "signal_date": "2026-12-24",
+   "rank": 1,
+   "of": 495,
+   "score": 1.0,
+   "signals": [
+    {
+     "key": "mom",
+     "name": "6-month momentum",
+     "value": 0.3154,
+     "percentile": 92.0,
+     "z": 1.25,
+     "contribution": 0.279,
+     "weight": 1.0,
+     "sentence": "Rose +31.5% from 6 months ago to 1 month ago",
+     "evidence": {
+      "label": "No evidence",
+      "plain": "Showed no real effect on its own in our backtest",
+      "t": 0.05,
+      "avg": 5e-05
+     },
+     "share": 0.279
+    },
+    {
+     "key": "hi126",
+     "name": "Near 6-month high",
+     "value": -0.133,
+     "percentile": 39.0,
+     "z": 0.02,
+     "contribution": 0.005,
+     "weight": 1.0,
+     "sentence": "13.3% below its 6-month high",
+     "evidence": {
+      "label": "No evidence",
+      "plain": "Showed no real effect on its own in our backtest",
+      "t": -1.77,
+      "avg": -0.001
+     },
+     "share": 0.005
+    },
+    {
+     "key": "rev5",
+     "name": "Last week's pullback",
+     "value": -0.0662,
+     "percentile": 97.0,
+     "z": 2.66,
+     "contribution": 0.591,
+     "weight": 1.0,
+     "sentence": "Moved -6.6% last week while SPY moved +2.9%: 9.6% behind SPY, 1.8\u00d7 its normal weekly gap",
+     "evidence": {
+      "label": "Weak evidence",
+      "plain": "A weak hint in our backtest, not proven",
+      "t": 1.01,
+      "avg": 0.00109
+     },
+     "share": 0.59
+    },
+    {
+     "key": "relvol",
+     "name": "Unusual volume",
+     "value": 1.2104,
+     "percentile": 90.0,
+     "z": 1.14,
+     "contribution": 0.126,
+     "weight": 0.5,
+     "sentence": "Trading volume 1.2\u00d7 its usual level this week",
+     "evidence": {
+      "label": "No evidence",
+      "plain": "Showed no real effect on its own in our backtest",
+      "t": -1.61,
+      "avg": -0.0013
+     },
+     "share": 0.126
+    },
+    {
+     "key": "pead",
+     "name": "Reaction to last earnings",
+     "value": null,
+     "percentile": null,
+     "z": 0.0,
+     "contribution": 0.0,
+     "weight": 1.0,
+     "sentence": "No earnings report in the last 3 months",
+     "evidence": {
+      "label": "Not tested",
+      "plain": "Not tested in our backtest.",
+      "t": null,
+      "avg": null
+     },
+     "share": 0.0
+    },
+    {
+     "key": "earn_next",
+     "name": "Earnings in the next 5 days",
+     "value": 0,
+     "percentile": null,
+     "z": null,
+     "contribution": 0.0,
+     "weight": 0.0,
+     "sentence": "No earnings report inside the 5 trading days",
+     "evidence": {
+      "label": "Not tested",
+      "plain": "Never tested on its own: the earnings bonus was not one of the signals checked in our backtest",
+      "t": null,
+      "avg": null
+     },
+     "share": 0.0
+    }
+   ],
+   "reasons": [
+    {
+     "key": "rev5",
+     "text": "Fell behind SPY last week: -9.6% vs SPY, 1.8\u00d7 its normal weekly gap (short-term bounce candidate)",
+     "contribution": 0.591,
+     "evidence": "Weak evidence"
+    },
+    {
+     "key": "mom",
+     "text": "Strong 6-month trend: +31.5% (excluding the last month), higher than 92% of S&P 500 stocks",
+     "contribution": 0.279,
+     "evidence": "No evidence"
+    }
+   ],
+   "context": {
+    "performance": [
+     {
+      "period": "1 week",
+      "stock": -0.0662,
+      "vs_spy": -0.0955,
+      "vs_sector": -0.0894
+     },
+     {
+      "period": "1 month",
+      "stock": -0.042,
+      "vs_spy": -0.0718,
+      "vs_sector": -0.0132
+     },
+     {
+      "period": "3 months",
+      "stock": 0.2207,
+      "vs_spy": 0.261,
+      "vs_sector": 0.1601
+     },
+     {
+      "period": "6 months",
+      "stock": 0.2602,
+      "vs_spy": 0.2447,
+      "vs_sector": 0.2895
+     },
+     {
+      "period": "12 months",
+      "stock": 0.3208,
+      "vs_spy": 0.2449,
+      "vs_sector": 0.3705
+     }
+    ],
+    "range52": {
+     "position": 0.658,
+     "below_high": 0.133,
+     "above_low": 0.4175
+    },
+    "volatility": {
+     "stock": 0.378,
+     "spy": 0.226,
+     "ratio": 1.67,
+     "beta": 0.35
+    },
+    "week_move": {
+     "sd": 0.0479
+    },
+    "week_move_vs_spy": {
+     "sd": 0.0533,
+     "p10": -0.05,
+     "p90": 0.0719,
+     "n": 252
+    },
+    "sector": "Consumer Discretionary",
+    "sector_peers": 47
+   },
+   "earnings": {
+    "next": null,
+    "past_moves": []
+   },
+   "risks": [],
+   "edge": {
+    "expected": 0.0035,
+    "confidence": 0.524,
+    "tier": "Slight edge",
+    "typical_week_sd": 0.0533,
+    "typical_range": [
+     -0.05,
+     0.0719
+    ],
+    "edge_to_noise": 0.066,
+    "picks_to_tell_from_luck": 928,
+    "backtest": {
+     "verdict": "Not beating SPY",
+     "t": -1.323116749945438,
+     "weeks": 552.2,
+     "avg_excess": -0.0009419904003122422
+    }
+   },
+   "track_record": {
+    "picks": 0,
+    "graded": 0,
+    "beat": 0,
+    "avg_excess": null,
+    "by_signal": {
+     "mom": {
+      "graded": 18,
+      "beat": 17,
+      "avg_excess": 0.0399
+     },
+     "rev5": {
+      "graded": 22,
+      "beat": 18,
+      "avg_excess": 0.0266
+     },
+     "earn_next": {
+      "graded": 19,
+      "beat": 16,
+      "avg_excess": 0.0332
+     },
+     "relvol": {
+      "graded": 9,
+      "beat": 6,
+      "avg_excess": 0.0002
+     },
+     "hi126": {
+      "graded": 17,
+      "beat": 13,
+      "avg_excess": 0.0271
+     },
+     "pead": {
+      "graded": 13,
+      "beat": 7,
+      "avg_excess": 0.0099
+     }
+    }
+   },
+   "backtest_used": [
+    "2015-11-27",
+    "2026-11-27"
+   ],
+   "pick": {
+    "pick_date": "2026-12-28",
+    "exit_date": "2027-01-04"
+   },
+   "eps_surprises": [
+    {
+     "period": "2026-09-30",
+     "actual": 2.9,
+     "estimate": 1.8755,
+     "surprise_pct": 54.6254
+    },
+    {
+     "period": "2026-06-30",
+     "actual": 1.28,
+     "estimate": 1.1501,
+     "surprise_pct": 11.2947
+    },
+    {
+     "period": "2026-03-31",
+     "actual": 1.47,
+     "estimate": 1.1459,
+     "surprise_pct": 28.2834
+    },
+    {
+     "period": "2025-12-31",
+     "actual": 1.51,
+     "estimate": 0.9647,
+     "surprise_pct": 56.5253
+    }
+   ],
+   "analysts": [
+    {
+     "period": "2026-12-01",
+     "positive": 16,
+     "neutral": 3,
+     "negative": 0
+    },
+    {
+     "period": "2026-11-01",
+     "positive": 16,
+     "neutral": 3,
+     "negative": 0
+    },
+    {
+     "period": "2026-10-01",
+     "positive": 16,
+     "neutral": 4,
+     "negative": 0
+    },
+    {
+     "period": "2026-09-01",
+     "positive": 16,
+     "neutral": 4,
+     "negative": 0
+    }
+   ],
+   "summary": "Hasbro, Inc (HAS) is on the list for falling 9.6% behind SPY last week, an unusually big gap for this stock and a strong six-month rise (+31.5%, more than 92% of S&P 500 stocks). The model expects it to beat SPY by 0.35% over five days \u2014 a slight edge by our standards, and small next to the \u00b15.3% it normally moves against SPY in a week."
+  },
+  "SNPS": {
+   "ticker": "SNPS",
+   "signal_date": "2026-12-24",
+   "rank": 2,
+   "of": 495,
+   "score": 0.912,
+   "signals": [
+    {
+     "key": "mom",
+     "name": "6-month momentum",
+     "value": -0.087,
+     "percentile": 32.0,
+     "z": -0.42,
+     "contribution": -0.093,
+     "weight": 1.0,
+     "sentence": "Fell -8.7% from 6 months ago to 1 month ago",
+     "evidence": {
+      "label": "No evidence",
+      "plain": "Showed no real effect on its own in our backtest",
+      "t": 0.05,
+      "avg": 5e-05
+     },
+     "share": 0.077
+    },
+    {
+     "key": "hi126",
+     "name": "Near 6-month high",
+     "value": -0.1652,
+     "percentile": 31.0,
+     "z": -0.24,
+     "contribution": -0.053,
+     "weight": 1.0,
+     "sentence": "16.5% below its 6-month high",
+     "evidence": {
+      "label": "No evidence",
+      "plain": "Showed no real effect on its own in our backtest",
+      "t": -1.77,
+      "avg": -0.001
+     },
+     "share": 0.044
+    },
+    {
+     "key": "rev5",
+     "name": "Last week's pullback",
+     "value": -0.1024,
+     "percentile": 99.0,
+     "z": 3.0,
+     "contribution": 0.667,
+     "weight": 1.0,
+     "sentence": "Moved -10.2% last week while SPY moved +2.9%: 13.2% behind SPY, 2.2\u00d7 its normal weekly gap",
+     "evidence": {
+      "label": "Weak evidence",
+      "plain": "A weak hint in our backtest, not proven",
+      "t": 1.01,
+      "avg": 0.00109
+     },
+     "share": 0.554
+    },
+    {
+     "key": "relvol",
+     "name": "Unusual volume",
+     "value": 1.0189,
+     "percentile": 67.0,
+     "z": 0.37,
+     "contribution": 0.041,
+     "weight": 0.5,
+     "sentence": "Trading volume 1.0\u00d7 its usual level this week",
+     "evidence": {
+      "label": "No evidence",
+      "plain": "Showed no real effect on its own in our backtest",
+      "t": -1.61,
+      "avg": -0.0013
+     },
+     "share": 0.034
+    },
+    {
+     "key": "pead",
+     "name": "Reaction to last earnings",
+     "value": 0.1298,
+     "percentile": 94.0,
+     "z": 1.57,
+     "contribution": 0.35,
+     "weight": 1.0,
+     "sentence": "Beat SPY by +13.0% around its last earnings report",
+     "evidence": {
+      "label": "Not tested",
+      "plain": "Not tested in our backtest.",
+      "t": null,
+      "avg": null
+     },
+     "share": 0.291
+    },
+    {
+     "key": "earn_next",
+     "name": "Earnings in the next 5 days",
+     "value": 0,
+     "percentile": null,
+     "z": null,
+     "contribution": 0.0,
+     "weight": 0.0,
+     "sentence": "No earnings report inside the 5 trading days",
+     "evidence": {
+      "label": "Not tested",
+      "plain": "Never tested on its own: the earnings bonus was not one of the signals checked in our backtest",
+      "t": null,
+      "avg": null
+     },
+     "share": 0.0
+    }
+   ],
+   "reasons": [
+    {
+     "key": "rev5",
+     "text": "Fell behind SPY last week: -13.2% vs SPY, 2.2\u00d7 its normal weekly gap (short-term bounce candidate)",
+     "contribution": 0.667,
+     "evidence": "Weak evidence"
+    },
+    {
+     "key": "pead",
+     "text": "Strong reaction to its last earnings: beat SPY by +13.0%",
+     "contribution": 0.35,
+     "evidence": "Not tested"
+    }
+   ],
+   "context": {
+    "performance": [
+     {
+      "period": "1 week",
+      "stock": -0.1024,
+      "vs_spy": -0.1318,
+      "vs_sector": -0.1163
+     },
+     {
+      "period": "1 month",
+      "stock": 0.0263,
+      "vs_spy": -0.0035,
+      "vs_sector": -0.07
+     },
+     {
+      "period": "3 months",
+      "stock": -0.0001,
+      "vs_spy": 0.0403,
+      "vs_sector": 0.0959
+     },
+     {
+      "period": "6 months",
+      "stock": -0.063,
+      "vs_spy": -0.0784,
+      "vs_sector": -0.0954
+     },
+     {
+      "period": "12 months",
+      "stock": -0.1046,
+      "vs_spy": -0.1806,
+      "vs_sector": -0.3323
+     }
+    ],
+    "range52": {
+     "position": 0.348,
+     "below_high": 0.2036,
+     "above_low": 0.1578
+    },
+    "volatility": {
+     "stock": 0.609,
+     "spy": 0.226,
+     "ratio": 2.7,
+     "beta": 1.61
+    },
+    "week_move": {
+     "sd": 0.0647
+    },
+    "week_move_vs_spy": {
+     "sd": 0.0593,
+     "p10": -0.0651,
+     "p90": 0.074,
+     "n": 252
+    },
+    "sector": "Information Technology",
+    "sector_peers": 75
+   },
+   "earnings": {
+    "next": null,
+    "past_moves": [
+     {
+      "date": "2026-12-08",
+      "vs_spy": 0.1298
+     }
+    ]
+   },
+   "risks": [
+    {
+     "key": "volatility",
+     "text": "Swings more than most: volatility 61% a year vs 28% for a typical S&P 500 stock"
+    },
+    {
+     "key": "big_move",
+     "text": "Big move last week: -13.2% vs SPY, 2.2\u00d7 its normal weekly gap"
+    }
+   ],
+   "edge": {
+    "expected": 0.0032,
+    "confidence": 0.521,
+    "tier": "Slight edge",
+    "typical_week_sd": 0.0593,
+    "typical_range": [
+     -0.0651,
+     0.074
+    ],
+    "edge_to_noise": 0.054,
+    "picks_to_tell_from_luck": 1374,
+    "backtest": {
+     "verdict": "Not beating SPY",
+     "t": -1.323116749945438,
+     "weeks": 552.2,
+     "avg_excess": -0.0009419904003122422
+    }
+   },
+   "track_record": {
+    "picks": 0,
+    "graded": 0,
+    "beat": 0,
+    "avg_excess": null,
+    "by_signal": {
+     "mom": {
+      "graded": 18,
+      "beat": 17,
+      "avg_excess": 0.0399
+     },
+     "rev5": {
+      "graded": 22,
+      "beat": 18,
+      "avg_excess": 0.0266
+     },
+     "earn_next": {
+      "graded": 19,
+      "beat": 16,
+      "avg_excess": 0.0332
+     },
+     "relvol": {
+      "graded": 9,
+      "beat": 6,
+      "avg_excess": 0.0002
+     },
+     "hi126": {
+      "graded": 17,
+      "beat": 13,
+      "avg_excess": 0.0271
+     },
+     "pead": {
+      "graded": 13,
+      "beat": 7,
+      "avg_excess": 0.0099
+     }
+    }
+   },
+   "backtest_used": [
+    "2015-11-27",
+    "2026-11-27"
+   ],
+   "pick": {
+    "pick_date": "2026-12-28",
+    "exit_date": "2027-01-04"
+   },
+   "eps_surprises": [
+    {
+     "period": "2026-12-31",
+     "actual": 4.42,
+     "estimate": 4.2087,
+     "surprise_pct": 5.0206
+    },
+    {
+     "period": "2026-09-30",
+     "actual": 3.91,
+     "estimate": 3.7394,
+     "surprise_pct": 4.5622
+    },
+    {
+     "period": "2026-06-30",
+     "actual": 3.35,
+     "estimate": 3.2167,
+     "surprise_pct": 4.144
+    },
+    {
+     "period": "2026-03-31",
+     "actual": 3.77,
+     "estimate": 3.6279,
+     "surprise_pct": 3.9169
+    }
+   ],
+   "analysts": [
+    {
+     "period": "2026-12-01",
+     "positive": 29,
+     "neutral": 2,
+     "negative": 0
+    },
+    {
+     "period": "2026-11-01",
+     "positive": 28,
+     "neutral": 2,
+     "negative": 0
+    },
+    {
+     "period": "2026-10-01",
+     "positive": 27,
+     "neutral": 3,
+     "negative": 0
+    },
+    {
+     "period": "2026-09-01",
+     "positive": 26,
+     "neutral": 5,
+     "negative": 1
+    }
+   ],
+   "summary": "Synopsys, Inc. (SNPS) is on the list for falling 13.2% behind SPY last week, an unusually big gap for this stock and a strong reaction to its last earnings (beat SPY by +13.0%). The model expects it to beat SPY by 0.32% over five days \u2014 a slight edge by our standards, and small next to the \u00b15.9% it normally moves against SPY in a week."
+  },
+  "ULTA": {
+   "ticker": "ULTA",
+   "signal_date": "2026-12-24",
+   "rank": 3,
+   "of": 495,
+   "score": 0.899,
+   "signals": [
+    {
+     "key": "mom",
+     "name": "6-month momentum",
+     "value": 0.3123,
+     "percentile": 91.0,
+     "z": 1.24,
+     "contribution": 0.276,
+     "weight": 1.0,
+     "sentence": "Rose +31.2% from 6 months ago to 1 month ago",
+     "evidence": {
+      "label": "No evidence",
+      "plain": "Showed no real effect on its own in our backtest",
+      "t": 0.05,
+      "avg": 5e-05
+     },
+     "share": 0.307
+    },
+    {
+     "key": "hi126",
+     "name": "Near 6-month high",
+     "value": -0.0912,
+     "percentile": 53.0,
+     "z": 0.36,
+     "contribution": 0.08,
+     "weight": 1.0,
+     "sentence": "9.1% below its 6-month high",
+     "evidence": {
+      "label": "No evidence",
+      "plain": "Showed no real effect on its own in our backtest",
+      "t": -1.77,
+      "avg": -0.001
+     },
+     "share": 0.089
+    },
+    {
+     "key": "rev5",
+     "name": "Last week's pullback",
+     "value": -0.0125,
+     "percentile": 92.0,
+     "z": 1.15,
+     "contribution": 0.256,
+     "weight": 1.0,
+     "sentence": "Moved -1.2% last week while SPY moved +2.9%: 4.2% behind SPY, 0.9\u00d7 its normal weekly gap",
+     "evidence": {
+      "label": "Weak evidence",
+      "plain": "A weak hint in our backtest, not proven",
+      "t": 1.01,
+      "avg": 0.00109
+     },
+     "share": 0.285
+    },
+    {
+     "key": "relvol",
+     "name": "Unusual volume",
+     "value": 1.2429,
+     "percentile": 92.0,
+     "z": 1.25,
+     "contribution": 0.139,
+     "weight": 0.5,
+     "sentence": "Trading volume 1.2\u00d7 its usual level this week",
+     "evidence": {
+      "label": "No evidence",
+      "plain": "Showed no real effect on its own in our backtest",
+      "t": -1.61,
+      "avg": -0.0013
+     },
+     "share": 0.155
+    },
+    {
+     "key": "pead",
+     "name": "Reaction to last earnings",
+     "value": 0.0602,
+     "percentile": 73.0,
+     "z": 0.66,
+     "contribution": 0.148,
+     "weight": 1.0,
+     "sentence": "Beat SPY by +6.0% around its last earnings report",
+     "evidence": {
+      "label": "Not tested",
+      "plain": "Not tested in our backtest.",
+      "t": null,
+      "avg": null
+     },
+     "share": 0.165
+    },
+    {
+     "key": "earn_next",
+     "name": "Earnings in the next 5 days",
+     "value": 0,
+     "percentile": null,
+     "z": null,
+     "contribution": 0.0,
+     "weight": 0.0,
+     "sentence": "No earnings report inside the 5 trading days",
+     "evidence": {
+      "label": "Not tested",
+      "plain": "Never tested on its own: the earnings bonus was not one of the signals checked in our backtest",
+      "t": null,
+      "avg": null
+     },
+     "share": 0.0
+    }
+   ],
+   "reasons": [
+    {
+     "key": "mom",
+     "text": "Strong 6-month trend: +31.2% (excluding the last month), higher than 91% of S&P 500 stocks",
+     "contribution": 0.276,
+     "evidence": "No evidence"
+    },
+    {
+     "key": "pead",
+     "text": "Strong reaction to its last earnings: beat SPY by +6.0%",
+     "contribution": 0.148,
+     "evidence": "Not tested"
+    }
+   ],
+   "context": {
+    "performance": [
+     {
+      "period": "1 week",
+      "stock": -0.0125,
+      "vs_spy": -0.0418,
+      "vs_sector": -0.0357
+     },
+     {
+      "period": "1 month",
+      "stock": -0.0445,
+      "vs_spy": -0.0744,
+      "vs_sector": -0.0158
+     },
+     {
+      "period": "3 months",
+      "stock": 0.1234,
+      "vs_spy": 0.1637,
+      "vs_sector": 0.0628
+     },
+     {
+      "period": "6 months",
+      "stock": 0.2539,
+      "vs_spy": 0.2385,
+      "vs_sector": 0.2832
+     },
+     {
+      "period": "12 months",
+      "stock": 0.0139,
+      "vs_spy": -0.0621,
+      "vs_sector": 0.0635
+     }
+    ],
+    "range52": {
+     "position": 0.632,
+     "below_high": 0.1335,
+     "above_low": 0.3588
+    },
+    "volatility": {
+     "stock": 0.343,
+     "spy": 0.226,
+     "ratio": 1.52,
+     "beta": 0.49
+    },
+    "week_move": {
+     "sd": 0.0489
+    },
+    "week_move_vs_spy": {
+     "sd": 0.0489,
+     "p10": -0.0621,
+     "p90": 0.0557,
+     "n": 252
+    },
+    "sector": "Consumer Discretionary",
+    "sector_peers": 47
+   },
+   "earnings": {
+    "next": null,
+    "past_moves": [
+     {
+      "date": "2026-12-03",
+      "vs_spy": 0.0602
+     }
+    ]
+   },
+   "risks": [],
+   "edge": {
+    "expected": 0.0032,
+    "confidence": 0.52,
+    "tier": "Slight edge",
+    "typical_week_sd": 0.0489,
+    "typical_range": [
+     -0.0621,
+     0.0557
+    ],
+    "edge_to_noise": 0.065,
+    "picks_to_tell_from_luck": 935,
+    "backtest": {
+     "verdict": "Not beating SPY",
+     "t": -1.323116749945438,
+     "weeks": 552.2,
+     "avg_excess": -0.0009419904003122422
+    }
+   },
+   "track_record": {
+    "picks": 12,
+    "graded": 7,
+    "beat": 3,
+    "avg_excess": -0.0034,
+    "by_signal": {
+     "mom": {
+      "graded": 18,
+      "beat": 17,
+      "avg_excess": 0.0399
+     },
+     "rev5": {
+      "graded": 22,
+      "beat": 18,
+      "avg_excess": 0.0266
+     },
+     "earn_next": {
+      "graded": 19,
+      "beat": 16,
+      "avg_excess": 0.0332
+     },
+     "relvol": {
+      "graded": 9,
+      "beat": 6,
+      "avg_excess": 0.0002
+     },
+     "hi126": {
+      "graded": 17,
+      "beat": 13,
+      "avg_excess": 0.0271
+     },
+     "pead": {
+      "graded": 13,
+      "beat": 7,
+      "avg_excess": 0.0099
+     }
+    }
+   },
+   "backtest_used": [
+    "2015-11-27",
+    "2026-11-27"
+   ],
+   "pick": {
+    "pick_date": "2026-12-28",
+    "exit_date": "2027-01-04"
+   },
+   "eps_surprises": [
+    {
+     "period": "2026-12-31",
+     "actual": 5.9,
+     "estimate": 5.8071,
+     "surprise_pct": 1.5998
+    },
+    {
+     "period": "2026-09-30",
+     "actual": 6.55,
+     "estimate": 6.3094,
+     "surprise_pct": 3.8134
+    },
+    {
+     "period": "2026-06-30",
+     "actual": 7.74,
+     "estimate": 6.9976,
+     "surprise_pct": 10.6094
+    },
+    {
+     "period": "2026-03-31",
+     "actual": 8.01,
+     "estimate": 8.1809,
+     "surprise_pct": -2.089
+    }
+   ],
+   "analysts": [
+    {
+     "period": "2026-12-01",
+     "positive": 25,
+     "neutral": 10,
+     "negative": 0
+    },
+    {
+     "period": "2026-11-01",
+     "positive": 25,
+     "neutral": 10,
+     "negative": 0
+    },
+    {
+     "period": "2026-10-01",
+     "positive": 25,
+     "neutral": 10,
+     "negative": 0
+    },
+    {
+     "period": "2026-09-01",
+     "positive": 25,
+     "neutral": 8,
+     "negative": 1
+    }
+   ],
+   "summary": "Ulta Beauty Inc (ULTA) is on the list for a strong six-month rise (+31.2%, more than 91% of S&P 500 stocks) and a strong reaction to its last earnings (beat SPY by +6.0%). The model expects it to beat SPY by 0.32% over five days \u2014 a slight edge by our standards, and small next to the \u00b14.9% it normally moves against SPY in a week."
+  },
+  "TGT": {
+   "ticker": "TGT",
+   "signal_date": "2026-12-24",
+   "rank": 4,
+   "of": 495,
+   "score": 0.872,
+   "signals": [
+    {
+     "key": "mom",
+     "name": "6-month momentum",
+     "value": 0.2541,
+     "percentile": 87.0,
+     "z": 1.0,
+     "contribution": 0.222,
+     "weight": 1.0,
+     "sentence": "Rose +25.4% from 6 months ago to 1 month ago",
+     "evidence": {
+      "label": "No evidence",
+      "plain": "Showed no real effect on its own in our backtest",
+      "t": 0.05,
+      "avg": 5e-05
+     },
+     "share": 0.254
+    },
+    {
+     "key": "hi126",
+     "name": "Near 6-month high",
+     "value": -0.1161,
+     "percentile": 43.0,
+     "z": 0.16,
+     "contribution": 0.035,
+     "weight": 1.0,
+     "sentence": "11.6% below its 6-month high",
+     "evidence": {
+      "label": "No evidence",
+      "plain": "Showed no real effect on its own in our backtest",
+      "t": -1.77,
+      "avg": -0.001
+     },
+     "share": 0.04
+    },
+    {
+     "key": "rev5",
+     "name": "Last week's pullback",
+     "value": -0.0321,
+     "percentile": 96.0,
+     "z": 1.7,
+     "contribution": 0.379,
+     "weight": 1.0,
+     "sentence": "Moved -3.2% last week while SPY moved +2.9%: 6.1% behind SPY, 1.3\u00d7 its normal weekly gap",
+     "evidence": {
+      "label": "Weak evidence",
+      "plain": "A weak hint in our backtest, not proven",
+      "t": 1.01,
+      "avg": 0.00109
+     },
+     "share": 0.434
+    },
+    {
+     "key": "relvol",
+     "name": "Unusual volume",
+     "value": 1.0168,
+     "percentile": 66.0,
+     "z": 0.36,
+     "contribution": 0.04,
+     "weight": 0.5,
+     "sentence": "Trading volume 1.0\u00d7 its usual level this week",
+     "evidence": {
+      "label": "No evidence",
+      "plain": "Showed no real effect on its own in our backtest",
+      "t": -1.61,
+      "avg": -0.0013
+     },
+     "share": 0.046
+    },
+    {
+     "key": "pead",
+     "name": "Reaction to last earnings",
+     "value": 0.0771,
+     "percentile": 84.0,
+     "z": 0.88,
+     "contribution": 0.197,
+     "weight": 1.0,
+     "sentence": "Beat SPY by +7.7% around its last earnings report",
+     "evidence": {
+      "label": "Not tested",
+      "plain": "Not tested in our backtest.",
+      "t": null,
+      "avg": null
+     },
+     "share": 0.226
+    },
+    {
+     "key": "earn_next",
+     "name": "Earnings in the next 5 days",
+     "value": 0,
+     "percentile": null,
+     "z": null,
+     "contribution": 0.0,
+     "weight": 0.0,
+     "sentence": "No earnings report inside the 5 trading days",
+     "evidence": {
+      "label": "Not tested",
+      "plain": "Never tested on its own: the earnings bonus was not one of the signals checked in our backtest",
+      "t": null,
+      "avg": null
+     },
+     "share": 0.0
+    }
+   ],
+   "reasons": [
+    {
+     "key": "rev5",
+     "text": "Fell behind SPY last week: -6.1% vs SPY, 1.3\u00d7 its normal weekly gap (short-term bounce candidate)",
+     "contribution": 0.379,
+     "evidence": "Weak evidence"
+    },
+    {
+     "key": "mom",
+     "text": "Strong 6-month trend: +25.4% (excluding the last month), higher than 87% of S&P 500 stocks",
+     "contribution": 0.222,
+     "evidence": "No evidence"
+    },
+    {
+     "key": "pead",
+     "text": "Strong reaction to its last earnings: beat SPY by +7.7%",
+     "contribution": 0.197,
+     "evidence": "Not tested"
+    }
+   ],
+   "context": {
+    "performance": [
+     {
+      "period": "1 week",
+      "stock": -0.0321,
+      "vs_spy": -0.0614,
+      "vs_sector": -0.0532
+     },
+     {
+      "period": "1 month",
+      "stock": -0.1029,
+      "vs_spy": -0.1327,
+      "vs_sector": -0.0831
+     },
+     {
+      "period": "3 months",
+      "stock": 0.0032,
+      "vs_spy": 0.0435,
+      "vs_sector": -0.0706
+     },
+     {
+      "period": "6 months",
+      "stock": 0.1251,
+      "vs_spy": 0.1097,
+      "vs_sector": 0.0884
+     },
+     {
+      "period": "12 months",
+      "stock": 0.675,
+      "vs_spy": 0.599,
+      "vs_sector": 0.5731
+     }
+    ],
+    "range52": {
+     "position": 0.747,
+     "below_high": 0.1161,
+     "above_low": 0.6363
+    },
+    "volatility": {
+     "stock": 0.344,
+     "spy": 0.226,
+     "ratio": 1.53,
+     "beta": 0.38
+    },
+    "week_move": {
+     "sd": 0.0403
+    },
+    "week_move_vs_spy": {
+     "sd": 0.0462,
+     "p10": -0.0449,
+     "p90": 0.0715,
+     "n": 252
+    },
+    "sector": "Consumer Staples",
+    "sector_peers": 32
+   },
+   "earnings": {
+    "next": null,
+    "past_moves": [
+     {
+      "date": "2026-11-18",
+      "vs_spy": 0.0771
+     }
+    ]
+   },
+   "risks": [],
+   "edge": {
+    "expected": 0.0031,
+    "confidence": 0.52,
+    "tier": "Slight edge",
+    "typical_week_sd": 0.0462,
+    "typical_range": [
+     -0.0449,
+     0.0715
+    ],
+    "edge_to_noise": 0.067,
+    "picks_to_tell_from_luck": 889,
+    "backtest": {
+     "verdict": "Not beating SPY",
+     "t": -1.323116749945438,
+     "weeks": 552.2,
+     "avg_excess": -0.0009419904003122422
+    }
+   },
+   "track_record": {
+    "picks": 4,
+    "graded": 3,
+    "beat": 1,
+    "avg_excess": -0.0179,
+    "by_signal": {
+     "mom": {
+      "graded": 18,
+      "beat": 17,
+      "avg_excess": 0.0399
+     },
+     "rev5": {
+      "graded": 22,
+      "beat": 18,
+      "avg_excess": 0.0266
+     },
+     "earn_next": {
+      "graded": 19,
+      "beat": 16,
+      "avg_excess": 0.0332
+     },
+     "relvol": {
+      "graded": 9,
+      "beat": 6,
+      "avg_excess": 0.0002
+     },
+     "hi126": {
+      "graded": 17,
+      "beat": 13,
+      "avg_excess": 0.0271
+     },
+     "pead": {
+      "graded": 13,
+      "beat": 7,
+      "avg_excess": 0.0099
+     }
+    }
+   },
+   "backtest_used": [
+    "2015-11-27",
+    "2026-11-27"
+   ],
+   "pick": {
+    "pick_date": "2026-12-28",
+    "exit_date": "2027-01-04"
+   },
+   "eps_surprises": [
+    {
+     "period": "2026-12-31",
+     "actual": 2.65,
+     "estimate": 2.0925,
+     "surprise_pct": 26.6428
+    },
+    {
+     "period": "2026-09-30",
+     "actual": 2.46,
+     "estimate": 2.3534,
+     "surprise_pct": 4.5296
+    },
+    {
+     "period": "2026-06-30",
+     "actual": 1.71,
+     "estimate": 1.477,
+     "surprise_pct": 15.7752
+    },
+    {
+     "period": "2026-03-31",
+     "actual": 2.44,
+     "estimate": 2.177,
+     "surprise_pct": 12.0808
+    }
+   ],
+   "analysts": [
+    {
+     "period": "2026-12-01",
+     "positive": 17,
+     "neutral": 24,
+     "negative": 3
+    },
+    {
+     "period": "2026-11-01",
+     "positive": 16,
+     "neutral": 24,
+     "negative": 3
+    },
+    {
+     "period": "2026-10-01",
+     "positive": 16,
+     "neutral": 24,
+     "negative": 3
+    },
+    {
+     "period": "2026-09-01",
+     "positive": 15,
+     "neutral": 25,
+     "negative": 3
+    }
+   ],
+   "summary": "Target Corp (TGT) is on the list for falling 6.1% behind SPY last week, an unusually big gap for this stock and a strong six-month rise (+25.4%, more than 87% of S&P 500 stocks) and a strong reaction to its last earnings (beat SPY by +7.7%). The model expects it to beat SPY by 0.31% over five days \u2014 a slight edge by our standards, and small next to the \u00b14.6% it normally moves against SPY in a week."
+  },
+  "PTC": {
+   "ticker": "PTC",
+   "signal_date": "2026-12-24",
+   "rank": 5,
+   "of": 495,
+   "score": 0.843,
+   "signals": [
+    {
+     "key": "mom",
+     "name": "6-month momentum",
+     "value": 0.6937,
+     "percentile": 99.0,
+     "z": 2.83,
+     "contribution": 0.628,
+     "weight": 1.0,
+     "sentence": "Rose +69.4% from 6 months ago to 1 month ago",
+     "evidence": {
+      "label": "No evidence",
+      "plain": "Showed no real effect on its own in our backtest",
+      "t": 0.05,
+      "avg": 5e-05
+     },
+     "share": 0.506
+    },
+    {
+     "key": "hi126",
+     "name": "Near 6-month high",
+     "value": -0.0,
+     "percentile": 94.0,
+     "z": 1.09,
+     "contribution": 0.243,
+     "weight": 1.0,
+     "sentence": "At its 6-month high",
+     "evidence": {
+      "label": "No evidence",
+      "plain": "Showed no real effect on its own in our backtest",
+      "t": -1.77,
+      "avg": -0.001
+     },
+     "share": 0.196
+    },
+    {
+     "key": "rev5",
+     "name": "Last week's pullback",
+     "value": 0.0013,
+     "percentile": 86.0,
+     "z": 0.77,
+     "contribution": 0.171,
+     "weight": 1.0,
+     "sentence": "Moved +0.1% last week while SPY moved +2.9%: 2.8% behind SPY, 0.4\u00d7 its normal weekly gap",
+     "evidence": {
+      "label": "Weak evidence",
+      "plain": "A weak hint in our backtest, not proven",
+      "t": 1.01,
+      "avg": 0.00109
+     },
+     "share": 0.138
+    },
+    {
+     "key": "relvol",
+     "name": "Unusual volume",
+     "value": 0.6257,
+     "percentile": 4.0,
+     "z": -1.79,
+     "contribution": -0.199,
+     "weight": 0.5,
+     "sentence": "Trading volume 0.6\u00d7 its usual level this week",
+     "evidence": {
+      "label": "No evidence",
+      "plain": "Showed no real effect on its own in our backtest",
+      "t": -1.61,
+      "avg": -0.0013
+     },
+     "share": 0.16
+    },
+    {
+     "key": "pead",
+     "name": "Reaction to last earnings",
+     "value": null,
+     "percentile": null,
+     "z": 0.0,
+     "contribution": 0.0,
+     "weight": 1.0,
+     "sentence": "No earnings report in the last 3 months",
+     "evidence": {
+      "label": "Not tested",
+      "plain": "Not tested in our backtest.",
+      "t": null,
+      "avg": null
+     },
+     "share": 0.0
+    },
+    {
+     "key": "earn_next",
+     "name": "Earnings in the next 5 days",
+     "value": 0,
+     "percentile": null,
+     "z": null,
+     "contribution": 0.0,
+     "weight": 0.0,
+     "sentence": "No earnings report inside the 5 trading days",
+     "evidence": {
+      "label": "Not tested",
+      "plain": "Never tested on its own: the earnings bonus was not one of the signals checked in our backtest",
+      "t": null,
+      "avg": null
+     },
+     "share": 0.0
+    }
+   ],
+   "reasons": [
+    {
+     "key": "mom",
+     "text": "Strong 6-month trend: +69.4% (excluding the last month), higher than 99% of S&P 500 stocks",
+     "contribution": 0.628,
+     "evidence": "No evidence"
+    },
+    {
+     "key": "hi126",
+     "text": "At its 6-month high",
+     "contribution": 0.243,
+     "evidence": "No evidence"
+    }
+   ],
+   "context": {
+    "performance": [
+     {
+      "period": "1 week",
+      "stock": 0.0013,
+      "vs_spy": -0.0281,
+      "vs_sector": -0.0126
+     },
+     {
+      "period": "1 month",
+      "stock": 0.0048,
+      "vs_spy": -0.025,
+      "vs_sector": -0.0915
+     },
+     {
+      "period": "3 months",
+      "stock": 0.4259,
+      "vs_spy": 0.4662,
+      "vs_sector": 0.5218
+     },
+     {
+      "period": "6 months",
+      "stock": 0.7019,
+      "vs_spy": 0.6864,
+      "vs_sector": 0.6729
+     },
+     {
+      "period": "12 months",
+      "stock": 0.1189,
+      "vs_spy": 0.0429,
+      "vs_sector": -0.1088
+     }
+    ],
+    "range52": {
+     "position": 1.0,
+     "below_high": 0.0,
+     "above_low": 0.7532
+    },
+    "volatility": {
+     "stock": 0.692,
+     "spy": 0.226,
+     "ratio": 3.07,
+     "beta": 0.28
+    },
+    "week_move": {
+     "sd": 0.0723
+    },
+    "week_move_vs_spy": {
+     "sd": 0.0713,
+     "p10": -0.0571,
+     "p90": 0.0561,
+     "n": 252
+    },
+    "sector": "Information Technology",
+    "sector_peers": 75
+   },
+   "earnings": {
+    "next": null,
+    "past_moves": []
+   },
+   "risks": [
+    {
+     "key": "volatility",
+     "text": "Swings more than most: volatility 69% a year vs 28% for a typical S&P 500 stock"
+    },
+    {
+     "key": "near_high",
+     "text": "At its 52-week high"
+    }
+   ],
+   "edge": {
+    "expected": 0.003,
+    "confidence": 0.519,
+    "tier": "Slight edge",
+    "typical_week_sd": 0.0713,
+    "typical_range": [
+     -0.0571,
+     0.0561
+    ],
+    "edge_to_noise": 0.042,
+    "picks_to_tell_from_luck": 2260,
+    "backtest": {
+     "verdict": "Not beating SPY",
+     "t": -1.323116749945438,
+     "weeks": 552.2,
+     "avg_excess": -0.0009419904003122422
+    }
+   },
+   "track_record": {
+    "picks": 0,
+    "graded": 0,
+    "beat": 0,
+    "avg_excess": null,
+    "by_signal": {
+     "mom": {
+      "graded": 18,
+      "beat": 17,
+      "avg_excess": 0.0399
+     },
+     "rev5": {
+      "graded": 22,
+      "beat": 18,
+      "avg_excess": 0.0266
+     },
+     "earn_next": {
+      "graded": 19,
+      "beat": 16,
+      "avg_excess": 0.0332
+     },
+     "relvol": {
+      "graded": 9,
+      "beat": 6,
+      "avg_excess": 0.0002
+     },
+     "hi126": {
+      "graded": 17,
+      "beat": 13,
+      "avg_excess": 0.0271
+     },
+     "pead": {
+      "graded": 13,
+      "beat": 7,
+      "avg_excess": 0.0099
+     }
+    }
+   },
+   "backtest_used": [
+    "2015-11-27",
+    "2026-11-27"
+   ],
+   "pick": {
+    "pick_date": "2026-12-28",
+    "exit_date": "2027-01-04"
+   },
+   "eps_surprises": [
+    {
+     "period": "2026-09-30",
+     "actual": 2.03,
+     "estimate": 1.9818,
+     "surprise_pct": 2.4321
+    },
+    {
+     "period": "2026-06-30",
+     "actual": 1.58,
+     "estimate": 1.5825,
+     "surprise_pct": -0.158
+    },
+    {
+     "period": "2026-03-31",
+     "actual": 2.69,
+     "estimate": 2.1278,
+     "surprise_pct": 26.4217
+    },
+    {
+     "period": "2025-12-31",
+     "actual": 1.92,
+     "estimate": 1.5794,
+     "surprise_pct": 21.5652
+    }
+   ],
+   "analysts": [
+    {
+     "period": "2026-12-01",
+     "positive": 5,
+     "neutral": 18,
+     "negative": 0
+    },
+    {
+     "period": "2026-11-01",
+     "positive": 6,
+     "neutral": 17,
+     "negative": 0
+    },
+    {
+     "period": "2026-10-01",
+     "positive": 17,
+     "neutral": 6,
+     "negative": 1
+    },
+    {
+     "period": "2026-09-01",
+     "positive": 17,
+     "neutral": 8,
+     "negative": 1
+    }
+   ],
+   "summary": "PTC Inc. (PTC) is on the list for a strong six-month rise (+69.4%, more than 99% of S&P 500 stocks) and trading at its six-month high. The model expects it to beat SPY by 0.30% over five days \u2014 a slight edge by our standards, and small next to the \u00b17.1% it normally moves against SPY in a week."
+  },
+  "CPAY": {
+   "ticker": "CPAY",
+   "signal_date": "2026-12-24",
+   "rank": 6,
+   "of": 495,
+   "score": 0.786,
+   "signals": [
+    {
+     "key": "mom",
+     "name": "6-month momentum",
+     "value": 0.3472,
+     "percentile": 94.0,
+     "z": 1.39,
+     "contribution": 0.308,
+     "weight": 1.0,
+     "sentence": "Rose +34.7% from 6 months ago to 1 month ago",
+     "evidence": {
+      "label": "No evidence",
+      "plain": "Showed no real effect on its own in our backtest",
+      "t": 0.05,
+      "avg": 5e-05
+     },
+     "share": 0.392
+    },
+    {
+     "key": "hi126",
+     "name": "Near 6-month high",
+     "value": -0.0014,
+     "percentile": 94.0,
+     "z": 1.08,
+     "contribution": 0.241,
+     "weight": 1.0,
+     "sentence": "At its 6-month high",
+     "evidence": {
+      "label": "No evidence",
+      "plain": "Showed no real effect on its own in our backtest",
+      "t": -1.77,
+      "avg": -0.001
+     },
+     "share": 0.307
+    },
+    {
+     "key": "rev5",
+     "name": "Last week's pullback",
+     "value": 0.018,
+     "percentile": 72.0,
+     "z": 0.3,
+     "contribution": 0.066,
+     "weight": 1.0,
+     "sentence": "Moved +1.8% last week while SPY moved +2.9%: 1.1% behind SPY, 0.2\u00d7 its normal weekly gap",
+     "evidence": {
+      "label": "Weak evidence",
+      "plain": "A weak hint in our backtest, not proven",
+      "t": 1.01,
+      "avg": 0.00109
+     },
+     "share": 0.084
+    },
+    {
+     "key": "relvol",
+     "name": "Unusual volume",
+     "value": 1.3267,
+     "percentile": 95.0,
+     "z": 1.54,
+     "contribution": 0.171,
+     "weight": 0.5,
+     "sentence": "Trading volume 1.3\u00d7 its usual level this week",
+     "evidence": {
+      "label": "No evidence",
+      "plain": "Showed no real effect on its own in our backtest",
+      "t": -1.61,
+      "avg": -0.0013
+     },
+     "share": 0.218
+    },
+    {
+     "key": "pead",
+     "name": "Reaction to last earnings",
+     "value": null,
+     "percentile": null,
+     "z": 0.0,
+     "contribution": 0.0,
+     "weight": 1.0,
+     "sentence": "No earnings report in the last 3 months",
+     "evidence": {
+      "label": "Not tested",
+      "plain": "Not tested in our backtest.",
+      "t": null,
+      "avg": null
+     },
+     "share": 0.0
+    },
+    {
+     "key": "earn_next",
+     "name": "Earnings in the next 5 days",
+     "value": 0,
+     "percentile": null,
+     "z": null,
+     "contribution": 0.0,
+     "weight": 0.0,
+     "sentence": "No earnings report inside the 5 trading days",
+     "evidence": {
+      "label": "Not tested",
+      "plain": "Never tested on its own: the earnings bonus was not one of the signals checked in our backtest",
+      "t": null,
+      "avg": null
+     },
+     "share": 0.0
+    }
+   ],
+   "reasons": [
+    {
+     "key": "mom",
+     "text": "Strong 6-month trend: +34.7% (excluding the last month), higher than 94% of S&P 500 stocks",
+     "contribution": 0.308,
+     "evidence": "No evidence"
+    },
+    {
+     "key": "hi126",
+     "text": "At its 6-month high",
+     "contribution": 0.241,
+     "evidence": "No evidence"
+    }
+   ],
+   "context": {
+    "performance": [
+     {
+      "period": "1 week",
+      "stock": 0.018,
+      "vs_spy": -0.0113,
+      "vs_sector": -0.0187
+     },
+     {
+      "period": "1 month",
+      "stock": 0.0512,
+      "vs_spy": 0.0214,
+      "vs_sector": 0.082
+     },
+     {
+      "period": "3 months",
+      "stock": 0.1827,
+      "vs_spy": 0.2231,
+      "vs_sector": 0.199
+     },
+     {
+      "period": "6 months",
+      "stock": 0.4162,
+      "vs_spy": 0.4008,
+      "vs_sector": 0.3919
+     },
+     {
+      "period": "12 months",
+      "stock": 0.52,
+      "vs_spy": 0.444,
+      "vs_sector": 0.5461
+     }
+    ],
+    "range52": {
+     "position": 0.997,
+     "below_high": 0.0014,
+     "above_low": 0.6557
+    },
+    "volatility": {
+     "stock": 0.295,
+     "spy": 0.226,
+     "ratio": 1.31,
+     "beta": 0.23
+    },
+    "week_move": {
+     "sd": 0.0495
+    },
+    "week_move_vs_spy": {
+     "sd": 0.0458,
+     "p10": -0.0363,
+     "p90": 0.0595,
+     "n": 252
+    },
+    "sector": "Financials",
+    "sector_peers": 76
+   },
+   "earnings": {
+    "next": null,
+    "past_moves": []
+   },
+   "risks": [
+    {
+     "key": "near_high",
+     "text": "At its 52-week high"
+    }
+   ],
+   "edge": {
+    "expected": 0.0029,
+    "confidence": 0.517,
+    "tier": "Slight edge",
+    "typical_week_sd": 0.0458,
+    "typical_range": [
+     -0.0363,
+     0.0595
+    ],
+    "edge_to_noise": 0.063,
+    "picks_to_tell_from_luck": 998,
+    "backtest": {
+     "verdict": "Not beating SPY",
+     "t": -1.323116749945438,
+     "weeks": 552.2,
+     "avg_excess": -0.0009419904003122422
+    }
+   },
+   "track_record": {
+    "picks": 0,
+    "graded": 0,
+    "beat": 0,
+    "avg_excess": null,
+    "by_signal": {
+     "mom": {
+      "graded": 18,
+      "beat": 17,
+      "avg_excess": 0.0399
+     },
+     "rev5": {
+      "graded": 22,
+      "beat": 18,
+      "avg_excess": 0.0266
+     },
+     "earn_next": {
+      "graded": 19,
+      "beat": 16,
+      "avg_excess": 0.0332
+     },
+     "relvol": {
+      "graded": 9,
+      "beat": 6,
+      "avg_excess": 0.0002
+     },
+     "hi126": {
+      "graded": 17,
+      "beat": 13,
+      "avg_excess": 0.0271
+     },
+     "pead": {
+      "graded": 13,
+      "beat": 7,
+      "avg_excess": 0.0099
+     }
+    }
+   },
+   "backtest_used": [
+    "2015-11-27",
+    "2026-11-27"
+   ],
+   "pick": {
+    "pick_date": "2026-12-28",
+    "exit_date": "2027-01-04"
+   },
+   "eps_surprises": [
+    {
+     "period": "2026-09-30",
+     "actual": 7.54,
+     "estimate": 7.3473,
+     "surprise_pct": 2.6227
+    },
+    {
+     "period": "2026-06-30",
+     "actual": 7,
+     "estimate": 6.7073,
+     "surprise_pct": 4.3639
+    },
+    {
+     "period": "2026-03-31",
+     "actual": 5.8,
+     "estimate": 5.5812,
+     "surprise_pct": 3.9203
+    },
+    {
+     "period": "2025-12-31",
+     "actual": 6.04,
+     "estimate": 6.0618,
+     "surprise_pct": -0.3596
+    }
+   ],
+   "analysts": [
+    {
+     "period": "2026-12-01",
+     "positive": 20,
+     "neutral": 4,
+     "negative": 0
+    },
+    {
+     "period": "2026-11-01",
+     "positive": 20,
+     "neutral": 4,
+     "negative": 0
+    },
+    {
+     "period": "2026-10-01",
+     "positive": 20,
+     "neutral": 4,
+     "negative": 0
+    },
+    {
+     "period": "2026-09-01",
+     "positive": 19,
+     "neutral": 4,
+     "negative": 0
+    }
+   ],
+   "summary": "Corpay, Inc. (CPAY) is on the list for a strong six-month rise (+34.7%, more than 94% of S&P 500 stocks) and trading at its six-month high. The model expects it to beat SPY by 0.29% over five days \u2014 a slight edge by our standards, and small next to the \u00b14.6% it normally moves against SPY in a week."
+  },
+  "A": {
+   "ticker": "A",
+   "signal_date": "2026-12-24",
+   "rank": 7,
+   "of": 495,
+   "score": 0.741,
+   "signals": [
+    {
+     "key": "mom",
+     "name": "6-month momentum",
+     "value": 0.3493,
+     "percentile": 94.0,
+     "z": 1.4,
+     "contribution": 0.31,
+     "weight": 1.0,
+     "sentence": "Rose +34.9% from 6 months ago to 1 month ago",
+     "evidence": {
+      "label": "No evidence",
+      "plain": "Showed no real effect on its own in our backtest",
+      "t": 0.05,
+      "avg": 5e-05
+     },
+     "share": 0.354
+    },
+    {
+     "key": "hi126",
+     "name": "Near 6-month high",
+     "value": -0.0081,
+     "percentile": 91.0,
+     "z": 1.03,
+     "contribution": 0.228,
+     "weight": 1.0,
+     "sentence": "0.8% below its 6-month high",
+     "evidence": {
+      "label": "No evidence",
+      "plain": "Showed no real effect on its own in our backtest",
+      "t": -1.77,
+      "avg": -0.001
+     },
+     "share": 0.261
+    },
+    {
+     "key": "rev5",
+     "name": "Last week's pullback",
+     "value": 0.0009,
+     "percentile": 87.0,
+     "z": 0.78,
+     "contribution": 0.173,
+     "weight": 1.0,
+     "sentence": "Moved +0.1% last week while SPY moved +2.9%: 2.8% behind SPY, 0.6\u00d7 its normal weekly gap",
+     "evidence": {
+      "label": "Weak evidence",
+      "plain": "A weak hint in our backtest, not proven",
+      "t": 1.01,
+      "avg": 0.00109
+     },
+     "share": 0.198
+    },
+    {
+     "key": "relvol",
+     "name": "Unusual volume",
+     "value": 0.8167,
+     "percentile": 26.0,
+     "z": -0.61,
+     "contribution": -0.068,
+     "weight": 0.5,
+     "sentence": "Trading volume 0.8\u00d7 its usual level this week",
+     "evidence": {
+      "label": "No evidence",
+      "plain": "Showed no real effect on its own in our backtest",
+      "t": -1.61,
+      "avg": -0.0013
+     },
+     "share": 0.078
+    },
+    {
+     "key": "pead",
+     "name": "Reaction to last earnings",
+     "value": 0.0426,
+     "percentile": 66.0,
+     "z": 0.43,
+     "contribution": 0.096,
+     "weight": 1.0,
+     "sentence": "Beat SPY by +4.3% around its last earnings report",
+     "evidence": {
+      "label": "Not tested",
+      "plain": "Not tested in our backtest.",
+      "t": null,
+      "avg": null
+     },
+     "share": 0.11
+    },
+    {
+     "key": "earn_next",
+     "name": "Earnings in the next 5 days",
+     "value": 0,
+     "percentile": null,
+     "z": null,
+     "contribution": 0.0,
+     "weight": 0.0,
+     "sentence": "No earnings report inside the 5 trading days",
+     "evidence": {
+      "label": "Not tested",
+      "plain": "Never tested on its own: the earnings bonus was not one of the signals checked in our backtest",
+      "t": null,
+      "avg": null
+     },
+     "share": 0.0
+    }
+   ],
+   "reasons": [
+    {
+     "key": "mom",
+     "text": "Strong 6-month trend: +34.9% (excluding the last month), higher than 94% of S&P 500 stocks",
+     "contribution": 0.31,
+     "evidence": "No evidence"
+    },
+    {
+     "key": "hi126",
+     "text": "Within 0.8% of its 6-month high",
+     "contribution": 0.228,
+     "evidence": "No evidence"
+    }
+   ],
+   "context": {
+    "performance": [
+     {
+      "period": "1 week",
+      "stock": 0.0009,
+      "vs_spy": -0.0285,
+      "vs_sector": -0.0258
+     },
+     {
+      "period": "1 month",
+      "stock": 0.01,
+      "vs_spy": -0.0199,
+      "vs_sector": 0.01
+     },
+     {
+      "period": "3 months",
+      "stock": 0.0727,
+      "vs_spy": 0.113,
+      "vs_sector": -0.0092
+     },
+     {
+      "period": "6 months",
+      "stock": 0.3628,
+      "vs_spy": 0.3473,
+      "vs_sector": 0.1963
+     },
+     {
+      "period": "12 months",
+      "stock": 0.3396,
+      "vs_spy": 0.2636,
+      "vs_sector": 0.131
+     }
+    ],
+    "range52": {
+     "position": 0.98,
+     "below_high": 0.0081,
+     "above_low": 0.6813
+    },
+    "volatility": {
+     "stock": 0.295,
+     "spy": 0.226,
+     "ratio": 1.31,
+     "beta": 0.71
+    },
+    "week_move": {
+     "sd": 0.0454
+    },
+    "week_move_vs_spy": {
+     "sd": 0.0444,
+     "p10": -0.0459,
+     "p90": 0.0624,
+     "n": 252
+    },
+    "sector": "Health Care",
+    "sector_peers": 59
+   },
+   "earnings": {
+    "next": null,
+    "past_moves": [
+     {
+      "date": "2026-11-23",
+      "vs_spy": 0.0426
+     }
+    ]
+   },
+   "risks": [
+    {
+     "key": "near_high",
+     "text": "Trading 0.8% below its 52-week high"
+    }
+   ],
+   "edge": {
+    "expected": 0.0027,
+    "confidence": 0.515,
+    "tier": "Slight edge",
+    "typical_week_sd": 0.0444,
+    "typical_range": [
+     -0.0459,
+     0.0624
+    ],
+    "edge_to_noise": 0.061,
+    "picks_to_tell_from_luck": 1082,
+    "backtest": {
+     "verdict": "Not beating SPY",
+     "t": -1.323116749945438,
+     "weeks": 552.2,
+     "avg_excess": -0.0009419904003122422
+    }
+   },
+   "track_record": {
+    "picks": 0,
+    "graded": 0,
+    "beat": 0,
+    "avg_excess": null,
+    "by_signal": {
+     "mom": {
+      "graded": 18,
+      "beat": 17,
+      "avg_excess": 0.0399
+     },
+     "rev5": {
+      "graded": 22,
+      "beat": 18,
+      "avg_excess": 0.0266
+     },
+     "earn_next": {
+      "graded": 19,
+      "beat": 16,
+      "avg_excess": 0.0332
+     },
+     "relvol": {
+      "graded": 9,
+      "beat": 6,
+      "avg_excess": 0.0002
+     },
+     "hi126": {
+      "graded": 17,
+      "beat": 13,
+      "avg_excess": 0.0271
+     },
+     "pead": {
+      "graded": 13,
+      "beat": 7,
+      "avg_excess": 0.0099
+     }
+    }
+   },
+   "backtest_used": [
+    "2015-11-27",
+    "2026-11-27"
+   ],
+   "pick": {
+    "pick_date": "2026-12-28",
+    "exit_date": "2027-01-04"
+   },
+   "eps_surprises": [
+    {
+     "period": "2026-12-31",
+     "actual": 1.86,
+     "estimate": 1.7605,
+     "surprise_pct": 5.6518
+    },
+    {
+     "period": "2026-09-30",
+     "actual": 1.62,
+     "estimate": 1.5154,
+     "surprise_pct": 6.9025
+    },
+    {
+     "period": "2026-06-30",
+     "actual": 1.49,
+     "estimate": 1.4351,
+     "surprise_pct": 3.8255
+    },
+    {
+     "period": "2026-03-31",
+     "actual": 1.36,
+     "estimate": 1.396,
+     "surprise_pct": -2.5788
+    }
+   ],
+   "analysts": [
+    {
+     "period": "2026-12-01",
+     "positive": 23,
+     "neutral": 7,
+     "negative": 0
+    },
+    {
+     "period": "2026-11-01",
+     "positive": 22,
+     "neutral": 8,
+     "negative": 0
+    },
+    {
+     "period": "2026-10-01",
+     "positive": 21,
+     "neutral": 8,
+     "negative": 0
+    },
+    {
+     "period": "2026-09-01",
+     "positive": 23,
+     "neutral": 7,
+     "negative": 0
+    }
+   ],
+   "summary": "Agilent Technologies, Inc. (A) is on the list for a strong six-month rise (+34.9%, more than 94% of S&P 500 stocks) and trading within 0.8% of its 6-month high. The model expects it to beat SPY by 0.27% over five days \u2014 a slight edge by our standards, and small next to the \u00b14.4% it normally moves against SPY in a week."
+  },
+  "DG": {
+   "ticker": "DG",
+   "signal_date": "2026-12-24",
+   "rank": 8,
+   "of": 495,
+   "score": 0.728,
+   "signals": [
+    {
+     "key": "mom",
+     "name": "6-month momentum",
+     "value": 0.1602,
+     "percentile": 77.0,
+     "z": 0.61,
+     "contribution": 0.135,
+     "weight": 1.0,
+     "sentence": "Rose +16.0% from 6 months ago to 1 month ago",
+     "evidence": {
+      "label": "No evidence",
+      "plain": "Showed no real effect on its own in our backtest",
+      "t": 0.05,
+      "avg": 5e-05
+     },
+     "share": 0.185
+    },
+    {
+     "key": "hi126",
+     "name": "Near 6-month high",
+     "value": -0.015,
+     "percentile": 87.0,
+     "z": 0.97,
+     "contribution": 0.216,
+     "weight": 1.0,
+     "sentence": "1.5% below its 6-month high",
+     "evidence": {
+      "label": "No evidence",
+      "plain": "Showed no real effect on its own in our backtest",
+      "t": -1.77,
+      "avg": -0.001
+     },
+     "share": 0.297
+    },
+    {
+     "key": "rev5",
+     "name": "Last week's pullback",
+     "value": -0.0066,
+     "percentile": 90.0,
+     "z": 0.99,
+     "contribution": 0.22,
+     "weight": 1.0,
+     "sentence": "Moved -0.7% last week while SPY moved +2.9%: 3.6% behind SPY, 0.7\u00d7 its normal weekly gap",
+     "evidence": {
+      "label": "Weak evidence",
+      "plain": "A weak hint in our backtest, not proven",
+      "t": 1.01,
+      "avg": 0.00109
+     },
+     "share": 0.302
+    },
+    {
+     "key": "relvol",
+     "name": "Unusual volume",
+     "value": 1.0597,
+     "percentile": 75.0,
+     "z": 0.55,
+     "contribution": 0.061,
+     "weight": 0.5,
+     "sentence": "Trading volume 1.1\u00d7 its usual level this week",
+     "evidence": {
+      "label": "No evidence",
+      "plain": "Showed no real effect on its own in our backtest",
+      "t": -1.61,
+      "avg": -0.0013
+     },
+     "share": 0.084
+    },
+    {
+     "key": "pead",
+     "name": "Reaction to last earnings",
+     "value": 0.0427,
+     "percentile": 67.0,
+     "z": 0.43,
+     "contribution": 0.096,
+     "weight": 1.0,
+     "sentence": "Beat SPY by +4.3% around its last earnings report",
+     "evidence": {
+      "label": "Not tested",
+      "plain": "Not tested in our backtest.",
+      "t": null,
+      "avg": null
+     },
+     "share": 0.132
+    },
+    {
+     "key": "earn_next",
+     "name": "Earnings in the next 5 days",
+     "value": 0,
+     "percentile": null,
+     "z": null,
+     "contribution": 0.0,
+     "weight": 0.0,
+     "sentence": "No earnings report inside the 5 trading days",
+     "evidence": {
+      "label": "Not tested",
+      "plain": "Never tested on its own: the earnings bonus was not one of the signals checked in our backtest",
+      "t": null,
+      "avg": null
+     },
+     "share": 0.0
+    }
+   ],
+   "reasons": [
+    {
+     "key": "hi126",
+     "text": "Within 1.5% of its 6-month high",
+     "contribution": 0.216,
+     "evidence": "No evidence"
+    },
+    {
+     "key": "mom",
+     "text": "Strong 6-month trend: +16.0% (excluding the last month), higher than 77% of S&P 500 stocks",
+     "contribution": 0.135,
+     "evidence": "No evidence"
+    }
+   ],
+   "context": {
+    "performance": [
+     {
+      "period": "1 week",
+      "stock": -0.0066,
+      "vs_spy": -0.0359,
+      "vs_sector": -0.0277
+     },
+     {
+      "period": "1 month",
+      "stock": 0.0062,
+      "vs_spy": -0.0236,
+      "vs_sector": 0.0289
+     },
+     {
+      "period": "3 months",
+      "stock": 0.1175,
+      "vs_spy": 0.1579,
+      "vs_sector": 0.0462
+     },
+     {
+      "period": "6 months",
+      "stock": 0.1674,
+      "vs_spy": 0.1519,
+      "vs_sector": 0.1306
+     },
+     {
+      "period": "12 months",
+      "stock": 0.0392,
+      "vs_spy": -0.0368,
+      "vs_sector": -0.0711
+     }
+    ],
+    "range52": {
+     "position": 0.693,
+     "below_high": 0.1071,
+     "above_low": 0.3711
+    },
+    "volatility": {
+     "stock": 0.367,
+     "spy": 0.226,
+     "ratio": 1.62,
+     "beta": 0.28
+    },
+    "week_move": {
+     "sd": 0.0459
+    },
+    "week_move_vs_spy": {
+     "sd": 0.0489,
+     "p10": -0.0614,
+     "p90": 0.0618,
+     "n": 252
+    },
+    "sector": "Consumer Staples",
+    "sector_peers": 32
+   },
+   "earnings": {
+    "next": null,
+    "past_moves": [
+     {
+      "date": "2026-12-03",
+      "vs_spy": 0.0427
+     }
+    ]
+   },
+   "risks": [],
+   "edge": {
+    "expected": 0.0027,
+    "confidence": 0.515,
+    "tier": "Slight edge",
+    "typical_week_sd": 0.0489,
+    "typical_range": [
+     -0.0614,
+     0.0618
+    ],
+    "edge_to_noise": 0.055,
+    "picks_to_tell_from_luck": 1313,
+    "backtest": {
+     "verdict": "Not beating SPY",
+     "t": -1.323116749945438,
+     "weeks": 552.2,
+     "avg_excess": -0.0009419904003122422
+    }
+   },
+   "track_record": {
+    "picks": 4,
+    "graded": 4,
+    "beat": 4,
+    "avg_excess": 0.0474,
+    "by_signal": {
+     "mom": {
+      "graded": 18,
+      "beat": 17,
+      "avg_excess": 0.0399
+     },
+     "rev5": {
+      "graded": 22,
+      "beat": 18,
+      "avg_excess": 0.0266
+     },
+     "earn_next": {
+      "graded": 19,
+      "beat": 16,
+      "avg_excess": 0.0332
+     },
+     "relvol": {
+      "graded": 9,
+      "beat": 6,
+      "avg_excess": 0.0002
+     },
+     "hi126": {
+      "graded": 17,
+      "beat": 13,
+      "avg_excess": 0.0271
+     },
+     "pead": {
+      "graded": 13,
+      "beat": 7,
+      "avg_excess": 0.0099
+     }
+    }
+   },
+   "backtest_used": [
+    "2015-11-27",
+    "2026-11-27"
+   ],
+   "pick": {
+    "pick_date": "2026-12-28",
+    "exit_date": "2027-01-04"
+   },
+   "eps_surprises": [
+    {
+     "period": "2026-12-31",
+     "actual": 1.49,
+     "estimate": 1.4577,
+     "surprise_pct": 2.2158
+    },
+    {
+     "period": "2026-09-30",
+     "actual": 2.23,
+     "estimate": 2.0679,
+     "surprise_pct": 7.8389
+    },
+    {
+     "period": "2026-06-30",
+     "actual": 2,
+     "estimate": 1.9416,
+     "surprise_pct": 3.0078
+    },
+    {
+     "period": "2026-03-31",
+     "actual": 1.93,
+     "estimate": 1.6979,
+     "surprise_pct": 13.6698
+    }
+   ],
+   "analysts": [
+    {
+     "period": "2026-12-01",
+     "positive": 22,
+     "neutral": 18,
+     "negative": 1
+    },
+    {
+     "period": "2026-11-01",
+     "positive": 20,
+     "neutral": 19,
+     "negative": 1
+    },
+    {
+     "period": "2026-10-01",
+     "positive": 19,
+     "neutral": 20,
+     "negative": 1
+    },
+    {
+     "period": "2026-09-01",
+     "positive": 18,
+     "neutral": 21,
+     "negative": 1
+    }
+   ],
+   "summary": "Dollar General Corp (DG) is on the list for trading within 1.5% of its 6-month high and a strong six-month rise (+16.0%, more than 77% of S&P 500 stocks). The model expects it to beat SPY by 0.27% over five days \u2014 a slight edge by our standards, and small next to the \u00b14.9% it normally moves against SPY in a week."
+  },
+  "LH": {
+   "ticker": "LH",
+   "signal_date": "2026-12-24",
+   "rank": 9,
+   "of": 495,
+   "score": 0.713,
+   "signals": [
+    {
+     "key": "mom",
+     "name": "6-month momentum",
+     "value": 0.3855,
+     "percentile": 96.0,
+     "z": 1.55,
+     "contribution": 0.343,
+     "weight": 1.0,
+     "sentence": "Rose +38.5% from 6 months ago to 1 month ago",
+     "evidence": {
+      "label": "No evidence",
+      "plain": "Showed no real effect on its own in our backtest",
+      "t": 0.05,
+      "avg": 5e-05
+     },
+     "share": 0.435
+    },
+    {
+     "key": "hi126",
+     "name": "Near 6-month high",
+     "value": -0.0132,
+     "percentile": 88.0,
+     "z": 0.99,
+     "contribution": 0.219,
+     "weight": 1.0,
+     "sentence": "1.3% below its 6-month high",
+     "evidence": {
+      "label": "No evidence",
+      "plain": "Showed no real effect on its own in our backtest",
+      "t": -1.77,
+      "avg": -0.001
+     },
+     "share": 0.278
+    },
+    {
+     "key": "rev5",
+     "name": "Last week's pullback",
+     "value": -0.0016,
+     "percentile": 89.0,
+     "z": 0.85,
+     "contribution": 0.189,
+     "weight": 1.0,
+     "sentence": "Moved -0.2% last week while SPY moved +2.9%: 3.1% behind SPY, 0.8\u00d7 its normal weekly gap",
+     "evidence": {
+      "label": "Weak evidence",
+      "plain": "A weak hint in our backtest, not proven",
+      "t": 1.01,
+      "avg": 0.00109
+     },
+     "share": 0.24
+    },
+    {
+     "key": "relvol",
+     "name": "Unusual volume",
+     "value": 0.8668,
+     "percentile": 36.0,
+     "z": -0.34,
+     "contribution": -0.038,
+     "weight": 0.5,
+     "sentence": "Trading volume 0.9\u00d7 its usual level this week",
+     "evidence": {
+      "label": "No evidence",
+      "plain": "Showed no real effect on its own in our backtest",
+      "t": -1.61,
+      "avg": -0.0013
+     },
+     "share": 0.048
+    },
+    {
+     "key": "pead",
+     "name": "Reaction to last earnings",
+     "value": null,
+     "percentile": null,
+     "z": 0.0,
+     "contribution": 0.0,
+     "weight": 1.0,
+     "sentence": "No earnings report in the last 3 months",
+     "evidence": {
+      "label": "Not tested",
+      "plain": "Not tested in our backtest.",
+      "t": null,
+      "avg": null
+     },
+     "share": 0.0
+    },
+    {
+     "key": "earn_next",
+     "name": "Earnings in the next 5 days",
+     "value": 0,
+     "percentile": null,
+     "z": null,
+     "contribution": 0.0,
+     "weight": 0.0,
+     "sentence": "No earnings report inside the 5 trading days",
+     "evidence": {
+      "label": "Not tested",
+      "plain": "Never tested on its own: the earnings bonus was not one of the signals checked in our backtest",
+      "t": null,
+      "avg": null
+     },
+     "share": 0.0
+    }
+   ],
+   "reasons": [
+    {
+     "key": "mom",
+     "text": "Strong 6-month trend: +38.6% (excluding the last month), higher than 96% of S&P 500 stocks",
+     "contribution": 0.343,
+     "evidence": "No evidence"
+    },
+    {
+     "key": "hi126",
+     "text": "Within 1.3% of its 6-month high",
+     "contribution": 0.219,
+     "evidence": "No evidence"
+    }
+   ],
+   "context": {
+    "performance": [
+     {
+      "period": "1 week",
+      "stock": -0.0016,
+      "vs_spy": -0.031,
+      "vs_sector": -0.0283
+     },
+     {
+      "period": "1 month",
+      "stock": 0.0137,
+      "vs_spy": -0.0161,
+      "vs_sector": 0.0137
+     },
+     {
+      "period": "3 months",
+      "stock": 0.2313,
+      "vs_spy": 0.2717,
+      "vs_sector": 0.151
+     },
+     {
+      "period": "6 months",
+      "stock": 0.4045,
+      "vs_spy": 0.389,
+      "vs_sector": 0.238
+     },
+     {
+      "period": "12 months",
+      "stock": 0.5061,
+      "vs_spy": 0.4301,
+      "vs_sector": 0.2975
+     }
+    ],
+    "range52": {
+     "position": 0.962,
+     "below_high": 0.0132,
+     "above_low": 0.5227
+    },
+    "volatility": {
+     "stock": 0.255,
+     "spy": 0.226,
+     "ratio": 1.13,
+     "beta": 0.37
+    },
+    "week_move": {
+     "sd": 0.0325
+    },
+    "week_move_vs_spy": {
+     "sd": 0.0387,
+     "p10": -0.0417,
+     "p90": 0.0531,
+     "n": 252
+    },
+    "sector": "Health Care",
+    "sector_peers": 59
+   },
+   "earnings": {
+    "next": null,
+    "past_moves": []
+   },
+   "risks": [
+    {
+     "key": "near_high",
+     "text": "Trading 1.3% below its 52-week high"
+    }
+   ],
+   "edge": {
+    "expected": 0.0027,
+    "confidence": 0.515,
+    "tier": "Slight edge",
+    "typical_week_sd": 0.0387,
+    "typical_range": [
+     -0.0417,
+     0.0531
+    ],
+    "edge_to_noise": 0.07,
+    "picks_to_tell_from_luck": 822,
+    "backtest": {
+     "verdict": "Not beating SPY",
+     "t": -1.323116749945438,
+     "weeks": 552.2,
+     "avg_excess": -0.0009419904003122422
+    }
+   },
+   "track_record": {
+    "picks": 0,
+    "graded": 0,
+    "beat": 0,
+    "avg_excess": null,
+    "by_signal": {
+     "mom": {
+      "graded": 18,
+      "beat": 17,
+      "avg_excess": 0.0399
+     },
+     "rev5": {
+      "graded": 22,
+      "beat": 18,
+      "avg_excess": 0.0266
+     },
+     "earn_next": {
+      "graded": 19,
+      "beat": 16,
+      "avg_excess": 0.0332
+     },
+     "relvol": {
+      "graded": 9,
+      "beat": 6,
+      "avg_excess": 0.0002
+     },
+     "hi126": {
+      "graded": 17,
+      "beat": 13,
+      "avg_excess": 0.0271
+     },
+     "pead": {
+      "graded": 13,
+      "beat": 7,
+      "avg_excess": 0.0099
+     }
+    }
+   },
+   "backtest_used": [
+    "2015-11-27",
+    "2026-11-27"
+   ],
+   "pick": {
+    "pick_date": "2026-12-28",
+    "exit_date": "2027-01-04"
+   },
+   "eps_surprises": [
+    {
+     "period": "2026-09-30",
+     "actual": 4.78,
+     "estimate": 4.7951,
+     "surprise_pct": -0.3149
+    },
+    {
+     "period": "2026-06-30",
+     "actual": 4.99,
+     "estimate": 4.9212,
+     "surprise_pct": 1.398
+    },
+    {
+     "period": "2026-03-31",
+     "actual": 4.25,
+     "estimate": 4.2074,
+     "surprise_pct": 1.0125
+    },
+    {
+     "period": "2025-12-31",
+     "actual": 4.07,
+     "estimate": 4.0594,
+     "surprise_pct": 0.2611
+    }
+   ],
+   "analysts": [
+    {
+     "period": "2026-12-01",
+     "positive": 21,
+     "neutral": 6,
+     "negative": 0
+    },
+    {
+     "period": "2026-11-01",
+     "positive": 21,
+     "neutral": 6,
+     "negative": 0
+    },
+    {
+     "period": "2026-10-01",
+     "positive": 21,
+     "neutral": 6,
+     "negative": 0
+    },
+    {
+     "period": "2026-09-01",
+     "positive": 21,
+     "neutral": 6,
+     "negative": 0
+    }
+   ],
+   "summary": "Labcorp Holdings Inc. (LH) is on the list for a strong six-month rise (+38.6%, more than 96% of S&P 500 stocks) and trading within 1.3% of its 6-month high. The model expects it to beat SPY by 0.27% over five days \u2014 a slight edge by our standards, and small next to the \u00b13.9% it normally moves against SPY in a week."
+  },
+  "DLTR": {
+   "ticker": "DLTR",
+   "signal_date": "2026-12-24",
+   "rank": 10,
+   "of": 495,
+   "score": 0.696,
+   "signals": [
+    {
+     "key": "mom",
+     "name": "6-month momentum",
+     "value": 0.2485,
+     "percentile": 87.0,
+     "z": 0.98,
+     "contribution": 0.217,
+     "weight": 1.0,
+     "sentence": "Rose +24.8% from 6 months ago to 1 month ago",
+     "evidence": {
+      "label": "No evidence",
+      "plain": "Showed no real effect on its own in our backtest",
+      "t": 0.05,
+      "avg": 5e-05
+     },
+     "share": 0.291
+    },
+    {
+     "key": "hi126",
+     "name": "Near 6-month high",
+     "value": -0.0475,
+     "percentile": 74.0,
+     "z": 0.71,
+     "contribution": 0.158,
+     "weight": 1.0,
+     "sentence": "4.7% below its 6-month high",
+     "evidence": {
+      "label": "No evidence",
+      "plain": "Showed no real effect on its own in our backtest",
+      "t": -1.77,
+      "avg": -0.001
+     },
+     "share": 0.212
+    },
+    {
+     "key": "rev5",
+     "name": "Last week's pullback",
+     "value": -0.0013,
+     "percentile": 88.0,
+     "z": 0.84,
+     "contribution": 0.187,
+     "weight": 1.0,
+     "sentence": "Moved -0.1% last week while SPY moved +2.9%: 3.1% behind SPY, 0.5\u00d7 its normal weekly gap",
+     "evidence": {
+      "label": "Weak evidence",
+      "plain": "A weak hint in our backtest, not proven",
+      "t": 1.01,
+      "avg": 0.00109
+     },
+     "share": 0.251
+    },
+    {
+     "key": "relvol",
+     "name": "Unusual volume",
+     "value": 0.8907,
+     "percentile": 40.0,
+     "z": -0.22,
+     "contribution": -0.025,
+     "weight": 0.5,
+     "sentence": "Trading volume 0.9\u00d7 its usual level this week",
+     "evidence": {
+      "label": "No evidence",
+      "plain": "Showed no real effect on its own in our backtest",
+      "t": -1.61,
+      "avg": -0.0013
+     },
+     "share": 0.034
+    },
+    {
+     "key": "pead",
+     "name": "Reaction to last earnings",
+     "value": 0.0643,
+     "percentile": 78.0,
+     "z": 0.72,
+     "contribution": 0.159,
+     "weight": 1.0,
+     "sentence": "Beat SPY by +6.4% around its last earnings report",
+     "evidence": {
+      "label": "Not tested",
+      "plain": "Not tested in our backtest.",
+      "t": null,
+      "avg": null
+     },
+     "share": 0.213
+    },
+    {
+     "key": "earn_next",
+     "name": "Earnings in the next 5 days",
+     "value": 0,
+     "percentile": null,
+     "z": null,
+     "contribution": 0.0,
+     "weight": 0.0,
+     "sentence": "No earnings report inside the 5 trading days",
+     "evidence": {
+      "label": "Not tested",
+      "plain": "Never tested on its own: the earnings bonus was not one of the signals checked in our backtest",
+      "t": null,
+      "avg": null
+     },
+     "share": 0.0
+    }
+   ],
+   "reasons": [
+    {
+     "key": "mom",
+     "text": "Strong 6-month trend: +24.9% (excluding the last month), higher than 87% of S&P 500 stocks",
+     "contribution": 0.217,
+     "evidence": "No evidence"
+    },
+    {
+     "key": "pead",
+     "text": "Strong reaction to its last earnings: beat SPY by +6.4%",
+     "contribution": 0.159,
+     "evidence": "Not tested"
+    }
+   ],
+   "context": {
+    "performance": [
+     {
+      "period": "1 week",
+      "stock": -0.0013,
+      "vs_spy": -0.0306,
+      "vs_sector": -0.0223
+     },
+     {
+      "period": "1 month",
+      "stock": -0.0475,
+      "vs_spy": -0.0773,
+      "vs_sector": -0.0277
+     },
+     {
+      "period": "3 months",
+      "stock": 0.2914,
+      "vs_spy": 0.3317,
+      "vs_sector": 0.2201
+     },
+     {
+      "period": "6 months",
+      "stock": 0.1892,
+      "vs_spy": 0.1738,
+      "vs_sector": 0.1525
+     },
+     {
+      "period": "12 months",
+      "stock": 0.2324,
+      "vs_spy": 0.1564,
+      "vs_sector": 0.1305
+     }
+    ],
+    "range52": {
+     "position": 0.892,
+     "below_high": 0.0475,
+     "above_low": 0.6971
+    },
+    "volatility": {
+     "stock": 0.483,
+     "spy": 0.226,
+     "ratio": 2.14,
+     "beta": 0.43
+    },
+    "week_move": {
+     "sd": 0.0556
+    },
+    "week_move_vs_spy": {
+     "sd": 0.0587,
+     "p10": -0.0753,
+     "p90": 0.0711,
+     "n": 252
+    },
+    "sector": "Consumer Staples",
+    "sector_peers": 32
+   },
+   "earnings": {
+    "next": null,
+    "past_moves": [
+     {
+      "date": "2026-11-24",
+      "vs_spy": 0.0643
+     }
+    ]
+   },
+   "risks": [
+    {
+     "key": "volatility",
+     "text": "Swings more than most: volatility 48% a year vs 28% for a typical S&P 500 stock"
+    }
+   ],
+   "edge": {
+    "expected": 0.0026,
+    "confidence": 0.514,
+    "tier": "Slight edge",
+    "typical_week_sd": 0.0587,
+    "typical_range": [
+     -0.0753,
+     0.0711
+    ],
+    "edge_to_noise": 0.044,
+    "picks_to_tell_from_luck": 2039,
+    "backtest": {
+     "verdict": "Not beating SPY",
+     "t": -1.323116749945438,
+     "weeks": 552.2,
+     "avg_excess": -0.0009419904003122422
+    }
+   },
+   "track_record": {
+    "picks": 1,
+    "graded": 1,
+    "beat": 1,
+    "avg_excess": 0.0163,
+    "by_signal": {
+     "mom": {
+      "graded": 18,
+      "beat": 17,
+      "avg_excess": 0.0399
+     },
+     "rev5": {
+      "graded": 22,
+      "beat": 18,
+      "avg_excess": 0.0266
+     },
+     "earn_next": {
+      "graded": 19,
+      "beat": 16,
+      "avg_excess": 0.0332
+     },
+     "relvol": {
+      "graded": 9,
+      "beat": 6,
+      "avg_excess": 0.0002
+     },
+     "hi126": {
+      "graded": 17,
+      "beat": 13,
+      "avg_excess": 0.0271
+     },
+     "pead": {
+      "graded": 13,
+      "beat": 7,
+      "avg_excess": 0.0099
+     }
+    }
+   },
+   "backtest_used": [
+    "2015-11-27",
+    "2026-11-27"
+   ],
+   "pick": {
+    "pick_date": "2026-12-28",
+    "exit_date": "2027-01-04"
+   },
+   "eps_surprises": [
+    {
+     "period": "2026-12-31",
+     "actual": 1.16,
+     "estimate": 0.9247,
+     "surprise_pct": 25.4461
+    },
+    {
+     "period": "2026-09-30",
+     "actual": 2.7,
+     "estimate": 1.1643,
+     "surprise_pct": 131.899
+    },
+    {
+     "period": "2026-06-30",
+     "actual": 1.74,
+     "estimate": 1.5728,
+     "surprise_pct": 10.6307
+    },
+    {
+     "period": "2026-03-31",
+     "actual": 2.56,
+     "estimate": 2.5752,
+     "surprise_pct": -0.5902
+    }
+   ],
+   "analysts": [
+    {
+     "period": "2026-12-01",
+     "positive": 16,
+     "neutral": 17,
+     "negative": 4
+    },
+    {
+     "period": "2026-11-01",
+     "positive": 16,
+     "neutral": 16,
+     "negative": 4
+    },
+    {
+     "period": "2026-10-01",
+     "positive": 15,
+     "neutral": 16,
+     "negative": 4
+    },
+    {
+     "period": "2026-09-01",
+     "positive": 15,
+     "neutral": 16,
+     "negative": 4
+    }
+   ],
+   "summary": "Dollar Tree Inc (DLTR) is on the list for a strong six-month rise (+24.9%, more than 87% of S&P 500 stocks) and a strong reaction to its last earnings (beat SPY by +6.4%). The model expects it to beat SPY by 0.26% over five days \u2014 a slight edge by our standards, and small next to the \u00b15.9% it normally moves against SPY in a week."
+  }
+ }
+}
