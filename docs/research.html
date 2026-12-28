@@ -1,18 +1,20 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>StockEdge · About</title>
-<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"></head>
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script></head>
 <body>
 <main>
   <section class="page-hd">
     <h1>How it works</h1>
     <div class="lead3" id="lead3">
       <p><b>A paper portfolio, run by a simple model.</b> Every weekday before the market opens, the model ranks all S&amp;P 500 stocks on a few price signals: how strongly each has risen over six months, how close it is to its six-month high, last week's pullback, unusual trading volume and its reaction to its last earnings report.</p>
-      <p><b>When it adds a stock:</b> the portfolio has 15 slots of $1,000 in paper money. When a slot is open, it adds the highest-ranked stock it doesn't own, as long as that stock is in the model's top 15. The reason is written down at that moment, from the model's own numbers, and never changed.</p>
-      <p><b>When it sells:</b> it holds a stock until the stock falls out of the model's top 75 (the wide gap stops it from flipping in and out every day), or the stock leaves the S&amp;P 500 or stops trading. Each sale says why, how many days it was held and what it returned. Adds and sales happen at the day's opening price, with a 0.10% cost each.</p>
+      <p><b>Dec 1 – Dec 28:</b> the model added its top 10 stocks every weekday morning, $1,000 each, and sold each one at the close 5 trading days later. Those trades are the start of the portfolio's history, with their real results.</p>
+      <p><b>From Dec 29, when it adds a stock:</b> the portfolio holds up to 15 stocks, $1,000 each. When it holds fewer, it adds the highest-ranked stock it doesn't own, as long as that stock is in the model's top 15. The reason is written down at that moment, from the model's own numbers, and never changed.</p>
+      <p><b>When it sells:</b> it holds a stock until the stock falls out of the model's top 75 (the wide gap stops it from flipping in and out every day), or the stock leaves the S&amp;P 500 or stops trading. Each sale says why, how many days it was held and what it returned. Adds and sales happen at the day's opening price, with a 0.10% cost each. The stocks still held on Dec 28 follow this rule too.</p>
+      <p><b>The total value</b> starts with enough paper money for the busiest day ($1,000 for each stock held at once), plus every gain or loss since Dec 1. Picks that were filled in later (Dec 22–24) are shown but not counted.</p>
       <p><b>Paper money only.</b> No brokerage is connected and no real trades are made. Not financial advice; for tracking and education only.</p>
     </div>
   </section>
-  <section class="card sec result" id="testCard"><span class="lbl">The 10-year test of this exact rule</span><div id="testBody" class="loading"><span class="spin"></span>Loading…</div></section>
+  <section class="panel sec result" id="testCard"><span class="lbl">The 10-year test of this exact rule</span><div id="testBody" class="loading"><span class="spin"></span>Loading…</div></section>
   <section class="sec"><div class="sechd"><h2>Older research</h2><span class="sm">Every test we ran, including the ones that failed</span></div>
   <details class="fold" id="short"><summary>5-day picks: the 10-year test <span class="sm">the main test behind the picks</span></summary><div class="inner">
     <div class="grid2" style="margin-top:18px">

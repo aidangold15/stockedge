@@ -17,6 +17,8 @@ async function load(name) {
     const t = await r.text(); try { return JSON.parse(t); } catch (e) { return JSON.parse(t.replace(/\bNaN\b|-?\bInfinity\b/g, "null")); } } catch (e) { return null; }
 }
 
+// Light is always the default; dark only when the visitor picks it with the footer button (remembered on this device)
+const isDark = () => document.documentElement.dataset.theme === "dark";
 // ---------- page shell: 3 tabs (Portfolio, History, About), search, disclaimer, footer ----------
 const NAV = [["index.html", "Portfolio"], ["portfolio.html", "History"], ["research.html", "About"]];
 function shell(active, title) {
@@ -27,9 +29,11 @@ function shell(active, title) {
       role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg" spellcheck="false"><div class="sugg" id="sugg" role="listbox" hidden></div></form></div></header>
     <div class="wrap"><div class="disc">${DISCLAIMER}</div></div>`);
   document.body.appendChild(main);
-  document.body.insertAdjacentHTML("beforeend", `<footer class="foot"><div class="wrap">Every weekday before the market opens, a simple model ranks the S&amp;P 500. The paper portfolio adds its top-ranked stocks ($1,000 each, 15 slots) and sells a stock once it falls out of the top 75. <a href="research.html">How it works</a><br>
+  document.body.insertAdjacentHTML("beforeend", `<footer class="foot"><div class="wrap">A paper portfolio run by a simple model. From Dec 1 to Dec 28 it added 10 picks a day and sold each after 5 trading days; since Dec 29 it holds up to 15 stocks ($1,000 each) and sells one once it falls out of the model's top 75. <a href="research.html">How it works</a><br>
     <b>Not financial advice · for tracking and education only</b> · paper money, no brokerage, no real trades.<br>
-    Prices: Massive (end of day) · 10-year test: Tiingo · Earnings dates, analysts' ratings and company profiles: Finnhub · Charts &amp; news: TradingView widgets · S&amp;P 500 membership: fja05680/sp500, Wikipedia. Past performance, real or simulated, does not predict future results.</div></footer>`);
+    Prices: Massive (end of day) · 10-year test: Tiingo · Earnings dates, analysts' ratings and company profiles: Finnhub · Charts &amp; news: TradingView widgets · S&amp;P 500 membership: fja05680/sp500, Wikipedia. Past performance, real or simulated, does not predict future results.<br>
+    <button class="themebtn" id="themeBtn" type="button" aria-pressed="${isDark()}">${isDark() ? "Light mode" : "Dark mode"}</button></div></footer>`);
+  $("#themeBtn").onclick = () => { const d = !isDark(); try { localStorage.setItem("theme", d ? "dark" : "light"); } catch (e) {} location.reload(); };
   if (title) document.title = "StockEdge · " + title;
   initUX();
 }
@@ -268,7 +272,6 @@ const CHARTS = new Map();
 function lineChart(el, series, opts = {}) { CHARTS.set(el, () => drawLineChart(el, series, opts)); if (el.offsetParent !== null) drawLineChart(el, series, opts); }
 function redrawCharts(force) { CHARTS.forEach((draw, el) => { if (el.offsetParent !== null && (force || el.dataset.w != el.clientWidth)) draw(); }); }
 window.addEventListener("resize", () => { clearTimeout(window._rz); window._rz = setTimeout(redrawCharts, 150); });
-matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => redrawCharts(true));
 document.addEventListener("toggle", () => redrawCharts(), true);   // charts inside collapsed sections draw when opened
 function drawLineChart(el, series, { height = 260, yFmt = money } = {}) {
   el.dataset.w = el.clientWidth; el.classList.add("chart");
@@ -316,13 +319,30 @@ const avatar = t => `<span class="av" style="--h:${hue(t)}" aria-hidden="true">$
 const pctTxt = (x, d = 1) => x == null || !isFinite(x) ? "—" : (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x * 100).toFixed(d) + "%";
 const pctSpan = (x, d = 1) => `<span class="${cls(x)}">${pctTxt(x, d)}</span>`;
 const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
-// One add or sale in the activity feed
+// One add or sale in the activity feed: "Added NVIDIA · Dec 29" / "Sold Coca-Cola · Jan 6 · +3.2%", one line of why
+const firstSent = t => { const m = String(t || "").match(/^.*?[.!?](\s|$)/); return m ? m[0].trim() : String(t || ""); };
+function shortWhy(e) {
+  if (e.type === "add") return String(e.why || "").replace(/^(Ranked|One of)[^.]*\.\s*/, "") || e.why;
+  return e.why;
+}
+// Several lots of one stock sold together show as one sale (their results averaged; each lot was $1,000)
+function mergeLots(ev) {
+  const out = [], seen = new Map();
+  for (const e of ev) {
+    const k = e.type === "sell" && e.source === "rule" ? `${e.date}|${e.ticker}` : null;
+    if (k && seen.has(k)) { const m = seen.get(k); m._n++; m._r.push(e.ret); m._s.push(e.spy_ret); m.days_held = Math.max(m.days_held, e.days_held); continue; }
+    const c = { ...e, _n: 1, _r: [e.ret], _s: [e.spy_ret] }; out.push(c); if (k) seen.set(k, c);
+  }
+  for (const c of out) if (c._n > 1) { c.ret = c._r.includes(null) ? null : c._r.reduce((a, b) => a + b, 0) / c._n; c.spy_ret = c._s.includes(null) ? null : c._s.reduce((a, b) => a + b, 0) / c._n; }
+  return out;
+}
 function actRow(e, { showDate = true } = {}) {
-  const href = `stock.html?t=${encodeURIComponent(e.ticker)}`;
-  const res = e.type === "sell" ? (e.ret != null ? `${pctSpan(e.ret)} <span class="sm">in ${plural(e.days_held, "day")}</span>` : `<span class="sm">result after the next morning run</span>`) : "";
-  return `<a class="row" href="${href}">${avatar(e.ticker)}<span class="mid"><span class="head"><span class="badge ${e.type}">${e.type === "add" ? "Added" : "Sold"}</span>
-      <b>${esc(e.ticker)}</b><span class="sm">${esc(e.name || "")}${showDate ? " · " + esc(shortDay(e.date)) : ""}</span><span class="res">${res}</span></span>
-      <span class="why">${esc(e.why || "")}</span></span></a>`;
+  const href = `stock.html?t=${encodeURIComponent(e.ticker)}`, sell = e.type === "sell";
+  const nm = esc(e.name || e.ticker), when = showDate && e.date ? ` · ${esc(shortDay(e.date))}` : "";
+  const res = sell ? (e.void ? `<span class="sm">no result</span>` : e.ret != null ? pctSpan(e.ret) : `<span class="sm">result soon</span>`) : "";
+  const tag = e.backfilled ? `<span class="tag bf">Backfilled</span>` : "";
+  return `<a class="row" href="${href}">${avatar(e.ticker)}<span class="mid"><span class="ttl">${sell ? "Sold" : "Added"} ${nm}<span class="sm">${when}</span>${tag}</span>
+      <span class="why">${esc(shortWhy(e))}</span></span><span class="rt">${res}${sell && e.days_held != null && e.ret != null ? `<span class="by">${plural(e.days_held, "day")}</span>` : ""}</span></a>`;
 }
 // Count a number up smoothly (respects reduced motion)
 function countUp(el, to, fmt, from) {
@@ -331,33 +351,35 @@ function countUp(el, to, fmt, from) {
   const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - (1 - k) ** 3; el.textContent = fmt(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); };
   requestAnimationFrame(step);
 }
-// Smooth area chart of the portfolio's value. pts = [{date, value, spy}]. Scrubbing calls onScrub(point | null).
-function areaChart(el, pts, { compare = false, onScrub = () => {}, base = null } = {}) {
+// Thin line chart of the portfolio's value with a faint fade under it; no gridlines, a few faint dates.
+// pts = [{date, value, spy}]. Scrubbing calls onScrub(point | null).
+function areaChart(el, pts, { compare = false, onScrub = () => {} } = {}) {
   const draw = (anim) => {
-    const W = el.clientWidth || 800, H = W < 500 ? 200 : 260, P = { l: 4, r: W < 500 ? 46 : 60, t: 14, b: 26 };
-    if (pts.length < 2) { el.innerHTML = `<div class="empty-chart">The chart starts after the first two closes.</div>`; return; }
-    const vals = pts.flatMap(p => compare ? [p.value, p.spy] : [p.value]).concat(base != null ? [base] : []);
-    let y0 = Math.min(...vals), y1 = Math.max(...vals); const pad = (y1 - y0) * 0.12 || y1 * 0.01; y0 -= pad; y1 += pad;
+    const W = el.clientWidth || 680, H = W < 500 ? 190 : 240, P = { l: 2, r: 2, t: 12, b: 30 };
+    if (pts.length < 2) { el.innerHTML = ""; return; }
+    const vals = pts.flatMap(p => compare ? [p.value, p.spy] : [p.value]);
+    let y0 = Math.min(...vals), y1 = Math.max(...vals); const pad = (y1 - y0) * 0.08 || y1 * 0.002; y0 -= pad; y1 += pad;
     const X = i => P.l + (W - P.l - P.r) * i / (pts.length - 1), Y = v => P.t + (H - P.t - P.b) * (1 - (v - y0) / (y1 - y0));
     const up = pts[pts.length - 1].value >= pts[0].value, col = up ? "var(--up)" : "var(--down)";
-    const path = k => pts.map((p, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(p[k]).toFixed(1)}`).join("");
-    const line = path("value"), area = line + `L${X(pts.length - 1).toFixed(1)},${H - P.b}L${P.l},${H - P.b}Z`;
-    const ticks = [y0 + (y1 - y0) * .2, y0 + (y1 - y0) * .5, y0 + (y1 - y0) * .8];
-    const n = W < 500 ? 3 : 4;
+    // smooth curve through the points (monotone-ish cubic)
+    const curve = k => pts.map((p, i) => { const x = X(i), y = Y(p[k]); if (!i) return `M${x.toFixed(1)},${y.toFixed(1)}`;
+      const px = X(i - 1), py = Y(pts[i - 1][k]), cx = (px + x) / 2; return `C${cx.toFixed(1)},${py.toFixed(1)} ${cx.toFixed(1)},${y.toFixed(1)} ${x.toFixed(1)},${y.toFixed(1)}`; }).join("");
+    const line = curve("value"), area = line + `L${X(pts.length - 1).toFixed(1)},${H - P.b}L${X(0)},${H - P.b}Z`;
+    const n = W < 500 ? 3 : 4, gid = "fade" + Math.random().toString(36).slice(2, 7);
     el.innerHTML = `<svg width="${W}" height="${H}" role="img" aria-label="Portfolio value from ${esc(shortDay(pts[0].date))} to ${esc(shortDay(pts[pts.length - 1].date))}: ${money(pts[0].value)} to ${money(pts[pts.length - 1].value)}">
-      ${ticks.map(t => `<line x1="${P.l}" x2="${W - P.r}" y1="${Y(t)}" y2="${Y(t)}" style="stroke:var(--line)" stroke-dasharray="2 4"/><text x="${W - P.r + 8}" y="${Y(t) + 4}">${money(t)}</text>`).join("")}
+      <defs><linearGradient id="${gid}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" style="stop-color:${col};stop-opacity:.14"/><stop offset="1" style="stop-color:${col};stop-opacity:0"/></linearGradient></defs>
       ${[...Array(n)].map((_, i) => { const k = Math.round(i * (pts.length - 1) / (n - 1)); return `<text x="${X(k)}" y="${H - 6}" text-anchor="${i === 0 ? "start" : i === n - 1 ? "end" : "middle"}">${esc(shortDay(pts[k].date))}</text>`; }).join("")}
-      <path d="${area}" style="fill:${col};fill-opacity:.09" class="${anim ? "fillin" : ""}"/>
-      ${compare ? `<path class="spy" d="${path("spy")}"/>` : ""}
+      <path d="${area}" fill="url(#${gid})" class="${anim ? "fillin" : ""}"/>
+      ${compare ? `<path class="spy" d="${curve("spy")}"/>` : ""}
       <path class="ln ${anim ? "draw" : ""}" d="${line}" style="stroke:${col}"/>
-      <g class="cur" style="display:none"><line y1="${P.t}" y2="${H - P.b}" style="stroke:var(--line2)"/><circle r="5" style="fill:${col};stroke:var(--card);stroke-width:2"/>${compare ? `<circle class="c2" r="4" style="fill:var(--mkt-line)"/>` : ""}</g>
+      <g class="cur" style="display:none"><line y1="${P.t}" y2="${H - P.b}" style="stroke:var(--line2)"/>${compare ? `<circle class="c2" r="3.5" style="fill:var(--mkt-line)"/>` : ""}<circle class="c1" r="5" style="fill:${col};stroke:var(--bg);stroke-width:2"/></g>
       <rect x="0" y="0" width="${W}" height="${H}" fill="transparent"/></svg>`;
     const svg = el.querySelector("svg"), ln = svg.querySelector(".ln"), g = svg.querySelector(".cur");
     if (anim) { const L = ln.getTotalLength(); ln.style.strokeDasharray = L; ln.style.setProperty("--len", L); }
     const move = e => { const r = svg.getBoundingClientRect(), x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
       const i = Math.max(0, Math.min(pts.length - 1, Math.round((x - P.l) / (W - P.l - P.r) * (pts.length - 1))));
-      g.style.display = ""; g.querySelector("line").setAttribute("x1", X(i)); g.querySelector("line").setAttribute("x2", X(i));
-      const c = g.querySelector("circle"); c.setAttribute("cx", X(i)); c.setAttribute("cy", Y(pts[i].value));
+      g.style.display = ""; const l = g.querySelector("line"); l.setAttribute("x1", X(i)); l.setAttribute("x2", X(i));
+      const c = g.querySelector(".c1"); c.setAttribute("cx", X(i)); c.setAttribute("cy", Y(pts[i].value));
       const c2 = g.querySelector(".c2"); if (c2) { c2.setAttribute("cx", X(i)); c2.setAttribute("cy", Y(pts[i].spy)); }
       onScrub(pts[i]); };
     const leave = () => { g.style.display = "none"; onScrub(null); };

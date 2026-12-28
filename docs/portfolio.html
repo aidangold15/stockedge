@@ -1,26 +1,29 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>StockEdge · History</title>
-<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"></head>
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script></head>
 <body>
 <main>
-  <section class="page-hd"><h1>History</h1><p class="sub">Every add and sale the paper portfolio has made, with the reason for each. Below: the earlier 5-day experiment.</p></section>
-  <section id="actWrap"><div class="card act"><div class="list" id="acts"><div class="loading"><span class="spin"></span>Loading…</div></div><div id="actMore"></div></div></section>
+  <section class="page-hd"><h1>History</h1><p class="sub">Every stock the paper portfolio has added and sold since Dec 1, newest first, with the reason for each.</p></section>
+  <section class="act"><div class="list" id="acts"><div class="loading"><span class="spin"></span>Loading…</div></div><div id="actMore"></div></section>
 
-  <section class="sec" id="past5">
-    <h2>Past picks (5-day experiment, Dec 1 – Dec 28)</h2>
-    <p class="sub sm2" style="margin-top:6px">Before the portfolio, the model made 10 picks every weekday and scored each against the S&amp;P 500 after 5 trading days. Every pick and result is kept here exactly as published.</p>
-    <div id="hero" style="margin-top:10px"><div class="loading"><span class="spin"></span>Loading the past picks…</div></div>
+  <section class="sec">
+  <details class="fold" id="past5"><summary>5-day picks record (Dec 1 – Dec 28) <span class="sm" id="past5rec"></span></summary><div class="inner">
+    <p class="sm2">Until Dec 28 the model made 10 picks every weekday and each was scored against the S&amp;P 500 after 5 trading days: a Win if it beat it, a Loss if it trailed. Every pick and result is kept here exactly as published.</p>
+    <div id="hero" style="margin-top:12px"><div class="loading"><span class="spin"></span>Loading the past picks…</div></div>
+    <div class="panel" id="recapWrap" style="margin-top:24px" hidden><div class="lbl" id="recapHd"></div><p style="margin-top:6px" id="recap"></p><div id="recapPast"></div></div>
+    <div id="pastWrap" style="margin-top:28px" hidden>
+      <div class="sechd"><h3>Every pick, by day</h3><span class="sm">Newest first</span></div>
+      <div id="past"></div><div id="pastMore"></div>
+    </div>
+    <div id="noteWrap" style="margin-top:28px" hidden><h3>Notes</h3><p class="sm2" id="note" style="margin-top:8px;line-height:1.7"></p></div>
+  </div></details>
   </section>
-  <section class="card sec" id="recapWrap" hidden><div class="lbl" id="recapHd"></div><p style="margin-top:6px" id="recap"></p><div id="recapPast"></div></section>
-  <section class="sec" id="pastWrap" hidden>
-    <div class="sechd"><h3>Every pick, by day</h3><span class="sm">Newest first · Win = beat the S&amp;P 500 over its 5 trading days</span></div>
-    <div id="past"></div><div id="pastMore"></div>
-  </section>
-  <section class="sec" id="noteWrap" hidden><h3>Notes on the past picks</h3><p class="sm2" id="note" style="margin-top:8px;line-height:1.7"></p></section>
 </main>
 <script src="app.js"></script>
 <script>
 shell("History", "History");
+// links to a past day (#day-...) or to the record open the 5-day section
+if (/^#(day-|past5|recap)/.test(location.hash)) { $("#past5").open = true; setTimeout(() => document.getElementById(location.hash.slice(1))?.scrollIntoView(), 1200); }
 const todayNY = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
 const short = d => day(d, { month: "short", day: "numeric" });
 const tkLink = x => `<a href="stock.html?t=${encodeURIComponent(x.ticker)}&d=${x.pick_date}">${esc(x.ticker)}</a>`;
@@ -28,9 +31,9 @@ const tkLink = x => `<a href="stock.html?t=${encodeURIComponent(x.ticker)}&d=${x
 // ---- the portfolio's activity: every add and sale, grouped by day, newest first ----
 (async () => {
   const AC = await load("activity.json"); demoBanner(AC);
-  const ev = AC?.events || [];
-  if (!ev.length) { $("#acts").innerHTML = `<p class="sm" style="padding:6px">No adds or sales yet. The portfolio starts ${esc(day(AC?.start || "2026-12-29", { weekday: "long", month: "long", day: "numeric" }))} at the open.</p>`; return; }
-  const days = [...new Set(ev.map(e => e.date))], SHOW = 10;
+  const ev = mergeLots(AC?.events || []);
+  if (!ev.length) { $("#acts").innerHTML = `<p class="sm">No adds or sales yet.</p>`; return; }
+  const days = [...new Set(ev.map(e => e.date))], SHOW = 3;
   const draw = all => { $("#acts").innerHTML = (all ? days : days.slice(0, SHOW)).map(d => { const g = ev.filter(e => e.date === d), a = g.filter(e => e.type === "add").length, s = g.length - a;
       return `<div class="datehd" id="act-${d}">${esc(day(d, { weekday: "long", month: "long", day: "numeric" }))} · ${[a ? plural(a, "add") : "", s ? plural(s, "sale") : ""].filter(Boolean).join(", ")}</div>` + g.map(e => actRow(e, { showDate: false })).join(""); }).join("");
     $("#actMore").innerHTML = !all && days.length > SHOW ? `<button class="more">Show all ${days.length} days</button>` : "";
@@ -46,6 +49,7 @@ const tkLink = x => `<a href="stock.html?t=${encodeURIComponent(x.ticker)}&d=${x
   const main = mainRec(hist), r = record(hist), weeks = weeksIn(hist), pend = main.filter(p => p.status === "pending").length;
   const bfr = recordBF(hist), bfDays = [...new Set(hist.filter(isBF).map(p => p.pick_date))].sort();
 
+  $("#past5rec").textContent = `${r.w} wins, ${r.l} losses`;
   $("#hero").innerHTML = `<p class="recline">Record <b>${r.w} win${r.w === 1 ? "" : "s"}, ${r.l} loss${r.l === 1 ? "" : "es"}</b> · ${weeks} week${weeks === 1 ? "" : "s"} in, ${callIt(R?.summary?.verdict)}${pend ? ` · ${pend} picks still pending` : ""}</p>
     ${bfDays.length ? `<p class="bfline">Backfilled days (${bfDays.map(d => esc(short(d))).join(", ")}): ${bfr.w + bfr.l ? `<b class="m">${recTxt(bfr)}</b>` : "<b>pending</b>"} · not in the record above</p>` : ""}`;
 

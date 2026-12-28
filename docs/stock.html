@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>StockEdge · Stock</title>
-<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"></head>
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script></head>
 <body>
 <main>
   <div id="body"></div>
@@ -12,7 +12,7 @@ const P = new URLSearchParams(location.search), T = (P.get("t") || "").toUpperCa
 shell("", T || "Pick a stock");
 $("#body").innerHTML = loadingBox(`Loading ${esc(T)}…`);
 
-const DARK = matchMedia("(prefers-color-scheme: dark)").matches, short = d => day(d, { month: "short", day: "numeric" });
+const DARK = isDark(), short = d => day(d, { month: "short", day: "numeric" });
 // Past 5-day picks of this stock (the experiment that ran Dec 1 – Dec 28)
 function pastPicks(mine) {
   if (!mine.length) return "";
@@ -20,9 +20,9 @@ function pastPicks(mine) {
   const rows = mine.slice().reverse().map(p => `<a class="row plain" href="stock.html?t=${encodeURIComponent(T)}&d=${p.pick_date}"${p.pick_date === D ? ' aria-current="true"' : ""}><span class="tk">${esc(short(p.pick_date))}</span>
       <span class="mid"><span class="why">${p.status === "graded" ? beatTxt(p.excess) : p.status === "void" ? "the stock stopped trading, so there's no result" : resultWhen(p.exit_date_planned)}</span></span><span class="rt">${wl(p)}</span></a>`);
   const list = rows.length > 5 ? rows.slice(0, 5).join("") + `<details><summary>All ${rows.length} past picks</summary><div class="list">${rows.slice(5).join("")}</div></details>` : rows.join("");
-  return `<div style="margin-top:18px"><h3>Past 5-day picks: ${r.w + r.l ? `<span class="m">${recTxt(r)}</span>` : "no result yet"}</h3>
+  return `<details style="margin-top:18px"><summary>5-day picks record on ${esc(T)}: ${r.w + r.l ? recTxt(r) : "no result yet"}</summary>
     <p class="sm" style="margin:2px 0 6px">Picked ${plural(n, "time")} in the 5-day experiment${nbf ? ` · ${nbf} backfilled, not counted` : ""} · Win = beat the S&amp;P 500 over 5 trading days</p>
-    <div class="list">${list}</div></div>`;
+    <div class="list">${list}</div></details>`;
 }
 
 (async () => {
@@ -42,22 +42,22 @@ function pastPicks(mine) {
   setTitle(`${T} · ${name}`);
   const sym = tvSymbol(T, info?.exchange), mine = (hist || []).filter(p => p.ticker === T).sort((x, y) => x.pick_date.localeCompare(y.pick_date));
   const held = (HO?.holdings || []).find(h => h.ticker === T), evs = (AC?.events || []).filter(e => e.ticker === T);
-  const lastSale = !held && evs.find(e => e.type === "sell"), addOf = x => evs.find(e => e.type === "add" && e.date === x.added);
+  const lastSale = !held && evs.find(e => e.type === "sell" && !e.backfilled && !e.void), addOf = x => evs.find(e => e.type === "add" && e.lot === x.lot);
   const fact = (k, v) => `<div><span class="lbl">${k}</span><b>${v}</b></div>`;
   let top;
-  if (held) top = `<div class="card whycard"><span class="lbl">Why we own it · added ${esc(day(held.added, { month: "long", day: "numeric" }))}</span><p class="big">${esc(held.why)}</p>
+  if (held) top = `<div class="panel whycard"><span class="lbl">Why we own it · added ${esc(day(held.added, { month: "long", day: "numeric" }))}</span><p class="big">${esc(held.why)}</p>
       <div class="facts">${fact("Since added", held.ret == null ? "new" : pctSpan(held.ret))}${fact("Days held", held.ret == null ? "0" : held.days_held)}
         ${fact("The S&P 500 since then", held.spy_ret == null ? "—" : pctSpan(held.spy_ret))}${fact("Model rank now", held.rank_now ? `${held.rank_now} of ${held.of_now}` : "—")}</div>
-      <p class="sm" style="margin-top:14px">We keep it until it falls out of the model's top 75. Written from the model's numbers when it was added; never changed.</p></div>`;
+      <p class="sm" style="margin-top:14px">We keep it until it falls out of the model's top 75. The reason was written when it was added and is never changed.</p></div>`;
   else if (lastSale) { const ad = addOf(lastSale);
-    top = `<div class="card whycard"><span class="lbl">Why we sold it · ${esc(day(lastSale.date, { month: "long", day: "numeric" }))}</span><p class="big">${esc(lastSale.why)}</p>
+    top = `<div class="panel whycard"><span class="lbl">Why we sold it · ${esc(day(lastSale.date, { month: "long", day: "numeric" }))}</span><p class="big">${esc(lastSale.why)}</p>
       <div class="facts">${fact("Result", lastSale.ret == null ? "after the next morning run" : pctSpan(lastSale.ret))}${fact("Held", plural(lastSale.days_held, "day"))}
         ${fact("The S&P 500 meanwhile", lastSale.spy_ret == null ? "—" : pctSpan(lastSale.spy_ret))}</div>
       ${ad ? `<p class="sm2" style="margin-top:14px"><b>Why we added it (${esc(shortDay(ad.date))}):</b> ${esc(ad.why)}</p>` : ""}</div>`; }
-  else top = `<div class="card whycard"><span class="lbl">Not in the portfolio</span><p class="big">${a ? `The model ranks it ${a.rank} of ${a.of} S&amp;P 500 stocks (${esc(day(a.signal_date, { month: "short", day: "numeric" }))} close). ` : ""}The portfolio adds stocks ranked in the top 15 when a slot is open.</p>
+  else top = `<div class="panel whycard"><span class="lbl">Not in the portfolio</span><p class="big">${a ? `The model ranks it ${a.rank} of ${a.of} S&amp;P 500 stocks (${esc(day(a.signal_date, { month: "short", day: "numeric" }))} close). ` : ""}The portfolio adds stocks ranked in the top 15 when a slot is open.</p>
       ${a ? `<p class="sm2" style="margin-top:8px">${esc(whyLine(a))}</p>` : ""}</div>`;
-  const histCard = evs.length || mine.length ? `<section class="sec"><h2>Our history with ${esc(T)}</h2><div class="card act" style="margin-top:12px">
-      ${evs.length ? `<div class="list">${evs.map(e => actRow(e)).join("")}</div>` : `<p class="sm">The portfolio hasn't owned ${esc(T)} yet.</p>`}
+  const histCard = evs.length || mine.length ? `<section class="sec"><h2>Our history with ${esc(T)}</h2><div class="act" style="margin-top:6px">
+      ${evs.length ? (() => { const r = mergeLots(evs).map(e => actRow(e)); return `<div class="list">${r.slice(0, 6).join("")}</div>` + (r.length > 6 ? `<details><summary>All ${r.length} adds and sales</summary><div class="list">${r.slice(6).join("")}</div></details>` : ""); })() : `<p class="sm">The portfolio hasn't owned ${esc(T)} yet.</p>`}
       ${pastPicks(mine)}</div></section>` : "";
   const head = `<section class="page-hd stockhd">${avatar(T)}<div><h1>${esc(name)}</h1><span class="meta">${esc([T, info?.sector, "S&P 500"].filter(Boolean).join(" · "))}</span></div></section>
     <section>${top}</section>${histCard}`;
