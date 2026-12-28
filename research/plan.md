@@ -127,3 +127,31 @@ This is a single test on the existing 10-year 5-day backtest. It does not use th
 - **Caveats**: the rule is checked on the whole 10 years at once (there is no separate holdout for it), so even a pass
   would be weaker evidence than the long-term plan requires. Prices are daily: a pick that gaps down overnight is
   removed at whatever the next open is.
+
+---
+
+# Paper portfolio: add / sell rule (pre-registered Dec 28, 2026, before any result)
+
+Aidan's decision (Dec 28): the site becomes a paper portfolio that adds stocks, holds them until the model drops them,
+and says why for each add and each sale. The 5-day picks stop after Dec 28 (their record stays, frozen, in History).
+This rule is written down before it is tested and is **not tuned** to any result.
+
+- **Model**: the existing 5-day score (same signals and weights as the picks, `pipeline/model.py`), ranked across S&P 500
+  members each day (price ≥ $5, enough history). Rank 1 = highest score.
+- **Timing**: decided before the open from the previous close (signal day); every add and sale happens at that day's open.
+- **Slots**: 15. Paper money: $1,000 into each new holding.
+- **Sell** a holding at the open when, at the signal-day close: (a) it ranks **worse than 75th**, or (b) it is no longer
+  an S&P 500 member (or is leaving), or (c) it has had no price for 3+ trading days (stopped trading; then valued at its
+  last close). A holding still in the index but missing a rank for a day (data gap) is kept.
+- **Add**: fill every open slot with the highest-ranked stocks we don't own, **rank ≤ 15** only. Same day as sales.
+- **Costs**: 0.10% on every add and every sale.
+- **10-year test (once, on the cached Tiingo prices, Nov 2015 – Nov 2026)**: the portfolio is simulated with equal
+  weight across holdings (each holding's daily return averaged; a trade costs 0.10% of one holding's 1/15 weight).
+  Reported: annual return vs SPY (and vs the equal-weight S&P basket), turnover (sales per year ÷ 15), average days held,
+  worst stretch behind SPY (max drawdown of portfolio ÷ SPY) and the portfolio's own max drawdown, per-holding average
+  return vs SPY after costs, and a Newey-West t-stat (20-day lag) on the daily return vs SPY. Independent periods ≈ test
+  days ÷ average days held.
+- **What happens either way**: the live portfolio runs as a labelled experiment whatever the test shows; the one-line
+  result goes on the About tab. "Beats SPY" would need t ≥ 2. No separate holdout: this is one test over all 10 years,
+  read once, so even a pass is weaker evidence than the long-term plan requires. The 10-year 5-day test (same signals)
+  found no edge, so a positive result is not expected.
