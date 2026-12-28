@@ -120,3 +120,33 @@ Turnover: on average 10% of the Strong portfolio is traded each month; 25% of ea
 | Validation (2022-01 to 2023-12) | +0.01% (≈+0.7%/yr), t 0.11 | +0.01%, t 0.15 | 53% | -17.2% | +0.01%, t 0.04 | 104 (4.0) |
 
 Turnover: on average 3% of the Strong portfolio is traded each week; 12% of each new Strong list is new names; 15% of ratings change between updates. Strong holds about 219 stocks.
+
+<!-- portfolio-test -->
+## Paper portfolio add/sell rule: 10-year test (2026-12-28)
+
+Rule (pre-registered Dec 28, 2026, `research/plan.md`): 15 slots, $1,000 each. Each morning, before the open, from the previous close: a holding is sold when it falls out of the model's top 75, leaves the S&P 500 or stops trading; open slots are filled with the highest-ranked stocks we don't own (top 15 only). Adds and sales happen at that day's open, 0.10% cost each. Paper money only.
+
+Tested once on Tiingo prices 2015-11-30 to 2026-12-03 (2769 trading days), S&P 500 members on each day, 0.10% per add and sale, equal weight across holdings.
+
+- **Per year: portfolio +10.8%, S&P 500 (SPY) +13.8%** (equal-weight S&P basket +12.3%).
+- Versus SPY: -3.1% a year, overlap-adjusted t = -0.44 (Newey-West, 20-day lag). Versus the equal-weight basket: -1.5% a year, t = -0.12.
+- Turnover: 4622 sales, 421 a year (28.0× the portfolio a year). Average holding 8.9 trading days (median 5); about 309 independent periods.
+- Each holding versus SPY over the same days, after costs: -0.1% on average; 51% beat SPY.
+- Worst stretch behind SPY: -50.5%. Largest fall from a high: -34.0% (SPY -33.7%).
+- **Verdict: does not reliably beat the S&P 500.** The live portfolio runs as a labelled experiment either way. One test over all ten years, no separate holdout.
+
+| Year | Portfolio | SPY |
+|---|---|---|
+| 2015 | -0.8% | -2.2% |
+| 2016 | +6.6% | +12.0% |
+| 2017 | +13.5% | +21.7% |
+| 2018 | -3.1% | -4.6% |
+| 2019 | +9.9% | +31.2% |
+| 2020 | +22.8% | +18.4% |
+| 2021 | +14.3% | +28.7% |
+| 2022 | -11.4% | -18.2% |
+| 2023 | +10.8% | +26.2% |
+| 2024 | +12.0% | +24.9% |
+| 2025 | +9.8% | +17.7% |
+| 2026 | +42.2% | +7.6% |
+<!-- /portfolio-test -->

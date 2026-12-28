@@ -27,3 +27,15 @@ EARLY EXIT 2015-11-27 to 2026-11-27: 27610 picks, rule fired on 517 (1.9%)
   without rule -0.094%/pick (t=-1.32); with rule -0.098%/pick (t=-1.42)
   improvement -0.004%/pick, t=-0.76 -> not adopted
 ```
+
+
+## 2026-12-28 — paper portfolio add/sell rule (pre-registered Dec 28, 2026)
+```
+PORTFOLIO TEST 2015-11-30 to 2026-12-03 (2769 trading days, 0.10% per add and sale)
+  per year: portfolio +10.8%, S&P 500 (SPY) +13.8%, equal-weight S&P basket +12.3%
+  vs SPY -3.1%/year, t = -0.44 (Newey-West, 20-day lag); vs equal-weight -1.5%/year, t = -0.12
+  4622 sales (421/year, turnover 28.0x/year), average 8.9 trading days held, ~309 independent periods
+  each holding vs SPY after costs -0.1%, beat SPY 51% of the time
+  worst stretch behind SPY -50.5%; max drawdown -34.0% (SPY -33.7%)
+  -> does NOT reliably beat SPY
+```
