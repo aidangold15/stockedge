@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-28T22:02+00:00",
- "as_of": "2026-12-24",
+ "generated": "2026-12-29T11:13+00:00",
+ "as_of": "2026-12-28",
  "stake": 1000,
  "rule": "Each pick is added with $1,000 at the open on its pick day and removed at the close 5 trading days later.",
  "series_kind": "marked",
@@ -94,6 +94,11 @@
    "date": "2026-12-24",
    "picks": 2363.34,
    "spy": 1116.36
+  },
+  {
+   "date": "2026-12-28",
+   "picks": 2419.91,
+   "spy": 1121.36
   }
  ],
  "holding": [
@@ -102,226 +107,116 @@
    "name": "Ulta Beauty Inc",
    "pick_date": "2026-12-28",
    "exit_date_planned": "2027-01-04",
-   "days_held": 0,
-   "ret": null,
-   "spy_ret": null,
-   "excess": null,
-   "note": "added today; first check after the close"
+   "days_held": 1,
+   "ret": -0.0167,
+   "spy_ret": 0.0028,
+   "excess": -0.0194,
+   "note": ""
   },
   {
    "ticker": "TGT",
    "name": "Target Corp",
    "pick_date": "2026-12-28",
    "exit_date_planned": "2027-01-04",
-   "days_held": 0,
-   "ret": null,
-   "spy_ret": null,
-   "excess": null,
-   "note": "added today; first check after the close"
+   "days_held": 1,
+   "ret": 0.0119,
+   "spy_ret": 0.0028,
+   "excess": 0.0092,
+   "note": ""
   },
   {
    "ticker": "SNPS",
    "name": "Synopsys, Inc.",
    "pick_date": "2026-12-28",
    "exit_date_planned": "2027-01-04",
-   "days_held": 0,
-   "ret": null,
-   "spy_ret": null,
-   "excess": null,
-   "note": "added today; first check after the close"
+   "days_held": 1,
+   "ret": -0.0028,
+   "spy_ret": 0.0028,
+   "excess": -0.0055,
+   "note": ""
   },
   {
    "ticker": "PTC",
    "name": "PTC Inc.",
    "pick_date": "2026-12-28",
    "exit_date_planned": "2027-01-04",
-   "days_held": 0,
-   "ret": null,
-   "spy_ret": null,
-   "excess": null,
-   "note": "added today; first check after the close"
+   "days_held": 1,
+   "ret": -0.0002,
+   "spy_ret": 0.0028,
+   "excess": -0.0029,
+   "note": ""
   },
   {
    "ticker": "LH",
    "name": "Labcorp Holdings Inc.",
    "pick_date": "2026-12-28",
    "exit_date_planned": "2027-01-04",
-   "days_held": 0,
-   "ret": null,
-   "spy_ret": null,
-   "excess": null,
-   "note": "added today; first check after the close"
+   "days_held": 1,
+   "ret": 0.0013,
+   "spy_ret": 0.0028,
+   "excess": -0.0015,
+   "note": ""
   },
   {
    "ticker": "HAS",
    "name": "Hasbro, Inc",
    "pick_date": "2026-12-28",
    "exit_date_planned": "2027-01-04",
-   "days_held": 0,
-   "ret": null,
-   "spy_ret": null,
-   "excess": null,
-   "note": "added today; first check after the close"
+   "days_held": 1,
+   "ret": 0.0074,
+   "spy_ret": 0.0028,
+   "excess": 0.0047,
+   "note": ""
   },
   {
    "ticker": "DLTR",
    "name": "Dollar Tree Inc",
    "pick_date": "2026-12-28",
    "exit_date_planned": "2027-01-04",
-   "days_held": 0,
-   "ret": null,
-   "spy_ret": null,
-   "excess": null,
-   "note": "added today; first check after the close"
+   "days_held": 1,
+   "ret": 0.0386,
+   "spy_ret": 0.0028,
+   "excess": 0.0359,
+   "note": ""
   },
   {
    "ticker": "DG",
    "name": "Dollar General Corp",
    "pick_date": "2026-12-28",
    "exit_date_planned": "2027-01-04",
-   "days_held": 0,
-   "ret": null,
-   "spy_ret": null,
-   "excess": null,
-   "note": "added today; first check after the close"
+   "days_held": 1,
+   "ret": 0.0183,
+   "spy_ret": 0.0028,
+   "excess": 0.0155,
+   "note": ""
   },
   {
    "ticker": "CPAY",
    "name": "Corpay, Inc.",
    "pick_date": "2026-12-28",
    "exit_date_planned": "2027-01-04",
-   "days_held": 0,
-   "ret": null,
-   "spy_ret": null,
-   "excess": null,
-   "note": "added today; first check after the close"
+   "days_held": 1,
+   "ret": 0.0006,
+   "spy_ret": 0.0028,
+   "excess": -0.0022,
+   "note": ""
   },
   {
    "ticker": "A",
    "name": "Agilent Technologies, Inc.",
    "pick_date": "2026-12-28",
    "exit_date_planned": "2027-01-04",
-   "days_held": 0,
-   "ret": null,
-   "spy_ret": null,
-   "excess": null,
-   "note": "added today; first check after the close"
-  },
-  {
-   "ticker": "ULTA",
-   "name": "Ulta Beauty Inc",
-   "pick_date": "2026-12-21",
-   "exit_date_planned": "2026-12-28",
-   "days_held": 4,
-   "ret": -0.0359,
-   "spy_ret": 0.0122,
-   "excess": -0.048,
-   "note": ""
-  },
-  {
-   "ticker": "TYL",
-   "name": "Tyler Technologies, Inc.",
-   "pick_date": "2026-12-21",
-   "exit_date_planned": "2026-12-28",
-   "days_held": 4,
-   "ret": -0.0067,
-   "spy_ret": 0.0122,
-   "excess": -0.0188,
-   "note": ""
-  },
-  {
-   "ticker": "ROP",
-   "name": "Roper Technologies, Inc.",
-   "pick_date": "2026-12-21",
-   "exit_date_planned": "2026-12-28",
-   "days_held": 4,
-   "ret": -0.0084,
-   "spy_ret": 0.0122,
-   "excess": -0.0206,
-   "note": ""
-  },
-  {
-   "ticker": "HLT",
-   "name": "Hilton Worldwide Holdings Inc.",
-   "pick_date": "2026-12-21",
-   "exit_date_planned": "2026-12-28",
-   "days_held": 4,
-   "ret": 0.0082,
-   "spy_ret": 0.0122,
-   "excess": -0.0039,
-   "note": ""
-  },
-  {
-   "ticker": "GILD",
-   "name": "Gilead Sciences, Inc.",
-   "pick_date": "2026-12-21",
-   "exit_date_planned": "2026-12-28",
-   "days_held": 4,
-   "ret": 0.0589,
-   "spy_ret": 0.0122,
-   "excess": 0.0467,
-   "note": ""
-  },
-  {
-   "ticker": "FOX",
-   "name": "Fox Corporation",
-   "pick_date": "2026-12-21",
-   "exit_date_planned": "2026-12-28",
-   "days_held": 4,
-   "ret": 0.0724,
-   "spy_ret": 0.0122,
-   "excess": 0.0603,
-   "note": ""
-  },
-  {
-   "ticker": "DIS",
-   "name": "The Walt Disney Company",
-   "pick_date": "2026-12-21",
-   "exit_date_planned": "2026-12-28",
-   "days_held": 4,
-   "ret": 0.0537,
-   "spy_ret": 0.0122,
-   "excess": 0.0415,
-   "note": ""
-  },
-  {
-   "ticker": "CMG",
-   "name": "Chipotle Mexican Grill, Inc.",
-   "pick_date": "2026-12-21",
-   "exit_date_planned": "2026-12-28",
-   "days_held": 4,
-   "ret": 0.0441,
-   "spy_ret": 0.0122,
-   "excess": 0.0319,
-   "note": ""
-  },
-  {
-   "ticker": "BR",
-   "name": "Broadridge Financial Solutions Inc",
-   "pick_date": "2026-12-21",
-   "exit_date_planned": "2026-12-28",
-   "days_held": 4,
-   "ret": 0.0284,
-   "spy_ret": 0.0122,
-   "excess": 0.0162,
-   "note": ""
-  },
-  {
-   "ticker": "ACN",
-   "name": "Accenture PLC",
-   "pick_date": "2026-12-21",
-   "exit_date_planned": "2026-12-28",
-   "days_held": 4,
-   "ret": 0.0061,
-   "spy_ret": 0.0122,
-   "excess": -0.0061,
+   "days_held": 1,
+   "ret": -0.0002,
+   "spy_ret": 0.0028,
+   "excess": -0.003,
    "note": ""
   }
  ],
  "holding_summary": {
-  "n": 20,
-  "n_ahead": 5,
-  "avg_excess": 0.0099
+  "n": 10,
+  "n_ahead": 4,
+  "avg_excess": 0.0031
  },
  "unchecked": [
   {

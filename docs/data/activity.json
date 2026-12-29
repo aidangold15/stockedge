@@ -1,8 +1,110 @@
 {
  "start": "2026-12-01",
  "rule": "15 slots, $1,000 each. Each morning, before the open, from the previous close: a holding is sold when it falls out of the model's top 75, leaves the S&P 500 or stops trading; open slots are filled with the highest-ranked stocks we don't own (top 15 only). Adds and sales happen at that day's open, 0.10% cost each. Paper money only.",
- "decided_days": [],
+ "decided_days": [
+  "2026-12-29"
+ ],
  "events": [
+  {
+   "type": "add",
+   "date": "2026-12-29",
+   "signal_date": "2026-12-28",
+   "ticker": "REGN",
+   "name": "Regeneron Pharmaceuticals, Inc",
+   "sector": "Health Care",
+   "rank": 11,
+   "of": 496,
+   "why": "Ranked 11th of 496 S&P 500 stocks by our model at the Dec 28 close. Strong 6-month trend: +55.4% (excluding the last month), higher than 99% of S&P 500 stocks. Within 1.9% of its 6-month high. Next earnings report: Jan 29.",
+   "signals": {
+    "mom": 2.193,
+    "hi126": 0.944,
+    "rev5": 0.248,
+    "relvol": -0.34,
+    "pead": 0.0
+   },
+   "source": "rule",
+   "lot": "r:2026-12-29:REGN"
+  },
+  {
+   "type": "add",
+   "date": "2026-12-29",
+   "signal_date": "2026-12-28",
+   "ticker": "PANW",
+   "name": "Palo Alto Networks, Inc.",
+   "sector": "Information Technology",
+   "rank": 10,
+   "of": 496,
+   "why": "Ranked 10th of 496 S&P 500 stocks by our model at the Dec 28 close. Strong reaction to its last earnings: beat the S&P 500 by +17.7%. At its 6-month high.",
+   "signals": {
+    "mom": 0.213,
+    "hi126": 1.087,
+    "rev5": -0.303,
+    "relvol": 0.208,
+    "pead": 2.193
+   },
+   "source": "rule",
+   "lot": "r:2026-12-29:PANW"
+  },
+  {
+   "type": "add",
+   "date": "2026-12-29",
+   "signal_date": "2026-12-28",
+   "ticker": "MRNA",
+   "name": "Moderna, Inc.",
+   "sector": "Health Care",
+   "rank": 5,
+   "of": 496,
+   "why": "Ranked 5th of 496 S&P 500 stocks by our model at the Dec 28 close. Strong 6-month trend: +216.8% (excluding the last month), higher than 100% of S&P 500 stocks. Next earnings report: Feb 11.",
+   "signals": {
+    "mom": 3.0,
+    "hi126": 0.074,
+    "rev5": 1.422,
+    "relvol": -0.719,
+    "pead": 0.0
+   },
+   "source": "rule",
+   "lot": "r:2026-12-29:MRNA"
+  },
+  {
+   "type": "add",
+   "date": "2026-12-29",
+   "signal_date": "2026-12-28",
+   "ticker": "EL",
+   "name": "Estee Lauder Companies Inc",
+   "sector": "Consumer Staples",
+   "rank": 9,
+   "of": 496,
+   "why": "Ranked 9th of 496 S&P 500 stocks by our model at the Dec 28 close. Strong 6-month trend: +38.1% (excluding the last month), higher than 95% of S&P 500 stocks. Next earnings report: Feb 3.",
+   "signals": {
+    "mom": 1.481,
+    "hi126": 0.042,
+    "rev5": 2.268,
+    "relvol": -0.853,
+    "pead": 0.0
+   },
+   "source": "rule",
+   "lot": "r:2026-12-29:EL"
+  },
+  {
+   "type": "add",
+   "date": "2026-12-29",
+   "signal_date": "2026-12-28",
+   "ticker": "CCL",
+   "name": "Carnival Corporation Ltd",
+   "sector": "Consumer Discretionary",
+   "rank": 7,
+   "of": 496,
+   "why": "Ranked 7th of 496 S&P 500 stocks by our model at the Dec 28 close. Fell behind the S&P 500 last week: -5.8% vs the S&P 500, 1.0\u00d7 its normal weekly gap.",
+   "signals": {
+    "mom": -0.254,
+    "hi126": 0.739,
+    "rev5": 2.031,
+    "relvol": 1.374,
+    "pead": 0.311
+   },
+   "source": "rule",
+   "lot": "r:2026-12-29:CCL"
+  },
   {
    "type": "add",
    "date": "2026-12-28",
@@ -124,8 +226,8 @@
    "source": "pick",
    "lot": "p:2026-12-21:ULTA",
    "days_held": 7,
-   "ret": null,
-   "spy_ret": null
+   "ret": -0.04914600550964188,
+   "spy_ret": 0.009899636284081303
   },
   {
    "type": "sell",
@@ -138,8 +240,8 @@
    "source": "pick",
    "lot": "p:2026-12-21:TYL",
    "days_held": 7,
-   "ret": null,
-   "spy_ret": null
+   "ret": 0.0003883495145631244,
+   "spy_ret": 0.009899636284081303
   },
   {
    "type": "sell",
@@ -152,8 +254,8 @@
    "source": "pick",
    "lot": "p:2026-12-21:ROP",
    "days_held": 7,
-   "ret": null,
-   "spy_ret": null
+   "ret": -0.002675614623769196,
+   "spy_ret": 0.009899636284081303
   },
   {
    "type": "sell",
@@ -166,8 +268,8 @@
    "source": "pick",
    "lot": "p:2026-12-21:HLT",
    "days_held": 7,
-   "ret": null,
-   "spy_ret": null
+   "ret": 0.011245467244225704,
+   "spy_ret": 0.009899636284081303
   },
   {
    "type": "sell",
@@ -180,8 +282,8 @@
    "source": "pick",
    "lot": "p:2026-12-21:GILD",
    "days_held": 7,
-   "ret": null,
-   "spy_ret": null
+   "ret": 0.07358184764991882,
+   "spy_ret": 0.009899636284081303
   },
   {
    "type": "sell",
@@ -194,8 +296,8 @@
    "source": "pick",
    "lot": "p:2026-12-21:FOX",
    "days_held": 7,
-   "ret": null,
-   "spy_ret": null
+   "ret": 0.06742301458670985,
+   "spy_ret": 0.009899636284081303
   },
   {
    "type": "sell",
@@ -208,8 +310,8 @@
    "source": "pick",
    "lot": "p:2026-12-21:DIS",
    "days_held": 7,
-   "ret": null,
-   "spy_ret": null
+   "ret": 0.04616098353050324,
+   "spy_ret": 0.009899636284081303
   },
   {
    "type": "sell",
@@ -222,8 +324,8 @@
    "source": "pick",
    "lot": "p:2026-12-21:CMG",
    "days_held": 7,
-   "ret": null,
-   "spy_ret": null
+   "ret": 0.03483146067415732,
+   "spy_ret": 0.009899636284081303
   },
   {
    "type": "sell",
@@ -236,8 +338,8 @@
    "source": "pick",
    "lot": "p:2026-12-21:BR",
    "days_held": 7,
-   "ret": null,
-   "spy_ret": null
+   "ret": 0.02380335010112522,
+   "spy_ret": 0.009899636284081303
   },
   {
    "type": "sell",
@@ -250,8 +352,8 @@
    "source": "pick",
    "lot": "p:2026-12-21:ACN",
    "days_held": 7,
-   "ret": null,
-   "spy_ret": null
+   "ret": 0.013458110516934019,
+   "spy_ret": 0.009899636284081303
   },
   {
    "type": "add",
@@ -3478,5 +3580,5 @@
    "lot": "p:2026-12-01:BF.B"
   }
  ],
- "generated": "2026-12-28T22:02+00:00"
+ "generated": "2026-12-29T11:13+00:00"
 }
