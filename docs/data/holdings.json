@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T18:26+00:00",
+ "generated": "2026-12-30T18:44+00:00",
  "start": "2026-12-01",
  "rule": "15 slots, $1,000 each. Each morning, before the open, from the previous close: a holding is sold when it falls out of the model's top 75, leaves the S&P 500 or stops trading; open slots are filled with the highest-ranked stocks we don't own (top 15 only). Adds and sales happen at that day's open, 0.10% cost each. Paper money only.",
  "slots": 15,
