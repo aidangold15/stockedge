@@ -1,16 +1,16 @@
 {
- "generated": "2026-12-29T19:09+00:00",
+ "generated": "2026-12-30T11:12+00:00",
  "start": "2026-12-01",
  "rule": "15 slots, $1,000 each. Each morning, before the open, from the previous close: a holding is sold when it falls out of the model's top 75, leaves the S&P 500 or stops trading; open slots are filled with the highest-ranked stocks we don't own (top 15 only). Adds and sales happen at that day's open, 0.10% cost each. Paper money only.",
  "slots": 15,
  "stake": 1000.0,
  "invested": 50000.0,
- "as_of": "2026-12-28",
- "value": 52419.91,
- "gain": 2419.91,
- "gain_pct": 0.0484,
- "spy_value": 51121.36,
- "spy_gain": 1121.36,
+ "as_of": "2026-12-29",
+ "value": 52478.51,
+ "gain": 2478.51,
+ "gain_pct": 0.04957,
+ "spy_value": 51080.51,
+ "spy_gain": 1080.51,
  "series": [
   {
    "date": "2026-12-01",
@@ -106,6 +106,11 @@
    "date": "2026-12-28",
    "value": 52419.91,
    "spy": 51121.36
+  },
+  {
+   "date": "2026-12-29",
+   "value": 52478.51,
+   "spy": 51080.51
   }
  ],
  "holdings": [
@@ -118,11 +123,11 @@
    "lots": 1,
    "source": "pick",
    "rank_added": 3,
-   "rank_now": 1,
+   "rank_now": 2,
    "of_now": 496,
-   "days_held": 0,
-   "ret": -0.01669,
-   "spy_ret": 0.00276
+   "days_held": 1,
+   "ret": -0.00977,
+   "spy_ret": -0.00038
   },
   {
    "ticker": "TGT",
@@ -133,11 +138,11 @@
    "lots": 1,
    "source": "pick",
    "rank_added": 4,
-   "rank_now": 2,
+   "rank_now": 14,
    "of_now": 496,
-   "days_held": 0,
-   "ret": 0.01192,
-   "spy_ret": 0.00276
+   "days_held": 1,
+   "ret": 0.01061,
+   "spy_ret": -0.00038
   },
   {
    "ticker": "SNPS",
@@ -148,11 +153,11 @@
    "lots": 1,
    "source": "pick",
    "rank_added": 2,
-   "rank_now": 3,
+   "rank_now": 1,
    "of_now": 496,
-   "days_held": 0,
-   "ret": -0.00275,
-   "spy_ret": 0.00276
+   "days_held": 1,
+   "ret": -0.00458,
+   "spy_ret": -0.00038
   },
   {
    "ticker": "PTC",
@@ -163,11 +168,11 @@
    "lots": 1,
    "source": "pick",
    "rank_added": 5,
-   "rank_now": 19,
+   "rank_now": 13,
    "of_now": 496,
-   "days_held": 0,
-   "ret": -0.00015,
-   "spy_ret": 0.00276
+   "days_held": 1,
+   "ret": 0.00107,
+   "spy_ret": -0.00038
   },
   {
    "ticker": "LH",
@@ -178,11 +183,11 @@
    "lots": 1,
    "source": "pick",
    "rank_added": 9,
-   "rank_now": 20,
+   "rank_now": 16,
    "of_now": 496,
-   "days_held": 0,
-   "ret": 0.00126,
-   "spy_ret": 0.00276
+   "days_held": 1,
+   "ret": 0.005,
+   "spy_ret": -0.00038
   },
   {
    "ticker": "HAS",
@@ -193,11 +198,11 @@
    "lots": 1,
    "source": "pick",
    "rank_added": 1,
-   "rank_now": 6,
+   "rank_now": 71,
    "of_now": 496,
-   "days_held": 0,
-   "ret": 0.00744,
-   "spy_ret": 0.00276
+   "days_held": 1,
+   "ret": -0.01079,
+   "spy_ret": -0.00038
   },
   {
    "ticker": "DLTR",
@@ -208,11 +213,11 @@
    "lots": 1,
    "source": "pick",
    "rank_added": 10,
-   "rank_now": 18,
+   "rank_now": 52,
    "of_now": 496,
-   "days_held": 0,
-   "ret": 0.03861,
-   "spy_ret": 0.00276
+   "days_held": 1,
+   "ret": 0.02211,
+   "spy_ret": -0.00038
   },
   {
    "ticker": "DG",
@@ -223,11 +228,11 @@
    "lots": 1,
    "source": "pick",
    "rank_added": 8,
-   "rank_now": 23,
+   "rank_now": 19,
    "of_now": 496,
-   "days_held": 0,
-   "ret": 0.01826,
-   "spy_ret": 0.00276
+   "days_held": 1,
+   "ret": 0.01509,
+   "spy_ret": -0.00038
   },
   {
    "ticker": "CPAY",
@@ -238,11 +243,11 @@
    "lots": 1,
    "source": "pick",
    "rank_added": 6,
-   "rank_now": 4,
+   "rank_now": 11,
    "of_now": 496,
-   "days_held": 0,
-   "ret": 0.00057,
-   "spy_ret": 0.00276
+   "days_held": 1,
+   "ret": -0.002,
+   "spy_ret": -0.00038
   },
   {
    "ticker": "A",
@@ -253,11 +258,11 @@
    "lots": 1,
    "source": "pick",
    "rank_added": 7,
-   "rank_now": 8,
+   "rank_now": 3,
    "of_now": 496,
-   "days_held": 0,
-   "ret": -0.00022,
-   "spy_ret": 0.00276
+   "days_held": 1,
+   "ret": 0.00135,
+   "spy_ret": -0.00038
   },
   {
    "ticker": "REGN",
@@ -268,11 +273,11 @@
    "lots": 1,
    "source": "rule",
    "rank_added": 11,
-   "rank_now": 11,
+   "rank_now": 8,
    "of_now": 496,
    "days_held": 0,
-   "ret": null,
-   "spy_ret": null
+   "ret": 0.0101,
+   "spy_ret": -0.0019
   },
   {
    "ticker": "PANW",
@@ -283,11 +288,11 @@
    "lots": 1,
    "source": "rule",
    "rank_added": 10,
-   "rank_now": 10,
+   "rank_now": 9,
    "of_now": 496,
    "days_held": 0,
-   "ret": null,
-   "spy_ret": null
+   "ret": 0.00947,
+   "spy_ret": -0.0019
   },
   {
    "ticker": "MRNA",
@@ -298,11 +303,11 @@
    "lots": 1,
    "source": "rule",
    "rank_added": 5,
-   "rank_now": 5,
+   "rank_now": 6,
    "of_now": 496,
    "days_held": 0,
-   "ret": null,
-   "spy_ret": null
+   "ret": 0.06672,
+   "spy_ret": -0.0019
   },
   {
    "ticker": "EL",
@@ -313,11 +318,11 @@
    "lots": 1,
    "source": "rule",
    "rank_added": 9,
-   "rank_now": 9,
+   "rank_now": 20,
    "of_now": 496,
    "days_held": 0,
-   "ret": null,
-   "spy_ret": null
+   "ret": 0.0052,
+   "spy_ret": -0.0019
   },
   {
    "ticker": "CCL",
@@ -328,11 +333,11 @@
    "lots": 1,
    "source": "rule",
    "rank_added": 7,
-   "rank_now": 7,
+   "rank_now": 4,
    "of_now": 496,
    "days_held": 0,
-   "ret": null,
-   "spy_ret": null
+   "ret": 0.00235,
+   "spy_ret": -0.0019
   }
  ],
  "record_5day": {

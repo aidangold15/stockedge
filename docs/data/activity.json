@@ -2,7 +2,8 @@
  "start": "2026-12-01",
  "rule": "15 slots, $1,000 each. Each morning, before the open, from the previous close: a holding is sold when it falls out of the model's top 75, leaves the S&P 500 or stops trading; open slots are filled with the highest-ranked stocks we don't own (top 15 only). Adds and sales happen at that day's open, 0.10% cost each. Paper money only.",
  "decided_days": [
-  "2026-12-29"
+  "2026-12-29",
+  "2026-12-30"
  ],
  "events": [
   {
@@ -104,6 +105,156 @@
    },
    "source": "rule",
    "lot": "r:2026-12-29:CCL"
+  },
+  {
+   "type": "sell",
+   "date": "2026-12-29",
+   "ticker": "ULTA",
+   "name": "Ulta Beauty Inc",
+   "added": "2026-12-22",
+   "reason": "5day",
+   "why": "Sold after 5 trading days (our rule until Dec 28).",
+   "source": "pick",
+   "lot": "p:2026-12-22:ULTA",
+   "days_held": 7,
+   "ret": -0.013093210026770552,
+   "spy_ret": 0.010111126354781286,
+   "backfilled": true
+  },
+  {
+   "type": "sell",
+   "date": "2026-12-29",
+   "ticker": "TYL",
+   "name": "Tyler Technologies, Inc.",
+   "added": "2026-12-22",
+   "reason": "5day",
+   "why": "Sold after 5 trading days (our rule until Dec 28).",
+   "source": "pick",
+   "lot": "p:2026-12-22:TYL",
+   "days_held": 7,
+   "ret": 0.013696957859270498,
+   "spy_ret": 0.010111126354781286,
+   "backfilled": true
+  },
+  {
+   "type": "sell",
+   "date": "2026-12-29",
+   "ticker": "PTC",
+   "name": "PTC Inc.",
+   "added": "2026-12-22",
+   "reason": "5day",
+   "why": "Sold after 5 trading days (our rule until Dec 28).",
+   "source": "pick",
+   "lot": "p:2026-12-22:PTC",
+   "days_held": 7,
+   "ret": 0.002542071279678648,
+   "spy_ret": 0.010111126354781286,
+   "backfilled": true
+  },
+  {
+   "type": "sell",
+   "date": "2026-12-29",
+   "ticker": "MTD",
+   "name": "Mettler-Toledo International Inc.",
+   "added": "2026-12-22",
+   "reason": "5day",
+   "why": "Sold after 5 trading days (our rule until Dec 28).",
+   "source": "pick",
+   "lot": "p:2026-12-22:MTD",
+   "days_held": 7,
+   "ret": 0.006819809069212424,
+   "spy_ret": 0.010111126354781286,
+   "backfilled": true
+  },
+  {
+   "type": "sell",
+   "date": "2026-12-29",
+   "ticker": "KR",
+   "name": "Kroger Co",
+   "added": "2026-12-22",
+   "reason": "5day",
+   "why": "Sold after 5 trading days (our rule until Dec 28).",
+   "source": "pick",
+   "lot": "p:2026-12-22:KR",
+   "days_held": 7,
+   "ret": -0.0024770508523969115,
+   "spy_ret": 0.010111126354781286,
+   "backfilled": true
+  },
+  {
+   "type": "sell",
+   "date": "2026-12-29",
+   "ticker": "HLT",
+   "name": "Hilton Worldwide Holdings Inc.",
+   "added": "2026-12-22",
+   "reason": "5day",
+   "why": "Sold after 5 trading days (our rule until Dec 28).",
+   "source": "pick",
+   "lot": "p:2026-12-22:HLT",
+   "days_held": 7,
+   "ret": 0.013524601759895782,
+   "spy_ret": 0.010111126354781286,
+   "backfilled": true
+  },
+  {
+   "type": "sell",
+   "date": "2026-12-29",
+   "ticker": "HAS",
+   "name": "Hasbro, Inc",
+   "added": "2026-12-22",
+   "reason": "5day",
+   "why": "Sold after 5 trading days (our rule until Dec 28).",
+   "source": "pick",
+   "lot": "p:2026-12-22:HAS",
+   "days_held": 7,
+   "ret": 0.00037618734129596376,
+   "spy_ret": 0.010111126354781286,
+   "backfilled": true
+  },
+  {
+   "type": "sell",
+   "date": "2026-12-29",
+   "ticker": "DIS",
+   "name": "The Walt Disney Company",
+   "added": "2026-12-22",
+   "reason": "5day",
+   "why": "Sold after 5 trading days (our rule until Dec 28).",
+   "source": "pick",
+   "lot": "p:2026-12-22:DIS",
+   "days_held": 7,
+   "ret": 0.02737129426036855,
+   "spy_ret": 0.010111126354781286,
+   "backfilled": true
+  },
+  {
+   "type": "sell",
+   "date": "2026-12-29",
+   "ticker": "BR",
+   "name": "Broadridge Financial Solutions, Inc.",
+   "added": "2026-12-22",
+   "reason": "5day",
+   "why": "Sold after 5 trading days (our rule until Dec 28).",
+   "source": "pick",
+   "lot": "p:2026-12-22:BR",
+   "days_held": 7,
+   "ret": 0.01914171040444579,
+   "spy_ret": 0.010111126354781286,
+   "backfilled": true
+  },
+  {
+   "type": "sell",
+   "date": "2026-12-29",
+   "ticker": "ACN",
+   "name": "Accenture PLC",
+   "added": "2026-12-22",
+   "reason": "5day",
+   "why": "Sold after 5 trading days (our rule until Dec 28).",
+   "source": "pick",
+   "lot": "p:2026-12-22:ACN",
+   "days_held": 7,
+   "ret": 0.04518993363082435,
+   "spy_ret": 0.010111126354781286,
+   "backfilled": true
   },
   {
    "type": "add",
@@ -3580,5 +3731,5 @@
    "lot": "p:2026-12-01:BF.B"
   }
  ],
- "generated": "2026-12-29T19:09+00:00"
+ "generated": "2026-12-30T11:12+00:00"
 }

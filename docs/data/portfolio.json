@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-29T19:09+00:00",
- "as_of": "2026-12-28",
+ "generated": "2026-12-30T11:12+00:00",
+ "as_of": "2026-12-29",
  "stake": 1000,
  "rule": "Each pick is added with $1,000 at the open on its pick day and removed at the close 5 trading days later.",
  "series_kind": "marked",
@@ -99,6 +99,11 @@
    "date": "2026-12-28",
    "picks": 2419.91,
    "spy": 1121.36
+  },
+  {
+   "date": "2026-12-29",
+   "picks": 2389.75,
+   "spy": 1090.0
   }
  ],
  "holding": [
@@ -107,10 +112,10 @@
    "name": "Ulta Beauty Inc",
    "pick_date": "2026-12-28",
    "exit_date_planned": "2027-01-04",
-   "days_held": 1,
-   "ret": -0.0167,
-   "spy_ret": 0.0028,
-   "excess": -0.0194,
+   "days_held": 2,
+   "ret": -0.0098,
+   "spy_ret": -0.0004,
+   "excess": -0.0094,
    "note": ""
   },
   {
@@ -118,10 +123,10 @@
    "name": "Target Corp",
    "pick_date": "2026-12-28",
    "exit_date_planned": "2027-01-04",
-   "days_held": 1,
-   "ret": 0.0119,
-   "spy_ret": 0.0028,
-   "excess": 0.0092,
+   "days_held": 2,
+   "ret": 0.0106,
+   "spy_ret": -0.0004,
+   "excess": 0.011,
    "note": ""
   },
   {
@@ -129,10 +134,10 @@
    "name": "Synopsys, Inc.",
    "pick_date": "2026-12-28",
    "exit_date_planned": "2027-01-04",
-   "days_held": 1,
-   "ret": -0.0028,
-   "spy_ret": 0.0028,
-   "excess": -0.0055,
+   "days_held": 2,
+   "ret": -0.0046,
+   "spy_ret": -0.0004,
+   "excess": -0.0042,
    "note": ""
   },
   {
@@ -140,10 +145,10 @@
    "name": "PTC Inc.",
    "pick_date": "2026-12-28",
    "exit_date_planned": "2027-01-04",
-   "days_held": 1,
-   "ret": -0.0002,
-   "spy_ret": 0.0028,
-   "excess": -0.0029,
+   "days_held": 2,
+   "ret": 0.0011,
+   "spy_ret": -0.0004,
+   "excess": 0.0014,
    "note": ""
   },
   {
@@ -151,10 +156,10 @@
    "name": "Labcorp Holdings Inc.",
    "pick_date": "2026-12-28",
    "exit_date_planned": "2027-01-04",
-   "days_held": 1,
-   "ret": 0.0013,
-   "spy_ret": 0.0028,
-   "excess": -0.0015,
+   "days_held": 2,
+   "ret": 0.005,
+   "spy_ret": -0.0004,
+   "excess": 0.0054,
    "note": ""
   },
   {
@@ -162,10 +167,10 @@
    "name": "Hasbro, Inc",
    "pick_date": "2026-12-28",
    "exit_date_planned": "2027-01-04",
-   "days_held": 1,
-   "ret": 0.0074,
-   "spy_ret": 0.0028,
-   "excess": 0.0047,
+   "days_held": 2,
+   "ret": -0.0108,
+   "spy_ret": -0.0004,
+   "excess": -0.0104,
    "note": ""
   },
   {
@@ -173,10 +178,10 @@
    "name": "Dollar Tree Inc",
    "pick_date": "2026-12-28",
    "exit_date_planned": "2027-01-04",
-   "days_held": 1,
-   "ret": 0.0386,
-   "spy_ret": 0.0028,
-   "excess": 0.0359,
+   "days_held": 2,
+   "ret": 0.0221,
+   "spy_ret": -0.0004,
+   "excess": 0.0225,
    "note": ""
   },
   {
@@ -184,9 +189,9 @@
    "name": "Dollar General Corp",
    "pick_date": "2026-12-28",
    "exit_date_planned": "2027-01-04",
-   "days_held": 1,
-   "ret": 0.0183,
-   "spy_ret": 0.0028,
+   "days_held": 2,
+   "ret": 0.0151,
+   "spy_ret": -0.0004,
    "excess": 0.0155,
    "note": ""
   },
@@ -195,10 +200,10 @@
    "name": "Corpay, Inc.",
    "pick_date": "2026-12-28",
    "exit_date_planned": "2027-01-04",
-   "days_held": 1,
-   "ret": 0.0006,
-   "spy_ret": 0.0028,
-   "excess": -0.0022,
+   "days_held": 2,
+   "ret": -0.002,
+   "spy_ret": -0.0004,
+   "excess": -0.0016,
    "note": ""
   },
   {
@@ -206,17 +211,17 @@
    "name": "Agilent Technologies, Inc.",
    "pick_date": "2026-12-28",
    "exit_date_planned": "2027-01-04",
-   "days_held": 1,
-   "ret": -0.0002,
-   "spy_ret": 0.0028,
-   "excess": -0.003,
+   "days_held": 2,
+   "ret": 0.0014,
+   "spy_ret": -0.0004,
+   "excess": 0.0017,
    "note": ""
   }
  ],
  "holding_summary": {
   "n": 10,
-  "n_ahead": 4,
-  "avg_excess": 0.0031
+  "n_ahead": 6,
+  "avg_excess": 0.0032
  },
  "unchecked": [
   {
@@ -261,6 +266,10 @@
    "date": "2026-12-24",
    "why": "The job crashed: the S&P 500 membership list we download was renamed by its publisher (fixed Dec 26).",
    "backfilled": true
+  },
+  {
+   "date": "2026-12-29",
+   "why": "No picks were published that day."
   }
  ]
 }

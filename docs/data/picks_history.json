@@ -4563,7 +4563,7 @@
   ],
   "earn_bump": 0.0,
   "analysts": null,
-  "status": "pending",
+  "status": "graded",
   "backfilled": true,
   "backfill_note": "Backfilled Dec 26: made by the same model using only data available that day",
   "reasons": [
@@ -4577,7 +4577,12 @@
    "rev5",
    "pead",
    "relvol"
-  ]
+  ],
+  "exit_date": "2026-12-29",
+  "ret": -0.013093210026770552,
+  "spy_ret": 0.010111126354781286,
+  "excess": -0.023204336381551838,
+  "beat": false
  },
  {
   "pick_date": "2026-12-22",
@@ -4597,7 +4602,7 @@
   ],
   "earn_bump": 0.0,
   "analysts": null,
-  "status": "pending",
+  "status": "graded",
   "backfilled": true,
   "backfill_note": "Backfilled Dec 26: made by the same model using only data available that day",
   "reasons": [
@@ -4607,7 +4612,12 @@
   "reason_keys": [
    "rev5",
    "mom"
-  ]
+  ],
+  "exit_date": "2026-12-29",
+  "ret": 0.00037618734129596376,
+  "spy_ret": 0.010111126354781286,
+  "excess": -0.009734939013485322,
+  "beat": false
  },
  {
   "pick_date": "2026-12-22",
@@ -4627,7 +4637,7 @@
   ],
   "earn_bump": 0.0,
   "analysts": null,
-  "status": "pending",
+  "status": "graded",
   "backfilled": true,
   "backfill_note": "Backfilled Dec 26: made by the same model using only data available that day",
   "reasons": [
@@ -4639,7 +4649,12 @@
    "mom",
    "rev5",
    "relvol"
-  ]
+  ],
+  "exit_date": "2026-12-29",
+  "ret": 0.04518993363082435,
+  "spy_ret": 0.010111126354781286,
+  "excess": 0.03507880727604307,
+  "beat": true
  },
  {
   "pick_date": "2026-12-22",
@@ -4659,7 +4674,7 @@
   ],
   "earn_bump": 0.0,
   "analysts": null,
-  "status": "pending",
+  "status": "graded",
   "backfilled": true,
   "backfill_note": "Backfilled Dec 26: made by the same model using only data available that day",
   "reasons": [
@@ -4673,7 +4688,12 @@
    "hi126",
    "relvol",
    "rev5"
-  ]
+  ],
+  "exit_date": "2026-12-29",
+  "ret": 0.01914171040444579,
+  "spy_ret": 0.010111126354781286,
+  "excess": 0.009030584049664503,
+  "beat": true
  },
  {
   "pick_date": "2026-12-22",
@@ -4693,7 +4713,7 @@
   ],
   "earn_bump": 0.0,
   "analysts": null,
-  "status": "pending",
+  "status": "graded",
   "backfilled": true,
   "backfill_note": "Backfilled Dec 26: made by the same model using only data available that day",
   "reasons": [
@@ -4703,7 +4723,12 @@
   "reason_keys": [
    "mom",
    "hi126"
-  ]
+  ],
+  "exit_date": "2026-12-29",
+  "ret": 0.002542071279678648,
+  "spy_ret": 0.010111126354781286,
+  "excess": -0.0075690550751026375,
+  "beat": false
  },
  {
   "pick_date": "2026-12-22",
@@ -4723,7 +4748,7 @@
   ],
   "earn_bump": 0.0,
   "analysts": null,
-  "status": "pending",
+  "status": "graded",
   "backfilled": true,
   "backfill_note": "Backfilled Dec 26: made by the same model using only data available that day",
   "reasons": [
@@ -4739,7 +4764,12 @@
    "pead",
    "relvol",
    "mom"
-  ]
+  ],
+  "exit_date": "2026-12-29",
+  "ret": 0.02737129426036855,
+  "spy_ret": 0.010111126354781286,
+  "excess": 0.017260167905587265,
+  "beat": true
  },
  {
   "pick_date": "2026-12-22",
@@ -4759,7 +4789,7 @@
   ],
   "earn_bump": 0.0,
   "analysts": null,
-  "status": "pending",
+  "status": "graded",
   "backfilled": true,
   "backfill_note": "Backfilled Dec 26: made by the same model using only data available that day",
   "reasons": [
@@ -4769,7 +4799,12 @@
   "reason_keys": [
    "mom",
    "rev5"
-  ]
+  ],
+  "exit_date": "2026-12-29",
+  "ret": 0.013696957859270498,
+  "spy_ret": 0.010111126354781286,
+  "excess": 0.003585831504489212,
+  "beat": true
  },
  {
   "pick_date": "2026-12-22",
@@ -4789,7 +4824,7 @@
   ],
   "earn_bump": 0.0,
   "analysts": null,
-  "status": "pending",
+  "status": "graded",
   "backfilled": true,
   "backfill_note": "Backfilled Dec 26: made by the same model using only data available that day",
   "reasons": [
@@ -4801,7 +4836,12 @@
    "pead",
    "rev5",
    "mom"
-  ]
+  ],
+  "exit_date": "2026-12-29",
+  "ret": -0.0024770508523969115,
+  "spy_ret": 0.010111126354781286,
+  "excess": -0.012588177207178197,
+  "beat": false
  },
  {
   "pick_date": "2026-12-22",
@@ -4821,7 +4861,7 @@
   ],
   "earn_bump": 0.0,
   "analysts": null,
-  "status": "pending",
+  "status": "graded",
   "backfilled": true,
   "backfill_note": "Backfilled Dec 26: made by the same model using only data available that day",
   "reasons": [
@@ -4829,7 +4869,12 @@
   ],
   "reason_keys": [
    "mom"
-  ]
+  ],
+  "exit_date": "2026-12-29",
+  "ret": 0.006819809069212424,
+  "spy_ret": 0.010111126354781286,
+  "excess": -0.003291317285568862,
+  "beat": false
  },
  {
   "pick_date": "2026-12-22",
@@ -4849,7 +4894,7 @@
   ],
   "earn_bump": 0.0,
   "analysts": null,
-  "status": "pending",
+  "status": "graded",
   "backfilled": true,
   "backfill_note": "Backfilled Dec 26: made by the same model using only data available that day",
   "reasons": [
@@ -4859,7 +4904,12 @@
   "reason_keys": [
    "relvol",
    "rev5"
-  ]
+  ],
+  "exit_date": "2026-12-29",
+  "ret": 0.013524601759895782,
+  "spy_ret": 0.010111126354781286,
+  "excess": 0.0034134754051144967,
+  "beat": true
  },
  {
   "pick_date": "2026-12-23",
